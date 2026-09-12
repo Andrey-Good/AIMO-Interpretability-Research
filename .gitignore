@@ -10,3 +10,4 @@ solutions/*.zip
 .env.*
 !.env.example
 .pytest_cache/
+text-only-probe/PRIVATE/
