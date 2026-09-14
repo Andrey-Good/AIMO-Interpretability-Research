@@ -14,10 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist" / "aimo-kaggle-t4x2.ipynb"
 PRODUCTION_OUT = ROOT / "dist" / "aimo-kaggle-production.ipynb"
 FILES = [
-    "pyproject.toml", "uv.lock", "research/__init__.py", "research/_activation_store.py",
+    "research/__init__.py", "research/_activation_store.py",
     "research/_collector.py", "research/_support.py", "research/experiment.py",
-    "research/features.py", "research/predictor.py", "data/collection_original_tasks.json",
-    "variations_tasks.json",
+    "research/features.py", "research/predictor.py",
 ]
 
 
@@ -31,12 +30,116 @@ def main() -> None:
     parser.add_argument("--pilot-gate", type=Path, help="passed 2048-token pilot gate for production")
     parser.add_argument("--batch-offset", type=int, default=0)
     parser.add_argument("--batch-cases", type=int, default=22)
+    parser.add_argument("--originals", type=Path, default=ROOT / "data" / "collection_original_tasks.json")
+    parser.add_argument("--variations", type=Path, default=ROOT / "variations_tasks.json")
+    parser.add_argument("--case-selection", type=Path, help="label-free ordered case selection")
+    parser.add_argument("--first-batch", action="store_true", help="embed the matching 2048-token pilot before one production batch")
+    parser.add_argument("--outer-seconds", type=int, default=30600)
+    parser.add_argument("--collector-seconds", type=int, default=30000)
     args = parser.parse_args()
+    if args.first_batch and args.pilot_gate is not None:
+        parser.error("--first-batch creates its own pilot gate; do not pass --pilot-gate")
+    if args.first_batch and (args.case_selection is None or args.batch_offset != 0 or args.batch_cases != 96):
+        parser.error("--first-batch requires --case-selection, --batch-offset 0, and --batch-cases 96")
+    if args.outer_seconds <= args.collector_seconds or args.collector_seconds <= 0:
+        parser.error("outer timeout must exceed a positive collector timeout")
+    inputs = [args.originals, args.variations] + ([args.case_selection] if args.case_selection else [])
+    if any(path is None or not path.is_file() for path in inputs):
+        parser.error("collection input files must exist")
+    try:
+        input_relatives = [path.resolve().relative_to(ROOT.resolve()).as_posix() for path in inputs]
+    except ValueError as exc:
+        parser.error(f"collection inputs must be inside {ROOT}: {exc}")
     payload = {path: (ROOT / path).read_text(encoding="utf-8") for path in FILES}
+    for relative in input_relatives:
+        payload[relative] = (ROOT / relative).read_text(encoding="utf-8")
     gate = None
-    if args.pilot_gate is not None:
-        if args.batch_offset < 0 or args.batch_offset % 11 or args.batch_cases != 22:
-            parser.error("production requires a nonnegative whole-family offset and exactly 22 cases")
+    # A compact foundation is used by the autonomous first-batch notebook.  The
+    # regular manual notebook below remains unchanged for the existing pilot.
+    notebook = {"nbformat": 4, "nbformat_minor": 5,
+                "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}}, "cells": [
+        {},
+        cell("""import json, platform, shutil, sys
+import torch, transformers, accelerate, h5py
+print(json.dumps({'python': sys.version, 'torch': torch.__version__, 'torch_cuda': torch.version.cuda,
+                  'transformers': transformers.__version__, 'accelerate': accelerate.__version__, 'h5py': h5py.__version__,
+                  'cuda_available': torch.cuda.is_available(), 'cuda_count': torch.cuda.device_count(),
+                  'working_free_bytes': shutil.disk_usage('/kaggle/working').free}, indent=2))"""),
+        cell("""import json
+from pathlib import Path
+PAYLOAD = """ + repr(json.dumps(payload, ensure_ascii=False)) + """
+payload = json.loads(PAYLOAD)
+root = Path('/kaggle/working/aimo-src')
+for relative, text in payload.items():
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8')
+print(root, len(payload), 'files written')"""),
+        cell("""import os, subprocess, sys
+from pathlib import Path
+HF_HOME = Path('/tmp/aimo-hf'); HF_HOME.mkdir(exist_ok=True)
+env = {**os.environ, 'HF_HOME': str(HF_HOME)}
+subprocess.run([sys.executable, '-m', 'pip', 'install', '--upgrade', '--no-cache-dir',
+                'transformers==5.13.0', 'tokenizers==0.22.2', 'huggingface-hub==1.22.0'], check=True, env=env)
+subprocess.run([sys.executable, '-c', 'import torch,transformers; assert torch.cuda.is_available() and torch.cuda.device_count()==2; print(torch.__version__, transformers.__version__)'], check=True, env=env)"""),
+    ]}
+    first_notebook = None
+    if args.first_batch:
+        originals, variations, selection = input_relatives
+        notebook["cells"] = [
+            {"cell_type": "markdown", "metadata": {}, "source": [
+                "# AIMO balanced 72-family collection: pilot then first bounded batch\n",
+                "This private notebook runs one matching two-case 2048-token pilot, checks its new input/code identity and disk budget, then collects exactly 96 cases. A failed gate, low disk, timeout, NaN, OOM, or collector error fails the job; no later batch is started automatically.\n"]},
+            *notebook["cells"][1:4],
+            cell(f"""# Matching 2048-token pilot for the new case-selection identity.
+import json, os, shutil, subprocess, sys
+from pathlib import Path
+root = Path('/kaggle/working/aimo-src')
+originals = root / {originals!r}
+variations = root / {variations!r}
+selection = root / {selection!r}
+pilot_out = Path('/kaggle/working/balanced-pilot-2048')
+command = [sys.executable, '-m', 'research.experiment', 'collect', '--out', str(pilot_out),
+           '--originals', str(originals), '--variations', str(variations), '--case-selection', str(selection),
+           '--pilot', '--verify-resume', '--two-gpu-shard', '--dtype', 'float16', '--max-new-tokens', '2048',
+           '--max-seconds', '7000', '--allow-download']
+subprocess.run(['timeout', '--signal=TERM', '--kill-after=60s', '7200s', *command], cwd=root,
+               env={{**os.environ, 'HF_HOME': '/tmp/aimo-hf'}}, check=True)
+gate = json.loads((pilot_out / 'pilot-gate.json').read_text(encoding='utf-8'))
+assert gate['status'] == 'passed' and gate['max_new_tokens'] == 2048
+assert gate['max_batch_cases'] >= 96, gate
+required_free = int(gate['conservative_bytes_per_case'] * 96) + 1024**3
+assert shutil.disk_usage('/kaggle/working').free >= required_free, {{'required_free': required_free, 'gate': gate}}
+print(json.dumps({{'gate': gate, 'required_free': required_free}}, indent=2))"""),
+            cell(f"""# First 16-family production batch. Completed HDF5 files resume by verified manifest; an interrupted current case restarts.
+import json, os, subprocess, sys
+from pathlib import Path
+root = Path('/kaggle/working/aimo-src')
+gate_path = Path('/kaggle/working/balanced-pilot-2048/pilot-gate.json')
+gate = json.loads(gate_path.read_text(encoding='utf-8'))
+out = Path('/kaggle/working/balanced-batch-0000')
+minimum_free = int(gate['conservative_bytes_per_case']) + 1024**3
+command = [sys.executable, '-m', 'research.experiment', 'collect', '--out', str(out),
+           '--originals', str(root / {originals!r}), '--variations', str(root / {variations!r}),
+           '--case-selection', str(root / {selection!r}), '--all-cases', '--pilot-gate', str(gate_path),
+           '--case-offset', '0', '--max-cases', '96', '--two-gpu-shard', '--dtype', 'float16',
+           '--max-new-tokens', '2048', '--max-seconds', '{args.collector_seconds}',
+           '--min-free-bytes', str(minimum_free), '--allow-download']
+subprocess.run(['timeout', '--signal=TERM', '--kill-after=60s', '{args.outer_seconds}s', *command], cwd=root,
+               env={{**os.environ, 'HF_HOME': '/tmp/aimo-hf'}}, check=True)
+result = json.loads((out / 'collection-result.json').read_text(encoding='utf-8'))
+assert result.get('status', 'completed') == 'completed' and result['completed'] + result['skipped'] == 96 and result['errors'] == 0, result
+print(json.dumps(result, indent=2))"""),
+        ]
+        output = ROOT / "dist" / "aimo-kaggle-balanced72-k5-first.ipynb"
+        first_notebook = notebook
+    elif args.pilot_gate is not None:
+        selected_batch = args.case_selection is not None
+        family_cases = 6 if selected_batch else 11
+        if (args.batch_offset < 0 or args.batch_offset % family_cases or
+                (selected_batch and (args.batch_cases not in (48, 96) or args.batch_cases % family_cases)) or
+                (not selected_batch and args.batch_cases != 22)):
+            parser.error("production batches must contain whole families (96 or final 48 selected cases; otherwise 22 full-input cases)")
         try:
             gate = json.loads(args.pilot_gate.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
@@ -161,11 +264,19 @@ print(Path(out, 'collection-status.json').read_text())"""),
         ],
     }
     output = OUT
-    if gate is not None:
+    if first_notebook is not None:
+        notebook = first_notebook
+        output = ROOT / "dist" / "aimo-kaggle-balanced72-k5-first.ipynb"
+    elif gate is not None:
+        selected_batch = args.case_selection is not None
+        selection_arg = [] if not selected_batch else ['--case-selection', input_relatives[2]]
+        input_args = [] if not selected_batch else ['--originals', input_relatives[0], '--variations', input_relatives[1]]
+        outer_seconds = args.outer_seconds if selected_batch else 7200
+        collector_seconds = args.collector_seconds if selected_batch else 7000
         notebook["cells"] = [
             {"cell_type": "markdown", "metadata": {}, "source": [
                 "# AIMO activation collection: bounded production batch\n",
-                "This notebook is for one Kaggle Save & Run All job. It runs exactly 22 cases after checking the embedded passed 2048-token gate; timeout or any collector error fails the job.\n"]},
+                "This notebook is for one Kaggle Save & Run All job. It checks the embedded passed 2048-token gate, then runs one bounded whole-family batch; timeout, low disk, or any collector error fails the job.\n"]},
             *notebook["cells"][1:4],
             cell(f"""# One bounded production batch; no pilot is rerun.
 import json, os, subprocess, sys
@@ -176,16 +287,21 @@ gate = json.loads(gate_path.read_text(encoding='utf-8'))
 assert gate['status'] == 'passed', 'embedded pilot gate did not pass'
 BATCH_OFFSET = {args.batch_offset}
 BATCH_CASES = {args.batch_cases}
-assert BATCH_CASES == 22 and BATCH_OFFSET % 11 == 0
+assert BATCH_OFFSET % {6 if selected_batch else 11} == 0
 assert BATCH_CASES <= gate['max_batch_cases'], 'gate output budget is smaller than this batch'
 out = Path(f'/kaggle/working/production-batch-{{BATCH_OFFSET:04d}}')
-command = ['timeout', '--signal=TERM', '--kill-after=60s', '7200s', sys.executable, '-m', 'research.experiment', 'collect',
+minimum_free = int(gate['conservative_bytes_per_case']) + 1024**3
+command = ['timeout', '--signal=TERM', '--kill-after=60s', '{outer_seconds}s', sys.executable, '-m', 'research.experiment', 'collect',
            '--out', str(out), '--all-cases', '--pilot-gate', str(gate_path), '--case-offset', str(BATCH_OFFSET),
-           '--max-cases', str(BATCH_CASES), '--two-gpu-shard', '--dtype', 'float16', '--max-new-tokens', '2048', '--max-seconds', '7000', '--allow-download']
+           '--max-cases', str(BATCH_CASES), '--two-gpu-shard', '--dtype', 'float16', '--max-new-tokens', '2048', '--max-seconds', '{collector_seconds}', '--min-free-bytes', str(minimum_free), '--allow-download']
+command.extend({selection_arg!r})
+command.extend({input_args!r})
 subprocess.run(command, cwd=root, env={{**os.environ, 'HF_HOME': '/tmp/aimo-hf'}}, check=True)
-print((out / 'collection-result.json').read_text(encoding='utf-8'))"""),
+result = json.loads((out / 'collection-result.json').read_text(encoding='utf-8'))
+assert result.get('status', 'completed') == 'completed' and result['completed'] + result['skipped'] == BATCH_CASES and result['errors'] == 0, result
+print(json.dumps(result, indent=2))"""),
         ]
-        output = PRODUCTION_OUT
+        output = (ROOT / "dist" / f"aimo-kaggle-balanced72-k5-batch-{args.batch_offset:04d}.ipynb") if selected_batch else PRODUCTION_OUT
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(output)

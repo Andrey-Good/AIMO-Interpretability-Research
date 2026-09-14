@@ -449,6 +449,7 @@ def main(run):
     p = commands.add_parser("collect", help="Generate answers and archive bounded activation observations")
     p.add_argument("--originals", type=Path, default=ROOT / "data" / "collection_original_tasks.json")
     p.add_argument("--variations", type=Path, default=ROOT / "variations_tasks.json")
+    p.add_argument("--case-selection", type=Path, help="label-free ordered case IDs to collect after validating the full inputs")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--model", default="deepseek-ai/DeepSeek-R1-0528-Qwen3-8B")
     p.add_argument("--revision", default="6e8885a6ff5c1dc5201574c8fd700323f23c25fa")
@@ -471,6 +472,8 @@ def main(run):
     p.add_argument("--max-cases", type=int, default=8, help="maximum cases in one Kaggle output batch")
     p.add_argument("--max-seconds", type=float, default=7200,
                    help="stop cleanly between cases within this session budget")
+    p.add_argument("--min-free-bytes", type=int, default=0,
+                   help="stop before a new case when less disk space remains")
     p.add_argument("--gpu-memory-gib", type=int)
     p.add_argument("--offload-folder", type=Path, default=ROOT / ".runtime" / "offload")
     p = commands.add_parser("export", help="Package exact run sources plus head, not the whole repo")
@@ -484,10 +487,10 @@ def main(run):
             parser.error("Invalid run name")
         export(args)
     elif args.command == "collect":
-        if min(args.max_prompt_tokens, args.max_new_tokens, args.max_cases) < 1 or args.case_offset < 0 or args.temperature <= 0 or args.max_seconds <= 0:
+        if min(args.max_prompt_tokens, args.max_new_tokens, args.max_cases) < 1 or args.case_offset < 0 or args.min_free_bytes < 0 or args.temperature <= 0 or args.max_seconds <= 0:
             parser.error("prompt/generation limits and temperature must be positive")
-        if not args.originals.is_file() or not args.variations.is_file():
-            parser.error("originals and variations files must exist")
+        if not args.originals.is_file() or not args.variations.is_file() or (args.case_selection is not None and not args.case_selection.is_file()):
+            parser.error("originals, variations, and any case-selection file must exist")
         if args.verify_resume and not args.pilot:
             parser.error("--verify-resume is only valid with --pilot")
         from research.experiment import collect

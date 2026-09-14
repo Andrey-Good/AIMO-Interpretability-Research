@@ -1,0 +1,32 @@
+{
+  "id": "kaggle-balanced72-k5-20260914",
+  "status": "launched_running",
+  "kaggle_version": 3,
+  "kaggle_url": "https://www.kaggle.com/code/urakovandrey/aimo-activation-collection-t4x2",
+  "notebook_sha256": "f2da0ea8ec9247e20f21e047948e32d064321d9a21fca0bd720dd1fbbcc27c10",
+  "selection_sha256": "8abc2b7d5507b819253cf8187da53ce7336251949136a2dd151f77d005de54be",
+  "first_batch": {"offset": 0, "cases": 96, "pilot_cases": 2, "pilot_max_seconds": 7000, "pilot_outer_seconds": 7200, "collector_max_seconds": 30000, "collector_outer_seconds": 30600, "status": "background_started_not_yet_validated"},
+  "remaining_batches": [{"offset": 96, "cases": 96}, {"offset": 192, "cases": 96}, {"offset": 288, "cases": 96}, {"offset": 384, "cases": 48}],
+  "automatic_chaining": false,
+  "validation": "28 targeted activation-store and Kaggle-compatibility CPU tests passed; notebook structural, payload privacy, size and compilation checks passed. Prior GPU method passed, new matching GPU pilot is a prerequisite inside Version 3.",
+  "submission_retry": "First Save & Run All submission rejected before compute: notebook source exceeded Kaggle 1 MB limit. Remove duplicated payload files; numerical method unchanged.",
+  "authorization": "User selected 72 families, balanced 36/36 historical labels, original plus five paraphrases, with bounded resumable collection.",
+  "selection_seed": 20260914,
+  "families": 72,
+  "cases": 432,
+  "paraphrases_per_family": 5,
+  "variant_policy": "Keep original, v01, v02 and three seeded variants from v03..v10; preserve original case IDs.",
+  "label_caveat": "Historical qwen3-8b:low labels are not measured robustness of the DeepSeek checkpoint.",
+  "prior_batch": {
+    "kaggle_version_id": 349768164,
+    "completed": 22,
+    "errors": 0,
+    "generated_tokens": 40481,
+    "collector_seconds": 4989.284365696,
+    "notebook_seconds": 5174.9,
+    "verification": "Kaggle saved result JSON and successful version status read through UI; HDF5 not downloaded or independently analysed."
+  },
+  "quota_at_preparation": "Kaggle UI: 01:49 used of 30 hours; interactive session off.",
+  "statistical_scope": "Five paraphrases is a user-selected resource budget, not a demonstrated sufficient sample size. Pilot has only two independent families.",
+  "interruption_contract": "Validated completed HDF5 cases persist; an interrupted current case may need recomputation. Saved Kaggle version outputs must be attached or restored for cross-session resume."
+}

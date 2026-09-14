@@ -103,6 +103,19 @@ class KaggleCompatibilityTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "nonfinite"):
                     collect_all(None, None, [case], args, {"model": "test"}, raw={"f"})
 
+    def test_low_disk_stops_before_starting_the_next_case(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            args = SimpleNamespace(out=Path(temporary), max_seconds=60, min_free_bytes=2,
+                                   max_new_tokens=32, max_prompt_tokens=64, selection_seed=7,
+                                   do_sample=False, temperature=1.0)
+            case = {"case_id": "f:original", "family_id": "f", "variant_id": "original", "text": "q"}
+            with patch("research._collector.shutil.disk_usage", return_value=SimpleNamespace(free=1)), \
+                 patch("research._collector.collect_case") as collect_case:
+                result = collect_all(None, None, [case], args, {"model": "test"}, raw={"f"})
+            self.assertEqual(result["status"], "disk_low")
+            self.assertEqual(result["completed"], 0)
+            collect_case.assert_not_called()
+
     def test_resume_refuses_a_32_token_archive_for_a_2048_token_case(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

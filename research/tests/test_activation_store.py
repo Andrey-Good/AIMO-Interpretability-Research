@@ -6,7 +6,7 @@ import tempfile
 from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
-from research._activation_store import Welford, bf16_bits, bits_bf16, completed_manifests, geometry_channels, plan_cases, require_cuda, write_completed
+from research._activation_store import Welford, bf16_bits, bits_bf16, completed_manifests, geometry_channels, plan_cases, require_cuda, select_cases, write_completed
 from research.features import segment_generation, stable_positions, output_statistics
 from research._collector import collect_case, StreamingSelector, _output_row, HookCapture
 
@@ -43,6 +43,15 @@ class ActivationStoreTests(unittest.TestCase):
         cases = plan_cases(original, variations)
         self.assertEqual(len(cases), 11)
         self.assertEqual(cases[0]["variant_id"], "original")
+
+    def test_case_selection_is_explicit_ordered_subset(self):
+        original = {"tasks":[{"family_id":"f", "original_problem":"q"}]}
+        variations = {"tasks":[{"family_id":"f", "variants":[{"variant_id":f"v{i:02d}","problem":f"q{i}"} for i in range(1,11)]}]}
+        cases = plan_cases(original, variations)
+        chosen = select_cases(cases, {"format": 1, "case_ids": ["f:v02", "f:original", "f:v01"]})
+        self.assertEqual([case["case_id"] for case in chosen], ["f:v02", "f:original", "f:v01"])
+        with self.assertRaisesRegex(ValueError, "foreign"):
+            select_cases(cases, {"format": 1, "case_ids": ["f:missing"]})
 
     def test_geometry_uses_actual_u_and_h(self):
         r=torch.tensor([[1.,0.]]); a=torch.tensor([[2.,0.]]); m=torch.tensor([[0.,3.]])

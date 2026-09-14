@@ -139,6 +139,22 @@ def plan_cases(original: dict, variations: dict) -> list[dict]:
     return cases
 
 
+def select_cases(cases: list[dict], selection: dict) -> list[dict]:
+    """Apply an explicit, label-free ordered case selection after validation."""
+    case_ids = selection.get("case_ids")
+    if set(selection) != {"format", "case_ids"} or selection.get("format") != 1:
+        raise ValueError("invalid case-selection schema")
+    if not isinstance(case_ids, list) or not case_ids or any(not isinstance(case_id, str) for case_id in case_ids):
+        raise ValueError("case selection must contain nonempty string case_ids")
+    if len(set(case_ids)) != len(case_ids):
+        raise ValueError("case selection has duplicate case IDs")
+    by_id = {case["case_id"]: case for case in cases}
+    foreign = set(case_ids) - set(by_id)
+    if foreign:
+        raise ValueError(f"case selection contains foreign case IDs: {sorted(foreign)[:3]}")
+    return [by_id[case_id] for case_id in case_ids]
+
+
 def write_completed(path: Path, manifest: dict, datasets: dict[str, torch.Tensor]) -> Path:
     """Write a closed HDF5 file or fail; callers never index partial files."""
     try:

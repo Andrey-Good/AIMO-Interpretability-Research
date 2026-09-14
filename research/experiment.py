@@ -12,7 +12,7 @@ from torch.nn import functional as F
 from research.features import extract_features
 from research.predictor import build_predictor, normalize, predict
 from research import _support as io
-from research._activation_store import plan_cases, require_cuda
+from research._activation_store import plan_cases, require_cuda, select_cases
 from research._collector import collect_all, raw_families
 
 
@@ -76,8 +76,13 @@ def collect(args) -> None:
     require_cuda()
     original = json.loads(args.originals.read_text(encoding="utf-8"))
     variations = json.loads(args.variations.read_text(encoding="utf-8"))
-    cases = plan_cases(original, variations)
-    raw = raw_families(cases)  # fixed from the complete universe, never a batch
+    universe = plan_cases(original, variations)
+    raw = raw_families(universe)  # fixed from the complete universe, never a batch
+    cases = universe
+    selection_path = getattr(args, "case_selection", None)
+    if selection_path is not None:
+        selection = json.loads(selection_path.read_text(encoding="utf-8"))
+        cases = select_cases(universe, selection)
     pilot = getattr(args, "pilot", False)
     all_cases = getattr(args, "all_cases", not hasattr(args, "pilot"))
     if pilot == all_cases:
@@ -91,7 +96,10 @@ def collect(args) -> None:
         if gate.get("status") != "passed" or gate.get("max_new_tokens") != args.max_new_tokens:
             raise ValueError("pilot disk/integrity gate did not pass")
     if pilot:
-        family = sorted(raw)[0]
+        available_raw = sorted(raw & {case["family_id"] for case in cases})
+        if not available_raw:
+            raise ValueError("case selection contains no fixed raw-subset family for the required pilot")
+        family = available_raw[0]
         wanted = {f"{family}:original", f"{family}:v01"}
         cases = [case for case in cases if case["case_id"] in wanted]
     elif hasattr(args, "pilot"):
@@ -102,7 +110,8 @@ def collect(args) -> None:
     tokenizer, spec = io.model_context(args)
     collection_identity = io.digest(io.canonical({
         "model": spec,
-        "inputs": {"originals": io.file_hash(args.originals), "variations": io.file_hash(args.variations)},
+        "inputs": {"originals": io.file_hash(args.originals), "variations": io.file_hash(args.variations),
+                   "case_selection": io.file_hash(selection_path) if selection_path is not None else None},
         "method": {"collector": io.file_hash(Path(__file__).with_name("_collector.py")),
                    "store": io.file_hash(Path(__file__).with_name("_activation_store.py")),
                    "raw_families": sorted(raw), "max_prompt_tokens": getattr(args, "max_prompt_tokens", None),

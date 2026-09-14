@@ -11,6 +11,7 @@ from collections import deque
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import time
 import traceback
 
@@ -403,6 +404,13 @@ def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict, *, 
     deadline = started + getattr(args, "max_seconds", float("inf"))
     error_path = args.out / "errors.jsonl"
     for index, case in enumerate(cases, 1):
+        minimum_free = getattr(args, "min_free_bytes", 0)
+        if minimum_free and shutil.disk_usage(args.out).free < minimum_free:
+            result = {"completed": completed, "skipped": skipped, "errors": errors, "total": len(cases),
+                      "status": "disk_low", "free_bytes": shutil.disk_usage(args.out).free,
+                      "minimum_free_bytes": minimum_free}
+            (args.out / "collection-status.json").write_text(json.dumps(result), encoding="utf-8")
+            return result
         if time.monotonic() >= deadline:
             result = {"completed": completed, "skipped": skipped, "errors": errors, "total": len(cases),
                       "status": "budget_exhausted"}
