@@ -21,6 +21,48 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {"qwen3-8b:low": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}
 
+# This is deliberately revision-scoped rather than a generic spelling rewrite.
+# The checkpoint's legacy vLLM YaRN factor multiplies the inferred scale; HF's
+# `attention_factor` is the final scale.  For factor=4 the legacy value below
+# yields exactly 1.0.  Keep raw and effective values in every archive identity.
+# Formula: https://github.com/vllm-project/vllm/blob/v0.8.5/vllm/model_executor/layers/rotary_embedding.py#L474-L532
+ROPE_POLICIES = {
+    ("deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"): {
+        "name": "vllm-yarn-legacy",
+        # Required legacy fields, not the whole normalized HF dictionary.
+        # HF 5.13 keeps extra values such as rope_theta=1e6, which must survive.
+        "required_legacy": {"rope_type": "yarn", "factor": 4.0,
+                            "original_max_position_embeddings": 32768,
+                            "attn_factor": 0.8782488562869419},
+        "attention_factor": 1.0,
+    },
+}
+
+
+def validate_rope_scaling(identifier: str, revision: str | None, config) -> dict | None:
+    """Apply only an audited checkpoint policy; unknown legacy YaRN stays blocked."""
+    scaling = getattr(config, "rope_scaling", None)
+    if not isinstance(scaling, dict):
+        return None
+    if scaling.get("rope_type") == "yarn" and "attn_factor" in scaling and "attention_factor" not in scaling:
+        policy = ROPE_POLICIES.get((identifier, revision))
+        if policy is None or any(scaling.get(key) != value for key, value in policy["required_legacy"].items()):
+            raise ValueError("legacy YaRN config has no matching revision-scoped compatibility policy")
+        # Legacy vLLM semantics: attn_factor * (1 + 0.1 ln(factor)).
+        legacy_scalar = scaling["attn_factor"] * (1.0 + 0.1 * __import__("math").log(scaling["factor"]))
+        if abs(legacy_scalar - policy["attention_factor"]) > 1e-12:
+            raise ValueError("RoPE compatibility scalar check failed")
+        effective = dict(scaling)
+        effective.pop("attn_factor")
+        effective["attention_factor"] = policy["attention_factor"]
+        config.rope_scaling = effective
+        return {"policy": policy["name"], "raw": dict(scaling), "effective": dict(config.rope_scaling),
+                "legacy_scalar": legacy_scalar, "rope_theta": config.rope_scaling.get("rope_theta", getattr(config, "rope_theta", None)),
+                "max_position_embeddings": getattr(config, "max_position_embeddings", None)}
+    return {"policy": "native", "raw": dict(scaling), "effective": dict(scaling),
+            "rope_theta": scaling.get("rope_theta", getattr(config, "rope_theta", None)),
+            "max_position_embeddings": getattr(config, "max_position_embeddings", None)}
+
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -122,6 +164,7 @@ def model_context(args):
     identifier = ALIASES.get(args.model, args.model)
     kw = dict(revision=args.revision, local_files_only=not getattr(args, "allow_download", False), trust_remote_code=False)
     config = AutoConfig.from_pretrained(identifier, **kw)
+    rope_scaling = validate_rope_scaling(identifier, getattr(config, "_commit_hash", None) or args.revision, config)
     if getattr(config, "_commit_hash", None):
         kw["revision"] = config._commit_hash  # pin tokenizer to the same snapshot
     try:
@@ -146,19 +189,41 @@ def model_context(args):
                            template=tokenizer.chat_template)
     spec = dict(model=identifier, revision=revision, local=local.is_dir(), layers=getattr(args, "layers", None),
                 max_length=getattr(args, "max_length", None), template=getattr(args, "template", "chat"), padding="right", truncation="right",
-                dtype=args.dtype, device=args.device, transformers=__version__, torch=str(torch.__version__),
+                dtype=args.dtype, device=args.device, placement="balanced_two_gpu" if getattr(args, "two_gpu_shard", False) else getattr(args, "placement", "single"),
+                rope_scaling=rope_scaling, transformers=__version__, torch=str(torch.__version__),
                 tokenizer_sha256=digest(canonical(tokenizer_state).encode()),
                 extractor_sha256=file_hash(Path(__file__).with_name("features.py")))
     return tokenizer, spec
 
 
 def load_backbone(spec, device, *, causal: bool = False, allow_download: bool = False, cpu_offload: bool = False,
-                  gpu_memory_gib: int | None = None, offload_folder: Path | None = None):
+                  gpu_memory_gib: int | None = None, offload_folder: Path | None = None,
+                  two_gpu_shard: bool = False):
     """Load exactly the recorded checkpoint; collection needs the causal-LM head."""
     from transformers import AutoModel, AutoModelForCausalLM
     cls = AutoModelForCausalLM if causal else AutoModel
     kw = dict(revision=None if spec["local"] else spec["revision"], local_files_only=not allow_download,
-              trust_remote_code=False, dtype=getattr(torch, spec["dtype"]))
+               trust_remote_code=False, dtype=getattr(torch, spec["dtype"]))
+    # `from_pretrained` constructs a fresh config, so reapply the exact policy
+    # used to form the recorded spec before any weights are materialized.
+    from transformers import AutoConfig
+    config = AutoConfig.from_pretrained(spec["model"], revision=kw["revision"], local_files_only=kw["local_files_only"],
+                                        trust_remote_code=False)
+    rope = validate_rope_scaling(spec["model"], spec["revision"], config)
+    if rope != spec.get("rope_scaling"):
+        raise ValueError("model RoPE policy differs from recorded collection identity")
+    kw["config"] = config
+    if cpu_offload and two_gpu_shard:
+        raise ValueError("CPU offload and two-GPU sharding are mutually exclusive")
+    if two_gpu_shard:
+        if device != "cuda" or spec["dtype"] != "float16":
+            raise ValueError("two-GPU collection requires --device cuda and --dtype float16")
+        if torch.cuda.device_count() < 2:
+            raise RuntimeError("two-GPU collection requires two visible CUDA devices")
+        # Kaggle T4 has 15,360 MiB physical VRAM; leave roughly 1.5 GiB per
+        # GPU for CUDA kernels, cache, and placement overhead.
+        kw.update(device_map="balanced", max_memory={0: "13GiB", 1: "13GiB"})
+        return cls.from_pretrained(spec["model"], **kw).eval()
     if cpu_offload:
         if device != "cuda":
             raise ValueError("--cpu-offload requires --device cuda")
@@ -169,6 +234,30 @@ def load_backbone(spec, device, *, causal: bool = False, allow_download: bool = 
         return cls.from_pretrained(spec["model"], **kw).eval()
     model = cls.from_pretrained(spec["model"], **kw)
     return model.to(device).eval()
+
+
+def verify_two_gpu_collection_model(model) -> None:
+    """Reject accidental CPU/disk offload and an incomplete balanced map before collection."""
+    mapping = getattr(model, "hf_device_map", None)
+    if not isinstance(mapping, dict):
+        raise ValueError("two-GPU model did not expose an Accelerate device map")
+    values = {str(value) for value in mapping.values()}
+    if {"cpu", "disk"} & values:
+        raise ValueError(f"two-GPU collection forbids CPU/disk offload, got {sorted(values)}")
+    seen = {int(value) for value in values if value.isdigit()}
+    if seen != {0, 1}:
+        raise ValueError(f"two-GPU collection requires both CUDA devices, got {sorted(values)}")
+    rotary = getattr(getattr(model, "model", None), "rotary_emb", None)
+    scale = getattr(rotary, "attention_scaling", None)
+    if scale is None or abs(float(scale) - 1.0) > 1e-12:
+        raise ValueError(f"effective YaRN attention scaling must be 1.0, got {scale}")
+
+
+def clear_cuda_caches() -> None:
+    if torch.cuda.is_available():
+        for index in range(torch.cuda.device_count()):
+            with torch.cuda.device(index):
+                torch.cuda.empty_cache()
 
 
 def features(args, texts, extractor):
@@ -364,7 +453,7 @@ def main(run):
     p.add_argument("--model", default="deepseek-ai/DeepSeek-R1-0528-Qwen3-8B")
     p.add_argument("--revision", default="6e8885a6ff5c1dc5201574c8fd700323f23c25fa")
     p.add_argument("--device", default="cuda", choices=["cuda"])
-    p.add_argument("--dtype", default="bfloat16", choices=["bfloat16"])
+    p.add_argument("--dtype", default="bfloat16", choices=["bfloat16", "float16"])
     p.add_argument("--max-prompt-tokens", type=int, default=8192)
     p.add_argument("--max-new-tokens", type=int, default=2048)
     p.add_argument("--selection-seed", type=int, default=20260910)
@@ -372,6 +461,16 @@ def main(run):
     p.add_argument("--temperature", type=float, default=1.0)
     p.add_argument("--allow-download", action="store_true", help="allow first-run model/tokenizer download")
     p.add_argument("--cpu-offload", action="store_true", help="stage weights through CPU/disk via Accelerate")
+    p.add_argument("--two-gpu-shard", action="store_true", help="FP16 balanced sharding across two visible GPUs")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", action="store_true", help="two deterministic raw-subset cases only")
+    mode.add_argument("--all-cases", action="store_true", help="all 1,507 cases; requires a passed pilot gate")
+    p.add_argument("--verify-resume", action="store_true", help="pilot only: validate HDF5 resume without reloading the model")
+    p.add_argument("--pilot-gate", type=Path, help="passed gate from a separate 2048-token pilot")
+    p.add_argument("--case-offset", type=int, default=0, help="first ordered case of this manual output batch")
+    p.add_argument("--max-cases", type=int, default=8, help="maximum cases in one Kaggle output batch")
+    p.add_argument("--max-seconds", type=float, default=7200,
+                   help="stop cleanly between cases within this session budget")
     p.add_argument("--gpu-memory-gib", type=int)
     p.add_argument("--offload-folder", type=Path, default=ROOT / ".runtime" / "offload")
     p = commands.add_parser("export", help="Package exact run sources plus head, not the whole repo")
@@ -385,10 +484,12 @@ def main(run):
             parser.error("Invalid run name")
         export(args)
     elif args.command == "collect":
-        if min(args.max_prompt_tokens, args.max_new_tokens) < 1 or args.temperature <= 0:
+        if min(args.max_prompt_tokens, args.max_new_tokens, args.max_cases) < 1 or args.case_offset < 0 or args.temperature <= 0 or args.max_seconds <= 0:
             parser.error("prompt/generation limits and temperature must be positive")
         if not args.originals.is_file() or not args.variations.is_file():
             parser.error("originals and variations files must exist")
+        if args.verify_resume and not args.pilot:
+            parser.error("--verify-resume is only valid with --pilot")
         from research.experiment import collect
         collect(args)
     else:

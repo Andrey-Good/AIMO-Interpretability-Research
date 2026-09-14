@@ -1,0 +1,96 @@
+{
+  "id": "kaggle-t4x2-20260914",
+  "status": "implementation_cpu_validated",
+  "hardware_probe": {
+    "duration_seconds": 4.35,
+    "gpus": [
+      {"name": "Tesla T4", "visible_memory_mib": 15360},
+      {"name": "Tesla T4", "visible_memory_mib": 15360}
+    ],
+    "driver": "580.159.04",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "python": "3.12.13",
+    "transformers_before_bootstrap": "5.0.0"
+  },
+  "implementation": {
+    "placement": "FP16 device_map=balanced, max_memory=13GiB per GPU",
+    "rope_policy": "revision-scoped legacy YaRN attn_factor to attention_factor=1.0; retain normalized RoPE fields",
+    "pilot": "two cases, 32 tokens, 15-minute outer timeout, same-process resume validation",
+    "full_collection": "disabled in generated notebook; bounded 8-case, 2-hour batches require a matching 2048-token pilot gate"
+  },
+  "live_failure": {
+    "stage": "first two-case FP16 pilot after model, device-map, and RoPE checks",
+    "symptom": "Expected all tensors to be on cuda:0 or cuda:1 before generation for both cases",
+    "diagnosis": "decoder block pre-hook captured the residual before Accelerate transferred it to the next shard",
+    "fix": "capture the equivalent residual at input_layernorm pre-hook after the shard boundary; persist traceback for future per-case errors",
+    "gpu_session": "stopped after approximately five minutes; no NaN or OOM observed"
+  },
+  "tiny_two_gpu_diagnostic": {
+    "status": "passed",
+    "duration_seconds": 14.119,
+    "mode": "fresh subprocess, explicit two-layer FP16 Qwen3Config split across CUDA devices 0 and 1",
+    "observations": [
+      "layer 0 captured r/a/u/m/h on CUDA 0 and layer 1 on CUDA 1 for prompt and cached decode",
+      "hooked and unhooked logits matched",
+      "cached decode and full-prefix decode matched",
+      "per-layer geometry transferred to CPU and was finite"
+    ]
+  },
+  "short_8b_pilot": {
+    "status": "passed",
+    "output": "pilot-r2",
+    "cases": 2,
+    "max_new_tokens": 32,
+    "completed": 2,
+    "errors": 0,
+    "generated_tokens": 64,
+    "elapsed_seconds": 10.347469176,
+    "tokens_per_second": 6.18508728,
+    "hdf5_total_bytes": 134633200,
+    "resume": {"completed": 0, "skipped": 2, "errors": 0},
+    "gate": "passed"
+  },
+  "long_8b_pilot": {
+    "status": "passed",
+    "output": "pilot-2048",
+    "cases": 2,
+    "max_new_tokens": 2048,
+    "completed": 2,
+    "errors": 0,
+    "generated_tokens": 4096,
+    "elapsed_seconds": 521.314770837,
+    "tokens_per_second": 7.85705725,
+    "hdf5_total_bytes": 273358432,
+    "gate": "passed"
+  },
+  "production_batch": {
+    "status": "launched_running",
+    "notebook": "dist/aimo-kaggle-production.ipynb",
+    "gate": "dist/pilot-gate-kaggle.json",
+    "case_offset": 0,
+    "cases": 22,
+    "max_new_tokens": 2048,
+    "outer_timeout_seconds": 7200,
+    "collector_budget_seconds": 7000,
+    "estimated_duration_minutes": 95,
+    "kaggle_version": "Version #2",
+    "kaggle_status": "running",
+    "interactive_session": "off"
+  },
+  "metadata_correction": {
+    "field": "model_spec.placement",
+    "previous": "single",
+    "current": "balanced_two_gpu",
+    "scope": "recorded collection identity only; no method or numerical output changed"
+  },
+  "validation": {
+    "command": "PYTHONUTF8=1 .venv\\Scripts\\python.exe -m unittest discover -s research\\tests -v",
+    "result": "54 tests passed after the hook-boundary fix",
+    "notebook_contract": "generated JSON validates 8 cells, including a no-download two-GPU tiny-Qwen hook/cached-decode diagnostic; RUN_FULL=False and HF_HOME=/tmp/aimo-hf"
+  },
+  "limits": [
+    "The full checkpoint loaded successfully, but no generation, archive, or full collection completed.",
+    "The generated notebook bootstrap must verify its installed package versions and both per-device BF16 probes before downloading the checkpoint."
+  ]
+}

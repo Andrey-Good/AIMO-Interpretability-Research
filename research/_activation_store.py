@@ -39,6 +39,13 @@ def bf16_bits(value: torch.Tensor) -> torch.Tensor:
     return value.detach().cpu().contiguous().view(torch.uint16)
 
 
+def native_float_bits(value: torch.Tensor) -> torch.Tensor:
+    """Preserve native BF16 or FP16 bits; callers must record the dtype."""
+    if value.dtype not in (torch.bfloat16, torch.float16):
+        raise ValueError("raw activation must have native bfloat16 or float16 dtype")
+    return value.detach().cpu().contiguous().view(torch.uint16)
+
+
 def bits_bf16(bits: torch.Tensor) -> torch.Tensor:
     if bits.dtype != torch.uint16:
         raise ValueError("raw activation bits must be uint16")
@@ -51,8 +58,10 @@ GEOMETRY_CHANNELS = ("r2", "a2", "m2", "ra", "rm", "am", "a_plus_m2", "h2", "u2"
 def geometry_channels(r: torch.Tensor, a: torch.Tensor, m: torch.Tensor, u: torch.Tensor, h: torch.Tensor) -> torch.Tensor:
     """Return the contract's 13 FP32 scalars per token, preserving actual rounded u/h."""
     tensors = [x.detach().float() for x in (r, a, m, u, h)]
-    if any(x.shape != tensors[0].shape or x.ndim < 1 for x in tensors) or not all(torch.isfinite(x).all() for x in tensors):
-        raise ValueError("finite equal-shaped hook tensors required")
+    if any(x.shape != tensors[0].shape or x.ndim < 1 for x in tensors):
+        raise ValueError("equal-shaped hook tensors required")
+    if not all(torch.isfinite(x).all() for x in tensors):
+        raise ValueError("nonfinite hook tensors")
     r, a, m, u, h = tensors
     dot = lambda x, y: (x * y).sum(-1)
     return torch.stack((dot(r,r),dot(a,a),dot(m,m),dot(r,a),dot(r,m),dot(a,m),dot(a+m,a+m),

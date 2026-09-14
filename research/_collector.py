@@ -12,16 +12,17 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import traceback
 
 import torch
 
-from research._activation_store import Welford, bf16_bits, geometry_channels, write_completed
+from research._activation_store import Welford, native_float_bits, geometry_channels, write_completed
 from research.features import segment_generation, stable_positions
 
 
 LAYERS = tuple(range(2, 36, 3))
 RAW_FAMILY_COUNT = 12
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 
 
 def _hash(*parts: object) -> bytes:
@@ -116,7 +117,10 @@ class HookCapture:
     def __enter__(self):
         for index, block in enumerate(self.blocks):
             self.handles.extend((
-                block.register_forward_pre_hook(self._pre(index, "r")),
+                # The input-layernorm sees the decoder residual immediately
+                # after Accelerate has transferred it to this shard.  A block
+                # pre-hook instead sees the previous shard's tensor.
+                block.input_layernorm.register_forward_pre_hook(self._pre(index, "r")),
                 block.self_attn.o_proj.register_forward_hook(self._out(index, "a")),
                 block.post_attention_layernorm.register_forward_pre_hook(self._pre(index, "u")),
                 block.mlp.down_proj.register_forward_hook(self._out(index, "m")),
@@ -147,22 +151,22 @@ class HookCapture:
 
 
 def _generated_rows(capture: dict[int, dict[str, torch.Tensor]], position: int) -> tuple[dict[int, dict[str, torch.Tensor]], torch.Tensor]:
-    """Move only durable BF16 vectors plus FP32 geometry off GPU after each decode."""
+    """Move only durable native vectors plus FP32 geometry off GPU after each decode."""
     states = {layer: {name: _native_cpu(values[name][0, position])
                       for name in ("h", "a", "m")}
               for layer, values in capture.items()}
     geometry = torch.cat([geometry_channels(values["r"][0, position], values["a"][0, position],
                                             values["m"][0, position], values["u"][0, position],
-                                            values["h"][0, position]).reshape(-1)
-                          for _, values in sorted(capture.items())]).cpu()
+                                            values["h"][0, position]).reshape(-1).cpu()
+                          for _, values in sorted(capture.items())])
     return states, geometry
 
 
 def _prompt_geometry(capture: dict[int, dict[str, torch.Tensor]], position: int) -> torch.Tensor:
     return torch.cat([geometry_channels(values["r"][0, position], values["a"][0, position],
                                         values["m"][0, position], values["u"][0, position],
-                                        values["h"][0, position]).reshape(-1)
-                      for _, values in sorted(capture.items())]).cpu()
+                                        values["h"][0, position]).reshape(-1).cpu()
+                      for _, values in sorted(capture.items())])
 
 
 def _prompt_h(capture: dict[int, dict[str, torch.Tensor]], position: int) -> torch.Tensor:
@@ -171,22 +175,22 @@ def _prompt_h(capture: dict[int, dict[str, torch.Tensor]], position: int) -> tor
 
 
 def _native_cpu(value: torch.Tensor) -> torch.Tensor:
-    if value.dtype != torch.bfloat16:
-        raise ValueError("collector requires native BF16 hook states; refusing a conversion")
+    if value.dtype not in (torch.bfloat16, torch.float16):
+        raise ValueError("collector requires native BF16 or FP16 hook states; refusing a conversion")
     return value.detach().to("cpu")
 
 
 def _prompt_raw(capture: dict[int, dict[str, torch.Tensor]], positions: list[int], name: str, hidden: int) -> torch.Tensor:
     if not positions:
         return torch.empty((0, len(capture), hidden), dtype=torch.uint16)
-    return torch.stack([torch.stack([bf16_bits(_native_cpu(values[name][0, pos]))
+    return torch.stack([torch.stack([native_float_bits(_native_cpu(values[name][0, pos]))
                                      for _, values in sorted(capture.items())]) for pos in positions])
 
 
 def _forward_geometry(capture: dict[int, dict[str, torch.Tensor]]) -> torch.Tensor:
     """All prompt rows are scalar-only, so persisting them is inexpensive."""
-    return torch.stack([geometry_channels(values["r"], values["a"], values["m"], values["u"], values["h"])[0]
-                        for _, values in sorted(capture.items())], dim=1).cpu()
+    return torch.stack([geometry_channels(values["r"], values["a"], values["m"], values["u"], values["h"])[0].cpu()
+                        for _, values in sorted(capture.items())], dim=1)
 
 
 def _moments(width: int) -> dict[str, Welford]:
@@ -297,10 +301,15 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         cache = response.past_key_values
         logits = response.logits[0, -1]
         seed = int.from_bytes(_hash("sample-v1", args.selection_seed, case["case_id"])[:8], "little")
-        generator = torch.Generator(device=device).manual_seed(seed)
+        generator = None
         for step in range(args.max_new_tokens):
             greedy = args.do_sample is False
-            token = int(torch.argmax(logits).item()) if greedy else int(torch.multinomial(torch.softmax(logits.float() / args.temperature, -1), 1, generator=generator).item())
+            if greedy:
+                token = int(torch.argmax(logits).item())
+            else:
+                if generator is None:
+                    generator = torch.Generator(device=logits.device).manual_seed(seed)
+                token = int(torch.multinomial(torch.softmax(logits.float() / args.temperature, -1), 1, generator=generator).item())
             row = _output_row(logits, token, greedy, args.temperature)
             top_ids.append(row[0]); top_logits.append(row[1]); output_metrics.append(row[2]); chosen_ids.append(token)
             token_input = torch.tensor([[token]], dtype=torch.long, device=device)
@@ -331,9 +340,13 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         geometry_moments["R"], geometry_moments["A"] = Welford.empty(blocks * 13), Welford.empty(blocks * 13)
         h_moments["R"], h_moments["A"] = Welford.empty(blocks * model.config.hidden_size), Welford.empty(blocks * model.config.hidden_size)
     sparse = selector.sparse()
-    sparse_rows = torch.stack([torch.stack([bf16_bits(frame["states"][layer]["h"]) for layer in LAYERS]) for frame, _ in sparse]) if sparse else torch.empty((0, len(LAYERS), model.config.hidden_size), dtype=torch.uint16)
-    anchor_h = last_content_h if last_content_h is not None else torch.zeros((blocks, model.config.hidden_size), dtype=torch.bfloat16)
-    anchors = torch.stack([bf16_bits(row) for row in (prompt_question_h, prompt_end_h, anchor_h)])
+    state_dtype = next(model.parameters()).dtype
+    if state_dtype not in (torch.bfloat16, torch.float16):
+        raise ValueError(f"collector requires BF16 or FP16 model parameters, got {state_dtype}")
+    state_tag = "bf16" if state_dtype == torch.bfloat16 else "fp16"
+    sparse_rows = torch.stack([torch.stack([native_float_bits(frame["states"][layer]["h"]) for layer in LAYERS]) for frame, _ in sparse]) if sparse else torch.empty((0, len(LAYERS), model.config.hidden_size), dtype=torch.uint16)
+    anchor_h = last_content_h if last_content_h is not None else torch.zeros((blocks, model.config.hidden_size), dtype=state_dtype)
+    anchors = torch.stack([native_float_bits(row) for row in (prompt_question_h, prompt_end_h, anchor_h)])
     datasets = {
         "generated_ids": torch.tensor(chosen_ids, dtype=torch.int32),
         "generated_roles": torch.tensor([{"R": 1, "A": 2, "service": 3, "unknown": 4}[x] for x in roles], dtype=torch.uint8),
@@ -349,8 +362,8 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         "phase_h_n": _moments_tensor(h_moments)[0], "phase_h_mean": _moments_tensor(h_moments)[1], "phase_h_m2": _moments_tensor(h_moments)[2],
         "sparse_positions": torch.tensor([frame["position"] for frame, _ in sparse], dtype=torch.int32),
         "sparse_selection_roles": torch.tensor([role for _, role in sparse], dtype=torch.uint8),
-        "sparse_h_bf16": sparse_rows,
-        "anchors_h_bf16": anchors,
+        f"sparse_h_{state_tag}": sparse_rows,
+        f"anchors_h_{state_tag}": anchors,
         "anchor_positions": torch.tensor([q_positions[-1], prompt.shape[1] - 1,
                                            selector.sparse()[-1][0]["position"] if last_content_h is not None else -1], dtype=torch.int32),
         "anchor_present": torch.tensor([1, 1, int(last_content_h is not None)], dtype=torch.uint8),
@@ -360,8 +373,8 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         datasets["raw_q_positions"] = torch.tensor(raw_q, dtype=torch.int32)
         datasets["raw_g_positions"] = torch.tensor([frame["position"] for frame in raw_g_frames], dtype=torch.int32)
         for name in ("h", "a", "m"):
-            datasets[f"raw_q_{name}_bf16"] = raw_q_states[name]
-            datasets[f"raw_g_{name}_bf16"] = torch.stack([torch.stack([bf16_bits(frame["states"][layer][name]) for layer in range(blocks)]) for frame in raw_g_frames]) if raw_g_frames else torch.empty((0, blocks, model.config.hidden_size), dtype=torch.uint16)
+            datasets[f"raw_q_{name}_{state_tag}"] = raw_q_states[name]
+            datasets[f"raw_g_{name}_{state_tag}"] = torch.stack([torch.stack([native_float_bits(frame["states"][layer][name]) for layer in range(blocks)]) for frame in raw_g_frames]) if raw_g_frames else torch.empty((0, blocks, model.config.hidden_size), dtype=torch.uint16)
     manifest = {
         "format": FORMAT_VERSION, "case_id": case["case_id"], "family_id": case["family_id"], "variant_id": case["variant_id"],
         "input_sha256": hashlib.sha256(case["text"].encode()).hexdigest(), "model": model_spec,
@@ -371,7 +384,8 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         "selection_seed": args.selection_seed, "selection_algorithm": "first8-hash16-last8-v1",
         "collector_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "store_sha256": hashlib.sha256(Path(__file__).with_name("_activation_store.py").read_bytes()).hexdigest(),
-        "raw_subset": is_raw, "bf16_encoding": "little-endian uint16 native bfloat16 bits",
+        "raw_subset": is_raw, "state_dtype": str(state_dtype),
+        "state_encoding": f"little-endian uint16 native {state_tag} bits",
         "input_text": case["text"], "rendered_prompt": rendered, "decoded_output": tokenizer.decode(chosen_ids, skip_special_tokens=False),
         "prompt_tokens": int(prompt.shape[1]), "generated_tokens": len(chosen_ids),
         "stop_reason": "eos" if chosen_ids and eos is not None and chosen_ids[-1] == eos else "max_new_tokens",
@@ -381,13 +395,19 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
     return write_completed(output, manifest, datasets)
 
 
-def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict) -> dict:
+def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict, *, raw: set[str] | None = None) -> dict:
     """Resumable ordered loop.  A completed case is immutable; failures are logged."""
     root = args.out / "cases"; root.mkdir(parents=True, exist_ok=True)
-    raw = raw_families(cases)
+    raw = raw if raw is not None else raw_families(cases)
     completed = 0; skipped = 0; errors = 0; started = time.monotonic()
+    deadline = started + getattr(args, "max_seconds", float("inf"))
     error_path = args.out / "errors.jsonl"
     for index, case in enumerate(cases, 1):
+        if time.monotonic() >= deadline:
+            result = {"completed": completed, "skipped": skipped, "errors": errors, "total": len(cases),
+                      "status": "budget_exhausted"}
+            (args.out / "collection-status.json").write_text(json.dumps(result), encoding="utf-8")
+            return result
         args._outer_progress = {"completed": completed, "skipped": skipped, "errors": errors, "total": len(cases)}
         path = root / f"{case['case_id'].replace(':', '__')}.h5"
         if path.exists():
@@ -416,12 +436,14 @@ def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict) -> 
                 (args.out / "collection-status.json").write_text(json.dumps({"status":"interrupted", "current":case["case_id"]}), encoding="utf-8")
                 raise
             except Exception as exc:
-                if "nonfinite" in str(exc).lower():
+                if (isinstance(exc, getattr(torch, "OutOfMemoryError", ())) or
+                        "nonfinite" in str(exc).lower() or "out of memory" in str(exc).lower()):
                     (args.out / "collection-status.json").write_text(json.dumps({"status":"failed", "current":case["case_id"], "error":str(exc)}), encoding="utf-8")
                     raise
                 errors += 1
                 with error_path.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps({"case_id": case["case_id"], "type": type(exc).__name__, "message": str(exc)}, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({"case_id": case["case_id"], "type": type(exc).__name__,
+                                        "message": str(exc), "traceback": traceback.format_exc()}, ensure_ascii=False) + "\n")
         elapsed = max(time.monotonic() - started, 1e-9)
         done = completed + skipped + errors
         print(json.dumps({"done": done, "total": len(cases), "completed": completed, "skipped": skipped, "errors": errors,
