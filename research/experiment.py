@@ -103,8 +103,8 @@ def collect(args) -> None:
         if pilot_selection_path is not None:
             pilot_selection = json.loads(pilot_selection_path.read_text(encoding="utf-8"))
             cases = select_cases(universe, pilot_selection)
-            if len(cases) != 2:
-                raise ValueError("--pilot-case-ids must name exactly two cases")
+            if not 1 <= len(cases) <= 2:
+                raise ValueError("--pilot-case-ids must name one or two cases")
         else:
             available_raw = sorted(raw & {case["family_id"] for case in cases})
             if not available_raw:

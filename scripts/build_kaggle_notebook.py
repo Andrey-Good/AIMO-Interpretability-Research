@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import argparse
 from pathlib import Path
+from build_12288_nextbatch import build_12288_notebook
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,9 @@ def main() -> None:
     payload = {path: (ROOT / path).read_text(encoding="utf-8") for path in FILES}
     for relative in input_relatives:
         payload[relative] = (ROOT / relative).read_text(encoding="utf-8")
+    if args.nextbatch_8192 and args.nextbatch_cap == 12288:
+        build_12288_notebook(ROOT, cell, args, payload, input_relatives)
+        return
     if args.long_pilot_batch:
         originals, variations, selection, pilot_ids = input_relatives
         notebook = {

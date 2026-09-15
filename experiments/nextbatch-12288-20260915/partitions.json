@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+  "dtype": "float16",
+  "max_new_tokens": 12288,
+  "selection": "data/balanced72-k5-20260914/case-selection.json",
+  "owners": {
+    "A": {"start": 134, "end": 282},
+    "B": {"start": 282, "end": 432}
+  },
+  "status": "prepared_A_B_await_gate",
+  "B_input_after_A": ["pilot-gate.json", "f6b230ca194e4__original.h5"]
+  ,"canonical_merge": "Keep attempts distinct by archive identity and cap; select a canonical attempt explicitly after coverage. Do not delete capped 2048/8192 archives when a 12288 retry exists."
+  ,"deferred_retry_queue": "Audit the old estimated nine 8192-token archives precisely after the new A/B coverage; do not fold retries into either owner range."
+  ,"known_2048_capped_closed_archives": 58
+}

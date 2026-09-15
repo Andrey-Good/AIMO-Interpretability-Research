@@ -1,11 +1,11 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "awaiting_current_batch",
+  "status": "pilot_v3_running_A_B_await_gate",
   "question": "Can a later whole-family batch be collected with an explicit 12288-token cap after a real bounded long-path memory observation?",
   "configuration_template": {
-    "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288",
+    "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
     "default_compatibility": "The same mode defaults to 8192 when --nextbatch-cap is omitted.",
-    "offset": "Unset until the active batch manifest determines its actual completed coverage; do not infer 186 or 192 in advance.",
+    "offset": "The notebook derives the rerun offset only after auditing batch-0096. It must confirm censored fbb3c34327d7f:v02 before rerunning index 134 from scratch.",
     "archive_cap": "At most 96 cases, rounded down to a whole family by the runtime conservative disk gate.",
     "timeouts": "collector 30000 seconds, outer 30600 seconds"
   },
@@ -19,6 +19,49 @@
     "No GPU, browser, upload, download, or active-job interaction occurred for this preparation.",
     "A runtime identity includes the requested token cap, so an 8192 gate cannot be reused for 12288."
   ],
+  "attempts": [
+    {
+      "kind": "pilot",
+      "script_version_id": 350127676,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-memory-pilot-and-next-batch?scriptVersionId=350127676",
+      "artifact_sha256": "27FB774D72C2C30ABC58DD229783A8FF6721F34ACB86DF4DBDB30E82BB82022D",
+      "status": "failed_before_gpu_model_load",
+      "elapsed_seconds": 41,
+      "failure": "SyntaxError: old notebook source omitted the closing list bracket before subprocess.run keyword arguments.",
+      "interpretation": "No model was loaded and no GPU memory or 12288-token evidence was produced. This failed attempt is separate from the corrected retry."
+    },
+    {
+      "kind": "pilot",
+      "script_version_id": 350128490,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-memory-pilot-and-next-batch?scriptVersionId=350128490",
+      "artifact_sha256": "EF84999A83070BA07FD9444D55AC74F64D85E51DA592127C456529111E3011FD",
+      "status": "failed_before_gpu_model_load",
+      "elapsed_seconds": 43.4,
+      "failure": "ModuleNotFoundError: research.features; the generated payload omitted experiment import dependencies.",
+      "interpretation": "No model was loaded and no GPU or numeric evidence was produced."
+    },
+    {
+      "kind": "pilot",
+      "script_version_id": 350129759,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-memory-pilot-and-next-batch?scriptVersionId=350129759",
+      "artifact_sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362",
+      "status": "running_not_yet_model_loaded",
+      "verification": "The editor payload was checked for features.py and predictor.py plus the corrected subprocess invocation. No model/GPU/numeric result is available yet."
+    }
+  ],
+  "prepared_artifacts": {
+    "pilot_retry": {"filename": "aimo-pilot-29c971e3.ipynb", "sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362", "isolated_import_check": "passed"},
+    "partition_A": {"range": "[134,282)", "sha256": "BF4C94E3874DD7B3D6E391EEBA2F683F3ADE3CC020A4B167D525B625A263E0B2", "status": "await_gate"},
+    "partition_B": {"range": "[282,432)", "sha256": "C2CD91941F67170D212B980CF63C9568F4908AEFBBBE03FCD4346F71A46FB84F", "status": "await_gate"}
+  },
+  "retry_queue": {
+    "2048_capped_closed_archives": 58,
+    "policy": "Keep the 58 capped 2048 attempts distinct; audit estimated 8192 archives precisely after A/B new-coverage work. Canonical selection is explicit and never deletes old attempts."
+  },
   "source_commit_before_changes": "b8cb60f",
-  "result": "template prepared; GPU evidence pending"
+  "accounts": {
+    "A": {"username": "urakovandrey", "pilot": "v3_running_not_yet_model_loaded", "production": "await_gate"},
+    "B": {"username": "fert1k", "draft": "/aimo-12288-collection-shard-b/edit", "production": "blocked_manual_Allow_file_URLs", "GPU": "off"}
+  },
+  "result": "pilot v3 running; GPU evidence pending"
 }
