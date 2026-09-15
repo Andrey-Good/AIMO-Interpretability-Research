@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "source": {
+    "audit_json": "data/audit-batch-0000/audit.json",
+    "audit_json_sha256": "0e654ecb202597386d9ec9d69135d1f4142cfb47ce2cee67d220aa6cd620ea78",
+    "selection_manifest": "data/balanced72-k5-20260914/selection-manifest.local.json"
+  },
+  "coverage": {
+    "expected_cases": 96,
+    "completed_cases": 96,
+    "closed_archives": 96,
+    "partial_archives": 0,
+    "audit_flags": 0,
+    "checked_array_values": 725282307,
+    "raw_subset_cases": 6
+  },
+  "generation": {
+    "stop_counts": {
+      "eos": 38,
+      "max_new_tokens": 58
+    },
+    "truncated_at_limit": 58,
+    "family_stop_pattern_counts": {
+      "all_six_eos": 4,
+      "none_eos": 7,
+      "mixed": 5
+    }
+  },
+  "numeric_quality": {
+    "float_nonfinite_values": 0,
+    "decoded_state_nonfinite_values": 0,
+    "geometry_identity_absolute_residual_p95_max": 13.896770477294922,
+    "h2_to_next_layer_r2_relative_residual_p95_max": 0.0,
+    "raw_h_a_m_norm_to_geometry_relative_residual_p95_max": 1.5973262605939454e-07,
+    "entropy_range": [2.166705833847593e-12, 2.917982578277588],
+    "top1_top2_margin_range": [0.0, 1.0],
+    "state_exact_zero_rate_max": 0.00014241536458333334
+  },
+  "phase_empty_case_counts": {
+    "geometry": {
+      "Q": 0,
+      "R": 54,
+      "A": 54,
+      "G_unsegmented": 42
+    },
+    "h": {
+      "Q": 0,
+      "R": 54,
+      "A": 54,
+      "G_unsegmented": 42
+    },
+    "interpretation_limit": "The audit JSON does not retain phase_status, so these empty counts do not distinguish absent delimiters from other unsegmented states."
+  },
+  "per_layer_anchor_checks": {
+    "anchor_types": 3,
+    "layers_per_anchor": 36,
+    "reported_layer_checks": 108,
+    "max_zero_variance_coordinate_rate": 0.0
+  },
+  "batch_label_manifest": {
+    "verified_against_selection_manifest": true,
+    "families": 16,
+    "historical_true": 11,
+    "historical_false": 5,
+    "caveat": "Historical qwen3-8b:low labels are not measurements of DeepSeek robustness.",
+    "raw_subset_stop_pattern": {
+      "historical_true_families": 1,
+      "historical_true_eos_cases": 0,
+      "historical_true_truncated_cases": 6,
+      "historical_false_families": 1,
+      "historical_false_eos_cases": 6,
+      "historical_false_truncated_cases": 0,
+      "interpretation_limit": "The two raw families have opposite stop patterns, so raw-subset class comparisons are confounded."
+    }
+  }
+}

@@ -1,12 +1,44 @@
 {
   "id": "kaggle-balanced72-k5-20260914",
-  "status": "launched_running",
+  "status": "first_batch_completed_quality_audited",
   "kaggle_version": 3,
   "kaggle_url": "https://www.kaggle.com/code/urakovandrey/aimo-activation-collection-t4x2",
   "notebook_sha256": "f2da0ea8ec9247e20f21e047948e32d064321d9a21fca0bd720dd1fbbcc27c10",
   "selection_sha256": "8abc2b7d5507b819253cf8187da53ce7336251949136a2dd151f77d005de54be",
-  "first_batch": {"offset": 0, "cases": 96, "pilot_cases": 2, "pilot_max_seconds": 7000, "pilot_outer_seconds": 7200, "collector_max_seconds": 30000, "collector_outer_seconds": 30600, "status": "background_started_not_yet_validated"},
-  "remaining_batches": [{"offset": 96, "cases": 96}, {"offset": 192, "cases": 96}, {"offset": 288, "cases": 96}, {"offset": 384, "cases": 48}],
+  "first_batch": {
+    "offset": 0,
+    "cases": 96,
+    "pilot_cases": 2,
+    "pilot_max_seconds": 7000,
+    "pilot_outer_seconds": 7200,
+    "collector_max_seconds": 30000,
+    "collector_outer_seconds": 30600,
+    "status": "completed",
+    "completed": 96,
+    "errors": 0,
+    "generated_tokens": 176699,
+    "collector_seconds": 22395.723687729,
+    "tokens_per_second": 7.889854441132277,
+    "kaggle_version_id": 349801044
+  },
+  "remaining_batches": [
+    {
+      "offset": 96,
+      "cases": 96
+    },
+    {
+      "offset": 192,
+      "cases": 96
+    },
+    {
+      "offset": 288,
+      "cases": 96
+    },
+    {
+      "offset": 384,
+      "cases": 48
+    }
+  ],
   "automatic_chaining": false,
   "validation": "28 targeted activation-store and Kaggle-compatibility CPU tests passed; notebook structural, payload privacy, size and compilation checks passed. Prior GPU method passed, new matching GPU pilot is a prerequisite inside Version 3.",
   "submission_retry": "First Save & Run All submission rejected before compute: notebook source exceeded Kaggle 1 MB limit. Remove duplicated payload files; numerical method unchanged.",
@@ -28,5 +60,36 @@
   },
   "quota_at_preparation": "Kaggle UI: 01:49 used of 30 hours; interactive session off.",
   "statistical_scope": "Five paraphrases is a user-selected resource budget, not a demonstrated sufficient sample size. Pilot has only two independent families.",
-  "interruption_contract": "Validated completed HDF5 cases persist; an interrupted current case may need recomputation. Saved Kaggle version outputs must be attached or restored for cross-session resume."
+  "interruption_contract": "Validated completed HDF5 cases persist; an interrupted current case may need recomputation. Saved Kaggle version outputs must be attached or restored for cross-session resume.",
+  "quality_audit": {
+    "date": "2026-09-15",
+    "kaggle_url": "https://www.kaggle.com/code/urakovandrey/aimo-batch-0000-archive-quality-audit?scriptVersionId=349988001",
+    "kaggle_version": 2,
+    "runtime_seconds": 87.1,
+    "accelerator": "None",
+    "completed_expected": 96,
+    "expected": 96,
+    "partial_files": 0,
+    "flags": 0,
+    "raw_archives": 6,
+    "historical_family_labels": {
+      "true": 11,
+      "false": 5
+    },
+    "stop_reasons": {
+      "eos": 38,
+      "max_new_tokens": 58
+    },
+    "empty_reasoning_and_answer_phase_cases": 54,
+    "scope": "Stored-array hashes, numeric consistency and diversity; not answer correctness or paraphrase semantic equivalence. Historical labels are not robustness of the collected checkpoint.",
+    "checker_retry": "Audit version 1 failed during report JSON serialization; fixed transient arrays and strengthened self-test before successful version 2. Collection archives unchanged.",
+    "verdict": "Numerically usable for exploratory prompt and aligned-prefix analysis; not a complete-solution archive: 58/96 generations censored at 2048 tokens.",
+    "caveats": [
+      "54 cases have no confirmed R/A segmentation; zero phase counts are missing measurements, not zero-valued activity. Audit does not distinguish absent from ambiguous delimiter status.",
+      "Only 4 families have all 6 EOS completions; 7 have none and 5 are mixed.",
+      "Raw subset covers 2 families: one historical-true family all truncated, one historical-false family all EOS. Class effects cannot be separated from family/completion effects.",
+      "Geometry residual summaries include percentiles rather than maxima. No claim of full semantic correctness or predictive robustness."
+    ]
+  },
+  "remaining_batches_status": "not_started_during_quality_audit"
 }
