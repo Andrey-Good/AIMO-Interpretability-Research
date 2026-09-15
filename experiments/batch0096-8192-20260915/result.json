@@ -1,0 +1,73 @@
+{
+  "id": "batch0096-8192-20260915",
+  "status": "running_production",
+  "question": "Can the selected offset-0096 batch retain bounded 8192-token activation archives under the existing T4x2 collection contract?",
+  "method": {
+    "checkpoint": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B@6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+    "placement": "FP16 device_map=balanced on two T4 GPUs",
+    "batch_offset": 96,
+    "max_cases": "up to 96, rounded down to a whole six-case family when the conservative capacity gate is smaller",
+    "max_new_tokens": 8192,
+    "collector_deadline_seconds": 30000,
+    "outer_timeout_seconds": 30600,
+    "automatic_chaining": false
+  },
+  "gate": {
+    "prefix": "Two mounted batch-0000 cases are replayed for 32 tokens. The notebook requires exact prompt/output prefix arrays, Q/raw-Q observations, first two anchors, and common sparse/raw-G sampled positions.",
+    "capacity": "Uses the largest closed mounted 2048-token archive plus 4096 bytes for each additional token, multiplied by 1.25. It requires capacity for all 96 cases within the 18-GiB output cap and a 1-GiB live reserve.",
+    "identity": "The runtime gate recomputes the 8192-token collection identity from the embedded source hashes, inputs, model specification, raw-family selection, and decoding parameters."
+  },
+  "censoring": "A time_budget stop writes a closed, valid activation archive and ends this single batch with status budget_exhausted. Numeric errors, NaNs, OOM, corrupt resume files, or low disk fail the job.",
+  "evidence_before_launch": {
+    "cancelled_long_run": "One prior pilot case reached at least 8181 generated tokens, but the two-case EOS and exact-2048-prefix gate was not completed. This is not evidence that all cases complete by EOS or 8192 tokens.",
+    "local_validation": "19 targeted activation-store tests passed; generated notebook parsed and all seven cells compiled; invariant-prefix structure, 8192 cap, offset 96, time-censor preservation, and absence of stop-dependent phase/final-anchor comparisons were checked.",
+    "notebook_sha256": "82bb97a229b007ee264f295215abee78b285ed639ec403e3b9994928a3caf5b3",
+    "notebook_bytes": 417061,
+    "review_fix": "The runtime capacity-gate cell now inserts /kaggle/working/aimo-src into sys.path before importing embedded research modules. Without this, the notebook process could not import the bootstrapped source although collector subprocesses use cwd=root."
+  },
+  "source_commit_before_launch": "954bff9b32a3dc1b62faa042a1c33b6ba539318a",
+  "launch": {
+    "kaggle_version": 2,
+    "script_version_id": 350005580,
+    "url": "https://www.kaggle.com/code/urakovandrey/aimo-long-answer-pilot-and-batch-0096?scriptVersionId=350005580",
+    "started_at_utc": "2026-09-15T08:04:10Z",
+    "accelerator": "two T4 GPUs",
+    "privacy": "private Save & Run All",
+    "quota_before_start": "08:49 / 30h used",
+    "interactive_session": "off"
+  },
+  "gpu_evidence": {
+    "prefix_guard": {
+      "status": "passed",
+      "cases": 2,
+      "checked_tokens_per_case": 32,
+      "elapsed_seconds": 180.3,
+      "scope": "Exact invariant-prefix compatibility only; this does not verify long EOS completion or all 8192-token trajectories."
+    },
+    "capacity_gate": {
+      "elapsed_seconds": 180.5,
+      "largest_prior_2048_case_bytes": 140720984,
+      "conservative_bytes_per_case": 207358510,
+      "max_batch_cases": 93,
+      "batch_cases": 90,
+      "next_offset_if_fully_completed": 186,
+      "scope": "Capacity is an extrapolation from the largest mounted 2048-token archive, not a long-generation completion result."
+    },
+    "runtime_identity": "Model and runtime matched the mounted prior archive."
+  },
+  "production_progress": {
+    "started_after_job_seconds": 216,
+    "batch_offset": 96,
+    "batch_cases": 90,
+    "current_case": "f1fd5cdd49ebb:original",
+    "current_case_generated_tokens": 175,
+    "job_elapsed_seconds": 236.4,
+    "current_case_elapsed_seconds": 20.2,
+    "tokens_per_second": 8.667,
+    "completed": 0,
+    "errors": 0,
+    "total": 90,
+    "result": "live; no completion claim"
+  },
+  "gpu_result": "production running; the bounded job may finish completed or time_budget-censored with closed archives"
+}
