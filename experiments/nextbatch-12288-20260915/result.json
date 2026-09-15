@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "pilot_v3_running_A_B_await_gate",
+  "status": "await_user_decision_full_length_evidence",
   "question": "Can a later whole-family batch be collected with an explicit 12288-token cap after a real bounded long-path memory observation?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -45,8 +45,11 @@
       "script_version_id": 350129759,
       "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-memory-pilot-and-next-batch?scriptVersionId=350129759",
       "artifact_sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362",
-      "status": "running_not_yet_model_loaded",
-      "verification": "The editor payload was checked for features.py and predictor.py plus the corrected subprocess invocation. No model/GPU/numeric result is available yet."
+      "status": "completed_early_eos_insufficient_full_length_evidence",
+      "elapsed_seconds": 2776.7,
+      "collection_result": {"completed": 1, "errors": 0, "generated_tokens": 11060, "elapsed_seconds": 2588.088027704, "tokens_per_second": 4.2734},
+      "failure": "Notebook asserted generated_tokens == 12288 and stop_reason == max_new_tokens; the generator ended early instead.",
+      "interpretation": "This is early generation termination, not evidence of OOM or NaN. It validates memory only through the reached 11060-token path, not the requested full 12288-token cap. The closed HDF5 is visible but has not been downloaded or numerically audited; 32/2048 prefix checks below the assertion did not run."
     }
   ],
   "prepared_artifacts": {
@@ -60,8 +63,8 @@
   },
   "source_commit_before_changes": "b8cb60f",
   "accounts": {
-    "A": {"username": "urakovandrey", "pilot": "v3_running_not_yet_model_loaded", "production": "await_gate"},
-    "B": {"username": "fert1k", "draft": "/aimo-12288-collection-shard-b/edit", "production": "blocked_manual_Allow_file_URLs", "GPU": "off"}
+    "A": {"username": "urakovandrey", "pilot": "v3_early_eos_11060", "production": "not_started_await_user_decision"},
+    "B": {"username": "fert1k", "draft": "/aimo-12288-collection-shard-b/edit", "production": "not_started_await_user_decision", "GPU": "off", "file_access": "enabled"}
   },
-  "result": "pilot v3 running; GPU evidence pending"
+  "result": "v3 produced one closed early-EOS archive at 11060 tokens; full-length evidence and local HDF5 audit are pending user decision"
 }
