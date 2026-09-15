@@ -74,6 +74,9 @@ def run(args, record) -> None:
 def collect(args) -> None:
     """Collect a resumable activation archive; labels and final test are absent."""
     require_cuda()
+    # This deadline includes tokenizer/model startup.  The notebook's outer
+    # timeout keeps a small finalization cushion after it.
+    args._collector_deadline = time.monotonic() + getattr(args, "max_seconds", float("inf"))
     original = json.loads(args.originals.read_text(encoding="utf-8"))
     variations = json.loads(args.variations.read_text(encoding="utf-8"))
     universe = plan_cases(original, variations)
@@ -96,12 +99,19 @@ def collect(args) -> None:
         if gate.get("status") != "passed" or gate.get("max_new_tokens") != args.max_new_tokens:
             raise ValueError("pilot disk/integrity gate did not pass")
     if pilot:
-        available_raw = sorted(raw & {case["family_id"] for case in cases})
-        if not available_raw:
-            raise ValueError("case selection contains no fixed raw-subset family for the required pilot")
-        family = available_raw[0]
-        wanted = {f"{family}:original", f"{family}:v01"}
-        cases = [case for case in cases if case["case_id"] in wanted]
+        pilot_selection_path = getattr(args, "pilot_case_ids", None)
+        if pilot_selection_path is not None:
+            pilot_selection = json.loads(pilot_selection_path.read_text(encoding="utf-8"))
+            cases = select_cases(universe, pilot_selection)
+            if len(cases) != 2:
+                raise ValueError("--pilot-case-ids must name exactly two cases")
+        else:
+            available_raw = sorted(raw & {case["family_id"] for case in cases})
+            if not available_raw:
+                raise ValueError("case selection contains no fixed raw-subset family for the required pilot")
+            family = available_raw[0]
+            wanted = {f"{family}:original", f"{family}:v01"}
+            cases = [case for case in cases if case["case_id"] in wanted]
     elif hasattr(args, "pilot"):
         cases = cases[args.case_offset:args.case_offset + args.max_cases]
         if not cases:
@@ -162,7 +172,11 @@ def collect(args) -> None:
         generated_tokens = sum(completed_manifest(path).get("generated_tokens", 0)
                                for path in (args.out / "cases").glob("*.h5"))
         result.update(elapsed_seconds=elapsed, generated_tokens=generated_tokens,
-                      tokens_per_second=generated_tokens / elapsed)
+                      tokens_per_second=generated_tokens / elapsed,
+                      cuda_memory=[{"index": index,
+                                    "max_allocated_bytes": torch.cuda.max_memory_allocated(index),
+                                    "max_reserved_bytes": torch.cuda.max_memory_reserved(index)}
+                                   for index in range(torch.cuda.device_count())])
         io.write_json(args.out / "collection-result.json", result)
         if pilot and result["errors"] == 0 and result["completed"] + result["skipped"] == len(cases):
             files = sorted((args.out / "cases").glob("*.h5"))
@@ -171,13 +185,23 @@ def collect(args) -> None:
             # completed_manifest rechecks every HDF5 dataset hash before we extrapolate.
             for path in files:
                 completed_manifest(path)
-            observed = sum(path.stat().st_size for path in files)
-            per_case = observed / len(files) * 1.25
+            observed_sizes = [path.stat().st_size for path in files]
+            observed = sum(observed_sizes)
+            # A two-case pilot must not hide a large raw archive behind an
+            # average with a smaller ordinary archive.
+            longest = max(completed_manifest(path)["generated_tokens"] for path in files)
+            # Generated rows persist 13x36 FP32 geometry plus top-k/output
+            # arrays: 4 KiB/token is above that fixed schema payload.  Raw
+            # vectors are already included in the largest observed archive.
+            per_case = (max(observed_sizes) +
+                        (args.max_new_tokens - longest) * 4096) * 1.25
             free = shutil.disk_usage(args.out).free
             limit = min(18 * 1024**3, max(free - 1024**3, 0))
             max_batch_cases = int(limit // per_case)
             gate = {"status": "passed" if max_batch_cases >= 1 and free >= per_case else "blocked",
                     "pilot_cases": [case["case_id"] for case in cases], "observed_bytes": observed,
+                    "largest_observed_case_bytes": max(observed_sizes),
+                    "longest_observed_generated_tokens": longest,
                     "conservative_bytes_per_case": per_case, "max_batch_cases": max_batch_cases,
                     "free_bytes": free, "limit_bytes": limit, "collection_identity": collection_identity,
                     "model": spec,

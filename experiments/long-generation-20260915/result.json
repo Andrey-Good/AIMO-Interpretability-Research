@@ -1,0 +1,44 @@
+{
+  "id": "long-generation-20260915",
+  "status": "cancelled_during_pilot_for_model_provenance_check",
+  "question": "Do two previously censored 2048-token DeepSeek generations reach EOS by 8192 tokens while preserving their immutable 2048-token observations?",
+  "pilot_cases": [
+    "f6b230ca194e4:original",
+    "fd5b853a07535:original"
+  ],
+  "prior_archive": "Kaggle output 349801044, balanced-batch-0000",
+  "method": {
+    "model": "taken from the mounted prior HDF5 manifest at runtime",
+    "placement": "FP16 device_map=balanced on two T4 GPUs",
+    "max_new_tokens": 8192,
+    "production": "offset 96, maximum 96 cases, only after the strict two-case gate",
+    "collection_deadline_seconds": 30000,
+    "outer_timeout_seconds": 30600
+  },
+  "strict_gate": [
+    "both pilot cases stop at EOS after more than 2048 tokens",
+    "model spec equals the mounted prior HDF5 manifest",
+    "prompt and generated token/logit/geometry prefixes through 2048 are exact",
+    "no collector error, NaN, OOM, or disk gate failure"
+  ],
+  "limits": [
+    "A successful two-case pilot does not establish that 8192 tokens completes every family.",
+    "Final anchors and phase summaries are not required to equal their censored 2048-token values."
+  ],
+  "notebook_sha256": "7c665edb8f7561e0955362a7afc074ff1537a6d0e5d0a4a4222b32ddd00d290e",
+  "kaggle_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-answer-pilot-and-batch-0096",
+  "kaggle_version": 1,
+  "validation": "28 targeted CPU tests passed; independent scoped review and compiled embedded source identity verified. GPU outcome pending.",
+  "quota_at_launch": "Kaggle UI 08:15 / 30h used; 21h displayed remaining",
+  "source_commit_before_changes": "7535b66",
+  "kaggle_version_id": 349993671,
+  "cancelled_runtime_seconds": 2061.9,
+  "production_started": false,
+  "gpu_validation": "First case archived after reaching at least 8181 generated tokens; second in progress when cancelled. EOS and exact-prefix gate did not finish; do not claim passed.",
+  "checkpoint_correction": {
+    "official_alias": "qwen3-8b:low",
+    "official_checkpoint": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "source": "https://github.com/aimo-interp/getting-started/blob/main/solutions/uncertainty-profiling/uncertainty_profile/config.py",
+    "conclusion": "Official starter-kit alias maps to collected checkpoint. Earlier assistant claim that alias names a different checkpoint was incorrect. Exact historical generation protocol is a separate question."
+  }
+}

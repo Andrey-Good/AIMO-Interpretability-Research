@@ -285,6 +285,7 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         geometry_moments[phase].update(frame["geometry"].reshape(1, -1)); h_moments[phase].update(h)
         selector.add(frame)
         last_content_h = h.reshape(blocks, model.config.hidden_size)
+    stop_reason = "max_new_tokens"
     with torch.inference_mode(), HookCapture(model) as hooks:
         response = model(input_ids=prompt, attention_mask=mask, use_cache=True, return_dict=True)
         prompt_capture = hooks.take()
@@ -304,6 +305,9 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         seed = int.from_bytes(_hash("sample-v1", args.selection_seed, case["case_id"])[:8], "little")
         generator = None
         for step in range(args.max_new_tokens):
+            if chosen_ids and time.monotonic() >= getattr(args, "_collector_deadline", float("inf")):
+                stop_reason = "time_budget"
+                break
             greedy = args.do_sample is False
             if greedy:
                 token = int(torch.argmax(logits).item())
@@ -326,6 +330,7 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
                 commit(pending.popleft())
             cache, logits = response.past_key_values, response.logits[0, -1]
             if eos is not None and token == eos:
+                stop_reason = "eos"
                 break
             now = time.monotonic()
             if now - progress_last >= 5:
@@ -389,7 +394,7 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
         "state_encoding": f"little-endian uint16 native {state_tag} bits",
         "input_text": case["text"], "rendered_prompt": rendered, "decoded_output": tokenizer.decode(chosen_ids, skip_special_tokens=False),
         "prompt_tokens": int(prompt.shape[1]), "generated_tokens": len(chosen_ids),
-        "stop_reason": "eos" if chosen_ids and eos is not None and chosen_ids[-1] == eos else "max_new_tokens",
+        "stop_reason": stop_reason,
         "sample_seed": seed,
         "peak_vector_frames": selector.peak_vector_frames,
     }
@@ -401,7 +406,7 @@ def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict, *, 
     root = args.out / "cases"; root.mkdir(parents=True, exist_ok=True)
     raw = raw if raw is not None else raw_families(cases)
     completed = 0; skipped = 0; errors = 0; started = time.monotonic()
-    deadline = started + getattr(args, "max_seconds", float("inf"))
+    deadline = getattr(args, "_collector_deadline", started + getattr(args, "max_seconds", float("inf")))
     error_path = args.out / "errors.jsonl"
     for index, case in enumerate(cases, 1):
         minimum_free = getattr(args, "min_free_bytes", 0)
@@ -440,6 +445,12 @@ def collect_all(model, tokenizer, cases: list[dict], args, model_spec: dict, *, 
             try:
                 collect_case(model, tokenizer, case, args, model_spec, path, is_raw=case["family_id"] in raw and case["variant_id"] in {"original", "v01", "v02"})
                 completed += 1
+                from research._activation_store import completed_manifest
+                if completed_manifest(path).get("stop_reason") == "time_budget":
+                    result = {"completed": completed, "skipped": skipped, "errors": errors, "total": len(cases),
+                              "status": "budget_exhausted", "censored": 1, "current": case["case_id"]}
+                    (args.out / "collection-status.json").write_text(json.dumps(result), encoding="utf-8")
+                    return result
             except KeyboardInterrupt:
                 (args.out / "collection-status.json").write_text(json.dumps({"status":"interrupted", "current":case["case_id"]}), encoding="utf-8")
                 raise

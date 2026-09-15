@@ -48,7 +48,7 @@
   "cases": 432,
   "paraphrases_per_family": 5,
   "variant_policy": "Keep original, v01, v02 and three seeded variants from v03..v10; preserve original case IDs.",
-  "label_caveat": "Historical qwen3-8b:low labels are not measured robustness of the DeepSeek checkpoint.",
+  "label_caveat": "Official starter kit maps qwen3-8b:low to deepseek-ai/DeepSeek-R1-0528-Qwen3-8B. Historical labels remain the original dataset target; new paraphrases/generation settings do not remeasure that target automatically.",
   "prior_batch": {
     "kaggle_version_id": 349768164,
     "completed": 22,
@@ -91,5 +91,10 @@
       "Geometry residual summaries include percentiles rather than maxima. No claim of full semantic correctness or predictive robustness."
     ]
   },
-  "remaining_batches_status": "not_started_during_quality_audit"
+  "remaining_batches_status": "not_started_during_quality_audit",
+  "checkpoint_identity_correction": {
+    "date": "2026-09-15",
+    "source": "https://github.com/aimo-interp/getting-started/blob/main/solutions/uncertainty-profiling/uncertainty_profile/config.py",
+    "note": "Earlier wording implying two distinct target checkpoints was incorrect; official alias mapping confirmed."
+  }
 }
