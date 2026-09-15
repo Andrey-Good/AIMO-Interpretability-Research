@@ -1,0 +1,24 @@
+{
+  "id": "nextbatch-12288-20260915",
+  "status": "awaiting_current_batch",
+  "question": "Can a later whole-family batch be collected with an explicit 12288-token cap after a real bounded long-path memory observation?",
+  "configuration_template": {
+    "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288",
+    "default_compatibility": "The same mode defaults to 8192 when --nextbatch-cap is omitted.",
+    "offset": "Unset until the active batch manifest determines its actual completed coverage; do not infer 186 or 192 in advance.",
+    "archive_cap": "At most 96 cases, rounded down to a whole family by the runtime conservative disk gate.",
+    "timeouts": "collector 30000 seconds, outer 30600 seconds"
+  },
+  "memory_preflight": {
+    "required": "Run one bounded real collector long pilot at max_new_tokens=12288 on the same FP16 balanced two-T4 model and record per-device peak allocated/reserved memory plus stop reason. The attached closed HDF5 manifest is checked for payload integrity, model, cap, and reached length before production.",
+    "interpretation": "If EOS occurs before 12288, it validates only the reached KV-cache length and must be recorded as insufficient to establish 12288-token memory capacity. It does not authorize a production batch.",
+    "synthetic_test": "Not substituted for the real collector path; it would exclude research data and cannot validate hook/archive overhead."
+  },
+  "limitations": [
+    "The existing 32-token prefix check does not test 12288-token memory.",
+    "No GPU, browser, upload, download, or active-job interaction occurred for this preparation.",
+    "A runtime identity includes the requested token cap, so an 8192 gate cannot be reused for 12288."
+  ],
+  "source_commit_before_changes": "b8cb60f",
+  "result": "template prepared; GPU evidence pending"
+}
