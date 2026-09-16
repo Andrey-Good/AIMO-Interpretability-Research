@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "continuation_A175_B314_running",
+  "status": "active_A175_259_B314_398_C398_432",
   "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -85,7 +85,7 @@
     "partition_A": {
       "range": "[134,282)",
       "sha256": "A778DF7CA75CE5961A624E32A921D9BD0E9E8C2B493036F607306AFAC809735E",
-      "status": "running_v2_after_preflight",
+      "status": "historical_initial_partition_replaced_by_continuation",
       "continuation_filename": "aimo-kaggle-12288-partition-a-0175-continuation.ipynb",
       "continuation_sha256": "B473ABBB16FC677B534AC958E33AE9EEF1C85A1CDAAD1003A04504F7B78E4915",
       "continuation_status": "running",
@@ -93,15 +93,12 @@
       "version_number": 1,
       "accelerator": "GPU T4 x2",
       "runtime_budget_seconds": 9000,
-      "outer_seconds": 9600,
-      "observed_status": "Running",
-      "observed_elapsed": "5m",
-      "first_case_status": "not yet exposed by Kaggle UI"
+      "outer_seconds": 9600
     },
     "partition_B": {
       "range": "[282,432)",
       "sha256": "BB43332B42776842686BBC5E043C6304F8C282DFF0CF5D5C644670BE634A08A5",
-      "status": "running_v1_after_preflight",
+      "status": "historical_initial_partition_replaced_by_continuation",
       "continuation_filename": "aimo-kaggle-12288-partition-b-0314-continuation.ipynb",
       "continuation_sha256": "355B58AEFEF0170120B42B68D628FF578F0E6F372B1B2BC777351483E3BA7414",
       "continuation_status": "running",
@@ -109,10 +106,22 @@
       "version_number": 1,
       "accelerator": "GPU T4 x2",
       "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600
+    },
+    "partition_C": {
+      "range": "[398,432)",
+      "filename": "aimo-kaggle-12288-partition-c-0398-continuation.ipynb",
+      "sha256": "C9D9E4281B862D352E6A782D4C269BF6A362C4E1FE4737656BDF256242AF2D4A",
+      "status": "running",
+      "notebook_url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59/edit",
+      "script_version_id": 350360385,
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 30000,
       "outer_seconds": 30600,
-      "observed_status": "Running",
-      "observed_elapsed": "just now",
-      "first_case_status": "not yet exposed by Kaggle UI"
+      "inputs": [
+        "AIMO activation collection T4x2 notebook output",
+        "AIMO 12288 memory pilot and next batch notebook output"
+      ]
     }
   },
   "retry_queue": {
@@ -126,18 +135,11 @@
       "pilot": "v3_early_eos_11060",
       "draft": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a/edit",
       "production": {
-        "script_version_id": 350226514,
-        "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a?scriptVersionId=350226514",
-        "status": "running_after_cpu_audit_memory_proof_and_exact32_smoke",
-        "first_selected_case": {
-          "selection_index": 134,
-          "case_id": "fbb3c34327d7f:v02",
-          "observed_generated_tokens": 620,
-          "errors": 0,
-          "completed": 0,
-          "capacity_selected_cases": 84,
-          "remaining_owned_cases": 64
-        }
+        "script_version_id": 350342877,
+        "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3/edit/run/350342877",
+        "status": "running_frozen_selection",
+        "active_range": "[175,259)",
+        "selected_count": 84
       },
       "GPU": "off"
     },
@@ -145,14 +147,15 @@
       "username": "fert1k",
       "draft": "/aimo-12288-collection-shard-b/edit",
       "production": {
-        "script_version_id": 350228981,
-        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350228981",
-        "status": "running_fetching_pinned_model_after_private_mounts",
-        "range": "[282,432)",
+        "script_version_id": 350343594,
+        "url": "https://www.kaggle.com/code/fert1k/notebook5d6a90142b/edit/run/350343594",
+        "status": "running_frozen_selection",
         "inputs": [
           "AIMO activation collection T4x2 notebook output",
           "AIMO 12288 memory pilot and next batch notebook output"
-        ]
+        ],
+        "active_range": "[314,398)",
+        "selected_count": 84
       },
       "GPU": "T4 x2",
       "file_access": "enabled",
@@ -165,10 +168,28 @@
           "pilot": "fert1k/aimo-12288-pilot-transfer (Private; Kaggle processing estimate 3m)",
           "baseline": "fert1k/aimo-12288-baseline-transfer (Private; Kaggle processing estimate 15m)"
         }
+      },
+      "concurrent_C": {
+        "script_version_id": 350360385,
+        "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
+        "status": "running",
+        "active_range": "[398,432)",
+        "selected_count": 34,
+        "accelerator": "GPU T4 x2",
+        "runtime_budget_seconds": 30000,
+        "outer_seconds": 30600,
+        "quota_displayed_used": "09:37 / 30 hrs",
+        "quota_interpretation": "approximately 20h23m remained at launch; this leaves room for the active B job and C bounded runtime plus its 600-second outer reserve.",
+        "observed_at": "2026-09-16T21:24:42+05:00",
+        "preflight": {
+          "status": "passed",
+          "log_time_seconds": 62.5,
+          "evidence": "mounted_real_eos_11060_exact_baseline_prefix; exact prefixes [32,2048], anchors [0,1], current EOS source pair, reviewed historical baseline pair; log reported pinned FP16 balanced-two-GPU model/revision."
+        }
       }
     }
   },
-  "result": "A v2 passed mounted CPU audit, exact32 smoke, and synthetic 12288-context memory preflight, then began production at selection index 134. B v1 is running on T4x2 for [282,432) after direct private notebook-output mounts; its live log is fetching the pinned model.",
+  "result": "A [175,259), B [314,398), and C [398,432) are distinct active background collections; A tail [259,282) remains pending and unassigned.",
   "archive_source_compatibility": {
     "proof_current_pair": {
       "collector_sha256": "3a1eadb12c0b89d30924f296515802d527215ae8d92c73c03552f46511af51fa",
@@ -264,6 +285,54 @@
       "notebook": "notebook5d6a90142b",
       "version_number": 1,
       "status": "Running"
+    },
+    "C": {
+      "owner_range": "[398,432)",
+      "case_count": 34,
+      "notebook": "notebook5ae4f54c59",
+      "version_number": 1,
+      "script_version_id": 350360385,
+      "status": "Running",
+      "quota_observed": "09:37 used of 30h; approximately 20h23m remained before launch",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "observed_at": "2026-09-16T21:24:42+05:00"
+    }
+  },
+  "active_reservations": {
+    "A": {
+      "account": "urakovandrey",
+      "active_range": "[175,259)",
+      "selected_count": 84,
+      "unassigned_tail": "[259,282)",
+      "evidence": "immutable continuation source makes one collect call; live first row total=84"
+    },
+    "B": {
+      "account": "fert1k",
+      "active_range": "[314,398)",
+      "selected_count": 84,
+      "released_tail": "[398,432)",
+      "evidence": "immutable continuation source makes one collect call; live first row fc4a9690e0f61:v02 total=84"
+    },
+    "C": {
+      "account": "fert1k",
+      "range": "[398,432)",
+      "count": 34,
+      "artifact": "aimo-kaggle-12288-partition-c-0398-continuation.ipynb",
+      "artifact_sha256": "C9D9E4281B862D352E6A782D4C269BF6A362C4E1FE4737656BDF256242AF2D4A",
+      "status": "running",
+      "script_version_id": 350360385,
+      "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "quota_displayed_used": "09:37 / 30 hrs",
+      "evidence": "persisted source asserts ids[398:432], len=34, and invokes one collection at --case-offset 398; Version #1 showed Running with GPU T4 x2.",
+      "observed_at": "2026-09-16T21:24:42+05:00",
+      "preflight": {
+        "status": "passed",
+        "log_time_seconds": 62.5,
+        "evidence": "mounted_real_eos_11060_exact_baseline_prefix; exact prefixes [32,2048], anchors [0,1], current EOS source pair, reviewed historical baseline pair; log reported pinned FP16 balanced-two-GPU model/revision."
+      }
     }
   }
 }

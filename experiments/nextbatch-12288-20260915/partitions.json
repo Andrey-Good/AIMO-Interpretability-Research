@@ -6,12 +6,52 @@
   "max_new_tokens": 12288,
   "selection": "data/balanced72-k5-20260914/case-selection.json",
   "owners": {
-    "A": {"start": 134, "end": 282},
-    "B": {"start": 282, "end": 432}
+    "A": {
+      "start": 134,
+      "end": 282,
+      "active_selected": {
+        "start": 175,
+        "end": 259,
+        "count": 84,
+        "evidence": "single collect call and live total=84"
+      },
+      "pending_unassigned": {
+        "start": 259,
+        "end": 282,
+        "count": 23,
+        "reason": "not selected by active A continuation"
+      }
+    },
+    "B": {
+      "start": 282,
+      "end": 432,
+      "active_selected": {
+        "start": 314,
+        "end": 398,
+        "count": 84,
+        "evidence": "single collect call and live total=84"
+      }
+    },
+    "C": {
+      "account": "B/fert1k",
+      "start": 398,
+      "end": 432,
+      "count": 34,
+      "status": "running",
+      "basis": "B active continuation selected only [314,398) and has no later collect loop",
+      "script_version_id": 350360385,
+      "notebook_url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "quota_displayed_used": "09:37 / 30 hrs"
+    }
   },
-  "status": "prepared_A_B_await_gate",
-  "B_input_after_A": ["pilot-gate.json", "f6b230ca194e4__original.h5"]
-  ,"canonical_merge": "Keep attempts distinct by archive identity and cap; select a canonical attempt explicitly after coverage. Do not delete capped 2048/8192 archives when a 12288 retry exists."
-  ,"deferred_retry_queue": "Audit the old estimated nine 8192-token archives precisely after the new A/B coverage; do not fold retries into either owner range."
-  ,"known_2048_capped_closed_archives": 58
+  "status": "active_A175_259_B314_398_C398_432",
+  "B_input_after_A": [
+    "pilot-gate.json",
+    "f6b230ca194e4__original.h5"
+  ],
+  "canonical_merge": "Keep attempts distinct by archive identity and cap; select a canonical attempt explicitly after coverage. Do not delete capped 2048/8192 archives when a 12288 retry exists.",
+  "deferred_retry_queue": "Audit the old estimated nine 8192-token archives precisely after the new A/B coverage; do not fold retries into either owner range.",
+  "known_2048_capped_closed_archives": 58
 }
