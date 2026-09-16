@@ -1,7 +1,7 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "await_user_decision_full_length_evidence",
-  "question": "Can a later whole-family batch be collected with an explicit 12288-token cap after a real bounded long-path memory observation?",
+  "status": "continuation_A175_B314_running",
+  "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
     "default_compatibility": "The same mode defaults to 8192 when --nextbatch-cap is omitted.",
@@ -10,14 +10,14 @@
     "timeouts": "collector 30000 seconds, outer 30600 seconds"
   },
   "memory_preflight": {
-    "required": "Run one bounded real collector long pilot at max_new_tokens=12288 on the same FP16 balanced two-T4 model and record per-device peak allocated/reserved memory plus stop reason. The attached closed HDF5 manifest is checked for payload integrity, model, cap, and reached length before production.",
-    "interpretation": "If EOS occurs before 12288, it validates only the reached KV-cache length and must be recorded as insufficient to establish 12288-token memory capacity. It does not authorize a production batch.",
-    "synthetic_test": "Not substituted for the real collector path; it would exclude research data and cannot validate hook/archive overhead."
+    "real_eos_evidence": "The mounted v3 closed archive must first pass payload hashes, pinned model/source identity, raw membership, finite values, exact immutable 32/2048 prefixes, and anchors 0/1 against balanced-batch-0000.",
+    "synthetic_full_context": "A separate same-runtime FP16 balanced-T4x2 DynamicCache probe renders all 432 prompts and checks 36 actual KV layers at Pmax+12288 with 32 separate cached forwards, exact final cache lengths, finite logits, placement, peaks, and one-GiB usable headroom per GPU.",
+    "interpretation": "EOS at 11060 remains a real generation observation, while the synthetic probe supplies the missing full-context cache-pressure evidence. Neither is represented as a new research archive."
   },
   "limitations": [
-    "The existing 32-token prefix check does not test 12288-token memory.",
-    "No GPU, browser, upload, download, or active-job interaction occurred for this preparation.",
-    "A runtime identity includes the requested token cap, so an 8192 gate cannot be reused for 12288."
+    "The 11060-token archive is EOS, not a 12288-token collector archive; the status retains that distinction.",
+    "The synthetic probe does not collect research activations and does not replace the mounted CPU audit.",
+    "A v1 production draft failed before model loading because the historical baseline collector hash was not yet explicitly allowlisted; no A/B collection began."
   ],
   "attempts": [
     {
@@ -47,24 +47,223 @@
       "artifact_sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362",
       "status": "completed_early_eos_insufficient_full_length_evidence",
       "elapsed_seconds": 2776.7,
-      "collection_result": {"completed": 1, "errors": 0, "generated_tokens": 11060, "elapsed_seconds": 2588.088027704, "tokens_per_second": 4.2734},
+      "collection_result": {
+        "completed": 1,
+        "errors": 0,
+        "generated_tokens": 11060,
+        "elapsed_seconds": 2588.088027704,
+        "tokens_per_second": 4.2734
+      },
       "failure": "Notebook asserted generated_tokens == 12288 and stop_reason == max_new_tokens; the generator ended early instead.",
       "interpretation": "This is early generation termination, not evidence of OOM or NaN. It validates memory only through the reached 11060-token path, not the requested full 12288-token cap. The closed HDF5 is visible but has not been downloaded or numerically audited; 32/2048 prefix checks below the assertion did not run."
+    },
+    {
+      "kind": "production_A",
+      "script_version_id": 350223858,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a?scriptVersionId=350223858",
+      "status": "failed_before_model_load",
+      "elapsed_seconds": 68.2,
+      "failure": "audit_long_eos_proof rejected the baseline historical collector SHA because the original strict-current gate did not yet have the reviewed f7159a allowlist.",
+      "interpretation": "No model load or collection occurred; regenerated artifacts use only the explicit reviewed historical baseline pair and retain strict-current identity for the EOS proof."
+    },
+    {
+      "kind": "production_A_continuation",
+      "script_version_id": 350341707,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a?scriptVersionId=350341707",
+      "status": "failed_before_model_load",
+      "elapsed_seconds": 9.5,
+      "failure": "SyntaxError: invalid decimal literal after UI textbox fill stripped physical newlines in the bootstrap cell.",
+      "interpretation": "No pip install, model load, audit, or collection started. The replacement was imported from the validated notebook artifact with physical newlines preserved."
     }
   ],
   "prepared_artifacts": {
-    "pilot_retry": {"filename": "aimo-pilot-29c971e3.ipynb", "sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362", "isolated_import_check": "passed"},
-    "partition_A": {"range": "[134,282)", "sha256": "BF4C94E3874DD7B3D6E391EEBA2F683F3ADE3CC020A4B167D525B625A263E0B2", "status": "await_gate"},
-    "partition_B": {"range": "[282,432)", "sha256": "C2CD91941F67170D212B980CF63C9568F4908AEFBBBE03FCD4346F71A46FB84F", "status": "await_gate"}
+    "pilot_retry": {
+      "filename": "aimo-pilot-29c971e3.ipynb",
+      "sha256": "29C971E3935DB0B2554425B6DA0DF42BAB9DA89A040EF8CCF7BAED76FCD80362",
+      "isolated_import_check": "passed"
+    },
+    "partition_A": {
+      "range": "[134,282)",
+      "sha256": "A778DF7CA75CE5961A624E32A921D9BD0E9E8C2B493036F607306AFAC809735E",
+      "status": "running_v2_after_preflight",
+      "continuation_filename": "aimo-kaggle-12288-partition-a-0175-continuation.ipynb",
+      "continuation_sha256": "B473ABBB16FC677B534AC958E33AE9EEF1C85A1CDAAD1003A04504F7B78E4915",
+      "continuation_status": "running",
+      "notebook_url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3/edit",
+      "version_number": 1,
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 9000,
+      "outer_seconds": 9600,
+      "observed_status": "Running",
+      "observed_elapsed": "5m",
+      "first_case_status": "not yet exposed by Kaggle UI"
+    },
+    "partition_B": {
+      "range": "[282,432)",
+      "sha256": "BB43332B42776842686BBC5E043C6304F8C282DFF0CF5D5C644670BE634A08A5",
+      "status": "running_v1_after_preflight",
+      "continuation_filename": "aimo-kaggle-12288-partition-b-0314-continuation.ipynb",
+      "continuation_sha256": "355B58AEFEF0170120B42B68D628FF578F0E6F372B1B2BC777351483E3BA7414",
+      "continuation_status": "running",
+      "notebook_url": "https://www.kaggle.com/code/fert1k/notebook5d6a90142b/edit",
+      "version_number": 1,
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "observed_status": "Running",
+      "observed_elapsed": "just now",
+      "first_case_status": "not yet exposed by Kaggle UI"
+    }
   },
   "retry_queue": {
     "2048_capped_closed_archives": 58,
     "policy": "Keep the 58 capped 2048 attempts distinct; audit estimated 8192 archives precisely after A/B new-coverage work. Canonical selection is explicit and never deletes old attempts."
   },
-  "source_commit_before_changes": "b8cb60f",
+  "source_commit_before_changes": "f2cf081",
   "accounts": {
-    "A": {"username": "urakovandrey", "pilot": "v3_early_eos_11060", "production": "not_started_await_user_decision"},
-    "B": {"username": "fert1k", "draft": "/aimo-12288-collection-shard-b/edit", "production": "not_started_await_user_decision", "GPU": "off", "file_access": "enabled"}
+    "A": {
+      "username": "urakovandrey",
+      "pilot": "v3_early_eos_11060",
+      "draft": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a/edit",
+      "production": {
+        "script_version_id": 350226514,
+        "url": "https://www.kaggle.com/code/urakovandrey/aimo-12288-collection-shard-a?scriptVersionId=350226514",
+        "status": "running_after_cpu_audit_memory_proof_and_exact32_smoke",
+        "first_selected_case": {
+          "selection_index": 134,
+          "case_id": "fbb3c34327d7f:v02",
+          "observed_generated_tokens": 620,
+          "errors": 0,
+          "completed": 0,
+          "capacity_selected_cases": 84,
+          "remaining_owned_cases": 64
+        }
+      },
+      "GPU": "off"
+    },
+    "B": {
+      "username": "fert1k",
+      "draft": "/aimo-12288-collection-shard-b/edit",
+      "production": {
+        "script_version_id": 350228981,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350228981",
+        "status": "running_fetching_pinned_model_after_private_mounts",
+        "range": "[282,432)",
+        "inputs": [
+          "AIMO activation collection T4x2 notebook output",
+          "AIMO 12288 memory pilot and next batch notebook output"
+        ]
+      },
+      "GPU": "T4 x2",
+      "file_access": "enabled",
+      "private_access": {
+        "pilot": "fert1k can view, sharing settings saved",
+        "baseline": "fert1k can view, sharing settings saved",
+        "add_input_search": "direct notebook titles found after removing the Notebook-only filter; both outputs attached",
+        "direct_notebook_visibility": "pilot v3 and baseline open for fert1k as Private Viewer; Output paths verified",
+        "transfer_datasets": {
+          "pilot": "fert1k/aimo-12288-pilot-transfer (Private; Kaggle processing estimate 3m)",
+          "baseline": "fert1k/aimo-12288-baseline-transfer (Private; Kaggle processing estimate 15m)"
+        }
+      }
+    }
   },
-  "result": "v3 produced one closed early-EOS archive at 11060 tokens; full-length evidence and local HDF5 audit are pending user decision"
+  "result": "A v2 passed mounted CPU audit, exact32 smoke, and synthetic 12288-context memory preflight, then began production at selection index 134. B v1 is running on T4x2 for [282,432) after direct private notebook-output mounts; its live log is fetching the pinned model.",
+  "archive_source_compatibility": {
+    "proof_current_pair": {
+      "collector_sha256": "3a1eadb12c0b89d30924f296515802d527215ae8d92c73c03552f46511af51fa",
+      "store_sha256": "fa24d48f736600ad32a79dfcb065ba0f594daf0f1cebf52d63c99c60355cba8a",
+      "source": "HEAD/954bff9"
+    },
+    "baseline_allowlisted_pair": {
+      "collector_sha256": "ca04062acfd6a48d1e60478ee1a0871830e5eb9b6cba8b4ac17b0c2aac8f18ae",
+      "store_sha256": "fa24d48f736600ad32a79dfcb065ba0f594daf0f1cebf52d63c99c60355cba8a",
+      "source": "f7159a/7535b66"
+    },
+    "reviewed_diff": "f7159a..954bff9 changes only per-case deadline/time_budget stop bookkeeping; store and scientific collection operations are unchanged.",
+    "mounted_cpu_audit": "passed: exact prompt fields, generated arrays through 2048, anchors 0/1, and finite float/native-fp16 datasets."
+  },
+  "runtime_preflight_A": {
+    "cpu_audit": "passed",
+    "synthetic_memory_proof": {
+      "status": "passed",
+      "Pmax": 156,
+      "final_cache_length": 12444,
+      "layers": 36,
+      "usable_headroom_bytes": [
+        7181500416,
+        5419892736
+      ],
+      "peak_allocated_bytes": [
+        8959923712,
+        10708089344
+      ]
+    }
+  },
+  "closed_manifest_audits": {
+    "A": {
+      "notebook": "https://www.kaggle.com/code/urakovandrey/notebookd77e769131",
+      "version": 1,
+      "closed_count": 41,
+      "stop_reasons": {
+        "eos": 40,
+        "time_budget": 1
+      },
+      "remaining_owned_count": 107,
+      "first_remaining_case_id": "fea0f2ecee1da:v01",
+      "integrity": "manifest SHA256 and every payload dataset SHA256 verified; selected prefix exact as an unordered closed-file set"
+    },
+    "B": {
+      "notebook": "https://www.kaggle.com/code/fert1k/notebookf25c29c600",
+      "version": 1,
+      "closed_count": 32,
+      "stop_reasons": {
+        "eos": 24,
+        "max_new_tokens": 7,
+        "time_budget": 1
+      },
+      "remaining_owned_count": 118,
+      "first_remaining_case_id": "fc4a9690e0f61:v02",
+      "integrity": "manifest SHA256 and every payload dataset SHA256 verified; selected prefix exact as an unordered closed-file set"
+    }
+  },
+  "continuation_queue": {
+    "A": {
+      "range": "[175,282)",
+      "offset": 175,
+      "case_count": 107,
+      "runtime_seconds": 9000,
+      "outer_seconds": 9600,
+      "quota_displayed_used": "26:19 / 30 hrs",
+      "quota_interpretation": "approximately 3h41m remains; runtime conservatively limited to 9000 seconds plus 600-second outer reserve"
+    },
+    "B": {
+      "range": "[314,432)",
+      "offset": 314,
+      "case_count": 118,
+      "runtime_seconds": 30000,
+      "outer_seconds": 30600,
+      "quota_displayed_used": "08:20 / 30 hrs",
+      "quota_interpretation": "approximately 21h40m remains; full bounded runtime plus outer reserve fits"
+    }
+  },
+  "continuation_launches": {
+    "observed_at": "2026-09-16T15:06:00+05:00",
+    "A": {
+      "owner_range": "[175,282)",
+      "case_count": 107,
+      "quota_observed": "26:20 used of 30h; conservative 9000s run plus 600s reserve",
+      "notebook": "notebook2f59eaf7a3",
+      "version_number": 1,
+      "status": "Running"
+    },
+    "B": {
+      "owner_range": "[314,432)",
+      "case_count": 118,
+      "quota_observed": "21h remaining",
+      "notebook": "notebook5d6a90142b",
+      "version_number": 1,
+      "status": "Running"
+    }
+  }
 }
