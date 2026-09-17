@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "A175_259_audit_pending_B354_398_running",
+  "status": "A175_259_audit_pending_B354_398_completed_cpu_audit_pending",
   "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -131,11 +131,34 @@
       "runtime_budget_seconds": 17500,
       "outer_seconds": 18100,
       "reuses_gate_from": "notebook5d6a90142b/v350343594",
-      "status": "running_version_2",
+      "status": "completed_budget_exhausted_cpu_manifest_audit_pending",
       "checks": "cell compile; frozen selection exact IDs; no overlap with audited B [314,354) or C [398,432)",
       "preflight": "mounted real EOS 11060 CPU audit plus identity/disk capacity; reuses prior synthetic memory evidence; no new GPU smoke/memory gate",
       "replaces_artifact_sha256": "231259A21BAA599ACDE7B525584D14348409A5E15393C5BCC52957FF1D2BA3E8",
-      "observed_at": "2026-09-17T10:22:23+05:00"
+      "observed_at": "2026-09-17T10:23:33+05:00",
+      "script_version_id": 350477412,
+      "result_summary": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      },
+      "output_file_count": 62
     }
   },
   "retry_queue": {
@@ -257,6 +280,27 @@
           "audit_status": "passed_cpu_manifest_audit",
           "audit_observed_at": "2026-09-17T10:14:45+05:00"
         }
+      },
+      "continuation_0354": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
       }
     }
   },
@@ -563,18 +607,41 @@
       "owner_range": "[354,398)",
       "case_count": 44,
       "notebook": "AIMO 12288 collection shard B draft (private)",
-      "status": "Running",
+      "status": "Completed: budget_exhausted; CPU manifest audit pending",
       "quota_observed": "24:41 used / 30 hrs (fresh Kaggle Settings UI)",
       "runtime_budget_seconds": 17500,
       "outer_seconds": 18100,
       "reserve_seconds_from_displayed_remainder": 1040,
-      "observed_at": "2026-09-17T10:24:03+05:00",
+      "observed_at": "2026-09-17T10:23:33+05:00",
       "artifact_sha256": "3410ADB3CE9D8EA40147F7AE1B86700C3F300BC43A2E6938A835AE073FDD14F1",
       "preflight": "mounted EOS/prefix CPU audit; no new GPU scientific gate",
       "version_number": 2,
-      "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b/edit",
+      "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
       "accelerator": "GPU T4 x2",
-      "draft_session": "off"
+      "draft_session": "off",
+      "script_version_id": 350477412,
+      "collector_result": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      },
+      "quota_at_completion": "29:33 used / 30 hrs"
     }
   },
   "active_reservations": {
@@ -618,16 +685,39 @@
       "account": "fert1k",
       "active_range": "[354,398)",
       "selected_count": 44,
-      "status": "running",
+      "status": "completed_budget_exhausted_cpu_manifest_audit_pending",
       "notebook": "AIMO 12288 collection shard B",
       "version_number": 2,
       "runtime_budget_seconds": 17500,
       "outer_seconds": 18100,
       "quota_at_launch": "24:41 used / 30 hrs",
-      "evidence": "Kaggle UI showed Version #2 with GPU T4 x2, Running; draft session off"
+      "evidence": "Kaggle UI showed Version #2 with GPU T4 x2, Running; draft session off",
+      "script_version_id": 350477412,
+      "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+      "result_summary": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      }
     }
   },
-  "observed_at": "2026-09-17T10:24:03+05:00",
+  "observed_at": "2026-09-17T10:23:33+05:00",
   "post_completion_audit": {
     "observed_at": "2026-09-17T10:14:45+05:00",
     "scope": "target partitions only; auxiliary b-smoke-32 was excluded because the same non-collection smoke archive is mounted from both notebook outputs",
@@ -745,6 +835,38 @@
       "ui_reported_errors": 0,
       "ui_reported_stop_reason": "budget_exhausted",
       "must_not_be_used_to_allocate_exact_case_ids_until_audited": true
+    },
+    "B_0354": {
+      "status": "pending_cpu_manifest_audit_output_not_attached",
+      "ui_result": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      },
+      "attachment_attempt": "Exact private version URL searched once in existing CPU audit notebook Add Input; no visible attachable result.",
+      "required_before_exact_remaining_allocation": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "exact_closed_case_ids",
+        "stop_reason_distribution"
+      ]
     }
   }
 }

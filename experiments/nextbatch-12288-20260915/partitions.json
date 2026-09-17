@@ -50,7 +50,7 @@
       "start": 354,
       "end": 398,
       "count": 44,
-      "status": "running_version_2",
+      "status": "completed_budget_exhausted_cpu_manifest_audit_pending",
       "artifact_filename": "aimo-kaggle-12288-partition-b-0354-reuse-eos.ipynb",
       "artifact_sha256": "3410ADB3CE9D8EA40147F7AE1B86700C3F300BC43A2E6938A835AE073FDD14F1",
       "runtime_budget_seconds": 17500,
@@ -58,11 +58,35 @@
       "basis": "audited B [314,354) is the exact frozen selection prefix; C [398,432) audited closed",
       "preflight": "mounted real EOS 11060 CPU audit and reused prior synthetic memory evidence; no new GPU gate",
       "observed_at": "2026-09-17T10:24:03+05:00",
-      "notebook_url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b/edit",
-      "quota_at_launch": "24:41 used / 30 hrs"
+      "notebook_url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+      "quota_at_launch": "24:41 used / 30 hrs",
+      "script_version_id": 350477412,
+      "result_summary": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      },
+      "output_file_count": 62,
+      "audit_blocker": "Exact private version URL searched once in existing CPU audit notebook Add Input; no visible attachable result."
     }
   },
-  "status": "A175_259_audit_pending_B354_398_running",
+  "status": "A175_259_audit_pending_B354_398_completed_cpu_audit_pending",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
@@ -104,6 +128,37 @@
     },
     "cross_partition_case_ids_unique": true,
     "auxiliary_exclusion": "b-smoke-32 identical auxiliary smoke archive present in both mounted outputs; excluded from target-partition audit",
-    "A_175_259": "UI reports 12 completed, errors 0; exact H5 audit pending"
+    "A_175_259": "UI reports 12 completed, errors 0; exact H5 audit pending",
+    "B_0354": {
+      "status": "pending_cpu_manifest_audit_output_not_attached",
+      "ui_result": {
+        "script_version_id": 350477412,
+        "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b?scriptVersionId=350477412",
+        "notebook": "aimo-12288-collection-shard-b",
+        "output_directory": "partition-b-0354",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 37,
+        "skipped": 0,
+        "errors": 0,
+        "total": 44,
+        "censored": 1,
+        "current": "f25194a17ebd5:original",
+        "elapsed_seconds": 17317.698933878,
+        "generated_tokens": 112581,
+        "tokens_per_second": 6.500921423212976,
+        "runtime_display": "4h 52m 9s GPU T4 x2",
+        "audit_status": "pending_cpu_manifest_audit_output_not_attached",
+        "audit_blocker": "One Add Input search using the exact private version URL returned no visible attachable source; no retry performed.",
+        "published_at": "2026-09-17T10:23:33+05:00"
+      },
+      "required_before_exact_remaining_allocation": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "exact_closed_case_ids",
+        "stop_reason_distribution"
+      ]
+    }
   }
 }
