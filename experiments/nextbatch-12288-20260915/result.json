@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "active_A175_259_B314_398_C398_432",
+  "status": "A175_259_audit_pending_B354_398_running",
   "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -88,7 +88,7 @@
       "status": "historical_initial_partition_replaced_by_continuation",
       "continuation_filename": "aimo-kaggle-12288-partition-a-0175-continuation.ipynb",
       "continuation_sha256": "B473ABBB16FC677B534AC958E33AE9EEF1C85A1CDAAD1003A04504F7B78E4915",
-      "continuation_status": "running",
+      "continuation_status": "completed_budget_exhausted_audit_pending",
       "notebook_url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3/edit",
       "version_number": 1,
       "accelerator": "GPU T4 x2",
@@ -122,6 +122,20 @@
         "AIMO activation collection T4x2 notebook output",
         "AIMO 12288 memory pilot and next batch notebook output"
       ]
+    },
+    "partition_B_0354": {
+      "range": "[354,398)",
+      "filename": "aimo-kaggle-12288-partition-b-0354-reuse-eos.ipynb",
+      "sha256": "3410ADB3CE9D8EA40147F7AE1B86700C3F300BC43A2E6938A835AE073FDD14F1",
+      "selected_count": 44,
+      "runtime_budget_seconds": 17500,
+      "outer_seconds": 18100,
+      "reuses_gate_from": "notebook5d6a90142b/v350343594",
+      "status": "running_version_2",
+      "checks": "cell compile; frozen selection exact IDs; no overlap with audited B [314,354) or C [398,432)",
+      "preflight": "mounted real EOS 11060 CPU audit plus identity/disk capacity; reuses prior synthetic memory evidence; no new GPU smoke/memory gate",
+      "replaces_artifact_sha256": "231259A21BAA599ACDE7B525584D14348409A5E15393C5BCC52957FF1D2BA3E8",
+      "observed_at": "2026-09-17T10:22:23+05:00"
     }
   },
   "retry_queue": {
@@ -137,9 +151,30 @@
       "production": {
         "script_version_id": 350342877,
         "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3/edit/run/350342877",
-        "status": "running_frozen_selection",
+        "status": "completed_budget_exhausted_audit_pending",
         "active_range": "[175,259)",
-        "selected_count": 84
+        "selected_count": 84,
+        "result_summary": {
+          "script_version_id": 350342877,
+          "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3?scriptVersionId=350342877",
+          "notebook": "notebook2f59eaf7a3",
+          "output_directory": "partition-a-0175",
+          "output_file_count": 44,
+          "run_status": "successful",
+          "collector_status": "budget_exhausted",
+          "completed": 12,
+          "skipped": 0,
+          "errors": 0,
+          "total": 84,
+          "censored": 1,
+          "current": "fae8b6a5e0429:original",
+          "elapsed_seconds": 8763.871868454,
+          "generated_tokens": 52870,
+          "tokens_per_second": 6.032721700360344,
+          "audit_status": "pending_cpu_manifest_audit",
+          "audit_scope_pending": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs/prefix, and stop-reason distribution",
+          "observed_at": "2026-09-16T22:00:00+05:00"
+        }
       },
       "GPU": "off"
     },
@@ -149,13 +184,32 @@
       "production": {
         "script_version_id": 350343594,
         "url": "https://www.kaggle.com/code/fert1k/notebook5d6a90142b/edit/run/350343594",
-        "status": "running_frozen_selection",
+        "status": "completed_budget_exhausted_cpu_manifest_audit_passed",
         "inputs": [
           "AIMO activation collection T4x2 notebook output",
           "AIMO 12288 memory pilot and next batch notebook output"
         ],
         "active_range": "[314,398)",
-        "selected_count": 84
+        "selected_count": 84,
+        "result_summary": {
+          "script_version_id": 350343594,
+          "url": "https://www.kaggle.com/code/fert1k/notebook5d6a90142b?scriptVersionId=350343594",
+          "notebook": "notebook5d6a90142b",
+          "output_directory": "partition-b-0314",
+          "run_status": "successful",
+          "collector_status": "budget_exhausted",
+          "completed": 40,
+          "skipped": 0,
+          "errors": 0,
+          "total": 84,
+          "censored": 1,
+          "current": "f47c9f80ae45a:v09",
+          "elapsed_seconds": 29761.349648923,
+          "generated_tokens": 165151,
+          "tokens_per_second": 5.5491771,
+          "audit_status": "passed_cpu_manifest_audit",
+          "audit_observed_at": "2026-09-17T10:14:45+05:00"
+        }
       },
       "GPU": "T4 x2",
       "file_access": "enabled",
@@ -172,7 +226,7 @@
       "concurrent_C": {
         "script_version_id": 350360385,
         "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
-        "status": "running",
+        "status": "completed_cpu_manifest_audit_passed",
         "active_range": "[398,432)",
         "selected_count": 34,
         "accelerator": "GPU T4 x2",
@@ -185,11 +239,28 @@
           "status": "passed",
           "log_time_seconds": 62.5,
           "evidence": "mounted_real_eos_11060_exact_baseline_prefix; exact prefixes [32,2048], anchors [0,1], current EOS source pair, reviewed historical baseline pair; log reported pinned FP16 balanced-two-GPU model/revision."
+        },
+        "result_summary": {
+          "script_version_id": 350360385,
+          "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
+          "notebook": "notebook5ae4f54c59",
+          "output_directory": "partition-c-0398",
+          "run_status": "successful",
+          "collector_status": "completed",
+          "completed": 34,
+          "skipped": 0,
+          "errors": 0,
+          "total": 34,
+          "elapsed_seconds": 28504.403330421,
+          "generated_tokens": 167818,
+          "tokens_per_second": 5.8874412509,
+          "audit_status": "passed_cpu_manifest_audit",
+          "audit_observed_at": "2026-09-17T10:14:45+05:00"
         }
       }
     }
   },
-  "result": "A [175,259), B [314,398), and C [398,432) are distinct active background collections; A tail [259,282) remains pending and unassigned.",
+  "result": "A [175,259) completed 12/84 with collector budget_exhausted; exact per-H5 CPU audit remains pending. B [314,398) completed 40/84 and C [398,432) completed 34/34; both passed target-partition CPU manifest/payload/finite/uniqueness audit. A tail [259,282) remains pending and unassigned.",
   "archive_source_compatibility": {
     "proof_current_pair": {
       "collector_sha256": "3a1eadb12c0b89d30924f296515802d527215ae8d92c73c03552f46511af51fa",
@@ -246,6 +317,114 @@
       "remaining_owned_count": 118,
       "first_remaining_case_id": "fc4a9690e0f61:v02",
       "integrity": "manifest SHA256 and every payload dataset SHA256 verified; selected prefix exact as an unordered closed-file set"
+    },
+    "B_314_398": {
+      "notebook_output": "notebook5d6a90142b/v350343594",
+      "output_directory": "partition-b-0314",
+      "closed_count": 40,
+      "case_ids": [
+        "f47c9f80ae45a:original",
+        "f47c9f80ae45a:v01",
+        "f47c9f80ae45a:v02",
+        "f47c9f80ae45a:v03",
+        "f47c9f80ae45a:v08",
+        "f47c9f80ae45a:v09",
+        "f88f82c17e84b:original",
+        "f88f82c17e84b:v01",
+        "f88f82c17e84b:v02",
+        "f88f82c17e84b:v05",
+        "f88f82c17e84b:v09",
+        "f88f82c17e84b:v10",
+        "f9978eaf34693:original",
+        "f9978eaf34693:v01",
+        "f9978eaf34693:v02",
+        "f9978eaf34693:v03",
+        "f9978eaf34693:v07",
+        "f9978eaf34693:v08",
+        "fbf2ecfc7aa8c:original",
+        "fbf2ecfc7aa8c:v01",
+        "fbf2ecfc7aa8c:v02",
+        "fbf2ecfc7aa8c:v03",
+        "fbf2ecfc7aa8c:v06",
+        "fbf2ecfc7aa8c:v09",
+        "fc4a9690e0f61:v02",
+        "fc4a9690e0f61:v03",
+        "fc4a9690e0f61:v07",
+        "fc4a9690e0f61:v09",
+        "ff2819accf94c:original",
+        "ff2819accf94c:v01",
+        "ff2819accf94c:v02",
+        "ff2819accf94c:v04",
+        "ff2819accf94c:v06",
+        "ff2819accf94c:v10",
+        "ffb9f90bf3054:original",
+        "ffb9f90bf3054:v01",
+        "ffb9f90bf3054:v02",
+        "ffb9f90bf3054:v08",
+        "ffb9f90bf3054:v09",
+        "ffb9f90bf3054:v10"
+      ],
+      "stop_reasons": {
+        "eos": 35,
+        "max_new_tokens": 4,
+        "time_budget": 1
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
+    },
+    "C_398_432": {
+      "notebook_output": "notebook5ae4f54c59/v350360385",
+      "output_directory": "partition-c-0398",
+      "closed_count": 34,
+      "case_ids": [
+        "f0e37a45ac592:original",
+        "f0e37a45ac592:v01",
+        "f0e37a45ac592:v02",
+        "f0e37a45ac592:v03",
+        "f0e37a45ac592:v04",
+        "f0e37a45ac592:v10",
+        "f5c1cfa0f0da6:original",
+        "f5c1cfa0f0da6:v01",
+        "f5c1cfa0f0da6:v02",
+        "f5c1cfa0f0da6:v04",
+        "f5c1cfa0f0da6:v07",
+        "f5c1cfa0f0da6:v09",
+        "f6c0cb34d47e0:original",
+        "f6c0cb34d47e0:v01",
+        "f6c0cb34d47e0:v02",
+        "f6c0cb34d47e0:v06",
+        "f6c0cb34d47e0:v07",
+        "f6c0cb34d47e0:v09",
+        "f7f9a0b160afb:original",
+        "f7f9a0b160afb:v01",
+        "f7f9a0b160afb:v02",
+        "f7f9a0b160afb:v05",
+        "f7f9a0b160afb:v06",
+        "f7f9a0b160afb:v09",
+        "fdb3ba5939cbd:original",
+        "fdb3ba5939cbd:v01",
+        "fdb3ba5939cbd:v02",
+        "fdb3ba5939cbd:v06",
+        "fdb3ba5939cbd:v08",
+        "fdb3ba5939cbd:v09",
+        "fe82535fbfe87:v02",
+        "fe82535fbfe87:v05",
+        "fe82535fbfe87:v06",
+        "fe82535fbfe87:v07"
+      ],
+      "stop_reasons": {
+        "eos": 34
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
     }
   },
   "continuation_queue": {
@@ -266,6 +445,31 @@
       "outer_seconds": 30600,
       "quota_displayed_used": "08:20 / 30 hrs",
       "quota_interpretation": "approximately 21h40m remains; full bounded runtime plus outer reserve fits"
+    },
+    "status": "B [354,398) launch prepared from audited closed B prefix [314,354); A exact IDs remain audit pending",
+    "candidate_remaining_after_A_audit": {
+      "A": [
+        187,
+        282
+      ],
+      "count": 95,
+      "basis": "frozen sequential A queue and UI result count only; requires manifest audit before use"
+    },
+    "B_remaining_after_cpu_audit": {
+      "count": 44,
+      "basis": "owner total 150 minus historical audited 32, B audited 40, C audited 34",
+      "source_range": "[354,398)",
+      "case_ids_verified_as_frozen_suffix": true,
+      "exact_count": 44,
+      "first_case_id": "f94085ee2df76:original",
+      "last_case_id": "fe82535fbfe87:v01"
+    },
+    "total_candidate_remaining": 139,
+    "retry_separate": {
+      "B_314_398_max_new_tokens": 4,
+      "B_314_398_time_budget": 1,
+      "C_398_432_max_new_tokens": 0,
+      "C_398_432_time_budget": 0
     }
   },
   "continuation_launches": {
@@ -276,7 +480,28 @@
       "quota_observed": "26:20 used of 30h; conservative 9000s run plus 600s reserve",
       "notebook": "notebook2f59eaf7a3",
       "version_number": 1,
-      "status": "Running"
+      "status": "Completed: budget_exhausted; CPU audit pending",
+      "collector_result": {
+        "script_version_id": 350342877,
+        "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3?scriptVersionId=350342877",
+        "notebook": "notebook2f59eaf7a3",
+        "output_directory": "partition-a-0175",
+        "output_file_count": 44,
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 12,
+        "skipped": 0,
+        "errors": 0,
+        "total": 84,
+        "censored": 1,
+        "current": "fae8b6a5e0429:original",
+        "elapsed_seconds": 8763.871868454,
+        "generated_tokens": 52870,
+        "tokens_per_second": 6.032721700360344,
+        "audit_status": "pending_cpu_manifest_audit",
+        "audit_scope_pending": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs/prefix, and stop-reason distribution",
+        "observed_at": "2026-09-16T22:00:00+05:00"
+      }
     },
     "B": {
       "owner_range": "[314,432)",
@@ -284,7 +509,26 @@
       "quota_observed": "21h remaining",
       "notebook": "notebook5d6a90142b",
       "version_number": 1,
-      "status": "Running"
+      "status": "Completed: budget_exhausted; CPU manifest audit passed",
+      "collector_result": {
+        "script_version_id": 350343594,
+        "url": "https://www.kaggle.com/code/fert1k/notebook5d6a90142b?scriptVersionId=350343594",
+        "notebook": "notebook5d6a90142b",
+        "output_directory": "partition-b-0314",
+        "run_status": "successful",
+        "collector_status": "budget_exhausted",
+        "completed": 40,
+        "skipped": 0,
+        "errors": 0,
+        "total": 84,
+        "censored": 1,
+        "current": "f47c9f80ae45a:v09",
+        "elapsed_seconds": 29761.349648923,
+        "generated_tokens": 165151,
+        "tokens_per_second": 5.5491771,
+        "audit_status": "passed_cpu_manifest_audit",
+        "audit_observed_at": "2026-09-17T10:14:45+05:00"
+      }
     },
     "C": {
       "owner_range": "[398,432)",
@@ -292,11 +536,45 @@
       "notebook": "notebook5ae4f54c59",
       "version_number": 1,
       "script_version_id": 350360385,
-      "status": "Running",
+      "status": "Completed: collector completed; CPU manifest audit passed",
       "quota_observed": "09:37 used of 30h; approximately 20h23m remained before launch",
       "runtime_budget_seconds": 30000,
       "outer_seconds": 30600,
-      "observed_at": "2026-09-16T21:24:42+05:00"
+      "observed_at": "2026-09-16T21:24:42+05:00",
+      "collector_result": {
+        "script_version_id": 350360385,
+        "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
+        "notebook": "notebook5ae4f54c59",
+        "output_directory": "partition-c-0398",
+        "run_status": "successful",
+        "collector_status": "completed",
+        "completed": 34,
+        "skipped": 0,
+        "errors": 0,
+        "total": 34,
+        "elapsed_seconds": 28504.403330421,
+        "generated_tokens": 167818,
+        "tokens_per_second": 5.8874412509,
+        "audit_status": "passed_cpu_manifest_audit",
+        "audit_observed_at": "2026-09-17T10:14:45+05:00"
+      }
+    },
+    "B_0354": {
+      "owner_range": "[354,398)",
+      "case_count": 44,
+      "notebook": "AIMO 12288 collection shard B draft (private)",
+      "status": "Running",
+      "quota_observed": "24:41 used / 30 hrs (fresh Kaggle Settings UI)",
+      "runtime_budget_seconds": 17500,
+      "outer_seconds": 18100,
+      "reserve_seconds_from_displayed_remainder": 1040,
+      "observed_at": "2026-09-17T10:24:03+05:00",
+      "artifact_sha256": "3410ADB3CE9D8EA40147F7AE1B86700C3F300BC43A2E6938A835AE073FDD14F1",
+      "preflight": "mounted EOS/prefix CPU audit; no new GPU scientific gate",
+      "version_number": 2,
+      "url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b/edit",
+      "accelerator": "GPU T4 x2",
+      "draft_session": "off"
     }
   },
   "active_reservations": {
@@ -305,14 +583,16 @@
       "active_range": "[175,259)",
       "selected_count": 84,
       "unassigned_tail": "[259,282)",
-      "evidence": "immutable continuation source makes one collect call; live first row total=84"
+      "evidence": "immutable continuation source makes one collect call; live first row total=84",
+      "status": "completed_budget_exhausted_audit_pending"
     },
     "B": {
       "account": "fert1k",
       "active_range": "[314,398)",
       "selected_count": 84,
       "released_tail": "[398,432)",
-      "evidence": "immutable continuation source makes one collect call; live first row fc4a9690e0f61:v02 total=84"
+      "evidence": "immutable continuation source makes one collect call; live first row fc4a9690e0f61:v02 total=84",
+      "status": "completed_budget_exhausted_cpu_manifest_audit_passed"
     },
     "C": {
       "account": "fert1k",
@@ -320,7 +600,7 @@
       "count": 34,
       "artifact": "aimo-kaggle-12288-partition-c-0398-continuation.ipynb",
       "artifact_sha256": "C9D9E4281B862D352E6A782D4C269BF6A362C4E1FE4737656BDF256242AF2D4A",
-      "status": "running",
+      "status": "completed_cpu_manifest_audit_passed",
       "script_version_id": 350360385,
       "url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
       "runtime_budget_seconds": 30000,
@@ -333,6 +613,138 @@
         "log_time_seconds": 62.5,
         "evidence": "mounted_real_eos_11060_exact_baseline_prefix; exact prefixes [32,2048], anchors [0,1], current EOS source pair, reviewed historical baseline pair; log reported pinned FP16 balanced-two-GPU model/revision."
       }
+    },
+    "B_0354": {
+      "account": "fert1k",
+      "active_range": "[354,398)",
+      "selected_count": 44,
+      "status": "running",
+      "notebook": "AIMO 12288 collection shard B",
+      "version_number": 2,
+      "runtime_budget_seconds": 17500,
+      "outer_seconds": 18100,
+      "quota_at_launch": "24:41 used / 30 hrs",
+      "evidence": "Kaggle UI showed Version #2 with GPU T4 x2, Running; draft session off"
+    }
+  },
+  "observed_at": "2026-09-17T10:24:03+05:00",
+  "post_completion_audit": {
+    "observed_at": "2026-09-17T10:14:45+05:00",
+    "scope": "target partitions only; auxiliary b-smoke-32 was excluded because the same non-collection smoke archive is mounted from both notebook outputs",
+    "B_314_398": {
+      "notebook_output": "notebook5d6a90142b/v350343594",
+      "output_directory": "partition-b-0314",
+      "closed_count": 40,
+      "case_ids": [
+        "f47c9f80ae45a:original",
+        "f47c9f80ae45a:v01",
+        "f47c9f80ae45a:v02",
+        "f47c9f80ae45a:v03",
+        "f47c9f80ae45a:v08",
+        "f47c9f80ae45a:v09",
+        "f88f82c17e84b:original",
+        "f88f82c17e84b:v01",
+        "f88f82c17e84b:v02",
+        "f88f82c17e84b:v05",
+        "f88f82c17e84b:v09",
+        "f88f82c17e84b:v10",
+        "f9978eaf34693:original",
+        "f9978eaf34693:v01",
+        "f9978eaf34693:v02",
+        "f9978eaf34693:v03",
+        "f9978eaf34693:v07",
+        "f9978eaf34693:v08",
+        "fbf2ecfc7aa8c:original",
+        "fbf2ecfc7aa8c:v01",
+        "fbf2ecfc7aa8c:v02",
+        "fbf2ecfc7aa8c:v03",
+        "fbf2ecfc7aa8c:v06",
+        "fbf2ecfc7aa8c:v09",
+        "fc4a9690e0f61:v02",
+        "fc4a9690e0f61:v03",
+        "fc4a9690e0f61:v07",
+        "fc4a9690e0f61:v09",
+        "ff2819accf94c:original",
+        "ff2819accf94c:v01",
+        "ff2819accf94c:v02",
+        "ff2819accf94c:v04",
+        "ff2819accf94c:v06",
+        "ff2819accf94c:v10",
+        "ffb9f90bf3054:original",
+        "ffb9f90bf3054:v01",
+        "ffb9f90bf3054:v02",
+        "ffb9f90bf3054:v08",
+        "ffb9f90bf3054:v09",
+        "ffb9f90bf3054:v10"
+      ],
+      "stop_reasons": {
+        "eos": 35,
+        "max_new_tokens": 4,
+        "time_budget": 1
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
+    },
+    "C_398_432": {
+      "notebook_output": "notebook5ae4f54c59/v350360385",
+      "output_directory": "partition-c-0398",
+      "closed_count": 34,
+      "case_ids": [
+        "f0e37a45ac592:original",
+        "f0e37a45ac592:v01",
+        "f0e37a45ac592:v02",
+        "f0e37a45ac592:v03",
+        "f0e37a45ac592:v04",
+        "f0e37a45ac592:v10",
+        "f5c1cfa0f0da6:original",
+        "f5c1cfa0f0da6:v01",
+        "f5c1cfa0f0da6:v02",
+        "f5c1cfa0f0da6:v04",
+        "f5c1cfa0f0da6:v07",
+        "f5c1cfa0f0da6:v09",
+        "f6c0cb34d47e0:original",
+        "f6c0cb34d47e0:v01",
+        "f6c0cb34d47e0:v02",
+        "f6c0cb34d47e0:v06",
+        "f6c0cb34d47e0:v07",
+        "f6c0cb34d47e0:v09",
+        "f7f9a0b160afb:original",
+        "f7f9a0b160afb:v01",
+        "f7f9a0b160afb:v02",
+        "f7f9a0b160afb:v05",
+        "f7f9a0b160afb:v06",
+        "f7f9a0b160afb:v09",
+        "fdb3ba5939cbd:original",
+        "fdb3ba5939cbd:v01",
+        "fdb3ba5939cbd:v02",
+        "fdb3ba5939cbd:v06",
+        "fdb3ba5939cbd:v08",
+        "fdb3ba5939cbd:v09",
+        "fe82535fbfe87:v02",
+        "fe82535fbfe87:v05",
+        "fe82535fbfe87:v06",
+        "fe82535fbfe87:v07"
+      ],
+      "stop_reasons": {
+        "eos": 34
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
+    },
+    "A_175_259": {
+      "status": "ui_result_only_pending_cpu_manifest_audit",
+      "ui_reported_completed": 12,
+      "ui_reported_errors": 0,
+      "ui_reported_stop_reason": "budget_exhausted",
+      "must_not_be_used_to_allocate_exact_case_ids_until_audited": true
     }
   }
 }

@@ -37,21 +37,73 @@
       "start": 398,
       "end": 432,
       "count": 34,
-      "status": "running",
+      "status": "completed_cpu_manifest_audit_passed",
       "basis": "B active continuation selected only [314,398) and has no later collect loop",
       "script_version_id": 350360385,
       "notebook_url": "https://www.kaggle.com/code/fert1k/notebook5ae4f54c59?scriptVersionId=350360385",
       "runtime_budget_seconds": 30000,
       "outer_seconds": 30600,
       "quota_displayed_used": "09:37 / 30 hrs"
+    },
+    "B_continuation_0354": {
+      "account": "B/fert1k",
+      "start": 354,
+      "end": 398,
+      "count": 44,
+      "status": "running_version_2",
+      "artifact_filename": "aimo-kaggle-12288-partition-b-0354-reuse-eos.ipynb",
+      "artifact_sha256": "3410ADB3CE9D8EA40147F7AE1B86700C3F300BC43A2E6938A835AE073FDD14F1",
+      "runtime_budget_seconds": 17500,
+      "outer_seconds": 18100,
+      "basis": "audited B [314,354) is the exact frozen selection prefix; C [398,432) audited closed",
+      "preflight": "mounted real EOS 11060 CPU audit and reused prior synthetic memory evidence; no new GPU gate",
+      "observed_at": "2026-09-17T10:24:03+05:00",
+      "notebook_url": "https://www.kaggle.com/code/fert1k/aimo-12288-collection-shard-b/edit",
+      "quota_at_launch": "24:41 used / 30 hrs"
     }
   },
-  "status": "active_A175_259_B314_398_C398_432",
+  "status": "A175_259_audit_pending_B354_398_running",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
   ],
   "canonical_merge": "Keep attempts distinct by archive identity and cap; select a canonical attempt explicitly after coverage. Do not delete capped 2048/8192 archives when a 12288 retry exists.",
   "deferred_retry_queue": "Audit the old estimated nine 8192-token archives precisely after the new A/B coverage; do not fold retries into either owner range.",
-  "known_2048_capped_closed_archives": 58
+  "known_2048_capped_closed_archives": 58,
+  "completion_audit": {
+    "observed_at": "2026-09-17T10:14:45+05:00",
+    "B_314_398": {
+      "notebook_output": "notebook5d6a90142b/v350343594",
+      "output_directory": "partition-b-0314",
+      "closed_count": 40,
+      "stop_reasons": {
+        "eos": 35,
+        "max_new_tokens": 4,
+        "time_budget": 1
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
+    },
+    "C_398_432": {
+      "notebook_output": "notebook5ae4f54c59/v350360385",
+      "output_directory": "partition-c-0398",
+      "closed_count": 34,
+      "stop_reasons": {
+        "eos": 34
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ]
+    },
+    "cross_partition_case_ids_unique": true,
+    "auxiliary_exclusion": "b-smoke-32 identical auxiliary smoke archive present in both mounted outputs; excluded from target-partition audit",
+    "A_175_259": "UI reports 12 completed, errors 0; exact H5 audit pending"
+  }
 }
