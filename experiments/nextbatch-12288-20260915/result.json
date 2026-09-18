@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "A175_259_cpu_audit_passed_B354_398_completed_cpu_audit_pending",
+  "status": "A187_282_two_background_jobs_running_B354_398_cpu_audit_pending",
   "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -902,6 +902,84 @@
       ],
       "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity.",
       "audit_access_status": "pending_old_fert1k_access"
+    }
+  },
+  "pending_new_account_launches": {
+    "status": "two_background_jobs_running",
+    "scope": "A only; B0354 remains unavailable for exact allocation until its 37 archives are audited",
+    "requires_before_launch": [
+      "new Chrome Kaggle identity",
+      "fresh account GPU quota",
+      "private baseline and real-pilot inputs attached"
+    ],
+    "jobs": [
+      {
+        "range": [
+          187,
+          234
+        ],
+        "count": 47,
+        "filename": "aimo-kaggle-12288-partition-a-0187-0234-pending.ipynb",
+        "sha256": "DF11808E34ED402CA45B5B54CC87EAFE08124147E55CCB40483D023B0CCEF189",
+        "first_case": "fae8b6a5e0429:v01",
+        "last_case": "fef7fe9c1726b:v09"
+      },
+      {
+        "range": [
+          234,
+          282
+        ],
+        "count": 48,
+        "filename": "aimo-kaggle-12288-partition-a-0234-0282-pending.ipynb",
+        "sha256": "B44CB65056B030308B416DFC91A107BDE953930592AB264D62BF59918F58C2B5",
+        "first_case": "fa958a4e7f0e2:original",
+        "last_case": "f9cd9f46d034c:v10"
+      }
+    ],
+    "total_cases": 95,
+    "runtime_budget_seconds_each": 30000,
+    "outer_seconds_each": 30600,
+    "max_concurrent_jobs": 2,
+    "combined_runtime_budget_seconds": 60000,
+    "prior_closed_A_175_187_count": 12,
+    "account_identity": "alexanderurakov (visible Kaggle Settings identity)",
+    "quota_observed": "00:00 / 30 hrs before A1; 29 hrs remaining displayed before A2 accelerator confirmation",
+    "inputs_verified": [
+      "AIMO activation collection T4x2",
+      "AIMO 12288 memory pilot and next batch"
+    ],
+    "first_job": {
+      "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-12288-collection-a-0187-0234?scriptVersionId=350809687",
+      "script_version_id": 350809687,
+      "range": [
+        187,
+        234
+      ],
+      "count": 47,
+      "first_case_planned": "fae8b6a5e0429:v01",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "accelerator": "GPU T4 x2",
+      "draft_session": "off",
+      "state": "running",
+      "observed": "Active Events: Version #1 with GPU T4 x2 Running; worker log fetching 2 files"
+    },
+    "updated_at": "2026-09-18T11:12:20Z",
+    "second_job": {
+      "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-12288-collection-a-0234-0282?scriptVersionId=350810213",
+      "script_version_id": 350810213,
+      "range": [
+        234,
+        282
+      ],
+      "count": 48,
+      "first_case_planned": "fa958a4e7f0e2:original",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "accelerator": "GPU T4 x2",
+      "draft_session": "off",
+      "state": "running",
+      "observed": "Active Events: Version #1 with GPU T4 x2 Running"
     }
   }
 }
