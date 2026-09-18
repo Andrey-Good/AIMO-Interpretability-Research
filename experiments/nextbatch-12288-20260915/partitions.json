@@ -13,7 +13,23 @@
         "start": 175,
         "end": 259,
         "count": 84,
-        "evidence": "single collect call and live total=84"
+        "evidence": "single collect call and live total=84",
+        "audit_status": "passed_cpu_manifest_audit",
+        "closed_count": 12,
+        "closed_case_ids": [
+          "fae8b6a5e0429:original",
+          "fe0a2356d283a:original",
+          "fe0a2356d283a:v01",
+          "fe0a2356d283a:v02",
+          "fe0a2356d283a:v03",
+          "fe0a2356d283a:v06",
+          "fe0a2356d283a:v08",
+          "fea0f2ecee1da:v01",
+          "fea0f2ecee1da:v02",
+          "fea0f2ecee1da:v03",
+          "fea0f2ecee1da:v08",
+          "fea0f2ecee1da:v10"
+        ]
       },
       "pending_unassigned": {
         "start": 259,
@@ -83,10 +99,11 @@
         "published_at": "2026-09-17T10:23:33+05:00"
       },
       "output_file_count": 62,
-      "audit_blocker": "Exact private version URL searched once in existing CPU audit notebook Add Input; no visible attachable result."
+      "audit_blocker": "Exact private version URL searched once in existing CPU audit notebook Add Input; no visible attachable result.",
+      "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity."
     }
   },
-  "status": "A175_259_audit_pending_B354_398_completed_cpu_audit_pending",
+  "status": "A175_259_cpu_audit_passed_B354_398_completed_cpu_audit_pending",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
@@ -128,7 +145,38 @@
     },
     "cross_partition_case_ids_unique": true,
     "auxiliary_exclusion": "b-smoke-32 identical auxiliary smoke archive present in both mounted outputs; excluded from target-partition audit",
-    "A_175_259": "UI reports 12 completed, errors 0; exact H5 audit pending",
+    "A_175_259": {
+      "status": "passed_cpu_manifest_audit",
+      "notebook_output": "notebook2f59eaf7a3/v350342877",
+      "output_directory": "partition-a-0175",
+      "closed_count": 12,
+      "case_ids": [
+        "fae8b6a5e0429:original",
+        "fe0a2356d283a:original",
+        "fe0a2356d283a:v01",
+        "fe0a2356d283a:v02",
+        "fe0a2356d283a:v03",
+        "fe0a2356d283a:v06",
+        "fe0a2356d283a:v08",
+        "fea0f2ecee1da:v01",
+        "fea0f2ecee1da:v02",
+        "fea0f2ecee1da:v03",
+        "fea0f2ecee1da:v08",
+        "fea0f2ecee1da:v10"
+      ],
+      "stop_reasons": {
+        "eos": 11,
+        "time_budget": 1
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ],
+      "execution": "private CPU-only audit notebook3337dc4543; completed in 16.724 seconds; accelerator None; session stopped",
+      "observed_at": "2026-09-18T10:26:00+05:00"
+    },
     "B_0354": {
       "status": "pending_cpu_manifest_audit_output_not_attached",
       "ui_result": {
@@ -158,7 +206,9 @@
         "float_finite",
         "exact_closed_case_ids",
         "stop_reason_distribution"
-      ]
+      ],
+      "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity.",
+      "audit_access_status": "pending_old_fert1k_access"
     }
   }
 }

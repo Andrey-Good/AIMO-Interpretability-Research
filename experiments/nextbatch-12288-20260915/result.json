@@ -1,6 +1,6 @@
 {
   "id": "nextbatch-12288-20260915",
-  "status": "A175_259_audit_pending_B354_398_completed_cpu_audit_pending",
+  "status": "A175_259_cpu_audit_passed_B354_398_completed_cpu_audit_pending",
   "question": "Can the owned A/B ranges be collected after the mounted EOS archive passes the CPU identity/prefix audit and an independent 12288-token DynamicCache memory proof passes?",
   "configuration_template": {
     "generator": "scripts/build_kaggle_notebook.py --nextbatch-8192 --nextbatch-cap 12288 --batch-offset 96 --batch-cases 96 --case-selection data/balanced72-k5-20260914/case-selection.json",
@@ -174,7 +174,7 @@
       "production": {
         "script_version_id": 350342877,
         "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3/edit/run/350342877",
-        "status": "completed_budget_exhausted_audit_pending",
+        "status": "completed_budget_exhausted_cpu_manifest_audit_passed",
         "active_range": "[175,259)",
         "selected_count": 84,
         "result_summary": {
@@ -194,9 +194,16 @@
           "elapsed_seconds": 8763.871868454,
           "generated_tokens": 52870,
           "tokens_per_second": 6.032721700360344,
-          "audit_status": "pending_cpu_manifest_audit",
-          "audit_scope_pending": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs/prefix, and stop-reason distribution",
-          "observed_at": "2026-09-16T22:00:00+05:00"
+          "audit_status": "passed_cpu_manifest_audit",
+          "observed_at": "2026-09-16T22:00:00+05:00",
+          "audit_observed_at": "2026-09-18T10:26:00+05:00",
+          "audit_scope_completed": [
+            "manifest_sha256",
+            "payload_sha256",
+            "float_finite",
+            "target_partition_case_ids_unique"
+          ],
+          "audit_scope": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs, and stop-reason distribution"
         }
       },
       "GPU": "off"
@@ -524,7 +531,7 @@
       "quota_observed": "26:20 used of 30h; conservative 9000s run plus 600s reserve",
       "notebook": "notebook2f59eaf7a3",
       "version_number": 1,
-      "status": "Completed: budget_exhausted; CPU audit pending",
+      "status": "Completed: budget_exhausted; CPU manifest audit passed",
       "collector_result": {
         "script_version_id": 350342877,
         "url": "https://www.kaggle.com/code/urakovandrey/notebook2f59eaf7a3?scriptVersionId=350342877",
@@ -542,9 +549,10 @@
         "elapsed_seconds": 8763.871868454,
         "generated_tokens": 52870,
         "tokens_per_second": 6.032721700360344,
-        "audit_status": "pending_cpu_manifest_audit",
-        "audit_scope_pending": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs/prefix, and stop-reason distribution",
-        "observed_at": "2026-09-16T22:00:00+05:00"
+        "audit_status": "passed_cpu_manifest_audit",
+        "observed_at": "2026-09-16T22:00:00+05:00",
+        "audit_observed_at": "2026-09-18T10:26:00+05:00",
+        "audit_scope": "per-H5 manifest/payload SHA256, finite floating payloads, exact case IDs, and stop-reason distribution"
       }
     },
     "B": {
@@ -651,7 +659,7 @@
       "selected_count": 84,
       "unassigned_tail": "[259,282)",
       "evidence": "immutable continuation source makes one collect call; live first row total=84",
-      "status": "completed_budget_exhausted_audit_pending"
+      "status": "completed_budget_exhausted_cpu_manifest_audit_passed"
     },
     "B": {
       "account": "fert1k",
@@ -830,11 +838,36 @@
       ]
     },
     "A_175_259": {
-      "status": "ui_result_only_pending_cpu_manifest_audit",
-      "ui_reported_completed": 12,
-      "ui_reported_errors": 0,
-      "ui_reported_stop_reason": "budget_exhausted",
-      "must_not_be_used_to_allocate_exact_case_ids_until_audited": true
+      "status": "passed_cpu_manifest_audit",
+      "notebook_output": "notebook2f59eaf7a3/v350342877",
+      "output_directory": "partition-a-0175",
+      "closed_count": 12,
+      "case_ids": [
+        "fae8b6a5e0429:original",
+        "fe0a2356d283a:original",
+        "fe0a2356d283a:v01",
+        "fe0a2356d283a:v02",
+        "fe0a2356d283a:v03",
+        "fe0a2356d283a:v06",
+        "fe0a2356d283a:v08",
+        "fea0f2ecee1da:v01",
+        "fea0f2ecee1da:v02",
+        "fea0f2ecee1da:v03",
+        "fea0f2ecee1da:v08",
+        "fea0f2ecee1da:v10"
+      ],
+      "stop_reasons": {
+        "eos": 11,
+        "time_budget": 1
+      },
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "float_finite",
+        "target_partition_case_ids_unique"
+      ],
+      "execution": "private CPU-only audit notebook3337dc4543; completed in 16.724 seconds; accelerator None; session stopped",
+      "observed_at": "2026-09-18T10:26:00+05:00"
     },
     "B_0354": {
       "status": "pending_cpu_manifest_audit_output_not_attached",
@@ -866,7 +899,9 @@
         "float_finite",
         "exact_closed_case_ids",
         "stop_reason_distribution"
-      ]
+      ],
+      "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity.",
+      "audit_access_status": "pending_old_fert1k_access"
     }
   }
 }
