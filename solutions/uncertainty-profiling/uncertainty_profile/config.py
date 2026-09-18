@@ -9,9 +9,6 @@ from dataclasses import dataclass
 ConfigValue = int | float | bool | str
 
 DEEPSEEK_MODEL_ID = "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
-COMPETITION_MODEL_ALIASES: dict[str, str] = {
-    "qwen3-8b:low": DEEPSEEK_MODEL_ID,
-}
 
 FEATURE_NAMES: tuple[str, ...] = (
     "generation_mean_logprob",
@@ -32,17 +29,17 @@ FEATURE_NAMES: tuple[str, ...] = (
 
 
 def resolve_checkpoint_model_id(model_id: str) -> str:
-    """Resolve a Codabench model alias to its Hugging Face checkpoint.
+    """Return the exact Hugging Face checkpoint identifier from Codabench.
 
     Args:
-        model_id: Codabench model identifier or exact checkpoint identifier.
+        model_id: Exact model identifier supplied by Codabench.
 
     Returns:
-        Exact Hugging Face checkpoint identifier when an alias is known,
-        otherwise ``model_id`` unchanged.
+        ``model_id`` unchanged. Model aliases are not resolved because an
+        artifact trained for one checkpoint must not serve another.
     """
 
-    return COMPETITION_MODEL_ALIASES.get(model_id, model_id)
+    return model_id
 
 
 @dataclass(frozen=True)

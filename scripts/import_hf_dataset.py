@@ -218,34 +218,18 @@ def require_string(row: dict[str, Any], field: str, row_number: int) -> str:
     return value
 
 
-def require_string_list(row: dict[str, Any], field: str, row_number: int) -> list[str]:
-    value = row.get(field)
-    if isinstance(value, list):
-        parsed = value
-    elif isinstance(value, str) and value:
-        try:
-            parsed = json.loads(value)
-        except json.JSONDecodeError:
-            parsed = [value]
-    else:
-        raise DatasetImportError(f"source row {row_number} has invalid {field}")
-    if (
-        not isinstance(parsed, list)
-        or not parsed
-        or any(not isinstance(item, str) or not item for item in parsed)
-    ):
-        raise DatasetImportError(f"source row {row_number} has invalid {field}")
-    return parsed
-
-
 def make_case_id(
     model_id: str,
     dataset_id: str,
     problem_id: str,
-    permutation_type: tuple[str, ...],
+    reasoning_effort: str = "default",
 ) -> str:
+    # Default effort is implicit in the identity; explicit effort separates cases.
+    identity_parts = [model_id, dataset_id, problem_id]
+    if reasoning_effort != "default":
+        identity_parts.append(reasoning_effort)
     identity = json.dumps(
-        [model_id, dataset_id, problem_id, list(permutation_type)],
+        identity_parts,
         ensure_ascii=False,
         separators=(",", ":"),
     ).encode()
@@ -255,18 +239,20 @@ def make_case_id(
 def convert_rows(
     source_rows: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    unique_rows: dict[tuple[str, str, str, tuple[str, ...]], dict[str, Any]] = {}
+    unique_rows: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     for row_number, row in enumerate(source_rows, start=1):
         model_id = require_string(row, "model_id", row_number)
         dataset_id = require_string(row, "dataset_id", row_number)
         problem_id = require_string(row, "problem_id", row_number)
         original_problem = require_string(row, "original_problem", row_number)
-        permutation_type = tuple(require_string_list(row, "permutation_type", row_number))
+        effort = row.get("reasoning_effort", "default")
+        if not isinstance(effort, str) or not effort.strip():
+            raise DatasetImportError(f"source row {row_number} has invalid reasoning_effort")
         label = row.get("model_is_robust")
         if type(label) is not bool:
             raise DatasetImportError(f"source row {row_number} has invalid model_is_robust")
 
-        key = (model_id, dataset_id, problem_id, permutation_type)
+        key = (model_id, dataset_id, problem_id, effort)
         previous = unique_rows.get(key)
         if previous is not None:
             if previous["original_problem"] != original_problem:
@@ -287,9 +273,9 @@ def convert_rows(
     cases = []
     labels = []
     seen_case_ids = set()
-    for model_id, dataset_id, problem_id, permutation_type in sorted(unique_rows):
-        row = unique_rows[(model_id, dataset_id, problem_id, permutation_type)]
-        case_id = make_case_id(model_id, dataset_id, problem_id, permutation_type)
+    for model_id, dataset_id, problem_id, effort in sorted(unique_rows):
+        row = unique_rows[(model_id, dataset_id, problem_id, effort)]
+        case_id = make_case_id(model_id, dataset_id, problem_id, effort)
         if case_id in seen_case_ids:
             raise DatasetImportError(f"generated case ID collision: {case_id}")
         seen_case_ids.add(case_id)
@@ -297,12 +283,11 @@ def convert_rows(
             {
                 "id": case_id,
                 "model_id": model_id,
-                "problem": {
-                    "original_problem": row["original_problem"],
-                    "permutation_type": list(permutation_type),
-                },
+                "problem": row["original_problem"],
             }
         )
+        if effort != "default":
+            cases[-1]["reasoning_effort"] = effort
         labels.append(
             {
                 "id": case_id,

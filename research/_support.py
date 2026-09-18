@@ -19,7 +19,6 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-ALIASES = {"qwen3-8b:low": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}
 
 
 def digest(data: bytes) -> str:
@@ -54,7 +53,7 @@ def read_rows(path: Path, model: str | None = None) -> list[dict]:
     result, ids, seen_texts = [], set(), {}
     for i, r in enumerate(rows):
         row_model = r.get("model_id")
-        if row_model and model and ALIASES.get(row_model, row_model) != ALIASES.get(model, model):
+        if row_model and model and row_model != model:
             raise ValueError("Mixed/wrong model_id: explicitly filter source rows before preparing a study")
         problem = r.get("original_problem", r.get("problem"))
         label = r.get("model_is_robust", r.get("is_robust"))
@@ -75,7 +74,7 @@ def read_rows(path: Path, model: str | None = None) -> list[dict]:
         result.append(dict(id=identity, family_id=family, problem=problem, is_robust=label, model_id=row_model))
     if not result:
         raise ValueError("Empty data")
-    models = {ALIASES.get(r["model_id"], r["model_id"]) for r in result if r["model_id"]}
+    models = {r["model_id"] for r in result if r["model_id"]}
     if len(models) > 1:
         raise ValueError("Prepare a separate study per evaluated LLM")
     return result
@@ -119,7 +118,7 @@ def check_deadline(args) -> None:
 
 def model_context(args):
     from transformers import AutoConfig, AutoTokenizer, PreTrainedTokenizerFast, __version__
-    identifier = ALIASES.get(args.model, args.model)
+    identifier = args.model
     kw = dict(revision=args.revision, local_files_only=True, trust_remote_code=False)
     config = AutoConfig.from_pretrained(identifier, **kw)
     if getattr(config, "_commit_hash", None):
@@ -202,14 +201,17 @@ def save_outputs(args, head, mean, scale, spec, valid, probabilities):
     (directory / "predictions.jsonl").write_text("".join(canonical(r) + "\n" for r in predictions), encoding="utf-8")
 
 
-def predict_bundle(directory: Path, model_id: str, problems: list[str]) -> list[bool]:
+def predict_bundle(directory: Path, model_id: str, reasoning_effort: str,
+                   problems: list[str]) -> list[bool]:
     from research.features import extract_features
     from research.predictor import build_predictor, predict
+    if not isinstance(reasoning_effort, str) or not reasoning_effort:
+        raise ValueError("Expected a nonempty reasoning_effort")
     if not problems:
         return []
     payload = torch.load(directory / "head.pt", map_location="cpu", weights_only=True)
     spec = payload["feature_spec"]
-    if ALIASES.get(model_id, model_id) != spec["model"]:
+    if model_id != spec["model"]:
         raise ValueError("This trained head belongs to a different LLM")
     head = build_predictor(payload["input_dim"], payload["width"])
     head.load_state_dict(payload["state_dict"])
@@ -240,8 +242,8 @@ def export(args):
     if record["status"] != "completed" or file_hash(run_dir / "head.pt") != record["artifacts"]["head.pt"]:
         raise ValueError("Need a completed, unchanged training artifact")
     entry = ('from pathlib import Path\nfrom research._support import predict_bundle\n\n'
-             'def are_robust(model_id: str, problems: list[str]) -> list[bool]:\n'
-             '    return predict_bundle(Path(__file__).parent, model_id, problems)\n')
+             'def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> list[bool]:\n'
+             '    return predict_bundle(Path(__file__).parent, model_id, reasoning_effort, problems)\n')
     for name, expected in record["source_files"].items():
         if Path(name).name != name or not name.endswith(".py"):
             raise ValueError("Invalid source snapshot path")

@@ -3,6 +3,14 @@
 **Меняй научный замысел, а не обвязку.** Здесь предсказывается устойчивость пары
 «LLM + задача», а не математический ответ. Старые baseline в `solutions/` сохранены.
 
+Codabench вызывает `are_robust(model_id, reasoning_effort, problems)`. В competition
+`model_id` — точный HF ID: `Qwen/Qwen3.5-4B`,
+`Skywork/Skywork-OR1-Math-7B`, `allenai/Olmo-3-7B-Think`,
+`deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` или `openai/gpt-oss-120b`.
+Не заменяй один ID артефактом или checkpoint другой модели. Старый двухаргументный
+entry point поддерживает ingestion для уже собранных решений; новый экспорт использует
+аргумент `reasoning_effort`.
+
 ## Что читать
 
 [features.py](research/features.py) — текст → токены → запуск LLM → последний
@@ -31,7 +39,7 @@ checkpoint. Программа ничего сама не скачивает и 
 Источник — JSON-массив, JSONL или Parquet. Минимальная строка, **иллюстрация схемы**:
 
 ```json
-{"id":"q17-v2","family_id":"q17","problem":"текст условия","is_robust":true,"model_id":"qwen3-8b:low"}
+{"id":"q17-v2","family_id":"q17","problem":"текст условия","is_robust":true,"model_id":"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}
 ```
 
 `family_id` общий для всех вариантов одной исходной задачи. Поддерживаются также

@@ -43,8 +43,8 @@ class IngestionContractTests(unittest.TestCase):
         directory.mkdir(parents=True)
         (directory / "solution.py").write_text(source, encoding="utf-8")
 
-    def test_accepts_exact_string_list_signature(self) -> None:
-        """Accept the documented annotated entry-point signature."""
+    def test_accepts_legacy_two_argument_signature(self) -> None:
+        """Existing submissions remain callable without effort metadata."""
 
         with tempfile.TemporaryDirectory() as temporary:
             submission = Path(temporary) / "submission"
@@ -57,8 +57,8 @@ class IngestionContractTests(unittest.TestCase):
             module = INGESTION.load_solution(submission)
         self.assertTrue(callable(module.are_robust))
 
-    def test_rejects_legacy_problem_dataclass_signature(self) -> None:
-        """Reject the superseded list-of-Problem adapter contract."""
+    def test_annotations_are_advisory_at_runtime(self) -> None:
+        """The loader accepts callable legacy implementations without parsing hints."""
 
         with tempfile.TemporaryDirectory() as temporary:
             submission = Path(temporary) / "submission"
@@ -73,14 +73,11 @@ class IngestionContractTests(unittest.TestCase):
                 "-> list[bool]:\n"
                 "    return [False for _ in problems]\n",
             )
-            with self.assertRaisesRegex(
-                INGESTION.IngestionError,
-                r"problems: list\[str\]",
-            ):
-                INGESTION.load_solution(submission)
+            module = INGESTION.load_solution(submission)
+        self.assertTrue(callable(module.are_robust))
 
-    def test_run_passes_only_original_problem_strings(self) -> None:
-        """Pass ordered original-problem strings to participant code."""
+    def test_run_groups_new_signature_by_model_and_effort(self) -> None:
+        """Forward strings and never mix separate reasoning configurations."""
 
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -90,28 +87,25 @@ class IngestionContractTests(unittest.TestCase):
             input_dir.mkdir()
             self.write_solution(
                 submission,
-                "def are_robust(model_id: str, problems: list[str]) "
+                "def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) "
                 "-> list[bool]:\n"
                 "    assert model_id == 'example/model'\n"
+                "    assert reasoning_effort in {'low', 'medium'}\n"
                 "    assert all(type(problem) is str for problem in problems)\n"
-                "    return [problem.startswith('robust') for problem in problems]\n",
+                "    return [reasoning_effort == 'low' for _ in problems]\n",
             )
             cases = [
                 {
                     "id": "first",
                     "model_id": "example/model",
-                    "problem": {
-                        "original_problem": "robust example",
-                        "permutation_type": ["rephrase"],
-                    },
+                    "reasoning_effort": "low",
+                    "problem": "robust example",
                 },
                 {
                     "id": "second",
                     "model_id": "example/model",
-                    "problem": {
-                        "original_problem": "non-robust example",
-                        "permutation_type": ["domain"],
-                    },
+                    "reasoning_effort": "medium",
+                    "problem": "non-robust example",
                 },
             ]
             (input_dir / "cases.jsonl").write_text(

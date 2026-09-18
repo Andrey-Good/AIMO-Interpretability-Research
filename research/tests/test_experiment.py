@@ -172,9 +172,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root/'experiments/E001/result.json').read_text())['status'],'interrupted')
     def test_bundle_predictor_roundtrip(self):
         self.execute();p=self.root/'.runtime/E001'
-        self.assertEqual(io.predict_bundle(p,'toy',['1 1','1 9']),[False,True])
-        self.assertEqual(io.predict_bundle(p,'toy',[]),[])
-        with self.assertRaises(ValueError):io.predict_bundle(p,'wrong',['1'])
+        self.assertEqual(io.predict_bundle(p,'toy','default',['1 1','1 9']),[False,True])
+        self.assertEqual(io.predict_bundle(p,'toy','default',[]),[])
+        with self.assertRaises(ValueError):io.predict_bundle(p,'wrong','default',['1'])
     def test_export_has_no_private_inputs(self):
         self.execute();out=self.root/'solution.zip';io.export(SimpleNamespace(name='E001',output=out))
         with ZipFile(out) as z:
@@ -209,8 +209,8 @@ io.model_context=context
 io.load_backbone=lambda *a: ToyLLM()
 import solution, research
 assert Path(research.__file__).resolve().is_relative_to(Path.cwd())
-assert solution.are_robust('toy',['1 1','1 9']) == [False,True]
-assert solution.are_robust('toy',[]) == []
+assert solution.are_robust('toy','default',['1 1','1 9']) == [False,True]
+assert solution.are_robust('toy','default',[]) == []
 print('clean-room passed')
 """
         env=dict(os.environ,PYTHONPATH=str(room),OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')

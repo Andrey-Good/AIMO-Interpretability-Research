@@ -219,7 +219,7 @@ class ArtifactAndInferenceTests(unittest.TestCase):
             "predict_robustness",
             return_value=[True, False],
         ) as predictor:
-            predictions = SOLUTION.are_robust("example/model", problems)
+            predictions = SOLUTION.are_robust("example/model", "default", problems)
 
         self.assertEqual(predictions, [True, False])
         predictor.assert_called_once_with(
@@ -280,8 +280,8 @@ class ArtifactAndInferenceTests(unittest.TestCase):
         artifact_loader.assert_called_once_with("unknown/model")
         model_loader.assert_not_called()
 
-    def test_competition_alias_loads_deepseek_checkpoint(self) -> None:
-        """Verify the Codabench alias resolves before artifact and model loading."""
+    def test_nonmatching_model_never_loads_deepseek_artifact(self) -> None:
+        """A historic alias must not silently select a different checkpoint."""
 
         artifact = SimpleNamespace(
             model_id=DEEPSEEK_MODEL_ID,
@@ -294,7 +294,9 @@ class ArtifactAndInferenceTests(unittest.TestCase):
         with (
             mock.patch(
                 "uncertainty_profile.inference.load_artifact",
-                return_value=artifact,
+                side_effect=lambda model_id: (
+                    artifact if model_id == DEEPSEEK_MODEL_ID else None
+                ),
             ) as artifact_loader,
             mock.patch(
                 "uncertainty_profile.inference.load_model_and_tokenizer",
@@ -308,12 +310,9 @@ class ArtifactAndInferenceTests(unittest.TestCase):
         ):
             predictions = predict_robustness("qwen3-8b:low", ["one"])
 
-        self.assertEqual(predictions, [True])
-        artifact_loader.assert_called_once_with(DEEPSEEK_MODEL_ID)
-        model_loader.assert_called_once_with(
-            DEEPSEEK_MODEL_ID,
-            local_files_only=True,
-        )
+        self.assertEqual(predictions, [False])
+        artifact_loader.assert_called_once_with("qwen3-8b:low")
+        model_loader.assert_not_called()
 
     def test_known_model_uses_less_than_threshold_and_preserves_order(self) -> None:
         """Verify score direction, ordering, and native boolean conversion."""

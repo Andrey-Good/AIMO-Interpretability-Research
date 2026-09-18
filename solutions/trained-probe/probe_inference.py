@@ -102,8 +102,10 @@ def _load_artifact(model_id: str) -> ProbeArtifact | None:
     )
     if path is None:
         return None
-    # Dispatch on extension: .pkl is the ensemble format, everything else npz.
-    return load_pickle_artifact(path) if path.suffix == ".pkl" else _load_npz_artifact(path)
+    # An artifact is valid only for its exact checkpoint. Generic filenames are
+    # legacy layout support, never permission to reuse a different model's head.
+    artifact = load_pickle_artifact(path) if path.suffix == ".pkl" else _load_npz_artifact(path)
+    return artifact if artifact.model_id == model_id else None
 
 
 def load_pickle_artifact(path: Path) -> ProbeArtifact:

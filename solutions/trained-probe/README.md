@@ -39,8 +39,8 @@ The expected pickle schema is version 2 from the baseline branch:
 - `groups[*]["probes"][layer]["threshold"]`: plain Python list with shape
   `(n_seeds,)`
 
-`<safe-model-id>` replaces `/`, `:`, and whitespace with `_`, so
-`qwen3-8b:low` maps to `probe_artifacts/qwen3-8b_low.pkl`.
+`<safe-model-id>` replaces `/`, `:`, and whitespace with `_`. An artifact's
+stored full HF `model_id` must still exactly match the requested model.
 
 The inference path mirrors the baseline encoder: build a prompt, run a single
 forward pass with `output_hidden_states=True`, take the final prompt-token
@@ -50,7 +50,7 @@ At inference, the list-backed probe arrays are converted with
 `np.asarray(..., dtype=np.float32)`.
 
 The submission exposes the batched contract
-`are_robust(model_id, problems) -> list[bool]`. It preserves problem order and
+`are_robust(model_id, reasoning_effort, problems) -> list[bool]`. It preserves problem order and
 returns one prediction per input problem.
 
 Single-probe `.npz` artifacts from the earlier wrapper are still accepted as a
