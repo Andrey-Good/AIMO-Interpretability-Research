@@ -103,7 +103,7 @@
       "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity."
     }
   },
-  "status": "A187_282_two_background_jobs_running_B354_398_cpu_audit_pending",
+  "status": "A187_282_final_status_unavailable_in_connected_profile_B354_398_cpu_audit_pending",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
@@ -212,7 +212,7 @@
     }
   },
   "pending_new_account_launches": {
-    "status": "two_background_jobs_running",
+    "status": "final_status_unavailable_in_connected_profile",
     "scope": "A only; B0354 remains unavailable for exact allocation until its 37 archives are audited",
     "requires_before_launch": [
       "new Chrome Kaggle identity",
@@ -268,10 +268,11 @@
       "outer_seconds": 30600,
       "accelerator": "GPU T4 x2",
       "draft_session": "off",
-      "state": "running",
-      "observed": "Active Events: Version #1 with GPU T4 x2 Running; worker log fetching 2 files"
+      "state": "final_status_unavailable_in_connected_profile",
+      "observed": "2026-09-19T06:47:24Z: exact URL opened through the only connected Profile 1 (Edge); Kaggle returned 'We can't find that page.'",
+      "result_download": "unavailable: no private page access in the connected profile"
     },
-    "updated_at": "2026-09-18T11:12:20Z",
+    "updated_at": "2026-09-19T06:47:24Z",
     "second_job": {
       "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-12288-collection-a-0234-0282?scriptVersionId=350810213",
       "script_version_id": 350810213,
@@ -285,8 +286,17 @@
       "outer_seconds": 30600,
       "accelerator": "GPU T4 x2",
       "draft_session": "off",
-      "state": "running",
-      "observed": "Active Events: Version #1 with GPU T4 x2 Running"
+      "state": "final_status_unavailable_in_connected_profile",
+      "observed": "2026-09-19T06:47:25Z: exact URL opened through the only connected Profile 1 (Edge); Kaggle returned 'We can't find that page.'",
+      "result_download": "unavailable: no private page access in the connected profile"
+    },
+    "remaining_for_decision": {
+      "pre_job_remaining": 102,
+      "A_jobs_unverified_range": [0, 95],
+      "B_0354_unavailable_until_audit": 7,
+      "post_job_remaining_range": [7, 102],
+      "exact_remaining": "unavailable until private A1/A2 results and B0354 closed-H5 audit are accessible",
+      "fresh_quota": "unavailable: alexanderurakov private page was not accessible in the connected profile"
     }
   }
 }
