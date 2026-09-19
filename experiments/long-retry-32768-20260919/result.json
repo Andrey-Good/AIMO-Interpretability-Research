@@ -1,6 +1,6 @@
 {
   "id": "long-retry-32768-20260919",
-  "status": "failed_after_valid_first_case_eos_assertion",
+  "status": "second_only_v3_running",
   "selection": "immutable-selection.json",
   "active_cases": [
     "f8166b30041eb:original",
@@ -57,5 +57,32 @@
     },
     "memory_after_gate": "not read: execution failed at the preceding stop-reason/length assertion before the free-memory line.",
     "oom_or_nonfinite": "not observed; the H5 finite assertion completed before the failure."
+  },
+  "v2_failure": {
+    "version": 2,
+    "status": "Failed",
+    "runtime_seconds": 67.3,
+    "accelerator": "GPU T4 x2",
+    "privacy": "private",
+    "cause": "second-only command omitted the required --pilot-case-ids <spec> --pilot pair; experiment CLI rejected it before model execution",
+    "first_case_reexecuted": false,
+    "second_case_started": false,
+    "viewer_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate"
+  },
+  "v3_launch": {
+    "version": 3,
+    "status": "Running",
+    "observed_at": "2026-09-19T19:11:31Z",
+    "accelerator": "GPU T4 x2",
+    "privacy": "private",
+    "draft_session": "off",
+    "selection": [
+      "fae8b6a5e0429:v02"
+    ],
+    "cap": 32768,
+    "output": "/kaggle/working/long-retry-32768-second-only",
+    "command_fix": "adds --pilot-case-ids <second-only spec> --pilot; V3 uses the corrected EOS-valid/full-cap-memory-tested gate",
+    "active_events_before_launch": 0,
+    "viewer_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate"
   }
 }

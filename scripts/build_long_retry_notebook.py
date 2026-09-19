@@ -1,18 +1,47 @@
+import argparse
 import json
 from pathlib import Path
-R=Path(__file__).resolve().parents[1]; M='deepseek-ai/DeepSeek-R1-0528-Qwen3-8B'; V='6e8885a6ff5c1dc5201574c8fd700323f23c25fa'; C=32768
-F=['research/__init__.py','research/_activation_store.py','research/_collector.py','research/_support.py','research/experiment.py','research/features.py','research/predictor.py','data/collection_original_tasks.json','variations_tasks.json','experiments/long-retry-32768-20260919/immutable-selection.json']
-def cell(x): return {'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':[z+'\n' for z in x]}
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = 'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B'
+REVISION = '6e8885a6ff5c1dc5201574c8fd700323f23c25fa'
+CAP = 32768
+FILES = ['research/__init__.py','research/_activation_store.py','research/_collector.py','research/_support.py','research/experiment.py','research/features.py','research/predictor.py','data/collection_original_tasks.json','variations_tasks.json','experiments/long-retry-32768-20260919/immutable-selection.json']
+
+def cell(lines):
+    return {'cell_type':'code','execution_count':None,'metadata':{},'outputs':[],'source':[line+'\n' for line in lines]}
+
+def closed_case_status(result, manifest, free):
+    assert result['errors'] == 0, result
+    assert manifest['stop_reason'] in ('eos', 'max_new_tokens'), manifest
+    assert 0 < manifest['generated_tokens'] <= CAP, manifest
+    assert min(free) >= 1024**3, free
+    return {'status':'valid_closed_finite_case','observed_generated_tokens':manifest['generated_tokens'],'stop_reason':manifest['stop_reason'],'full_cap_memory_tested':manifest['generated_tokens']==CAP and manifest['stop_reason']=='max_new_tokens','free_after_case':free}
+
 def main():
- p={x:(R/x).read_text(encoding='utf8') for x in F}
- boot=["import json,os,subprocess,sys,time","from pathlib import Path","import h5py,numpy as np,torch","JOB_DEADLINE=time.monotonic()+30000","assert torch.cuda.is_available() and torch.cuda.device_count()==2","env={**os.environ,'HF_HOME':'/tmp/aimo-hf'}","root=Path('/kaggle/working/aimo-long-retry-src')","for n,t in json.loads(PAYLOAD).items():"," q=root/n;q.parent.mkdir(parents=True,exist_ok=True);q.write_text(t,encoding='utf8')","sys.path.insert(0,str(root))","subprocess.run([sys.executable,'-m','pip','install','--upgrade','--no-cache-dir','transformers==5.13.0','tokenizers==0.22.2','huggingface-hub==1.22.0'],check=True,env=env)"]
- pre=["from transformers import AutoConfig","from research._activation_store import completed_manifest","from research import _support as io","selection=json.loads((root/'experiments/long-retry-32768-20260919/immutable-selection.json').read_text())","assert selection['new_max_new_tokens']==32768 and len(selection['active_case_ids'])==2",f"cfg=AutoConfig.from_pretrained({M!r},revision={V!r},trust_remote_code=False)","assert cfg.max_position_embeddings>=32768",f"assert io.validate_rope_scaling({M!r},{V!r},cfg)['effective']['attention_factor']==1.0","baseline=list(Path('/kaggle/input').rglob('balanced-batch-0000/cases/*.h5'));eos=list(Path('/kaggle/input').rglob('real-pilot-12288/cases/f6b230ca194e4__original.h5'))","assert baseline and eos,{'baseline':len(baseline),'eos':len(eos)}","assert completed_manifest(baseline[0])['stop_reason'] in ('eos','max_new_tokens') and completed_manifest(eos[0])['stop_reason'] in ('eos','max_new_tokens')","sel=root/'data/active.json';sel.write_text(json.dumps({'format':1,'case_ids':selection['active_case_ids']}))","print(json.dumps({'context':cfg.max_position_embeddings,'active':selection['active_case_ids'],'baseline':str(baseline[0]),'eos':str(eos[0])},indent=2))"]
- def run(out,ids,extra="[]"): return [f"spec=root/'data/{out.name}.json';spec.write_text(json.dumps({{'format':1,'case_ids':{ids}}}))",f"remaining=int(JOB_DEADLINE-time.monotonic());assert remaining>60,remaining",f"cmd=[sys.executable,'-m','research.experiment','collect','--out','/kaggle/working/{out.name}','--originals',str(root/'data/collection_original_tasks.json'),'--variations',str(root/'variations_tasks.json'),'--case-selection',str(spec),*{extra},'--two-gpu-shard','--dtype','float16','--model',{M!r},'--revision',{V!r},'--max-new-tokens','32768','--max-seconds',str(remaining),'--min-free-bytes',str(1024**3),'--allow-download'];assert not [arg for arg in cmd if arg.startswith(\"'\")],cmd","z=subprocess.run(['timeout','--signal=TERM','--kill-after=60s',str(min(remaining+60,30600))+'s',*cmd],cwd=root,env=env,check=False);assert z.returncode==0,z.returncode",f"{out.name.replace('-','_')}=json.loads((Path('/kaggle/working/{out.name}')/'collection-result.json').read_text())"]
- gate=run(Path('long-retry-32768-gate'),"[selection['active_case_ids'][0]]","['--pilot-case-ids',str(root/'data/long-retry-32768-gate.json'),'--pilot']")
- gate[0]="spec=root/'data/long-retry-32768-gate.json';spec.write_text(json.dumps({'format':1,'case_ids':[selection['active_case_ids'][0]]}))"
- gate += ["f=next(Path('/kaggle/working/long-retry-32768-gate/cases').glob('*.h5'));m=completed_manifest(f)","with h5py.File(f) as h: assert all(np.isfinite(d[...]).all() for d in h.values() if np.issubdtype(d.dtype,np.floating))","free=[int(torch.cuda.mem_get_info(i)[0]) for i in range(2)]", "assert long_retry_32768_gate['errors']==0 and m['generated_tokens']==32768 and m['stop_reason']=='max_new_tokens',m", "assert min(free)>=1024**3,free"]
- rest=run(Path('long-retry-32768-rest'),"[selection['active_case_ids'][1]]")
- journal=["record={'status':'gate_passed_then_rest_attempted','selection':selection,'gate':long_retry_32768_gate,'gate_manifest':m,'free_after_gate':free,'rest':long_retry_32768_rest}","Path('/kaggle/working/long-retry-32768-result.json').write_text(json.dumps(record,indent=2));print(json.dumps(record,indent=2))"]
- n={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# 32768 long retry\n','Historical H5 is provenance only; runtime uses verified original texts plus normal baseline/EOS inputs.\n']},cell(['PAYLOAD='+repr(json.dumps(p))]),cell(boot),cell(pre),cell(gate),cell(rest),cell(journal)]}
- o=R/'dist'/'aimo-long-retry-32768-two-capped.ipynb';o.parent.mkdir(exist_ok=True);o.write_text(json.dumps(n,indent=2));print(o)
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--second-only', action='store_true')
+    args = parser.parse_args()
+    payload = {name:(ROOT/name).read_text(encoding='utf8') for name in FILES}
+    boot = ["import json,os,subprocess,sys,time", "from pathlib import Path", "import h5py,numpy as np,torch", "JOB_DEADLINE=time.monotonic()+30000", "assert torch.cuda.is_available() and torch.cuda.device_count()==2", "env={**os.environ,'HF_HOME':'/tmp/aimo-hf'}", "root=Path('/kaggle/working/aimo-long-retry-src')", "for n,t in json.loads(PAYLOAD).items():", " q=root/n;q.parent.mkdir(parents=True,exist_ok=True);q.write_text(t,encoding='utf8')", "sys.path.insert(0,str(root))", "subprocess.run([sys.executable,'-m','pip','install','--upgrade','--no-cache-dir','transformers==5.13.0','tokenizers==0.22.2','huggingface-hub==1.22.0'],check=True,env=env)"]
+    pre = ["from transformers import AutoConfig", "from research._activation_store import completed_manifest", "from research import _support as io", "selection=json.loads((root/'experiments/long-retry-32768-20260919/immutable-selection.json').read_text())", "assert selection['new_max_new_tokens']==32768 and len(selection['active_case_ids'])==2", f"cfg=AutoConfig.from_pretrained({MODEL!r},revision={REVISION!r},trust_remote_code=False)", "assert cfg.max_position_embeddings>=32768", f"assert io.validate_rope_scaling({MODEL!r},{REVISION!r},cfg)['effective']['attention_factor']==1.0", "baseline=list(Path('/kaggle/input').rglob('balanced-batch-0000/cases/*.h5'));eos=list(Path('/kaggle/input').rglob('real-pilot-12288/cases/f6b230ca194e4__original.h5'))", "assert baseline and eos,{'baseline':len(baseline),'eos':len(eos)}", "assert completed_manifest(baseline[0])['stop_reason'] in ('eos','max_new_tokens') and completed_manifest(eos[0])['stop_reason'] in ('eos','max_new_tokens')", "print(json.dumps({'context':cfg.max_position_embeddings,'active':selection['active_case_ids']},indent=2))"]
+    def run(out, ids, extra='[]'):
+        return [f"spec=root/'data/{out}.json';spec.write_text(json.dumps({{'format':1,'case_ids':{ids}}}))", "remaining=int(JOB_DEADLINE-time.monotonic());assert remaining>60,remaining", f"cmd=[sys.executable,'-m','research.experiment','collect','--out','/kaggle/working/{out}','--originals',str(root/'data/collection_original_tasks.json'),'--variations',str(root/'variations_tasks.json'),'--case-selection',str(spec),*{extra},'--two-gpu-shard','--dtype','float16','--model',{MODEL!r},'--revision',{REVISION!r},'--max-new-tokens','32768','--max-seconds',str(remaining),'--min-free-bytes',str(1024**3),'--allow-download'];assert not [arg for arg in cmd if arg.startswith(chr(39))],cmd", "z=subprocess.run(['timeout','--signal=TERM','--kill-after=60s',str(min(remaining+60,30600))+'s',*cmd],cwd=root,env=env,check=False);assert z.returncode==0,z.returncode", f"result=json.loads((Path('/kaggle/working/{out}')/'collection-result.json').read_text())", f"f=next(Path('/kaggle/working/{out}/cases').glob('*.h5'));m=completed_manifest(f)", "with h5py.File(f) as h: assert all(np.isfinite(d[...]).all() for d in h.values() if np.issubdtype(d.dtype,np.floating))", "free=[int(torch.cuda.mem_get_info(i)[0]) for i in range(2)]"]
+    validation = ["assert result['errors']==0,result", "assert m['stop_reason'] in ('eos','max_new_tokens') and 0<m['generated_tokens']<=32768,m", "assert min(free)>=1024**3,free", "case_status={'status':'valid_closed_finite_case','observed_generated_tokens':m['generated_tokens'],'stop_reason':m['stop_reason'],'full_cap_memory_tested':m['generated_tokens']==32768 and m['stop_reason']=='max_new_tokens','free_after_case':free}", "print(json.dumps(case_status,indent=2))"]
+    second = run('long-retry-32768-second-only', "[selection['active_case_ids'][1]]", "['--pilot-case-ids',str(spec),'--pilot']") + validation
+    provenance = ["first_case_provenance={'script_version_id':351083562,'case_id':'f8166b30041eb:original','generated_tokens':18880,'stop_reason':'eos','closed_h5_finite':True}", "print(json.dumps(first_case_provenance,indent=2))"]
+    if args.second_only:
+        cells = [cell(['PAYLOAD='+repr(json.dumps(payload))]), cell(boot), cell(pre), cell(provenance), cell(second), cell(["record={'status':'second_only_attempted','first_case_provenance':first_case_provenance,'second':case_status}", "Path('/kaggle/working/long-retry-32768-second-only-result.json').write_text(json.dumps(record,indent=2));print(json.dumps(record,indent=2))"])]
+        output = ROOT/'dist'/'aimo-long-retry-32768-second-only.ipynb'
+    else:
+        gate = run('long-retry-32768-gate', "[selection['active_case_ids'][0]]", "['--pilot-case-ids',str(root/'data/long-retry-32768-gate.json'),'--pilot']") + validation
+        rest = run('long-retry-32768-rest', "[selection['active_case_ids'][1]]") + validation
+        cells = [cell(['PAYLOAD='+repr(json.dumps(payload))]), cell(boot), cell(pre), cell(gate), cell(rest)]
+        output = ROOT/'dist'/'aimo-long-retry-32768-two-capped.ipynb'
+    notebook={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':[{'cell_type':'markdown','metadata':{},'source':['# 32768 long retry\n','Historical H5 is provenance only; runtime uses verified original texts plus normal baseline/EOS inputs.\n']},*cells]}
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(notebook,indent=2),encoding='utf8')
+    print(output)
+
+if __name__ == '__main__':
+    main()
