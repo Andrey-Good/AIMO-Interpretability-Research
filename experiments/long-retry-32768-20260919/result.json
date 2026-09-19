@@ -18,7 +18,7 @@
     "draft_session_before_launch": "off",
     "quota_remaining_hours_at_launch": 23,
     "active_events_after_launch": 2,
-    "startup": "accepted by Kaggle; gate output is not yet available"
+    "startup": "accepted by Kaggle; live first-case progress is visible; gate output is not yet available"
   },
   "preflight": {
     "normal_baseline_and_eos_inputs": "visible and asserted by the imported notebook",
@@ -32,5 +32,33 @@
     "cause": "builder emitted quoted --pilot argv entries as data",
     "fix": "emit literal --pilot-case-ids, path, --pilot and assert no argv element starts with a quote",
     "validation": "regenerated artifact gate cell compiled and argv assertion was checked before launch"
+  },
+  "last_observation": {
+    "observed_at": "2026-09-19T15:12:00Z",
+    "status": "Running",
+    "current": "f8166b30041eb:original",
+    "generated_tokens": 13497,
+    "elapsed_seconds": 3455.8,
+    "tokens_per_second": 3.906,
+    "completed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "total": 1,
+    "memory_bytes": {
+      "gpu0": {
+        "allocated": 8317824512,
+        "reserved": 9386852352,
+        "max_allocated": 9098130432,
+        "max_reserved": 15464398848
+      },
+      "gpu1": {
+        "allocated": 10083349504,
+        "reserved": 13811843072,
+        "max_allocated": 10863786496,
+        "max_reserved": 15491661824
+      }
+    },
+    "ui": "Version #1 with GPU T4 x2 Running; 1 Active Event",
+    "interpretation": "Live progress is visible; no OOM or nonfinite error is visible. H5/finite gate remains unvalidated until completed output is available."
   }
 }
