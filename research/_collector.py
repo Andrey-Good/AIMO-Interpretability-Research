@@ -337,6 +337,11 @@ def collect_case(model, tokenizer, case: dict, args, model_spec: dict, output: P
                 elapsed = max(now - progress_started, 1e-9)
                 print(json.dumps({"current": case["case_id"], "generated_tokens": len(chosen_ids),
                                   "seconds": round(elapsed,1), "tokens_per_second": round(len(chosen_ids)/elapsed,3),
+                                  "cuda_memory": [{"index": index, "allocated_bytes": torch.cuda.memory_allocated(index),
+                                                   "reserved_bytes": torch.cuda.memory_reserved(index),
+                                                   "max_allocated_bytes": torch.cuda.max_memory_allocated(index),
+                                                   "max_reserved_bytes": torch.cuda.max_memory_reserved(index)}
+                                                  for index in range(torch.cuda.device_count())],
                                   **getattr(args, "_outer_progress", {})}, ensure_ascii=False), flush=True)
                 progress_last = now
     while pending: commit(pending.popleft())

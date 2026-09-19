@@ -1,0 +1,11 @@
+{
+  "id": "long-retry-32768-20260919",
+  "status": "prepared_not_launched",
+  "selection": "immutable-selection.json",
+  "active_cases": [
+    "f8166b30041eb:original",
+    "fae8b6a5e0429:v02"
+  ],
+  "cap": 32768,
+  "budget_seconds": 30000
+}
