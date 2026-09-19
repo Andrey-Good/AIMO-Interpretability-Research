@@ -1,8 +1,8 @@
 {
   "experiment": "nextbatch-12288-20260915",
   "record_kind": "final_audited_remaining_launches",
-  "recorded_at": "2026-09-19T13:11:00Z",
-  "status": "one_final_two_running_one_output_status_unresolved_cpu_audit_blocked",
+  "recorded_at": "2026-09-19T15:12:00Z",
+  "status": "q03_q04_successful_q02_final_outcome_unread",
   "method_invariant": {
     "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
     "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
@@ -43,17 +43,13 @@
       "notebook_id": "notebookae51c4e88c",
       "url": "https://www.kaggle.com/code/alexanderurakov/notebookae51c4e88c/edit",
       "version": 1,
-      "state": "Running",
+      "state": "no_active_event_final_outcome_unread",
       "started_at_approx_utc": null,
       "fresh_observation": {
-        "runtime_display": "6h",
-        "current": "f123ba64c653a:original",
-        "generated_tokens": 450,
-        "elapsed_seconds": 50.5,
-        "tokens_per_second": 8.904,
-        "completed": 11,
-        "errors": 0,
-        "total": 14
+        "observed_at": "2026-09-19T15:12:00Z",
+        "editor_active_events": "No Active Events",
+        "draft_session": "off",
+        "note": "The editor did not expose a final Viewer/output status in this one observation; no success/failure is inferred."
       }
     },
     {
@@ -62,14 +58,21 @@
       "notebook_id": "notebookd4ade91d4d",
       "url": "https://www.kaggle.com/code/alexanderurakov/notebookd4ade91d4d/edit",
       "version": 1,
-      "state": "output_status_unresolved",
+      "state": "Successful",
       "started_at_approx_utc": null,
-      "fallback": "iurakova private-input search still showed zero results after saved Can view grants; imported the immutable remaining-03 file into a fresh private alexanderurakov notebook and attached both exact private inputs",
       "fresh_observation": {
         "script_version_id": 351006846,
         "viewer_version_history": "Version 1 Save & Run All; Ran in 0 seconds",
         "embedded_version_snapshot": "outputs empty and execution_count null",
         "conflict": "09:10 UI current-event observation reported 11/14; the current Viewer surface did not expose the event output or final status"
+      },
+      "final_observation": {
+        "observed_at": "2026-09-19T15:12:00Z",
+        "script_version_id": 351006846,
+        "visibility": "private",
+        "runtime_display": "1h 37m 3s GPU T4 x2",
+        "viewer_output_files_visible": 40,
+        "viewer_logs": "5823.2 second run - successful"
       }
     },
     {
@@ -78,7 +81,7 @@
       "notebook_id": "notebook80d6ad5ead",
       "url": "https://www.kaggle.com/code/fert1k/notebook80d6ad5ead/edit",
       "version": 1,
-      "state": "Running",
+      "state": "Successful",
       "started_at_approx_utc": null,
       "fresh_observation": {
         "current": "f25194a17ebd5:v06",
@@ -88,6 +91,13 @@
         "completed": 10,
         "errors": 0,
         "total": 14
+      },
+      "final_observation": {
+        "observed_at": "2026-09-19T15:12:00Z",
+        "source": "fresh fert1k Kaggle editor and concurrent Active Events summary",
+        "editor_message": "Save & Run All complete.",
+        "active_event_status": "Successful",
+        "draft_session": "off"
       }
     }
   ],
@@ -101,7 +111,7 @@
     "fert1k": "30 h remaining at T4 x2 confirmation"
   },
   "draft_sessions": "off for all four running notebooks; unused iurakova imported notebook also visibly off",
-  "post_launch_check": "Fresh 13:11 UTC UI observation: remaining-01 is Successful and its private Viewer Output exposes 14 closed H5 archives plus collection-result 14/14, errors 0. remaining-02 is Running 11/14 with errors 0; remaining-04 is Running 10/14 with errors 0. remaining-03 needs a separate output/status read because current Viewer data conflicts with the earlier event progress.",
+  "post_launch_check": "Fresh 15:12 UTC UI: remaining-03 Viewer scriptVersionId 351006846 is PRIVATE, GPU T4 x2, 1h 37m 3s; its Viewer exposes 40 output files and logs say 5823.2 second run - successful. remaining-04 shows Successful and Save & Run All complete. remaining-02 shows No Active Events only, so no terminal result is asserted.",
   "cpu_audit": {
     "source": "notebook43eb965c50 scriptVersionId=351005790",
     "accelerator": "None confirmed in existing CPU audit notebook3337dc4543",
@@ -109,6 +119,6 @@
     "status": "blocked_before_audit_output",
     "blocker": "After the CPU draft session started, the notebook editor repeatedly displayed: Error Loading Theme Stylesheet failed to load: https://kkb-production.jupyter-proxy.kaggle.net/static/dist/jupyterlab/v-dd191da75eaf47ebd98e8d4b4aa37398/lab/themes/@jupyterlab/theme-light-extension/index.css. The newly added audit cell did not expose a confirmed output; no repeated UI retries were made."
   },
-  "exact_remaining": "unresolved: remaining-01 is complete; remaining-02 currently has 3 unfinished and remaining-04 4 unfinished; remaining-03 has conflicting current UI surfaces, so no total is asserted.",
+  "exact_remaining": "remaining-03 and remaining-04 are confirmed successful; remaining-02 has no active event but its final Viewer/output outcome was not exposed in the single observation.",
   "privacy": "private workflow retained; both source input notebooks remained PRIVATE while iurakova was granted Can view"
 }
