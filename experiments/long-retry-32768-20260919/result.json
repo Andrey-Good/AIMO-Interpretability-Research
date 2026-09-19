@@ -1,6 +1,6 @@
 {
   "id": "long-retry-32768-20260919",
-  "status": "running_gate_then_second_case",
+  "status": "failed_after_valid_first_case_eos_assertion",
   "selection": "immutable-selection.json",
   "active_cases": [
     "f8166b30041eb:original",
@@ -12,13 +12,14 @@
     "notebook": "AIMO long retry 32768 gate",
     "url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate/edit",
     "version": 1,
-    "status": "Running",
+    "status": "Failed",
     "accelerator": "GPU T4 x2",
     "privacy": "private",
     "draft_session_before_launch": "off",
     "quota_remaining_hours_at_launch": 23,
     "active_events_after_launch": 2,
-    "startup": "accepted by Kaggle; live first-case progress is visible; gate output is not yet available"
+    "startup": "Kaggle Viewer confirms V1 ran for 6373.4s and then failed in the gate cell assertion.",
+    "script_version_id": 351083562
   },
   "preflight": {
     "normal_baseline_and_eos_inputs": "visible and asserted by the imported notebook",
@@ -33,32 +34,28 @@
     "fix": "emit literal --pilot-case-ids, path, --pilot and assert no argv element starts with a quote",
     "validation": "regenerated artifact gate cell compiled and argv assertion was checked before launch"
   },
-  "last_observation": {
-    "observed_at": "2026-09-19T15:12:00Z",
-    "status": "Running",
-    "current": "f8166b30041eb:original",
-    "generated_tokens": 13497,
-    "elapsed_seconds": 3455.8,
-    "tokens_per_second": 3.906,
-    "completed": 0,
-    "skipped": 0,
-    "errors": 0,
-    "total": 1,
-    "memory_bytes": {
-      "gpu0": {
-        "allocated": 8317824512,
-        "reserved": 9386852352,
-        "max_allocated": 9098130432,
-        "max_reserved": 15464398848
-      },
-      "gpu1": {
-        "allocated": 10083349504,
-        "reserved": 13811843072,
-        "max_allocated": 10863786496,
-        "max_reserved": 15491661824
-      }
+  "final_observation": {
+    "observed_at": "2026-09-19T17:12:00Z",
+    "viewer_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate?scriptVersionId=351083562",
+    "visibility": "private",
+    "accelerator": "GPU T4 x2",
+    "runtime_seconds": 6373.4,
+    "viewer_output_files_visible": 24,
+    "first_case": {
+      "case_id": "f8166b30041eb:original",
+      "generated_tokens": 18880,
+      "stop_reason": "eos",
+      "phase_status": "confirmed",
+      "state_dtype": "torch.float16",
+      "closed_h5_manifest_read": true,
+      "finite_floating_h5_datasets": true
     },
-    "ui": "Version #1 with GPU T4 x2 Running; 1 Active Event",
-    "interpretation": "Live progress is visible; no OOM or nonfinite error is visible. H5/finite gate remains unvalidated until completed output is available."
+    "failure": "The next assertion required generated_tokens == 32768 and stop_reason == max_new_tokens. The completed manifest instead reports eos at 18880 tokens, so the notebook stopped before the second case.",
+    "second_case": {
+      "case_id": "fae8b6a5e0429:v02",
+      "state": "not_attempted_after_gate_assertion"
+    },
+    "memory_after_gate": "not read: execution failed at the preceding stop-reason/length assertion before the free-memory line.",
+    "oom_or_nonfinite": "not observed; the H5 finite assertion completed before the failure."
   }
 }
