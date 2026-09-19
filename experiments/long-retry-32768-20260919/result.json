@@ -1,11 +1,16 @@
 {
   "id": "long-retry-32768-20260919",
-  "status": "prepared_not_launched",
+  "status": "upload_blocked_extension_file_urls",
   "selection": "immutable-selection.json",
   "active_cases": [
     "f8166b30041eb:original",
     "fae8b6a5e0429:v02"
   ],
   "cap": 32768,
-  "budget_seconds": 30000
+  "budget_seconds": 30000,
+  "blocker": {
+    "stage": "Kaggle File -> Import Notebook",
+    "detail": "Chrome extension did not emit a file chooser for the approved local notebook; no file was uploaded and no Kaggle run was started.",
+    "manual_action": "Enable Allow access to file URLs in the ChatGPT browser extension details, then retry the import."
+  }
 }
