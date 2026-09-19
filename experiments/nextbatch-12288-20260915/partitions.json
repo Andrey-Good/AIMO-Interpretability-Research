@@ -103,7 +103,7 @@
       "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity."
     }
   },
-  "status": "A187_282_completed_budget_exhausted_cpu_audit_pending_B354_398_cpu_audit_pending",
+  "status": "A187_282_and_B354_398_completed_budget_exhausted_cpu_audit_passed",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
@@ -208,7 +208,16 @@
         "stop_reason_distribution"
       ],
       "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity.",
-      "audit_access_status": "pending_old_fert1k_access"
+      "audit_access_status": "mounted_by_visible_notebook_title",
+      "cpu_audit": {
+        "status": "passed",
+        "accelerator": "None",
+        "session": "stopped",
+        "closed_count": 37,
+        "stop_reasons": {"eos": 36, "time_budget": 1},
+        "remaining_case_ids": ["f25194a17ebd5:v01", "f25194a17ebd5:v02", "f25194a17ebd5:v04", "f25194a17ebd5:v06", "f25194a17ebd5:v07", "fe82535fbfe87:original", "fe82535fbfe87:v01"],
+        "checks": ["manifest_sha256", "payload_sha256", "float_finite", "native_fp16_finite", "source_text_sha256", "source_collector_store_sha256", "model_and_method_identity", "exact_closed_case_ids", "stop_reason_distribution"]
+      }
     }
   },
   "pending_new_account_launches": {
@@ -272,7 +281,7 @@
       "observed": "2026-09-19T06:54Z: Chrome Profile 1 visibly signed in as alexanderurakov; private Version 1 output and result inspected.",
       "result": {"completed": 25, "skipped": 0, "errors": 0, "total": 47, "status": "budget_exhausted", "censored": 1, "current": "f8166b30041eb:v01", "elapsed_seconds": 29805.446924871, "generated_tokens": 155367, "tokens_per_second": 5.212704925768277},
       "closed_h5_visible": 25,
-      "audit_status": "pending_cpu_manifest_payload_finite_exact_ids_stop_reasons"
+      "audit_status": "passed_cpu_manifest_payload_finite_exact_ids_stop_reasons"
     },
     "updated_at": "2026-09-19T06:56:00Z",
     "second_job": {
@@ -292,15 +301,15 @@
       "observed": "2026-09-19T06:55Z: Chrome Profile 1 visibly signed in as alexanderurakov; private Version 1 output and result inspected.",
       "result": {"completed": 21, "skipped": 0, "errors": 0, "total": 48, "status": "budget_exhausted", "censored": 1, "current": "f69cbb0786764:v02", "elapsed_seconds": 29826.751483046, "generated_tokens": 141613, "tokens_per_second": 4.747851943598185},
       "closed_h5_visible": 21,
-      "audit_status": "pending_cpu_manifest_payload_finite_exact_ids_stop_reasons"
+      "audit_status": "passed_cpu_manifest_payload_finite_exact_ids_stop_reasons"
     },
     "remaining_for_decision": {
       "pre_job_remaining": 102,
       "A_jobs_completed": 46,
       "A_jobs_remaining": 49,
-      "B_0354_unavailable_until_audit": 7,
+      "B_0354_audited_remaining": 7,
       "post_job_remaining": 56,
-      "exact_remaining": "56: 49 A cases from completed A1/A2 queues plus 7 B0354 cases; B0354 remains unavailable for allocation until audit",
+      "exact_remaining": "56 audited uncollected cases: 22 A1 + 27 A2 + 7 B0354; immutable IDs are recorded in each audit queue/result",
       "fresh_quota": "2026-09-19T07:01Z: Kaggle Settings for alexanderurakov visibly displayed GPU 00:00 / 30 hrs; no active runtime was displayed by Active Events"
     }
   }
