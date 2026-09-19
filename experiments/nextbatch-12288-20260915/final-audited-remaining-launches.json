@@ -1,0 +1,82 @@
+{
+  "experiment": "nextbatch-12288-20260915",
+  "record_kind": "final_audited_remaining_launches",
+  "recorded_at": "2026-09-19T07:45:12Z",
+  "status": "four_private_commit_versions_running",
+  "method_invariant": {
+    "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+    "dtype": "float16",
+    "accelerator": "GPU T4 x2",
+    "max_new_tokens": 12288,
+    "runtime_budget_seconds": 30000,
+    "outer_seconds": 30600,
+    "queue_cases_each": 14,
+    "source_queue_file": "audited-remaining-first-pass-queues.json"
+  },
+  "jobs": [
+    {
+      "queue": "remaining-01",
+      "account": "urakovandrey",
+      "notebook_id": "notebook43eb965c50",
+      "url": "https://www.kaggle.com/code/urakovandrey/notebook43eb965c50/edit",
+      "version": 1,
+      "state": "Running",
+      "started_at_approx_utc": null,
+      "startup_observation": {
+        "current": "f8166b30041eb:v02",
+        "generated_tokens": 1297,
+        "completed": 0,
+        "errors": 0,
+        "total": 14
+      }
+    },
+    {
+      "queue": "remaining-02",
+      "account": "alexanderurakov",
+      "notebook_id": "notebookae51c4e88c",
+      "url": "https://www.kaggle.com/code/alexanderurakov/notebookae51c4e88c/edit",
+      "version": 1,
+      "state": "Running",
+      "started_at_approx_utc": null
+    },
+    {
+      "queue": "remaining-03",
+      "account": "alexanderurakov",
+      "notebook_id": "notebookd4ade91d4d",
+      "url": "https://www.kaggle.com/code/alexanderurakov/notebookd4ade91d4d/edit",
+      "version": 1,
+      "state": "Running",
+      "started_at_approx_utc": null,
+      "fallback": "iurakova private-input search still showed zero results after saved Can view grants; imported the immutable remaining-03 file into a fresh private alexanderurakov notebook and attached both exact private inputs"
+    },
+    {
+      "queue": "remaining-04",
+      "account": "fert1k",
+      "notebook_id": "notebook80d6ad5ead",
+      "url": "https://www.kaggle.com/code/fert1k/notebook80d6ad5ead/edit",
+      "version": 1,
+      "state": "Running",
+      "started_at_approx_utc": null,
+      "startup_observation": {
+        "current": "fae81615e9852:v10",
+        "generated_tokens": 1196,
+        "completed": 0,
+        "errors": 0,
+        "total": 14
+      }
+    }
+  ],
+  "inputs": [
+    "AIMO activation collection T4x2",
+    "AIMO 12288 memory pilot and next batch"
+  ],
+  "quota": {
+    "urakovandrey": "30 h remaining at T4 x2 confirmation",
+    "alexanderurakov": "30 h remaining for remaining-02; 29 h remaining at remaining-03 confirmation",
+    "fert1k": "30 h remaining at T4 x2 confirmation"
+  },
+  "draft_sessions": "off for all four running notebooks; unused iurakova imported notebook also visibly off",
+  "post_launch_check": "one UI status/preflight observation confirmed all four Version #1 jobs Running; remaining-01 and remaining-04 reported completed=0 and errors=0 at startup. No generation results are asserted by this launch record.",
+  "privacy": "private workflow retained; both source input notebooks remained PRIVATE while iurakova was granted Can view"
+}
