@@ -84,5 +84,27 @@
     "command_fix": "adds --pilot-case-ids <second-only spec> --pilot; V3 uses the corrected EOS-valid/full-cap-memory-tested gate",
     "active_events_before_launch": 0,
     "viewer_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate"
+  },
+  "v3_live_snapshot": {
+    "script_version_id": 351141636,
+    "observed_at": "2026-09-19T19:14:42Z",
+    "status": "Running",
+    "viewer_elapsed_seconds": 204.6,
+    "current_case": "fae8b6a5e0429:v02",
+    "generated_tokens": 402,
+    "case_elapsed_seconds": 45.6,
+    "tokens_per_second": 8.818,
+    "completed": 0,
+    "errors": 0,
+    "total": 1,
+    "cuda_allocated_bytes": [
+      7456745984,
+      9007002624
+    ],
+    "cuda_reserved_bytes": [
+      7507804160,
+      9063890944
+    ],
+    "note": "Startup and generation observed. This is not a final H5, finite, free-memory, or full-cap conclusion."
   }
 }
