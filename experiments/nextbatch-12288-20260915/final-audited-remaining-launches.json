@@ -1,8 +1,8 @@
 {
   "experiment": "nextbatch-12288-20260915",
   "record_kind": "final_audited_remaining_launches",
-  "recorded_at": "2026-09-19T15:12:00Z",
-  "status": "q03_q04_successful_q02_final_outcome_unread",
+  "recorded_at": "2026-09-19T19:17:35Z",
+  "status": "q01_q02_q03_q04_successful_counts_partial_viewer",
   "method_invariant": {
     "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
     "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
@@ -43,13 +43,27 @@
       "notebook_id": "notebookae51c4e88c",
       "url": "https://www.kaggle.com/code/alexanderurakov/notebookae51c4e88c/edit",
       "version": 1,
-      "state": "no_active_event_final_outcome_unread",
+      "state": "Successful",
       "started_at_approx_utc": null,
       "fresh_observation": {
         "observed_at": "2026-09-19T15:12:00Z",
         "editor_active_events": "No Active Events",
         "draft_session": "off",
         "note": "The editor did not expose a final Viewer/output status in this one observation; no success/failure is inferred."
+      },
+      "final_observation": {
+        "script_version_id": 351005815,
+        "visibility": "private",
+        "runtime_display": "6h 3m 20s GPU T4 x2",
+        "viewer_logs": "21800.4 second run - successful",
+        "completed": 14,
+        "skipped": 0,
+        "errors": 0,
+        "total": 14,
+        "elapsed_seconds": 21615.279778089,
+        "generated_tokens": 105148,
+        "tokens_per_second": 4.864521814174552,
+        "source": "fresh Viewer Output collection-result.json"
       }
     },
     {
@@ -73,6 +87,14 @@
         "runtime_display": "1h 37m 3s GPU T4 x2",
         "viewer_output_files_visible": 40,
         "viewer_logs": "5823.2 second run - successful"
+      },
+      "viewer_result_read": {
+        "script_version_id": 351006846,
+        "visibility": "private",
+        "viewer_logs": "5823.2 second run - successful",
+        "output_file": "collection-result.json (423 B)",
+        "status": "successful; counts and stop-reasons unread",
+        "blocker": "Kaggle Output displayed Unable to show preview for the existing collection-result.json."
       }
     },
     {
@@ -98,6 +120,14 @@
         "editor_message": "Save & Run All complete.",
         "active_event_status": "Successful",
         "draft_session": "off"
+      },
+      "viewer_result_read": {
+        "script_version_id": 351005814,
+        "visibility": "private",
+        "viewer_logs": "27018.3 second run - successful",
+        "output_file": "collection-result.json (429 B)",
+        "status": "successful; counts and stop-reasons unread",
+        "blocker": "Kaggle Output displayed Unable to show preview for the existing collection-result.json."
       }
     }
   ],
@@ -119,6 +149,6 @@
     "status": "blocked_before_audit_output",
     "blocker": "After the CPU draft session started, the notebook editor repeatedly displayed: Error Loading Theme Stylesheet failed to load: https://kkb-production.jupyter-proxy.kaggle.net/static/dist/jupyterlab/v-dd191da75eaf47ebd98e8d4b4aa37398/lab/themes/@jupyterlab/theme-light-extension/index.css. The newly added audit cell did not expose a confirmed output; no repeated UI retries were made."
   },
-  "exact_remaining": "remaining-03 and remaining-04 are confirmed successful; remaining-02 has no active event but its final Viewer/output outcome was not exposed in the single observation.",
+  "exact_remaining": "All four Viewer runs are confirmed successful. q01 and q02 expose 14/14 errors 0; q03/q04 counts and stop-reasons remain unread because their visible collection-result previews reject rendering.",
   "privacy": "private workflow retained; both source input notebooks remained PRIVATE while iurakova was granted Can view"
 }
