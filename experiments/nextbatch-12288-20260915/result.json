@@ -994,7 +994,7 @@
       "B_0354_unavailable_until_audit": 7,
       "post_job_remaining": 56,
       "exact_remaining": "56: 49 A cases from completed A1/A2 queues plus 7 B0354 cases; B0354 remains unavailable for allocation until audit",
-      "fresh_quota": "not checked after results; current Chrome debugger detached before a Settings read"
+      "fresh_quota": "2026-09-19T07:01Z: Kaggle Settings for alexanderurakov visibly displayed GPU 00:00 / 30 hrs; no active runtime was displayed by Active Events"
     }
   }
 }
