@@ -1,8 +1,8 @@
 {
   "experiment": "nextbatch-12288-20260915",
   "record_kind": "final_audited_remaining_launches",
-  "recorded_at": "2026-09-19T07:45:12Z",
-  "status": "four_private_commit_versions_running",
+  "recorded_at": "2026-09-19T13:11:00Z",
+  "status": "one_final_two_running_one_output_status_unresolved_cpu_audit_blocked",
   "method_invariant": {
     "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
     "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
@@ -21,14 +21,20 @@
       "notebook_id": "notebook43eb965c50",
       "url": "https://www.kaggle.com/code/urakovandrey/notebook43eb965c50/edit",
       "version": 1,
-      "state": "Running",
+      "state": "Successful",
       "started_at_approx_utc": null,
-      "startup_observation": {
-        "current": "f8166b30041eb:v02",
-        "generated_tokens": 1297,
-        "completed": 0,
+      "final_observation": {
+        "script_version_id": 351005790,
+        "visibility": "private",
+        "runtime_display": "4h 36m 37s GPU T4 x2",
+        "completed": 14,
         "errors": 0,
-        "total": 14
+        "total": 14,
+        "generated_tokens": 78242,
+        "elapsed_seconds": 16401.567306693,
+        "tokens_per_second": 4.770397763637608,
+        "output_directory": "remaining-01",
+        "closed_h5_archives_visible": 14
       }
     },
     {
@@ -38,7 +44,17 @@
       "url": "https://www.kaggle.com/code/alexanderurakov/notebookae51c4e88c/edit",
       "version": 1,
       "state": "Running",
-      "started_at_approx_utc": null
+      "started_at_approx_utc": null,
+      "fresh_observation": {
+        "runtime_display": "6h",
+        "current": "f123ba64c653a:original",
+        "generated_tokens": 450,
+        "elapsed_seconds": 50.5,
+        "tokens_per_second": 8.904,
+        "completed": 11,
+        "errors": 0,
+        "total": 14
+      }
     },
     {
       "queue": "remaining-03",
@@ -46,9 +62,15 @@
       "notebook_id": "notebookd4ade91d4d",
       "url": "https://www.kaggle.com/code/alexanderurakov/notebookd4ade91d4d/edit",
       "version": 1,
-      "state": "Running",
+      "state": "output_status_unresolved",
       "started_at_approx_utc": null,
-      "fallback": "iurakova private-input search still showed zero results after saved Can view grants; imported the immutable remaining-03 file into a fresh private alexanderurakov notebook and attached both exact private inputs"
+      "fallback": "iurakova private-input search still showed zero results after saved Can view grants; imported the immutable remaining-03 file into a fresh private alexanderurakov notebook and attached both exact private inputs",
+      "fresh_observation": {
+        "script_version_id": 351006846,
+        "viewer_version_history": "Version 1 Save & Run All; Ran in 0 seconds",
+        "embedded_version_snapshot": "outputs empty and execution_count null",
+        "conflict": "09:10 UI current-event observation reported 11/14; the current Viewer surface did not expose the event output or final status"
+      }
     },
     {
       "queue": "remaining-04",
@@ -58,10 +80,12 @@
       "version": 1,
       "state": "Running",
       "started_at_approx_utc": null,
-      "startup_observation": {
-        "current": "fae81615e9852:v10",
-        "generated_tokens": 1196,
-        "completed": 0,
+      "fresh_observation": {
+        "current": "f25194a17ebd5:v06",
+        "generated_tokens": 5422,
+        "elapsed_seconds": 914.8,
+        "tokens_per_second": 5.927,
+        "completed": 10,
         "errors": 0,
         "total": 14
       }
@@ -77,6 +101,14 @@
     "fert1k": "30 h remaining at T4 x2 confirmation"
   },
   "draft_sessions": "off for all four running notebooks; unused iurakova imported notebook also visibly off",
-  "post_launch_check": "one UI status/preflight observation confirmed all four Version #1 jobs Running; remaining-01 and remaining-04 reported completed=0 and errors=0 at startup. No generation results are asserted by this launch record.",
+  "post_launch_check": "Fresh 13:11 UTC UI observation: remaining-01 is Successful and its private Viewer Output exposes 14 closed H5 archives plus collection-result 14/14, errors 0. remaining-02 is Running 11/14 with errors 0; remaining-04 is Running 10/14 with errors 0. remaining-03 needs a separate output/status read because current Viewer data conflicts with the earlier event progress.",
+  "cpu_audit": {
+    "source": "notebook43eb965c50 scriptVersionId=351005790",
+    "accelerator": "None confirmed in existing CPU audit notebook3337dc4543",
+    "mounted_output": "attached by Add Input search using the exact private Viewer URL",
+    "status": "blocked_before_audit_output",
+    "blocker": "After the CPU draft session started, the notebook editor repeatedly displayed: Error Loading Theme Stylesheet failed to load: https://kkb-production.jupyter-proxy.kaggle.net/static/dist/jupyterlab/v-dd191da75eaf47ebd98e8d4b4aa37398/lab/themes/@jupyterlab/theme-light-extension/index.css. The newly added audit cell did not expose a confirmed output; no repeated UI retries were made."
+  },
+  "exact_remaining": "unresolved: remaining-01 is complete; remaining-02 currently has 3 unfinished and remaining-04 4 unfinished; remaining-03 has conflicting current UI surfaces, so no total is asserted.",
   "privacy": "private workflow retained; both source input notebooks remained PRIVATE while iurakova was granted Can view"
 }
