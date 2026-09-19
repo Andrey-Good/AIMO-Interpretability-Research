@@ -1,6 +1,6 @@
 {
   "id": "long-retry-32768-20260919",
-  "status": "upload_blocked_extension_file_urls",
+  "status": "running_gate_then_second_case",
   "selection": "immutable-selection.json",
   "active_cases": [
     "f8166b30041eb:original",
@@ -8,9 +8,29 @@
   ],
   "cap": 32768,
   "budget_seconds": 30000,
-  "blocker": {
-    "stage": "Kaggle File -> Import Notebook",
-    "detail": "Chrome extension did not emit a file chooser for the approved local notebook; no file was uploaded and no Kaggle run was started.",
-    "manual_action": "Enable Allow access to file URLs in the ChatGPT browser extension details, then retry the import."
+  "launch": {
+    "notebook": "AIMO long retry 32768 gate",
+    "url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate/edit",
+    "version": 1,
+    "status": "Running",
+    "accelerator": "GPU T4 x2",
+    "privacy": "private",
+    "draft_session_before_launch": "off",
+    "quota_remaining_hours_at_launch": 23,
+    "active_events_after_launch": 2,
+    "startup": "accepted by Kaggle; gate output is not yet available"
+  },
+  "preflight": {
+    "normal_baseline_and_eos_inputs": "visible and asserted by the imported notebook",
+    "new_runtime_cases": [
+      "f8166b30041eb:original",
+      "fae8b6a5e0429:v02"
+    ],
+    "historical_h5": "provenance only"
+  },
+  "startup_fix": {
+    "cause": "builder emitted quoted --pilot argv entries as data",
+    "fix": "emit literal --pilot-case-ids, path, --pilot and assert no argv element starts with a quote",
+    "validation": "regenerated artifact gate cell compiled and argv assertion was checked before launch"
   }
 }
