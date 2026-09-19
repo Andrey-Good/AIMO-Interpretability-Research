@@ -103,7 +103,7 @@
       "audit_blocker_current": "Fresh computer-use inventory exposed only Edge signed in as urakovandrey. Chrome/fert1k was absent and parent instructed not to assume the newly opened Chrome account; no B mount was attempted under another identity."
     }
   },
-  "status": "A187_282_final_status_unavailable_in_connected_profile_B354_398_cpu_audit_pending",
+  "status": "A187_282_completed_budget_exhausted_cpu_audit_pending_B354_398_cpu_audit_pending",
   "B_input_after_A": [
     "pilot-gate.json",
     "f6b230ca194e4__original.h5"
@@ -212,7 +212,7 @@
     }
   },
   "pending_new_account_launches": {
-    "status": "final_status_unavailable_in_connected_profile",
+    "status": "completed_budget_exhausted_cpu_audit_pending",
     "scope": "A only; B0354 remains unavailable for exact allocation until its 37 archives are audited",
     "requires_before_launch": [
       "new Chrome Kaggle identity",
@@ -268,11 +268,13 @@
       "outer_seconds": 30600,
       "accelerator": "GPU T4 x2",
       "draft_session": "off",
-      "state": "final_status_unavailable_in_connected_profile",
-      "observed": "2026-09-19T06:47:24Z: exact URL opened through the only connected Profile 1 (Edge); Kaggle returned 'We can't find that page.'",
-      "result_download": "unavailable: no private page access in the connected profile"
+      "state": "completed_budget_exhausted_cpu_audit_pending",
+      "observed": "2026-09-19T06:54Z: Chrome Profile 1 visibly signed in as alexanderurakov; private Version 1 output and result inspected.",
+      "result": {"completed": 25, "skipped": 0, "errors": 0, "total": 47, "status": "budget_exhausted", "censored": 1, "current": "f8166b30041eb:v01", "elapsed_seconds": 29805.446924871, "generated_tokens": 155367, "tokens_per_second": 5.212704925768277},
+      "closed_h5_visible": 25,
+      "audit_status": "pending_cpu_manifest_payload_finite_exact_ids_stop_reasons"
     },
-    "updated_at": "2026-09-19T06:47:24Z",
+    "updated_at": "2026-09-19T06:56:00Z",
     "second_job": {
       "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-12288-collection-a-0234-0282?scriptVersionId=350810213",
       "script_version_id": 350810213,
@@ -286,17 +288,20 @@
       "outer_seconds": 30600,
       "accelerator": "GPU T4 x2",
       "draft_session": "off",
-      "state": "final_status_unavailable_in_connected_profile",
-      "observed": "2026-09-19T06:47:25Z: exact URL opened through the only connected Profile 1 (Edge); Kaggle returned 'We can't find that page.'",
-      "result_download": "unavailable: no private page access in the connected profile"
+      "state": "completed_budget_exhausted_cpu_audit_pending",
+      "observed": "2026-09-19T06:55Z: Chrome Profile 1 visibly signed in as alexanderurakov; private Version 1 output and result inspected.",
+      "result": {"completed": 21, "skipped": 0, "errors": 0, "total": 48, "status": "budget_exhausted", "censored": 1, "current": "f69cbb0786764:v02", "elapsed_seconds": 29826.751483046, "generated_tokens": 141613, "tokens_per_second": 4.747851943598185},
+      "closed_h5_visible": 21,
+      "audit_status": "pending_cpu_manifest_payload_finite_exact_ids_stop_reasons"
     },
     "remaining_for_decision": {
       "pre_job_remaining": 102,
-      "A_jobs_unverified_range": [0, 95],
+      "A_jobs_completed": 46,
+      "A_jobs_remaining": 49,
       "B_0354_unavailable_until_audit": 7,
-      "post_job_remaining_range": [7, 102],
-      "exact_remaining": "unavailable until private A1/A2 results and B0354 closed-H5 audit are accessible",
-      "fresh_quota": "unavailable: alexanderurakov private page was not accessible in the connected profile"
+      "post_job_remaining": 56,
+      "exact_remaining": "56: 49 A cases from completed A1/A2 queues plus 7 B0354 cases; B0354 remains unavailable for allocation until audit",
+      "fresh_quota": "not checked after results; current Chrome debugger detached before a Settings read"
     }
   }
 }
