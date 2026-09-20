@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "partial_historical_archive_coverage__launchable_q01_q02_subset",
+  "universe": {
+    "possible_case_ids": 432,
+    "definition": "72 families x original plus five variations"
+  },
+  "audited_sources": [
+    {
+      "group": "A side",
+      "mounted_archive_records": 213,
+      "unique_case_ids": 209,
+      "valid_eos_case_ids": 137,
+      "without_any_eos_case_ids": 72,
+      "sources": [
+        "AIMO activation collection T4x2",
+        "notebook43eb965c50/v351005790",
+        "notebook2f59eaf7a3/v350342877",
+        "AIMO 12288 collection shard A",
+        "AIMO 12288 collection A 0187-0234/v350809687",
+        "AIMO 12288 collection A 0234-0282/v350810213"
+      ]
+    },
+    {
+      "group": "B side",
+      "mounted_archive_records": 127,
+      "unique_case_ids": 126,
+      "valid_eos_case_ids": 114,
+      "without_any_eos_case_ids": 12,
+      "sources": [
+        "AIMO 12288 collection shard B/v350477412",
+        "notebook5d6a90142b/v350343594",
+        "notebook5ae4f54c59/v350360385",
+        "notebook80d6ad5ead/v351005814"
+      ]
+    },
+    {
+      "group": "first-pass separate proofs",
+      "exact_ids": 28,
+      "sources": [
+        "notebookae51c4e88c/v351005815 (14; EOS11, cap3)",
+        "notebookd4ade91d4d/v351006846 via notebookd0a09ce667 (14 EOS)"
+      ]
+    }
+  ],
+  "coverage_limit": {
+    "claim": "archive records do not yet establish a complete 432-ID attempt inventory",
+    "observed_archive_records_before_cross_source_deduplication": 368,
+    "max_distinct_ids_before_cross_source_deduplication": 363,
+    "uncovered_possible_ids_at_least": 69
+  },
+  "later_valid_eos_exclusions": [
+    {
+      "case_id": "f8166b30041eb:original",
+      "source": "fert1k/aimo-long-retry-32768-gate V1 script 351083562",
+      "generated_tokens": 18880,
+      "stop_reason": "eos",
+      "finite": true
+    },
+    {
+      "case_id": "fae8b6a5e0429:v02",
+      "source": "fert1k long retry V3 script 351141636",
+      "generated_tokens": 12912,
+      "stop_reason": "eos",
+      "finite": true
+    }
+  ],
+  "fully_audited_launchable_now": {
+    "q01": [
+      "f8166b30041eb:v03",
+      "f8166b30041eb:v07",
+      "f8166b30041eb:v08",
+      "f52c78a98a678:v10"
+    ],
+    "q02": [
+      "f69cbb0786764:v03",
+      "f69cbb0786764:v06",
+      "f69cbb0786764:v10"
+    ],
+    "count": 7,
+    "proof": "per-H5 exact-ID manifest SHA256, payload SHA256 and finite floating data; each had max_new_tokens=12288, no valid EOS in audited historical sources"
+  },
+  "already_running_32768_q04": [
+    "f9cd9f46d034c:original",
+    "f25194a17ebd5:v01",
+    "f25194a17ebd5:v02",
+    "f25194a17ebd5:v04",
+    "f25194a17ebd5:v06"
+  ],
+  "candidate_count_after_two_later_eos_exclusions": 84,
+  "queue_rule": "Never allocate an ID from the unknown-coverage tail or a partial candidate pool until later-EOS sources are checked; preserve every attempted H5 provenance."
+}
