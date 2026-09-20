@@ -1,6 +1,6 @@
 {
   "id": "long-retry-32768-20260919",
-  "status": "second_only_v3_running",
+  "status": "second_only_v3_completed_eos_before_cap",
   "selection": "immutable-selection.json",
   "active_cases": [
     "f8166b30041eb:original",
@@ -106,5 +106,24 @@
       9063890944
     ],
     "note": "Startup and generation observed. This is not a final H5, finite, free-memory, or full-cap conclusion."
+  },
+  "v3_final_observation": {
+    "script_version_id": 351141636,
+    "observed_at": "2026-09-20T00:11:02Z",
+    "viewer_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-gate?scriptVersionId=351141636",
+    "visibility": "private",
+    "accelerator": "GPU T4 x2",
+    "viewer_status": "Successfully ran in 3383.5s",
+    "output_file": "long-retry-32768-second-only-result.json",
+    "second_case": {
+      "case_id": "fae8b6a5e0429:v02",
+      "status": "valid_closed_finite_case",
+      "observed_generated_tokens": 12912,
+      "stop_reason": "eos",
+      "full_cap_memory_tested": false,
+      "free_after_case": "recorded by the output, values not expanded in the Viewer"
+    },
+    "errors": "no terminal error reported by Kaggle; result JSON does not expose an errors counter",
+    "conclusion": "V3 completed the second-only case with an EOS-valid closed finite H5. It did not reach the 32768-token cap, so it is not a full-cap memory result."
   }
 }
