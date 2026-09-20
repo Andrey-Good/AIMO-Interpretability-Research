@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "long-retry-32768-20260920-q04",
-  "status": "corrected_startup_verified_ready_for_private_relaunch",
+  "status": "running_private_gpu_t4x2",
   "method": {
     "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
     "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
@@ -92,5 +92,42 @@
       "dist/aimo-long-retry-32768-q04-a-retry.ipynb",
       "dist/aimo-long-retry-32768-q04-b-retry.ipynb"
     ]
-  }
+  },
+  "fresh_quota_check": {
+    "account": "fert1k",
+    "checked_at_launch": true,
+    "accepted_jobs": 2,
+    "evidence": "Kaggle Active Events showed both Version #2 jobs Running on GPU T4 x2 after Save & Run All (Commit)."
+  },
+  "corrected_running_attempts": [
+    {
+      "attempt": "q04-a-v2",
+      "notebook": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-q04-a",
+      "script_version": 2,
+      "status": "running",
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "source_case_ids": [
+        "f9cd9f46d034c:original",
+        "f25194a17ebd5:v01"
+      ],
+      "startup_verified": true
+    },
+    {
+      "attempt": "q04-b-v2",
+      "notebook": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-q04-b",
+      "script_version": 2,
+      "status": "running",
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 30000,
+      "outer_seconds": 30600,
+      "source_case_ids": [
+        "f25194a17ebd5:v02",
+        "f25194a17ebd5:v04",
+        "f25194a17ebd5:v06"
+      ],
+      "startup_verified": true
+    }
+  ]
 }
