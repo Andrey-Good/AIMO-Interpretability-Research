@@ -237,5 +237,104 @@
       "startup_verified": true,
       "startup_evidence": "Kaggle showed Version #2 Running on GPU T4 x2 for at least four minutes"
     }
-  ]
+  ],
+  "health_observations": [
+    {
+      "observed_at": "2026-09-20T07:44:01Z",
+      "source": "fresh private Kaggle Viewer log tails; progress is from emitted collector JSON, not status badges",
+      "jobs": [
+        {
+          "attempt": "q04-a-v2",
+          "script_version_id": 351240221,
+          "status": "running",
+          "outer_elapsed_seconds": 3287.0,
+          "current": "f9cd9f46d034c:original",
+          "generated_tokens": 12604,
+          "generation_seconds": 3110.9,
+          "tokens_per_second": 4.052,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        },
+        {
+          "attempt": "q04-b-v2",
+          "script_version_id": 351238702,
+          "status": "running",
+          "outer_elapsed_seconds": 3790.4,
+          "current": "f25194a17ebd5:v02",
+          "generated_tokens": 13838,
+          "generation_seconds": 3635.9,
+          "tokens_per_second": 3.806,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2,
+          "selection_note": "The immutable selection contains v02/v04/v06; total=2 is the bounded pilot stage before the same-run all-cases continuation."
+        },
+        {
+          "attempt": "q01-a-v3",
+          "script_version_id": 351248847,
+          "status": "running",
+          "outer_elapsed_seconds": 475.6,
+          "current": "f8166b30041eb:v03",
+          "generated_tokens": 1495,
+          "generation_seconds": 182.1,
+          "tokens_per_second": 8.208,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        },
+        {
+          "attempt": "q01-b-v3",
+          "script_version_id": 351248755,
+          "status": "running",
+          "outer_elapsed_seconds": 513.6,
+          "current": "f8166b30041eb:v08",
+          "generated_tokens": 2638,
+          "generation_seconds": 349.6,
+          "tokens_per_second": 7.546,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        },
+        {
+          "attempt": "q02-v2",
+          "script_version_id": 351248300,
+          "status": "running",
+          "outer_elapsed_seconds": 658.7,
+          "current": "f69cbb0786764:v03",
+          "generated_tokens": 2645,
+          "generation_seconds": 354.9,
+          "tokens_per_second": 7.453,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        }
+      ],
+      "assessment": "All five jobs are generating real target cases with errors=0; no correction or duplicate job is warranted."
+    }
+  ],
+  "bounded_historical_source_check": {
+    "observed_at": "2026-09-20T07:44:01Z",
+    "source": "https://www.kaggle.com/code/urakovandrey/notebook6585484214?scriptVersionId=351243535",
+    "visibility": "private",
+    "accelerator": "None",
+    "runtime_seconds": 29,
+    "output": "historical-attrs-inventory.json",
+    "scope": "mounted historical archive attrs only; no activation payload reads",
+    "archive_count": 213,
+    "unique_case_ids": 209,
+    "stop_reason_counts": {
+      "eos": 138,
+      "max_new_tokens": 71,
+      "time_budget": 4
+    },
+    "valid_eos_case_ids": 137,
+    "without_any_eos_case_ids": 72,
+    "decision": "This confirms the exact A-side audit source behind the registered aggregate, but does not close later-source EOS coverage for the remaining provisional IDs; no additional launch was allocated from the partial pool."
+  }
 }
