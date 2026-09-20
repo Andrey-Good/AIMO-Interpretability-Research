@@ -38,7 +38,9 @@
     "fe82535fbfe87:original",
     "fe82535fbfe87:v01",
     "f8166b30041eb:original",
-    "fae8b6a5e0429:v02"
+    "fae8b6a5e0429:v02",
+    "f9cd9f46d034c:original",
+    "f25194a17ebd5:v01"
   ],
   "assignments": [
     {
@@ -166,7 +168,7 @@
       "attempt": "q04-a-v2",
       "notebook": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-q04-a",
       "script_version": 2,
-      "status": "running",
+      "status": "successful_valid_eos_both_cases",
       "accelerator": "GPU T4 x2",
       "runtime_budget_seconds": 30000,
       "outer_seconds": 30600,
@@ -174,7 +176,51 @@
         "f9cd9f46d034c:original",
         "f25194a17ebd5:v01"
       ],
-      "startup_verified": true
+      "startup_verified": true,
+      "script_version_id": 351240221,
+      "outer_elapsed_seconds": 10363.2,
+      "completed_case_ids": [
+        "f25194a17ebd5:v01",
+        "f9cd9f46d034c:original"
+      ],
+      "per_case": [
+        {
+          "case_id": "f25194a17ebd5:v01",
+          "generated_tokens": 16577,
+          "stop_reason": "eos",
+          "full_cap_memory_tested": false
+        },
+        {
+          "case_id": "f9cd9f46d034c:original",
+          "generated_tokens": 17516,
+          "stop_reason": "eos",
+          "full_cap_memory_tested": false
+        }
+      ],
+      "pilot_result": {
+        "completed": 2,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2,
+        "elapsed_seconds": 10154.323357811001,
+        "generated_tokens": 34093,
+        "tokens_per_second": 3.3574861464
+      },
+      "full_result": {
+        "completed": 0,
+        "skipped": 2,
+        "errors": 0,
+        "total": 2,
+        "elapsed_seconds": 0.437
+      },
+      "artifact_check": {
+        "status": "valid_closed_finite_cases",
+        "missing_case_ids": [],
+        "free_after_attempt": [
+          15526068224,
+          15526068224
+        ]
+      }
     },
     {
       "attempt": "q04-b-v2",
@@ -316,6 +362,92 @@
         }
       ],
       "assessment": "All five jobs are generating real target cases with errors=0; no correction or duplicate job is warranted."
+    },
+    {
+      "observed_at": "2026-09-20T09:39:00Z",
+      "source": "fresh private Kaggle Viewer logs and completed output artifacts; progress is emitted collector JSON, not status badges",
+      "jobs": [
+        {
+          "attempt": "q04-a-v2",
+          "script_version_id": 351240221,
+          "status": "successful",
+          "outer_elapsed_seconds": 10363.2,
+          "completed": 2,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2,
+          "per_case": [
+            {
+              "case_id": "f25194a17ebd5:v01",
+              "generated_tokens": 16577,
+              "stop_reason": "eos"
+            },
+            {
+              "case_id": "f9cd9f46d034c:original",
+              "generated_tokens": 17516,
+              "stop_reason": "eos"
+            }
+          ]
+        },
+        {
+          "attempt": "q04-b-v2",
+          "script_version_id": 351238702,
+          "status": "running",
+          "outer_elapsed_seconds": 11031.4,
+          "current": "f25194a17ebd5:v04",
+          "generated_tokens": 16929,
+          "generation_seconds": 5067.9,
+          "tokens_per_second": 3.34,
+          "completed": 1,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2,
+          "selection_note": "Immutable selection also includes v06; total=2 is the bounded pilot stage."
+        },
+        {
+          "attempt": "q01-a-v3",
+          "script_version_id": 351248847,
+          "status": "running",
+          "outer_elapsed_seconds": 7698.6,
+          "current": "f8166b30041eb:v07",
+          "generated_tokens": 6455,
+          "generation_seconds": 1140.0,
+          "tokens_per_second": 5.662,
+          "completed": 1,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        },
+        {
+          "attempt": "q01-b-v3",
+          "script_version_id": 351248755,
+          "status": "running",
+          "outer_elapsed_seconds": 7736.6,
+          "current": "f52c78a98a678:v10",
+          "generated_tokens": 13699,
+          "generation_seconds": 3593.3,
+          "tokens_per_second": 3.812,
+          "completed": 1,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        },
+        {
+          "attempt": "q02-v2",
+          "script_version_id": 351248300,
+          "status": "running",
+          "outer_elapsed_seconds": 7881.7,
+          "current": "f69cbb0786764:v03",
+          "generated_tokens": 21517,
+          "generation_seconds": 7580.8,
+          "tokens_per_second": 2.838,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 2
+        }
+      ],
+      "assessment": "Q04A completed with two later EOS and valid finite closed artifacts; the other four jobs remained healthy with errors=0 and were not touched."
     }
   ],
   "bounded_historical_source_check": {
@@ -336,5 +468,98 @@
     "valid_eos_case_ids": 137,
     "without_any_eos_case_ids": 72,
     "decision": "This confirms the exact A-side audit source behind the registered aggregate, but does not close later-source EOS coverage for the remaining provisional IDs; no additional launch was allocated from the partial pool."
+  },
+  "bounded_historical_source_check_b": {
+    "observed_at": "2026-09-20T09:42:00Z",
+    "source": "https://www.kaggle.com/code/fert1k/notebookf98c5d1236?scriptVersionId=351244301",
+    "visibility": "private",
+    "accelerator": "None",
+    "runtime_seconds": 27.3,
+    "output": "b-historical-attrs.json",
+    "scope": "mounted historical archive attrs only; no activation payload reads",
+    "archive_count": 127,
+    "unique_case_ids": 126,
+    "stop_reason_counts": {
+      "eos": 114,
+      "max_new_tokens": 11,
+      "time_budget": 2
+    },
+    "valid_eos_case_ids": 114,
+    "without_any_eos_case_ids": 12,
+    "without_any_eos_exact": [
+      "f25194a17ebd5:original",
+      "f25194a17ebd5:v01",
+      "f25194a17ebd5:v02",
+      "f25194a17ebd5:v04",
+      "f25194a17ebd5:v06",
+      "f47c9f80ae45a:v09",
+      "f6b230ca194e4:original",
+      "f9cd9f46d034c:original",
+      "fc4a9690e0f61:v02",
+      "fc4a9690e0f61:v03",
+      "fc4a9690e0f61:v07",
+      "fc4a9690e0f61:v09"
+    ]
+  },
+  "exact_reconciliation": {
+    "artifact": "experiments/long-retry-32768-20260920-q04/exact-unassigned-queue.json",
+    "universe_count": 432,
+    "a_without_any_eos": 72,
+    "b_without_any_eos": 12,
+    "separate_q02_capped": 3,
+    "provisional_unique_count": 86,
+    "later_eos_excluded_count": 4,
+    "assigned_32768_excluded_count": 12,
+    "launchable_unassigned_count": 72,
+    "canonical_selection_membership_verified": true,
+    "partitioning": "three immutable round-robin partitions of 24 cases"
+  },
+  "quota_observation_2026_09_20_0945z": {
+    "fert1k": {
+      "used": "16:19 / 30 hrs",
+      "remaining_hours": 13.683,
+      "active_jobs": 1,
+      "decision": "no additional job; active reserve plus 8.5h would leave no margin"
+    },
+    "alexanderurakov": {
+      "used": "09:59 / 30 hrs",
+      "remaining_hours": 20.017,
+      "active_jobs": 1,
+      "decision": "one additional job allowed with active-job reserve and margin"
+    },
+    "iurakova": {
+      "used": "00:00 / 30 hrs",
+      "remaining_hours": 30.0,
+      "active_jobs": 0,
+      "decision": "two additional jobs allowed by quota"
+    }
+  },
+  "uncovered_launches": [
+    {
+      "name": "uncovered-a-v1",
+      "account": "alexanderurakov",
+      "case_ids_artifact": "exact-unassigned-queue.json#partitions[0]",
+      "case_count": 24,
+      "notebook": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-32768-uncovered-a?scriptVersionId=351277348",
+      "script_version_id": 351277348,
+      "status": "running",
+      "accelerator": "GPU T4 x2",
+      "started_at": "2026-09-20T09:52:00Z",
+      "startup_verified": true,
+      "startup_evidence": "Viewer showed Version #1 Running on GPU T4 x2; first cell executed and logs started without CUDA or argv error.",
+      "method_invariants": "copied from the already-running Q02 notebook; only exact active_case_ids and title changed; cap/revision/pilot gate/outer budget unchanged"
+    }
+  ],
+  "uncovered_launch_blocker": {
+    "affected": [
+      "uncovered-b",
+      "uncovered-c"
+    ],
+    "account": "iurakova",
+    "reason": "Chrome file chooser events do not attach for local notebook upload in this profile; browser documentation identifies disabled file-URL access as the specific upload prerequisite. The visible Import Notebook modal opens correctly, but Choose File does not emit a chooser. No equivalent job was created.",
+    "prepared_artifacts": [
+      "dist/aimo-long-retry-32768-uncovered-b.ipynb",
+      "dist/aimo-long-retry-32768-uncovered-c.ipynb"
+    ]
   }
 }
