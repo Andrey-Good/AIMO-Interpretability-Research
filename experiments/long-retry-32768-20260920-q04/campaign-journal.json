@@ -95,7 +95,7 @@
     }
   ],
   "unresolved_excluded_from_this_launch": [
-    "historical 2048/8192/12288 attempts without a per-case later-EOS audit"
+    "Global later-attempt coverage remains incomplete: the A/B attrs sources and separate Q02 audit do not close every canonical ID and every later-attempt source."
   ],
   "failed_startup_attempts": [
     {
@@ -501,19 +501,6 @@
       "fc4a9690e0f61:v09"
     ]
   },
-  "exact_reconciliation": {
-    "artifact": "experiments/long-retry-32768-20260920-q04/exact-unassigned-queue.json",
-    "universe_count": 432,
-    "a_without_any_eos": 72,
-    "b_without_any_eos": 12,
-    "separate_q02_capped": 3,
-    "provisional_unique_count": 86,
-    "later_eos_excluded_count": 4,
-    "assigned_32768_excluded_count": 12,
-    "launchable_unassigned_count": 72,
-    "canonical_selection_membership_verified": true,
-    "partitioning": "three immutable round-robin partitions of 24 cases"
-  },
   "quota_observation_2026_09_20_0945z": {
     "fert1k": {
       "used": "16:19 / 30 hrs",
@@ -538,7 +525,7 @@
     {
       "name": "uncovered-a-v1",
       "account": "alexanderurakov",
-      "case_ids_artifact": "exact-unassigned-queue.json#partitions[0]",
+      "case_ids_artifact": "provisional-audited-queue.json#partitions[0]",
       "case_count": 24,
       "notebook": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-32768-uncovered-a?scriptVersionId=351277348",
       "script_version_id": 351277348,
@@ -547,7 +534,17 @@
       "started_at": "2026-09-20T09:52:00Z",
       "startup_verified": true,
       "startup_evidence": "Viewer showed Version #1 Running on GPU T4 x2; first cell executed and logs started without CUDA or argv error.",
-      "method_invariants": "copied from the already-running Q02 notebook; only exact active_case_ids and title changed; cap/revision/pilot gate/outer budget unchanged"
+      "method_invariants": "copied from the already-running Q02 notebook; only exact active_case_ids and title changed; cap/revision/pilot gate/outer budget unchanged",
+      "known_later_eos_overlap": [],
+      "assigned_32768_overlap": [],
+      "overlap_check_evidence": "Set intersections were recomputed from the 24 immutable IDs against campaign eos_exclusions and assigned_32768_excluded; both were empty.",
+      "fresh_quota_reserve": {
+        "checked_at": "2026-09-20T09:45:00Z",
+        "account_remaining_hours": 20.017,
+        "existing_q02_outer_reserve_hours": 6.311,
+        "new_job_reserve_hours": 8.5,
+        "margin_hours": 5.206
+      }
     }
   ],
   "uncovered_launch_blocker": {
@@ -556,10 +553,29 @@
       "uncovered-c"
     ],
     "account": "iurakova",
-    "reason": "Chrome file chooser events do not attach for local notebook upload in this profile; browser documentation identifies disabled file-URL access as the specific upload prerequisite. The visible Import Notebook modal opens correctly, but Choose File does not emit a chooser. No equivalent job was created.",
+    "reason": "Kaggle Import Notebook opened, but both the hidden input path and visible Choose File path timed out without emitting a file chooser in the connected Chrome session. Permission state was not independently verified; generic browser help is not evidence that file-URL access is disabled, and the user reports it was enabled. No equivalent job was created.",
     "prepared_artifacts": [
       "dist/aimo-long-retry-32768-uncovered-b.ipynb",
       "dist/aimo-long-retry-32768-uncovered-c.ipynb"
-    ]
+    ],
+    "diagnosis": "filechooser_timeout_state_unknown"
+  },
+  "provisional_reconciliation": {
+    "artifact": "experiments/long-retry-32768-20260920-q04/provisional-audited-queue.json",
+    "universe_count": 432,
+    "a_without_any_eos": 72,
+    "b_without_any_eos": 12,
+    "separate_q02_capped": 3,
+    "provisional_unique_count": 86,
+    "later_eos_excluded_count": 4,
+    "assigned_32768_excluded_count": 12,
+    "canonical_selection_membership_verified": true,
+    "partitioning": "three immutable round-robin partitions of 24 cases",
+    "status": "provisional_audited_candidate_pool_not_global_exact_remaining",
+    "global_history_complete": false,
+    "all_later_attempt_sources_closed": false,
+    "previously_unread_canonical_ids_closed": false,
+    "provisional_launchable_count": 72,
+    "limitation": "The 72 candidates are exact only relative to the audited A/B plus Q02 source union and the recorded known later-EOS/assigned exclusions; they are not the final exact remainder of all 432."
   }
 }
