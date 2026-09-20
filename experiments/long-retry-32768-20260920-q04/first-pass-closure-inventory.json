@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "scope": "four 12288 first-pass queues only; does not replace global all-attempt later-EOS deduplication",
+  "source_queue": "experiments/nextbatch-12288-20260915/audited-remaining-first-pass-queues.json",
+  "audits": [
+    {
+      "queue": "remaining-01",
+      "source": "urakovandrey/notebook43eb965c50/v351005790",
+      "expected_ids": [
+        "f8166b30041eb:v02",
+        "f8166b30041eb:v03",
+        "f8166b30041eb:v07",
+        "f8166b30041eb:v08",
+        "f52c78a98a678:original",
+        "f52c78a98a678:v01",
+        "f52c78a98a678:v02",
+        "f52c78a98a678:v03",
+        "f52c78a98a678:v04",
+        "f52c78a98a678:v10",
+        "fbb9f34d5124e:original",
+        "fbb9f34d5124e:v01",
+        "fbb9f34d5124e:v02",
+        "fbb9f34d5124e:v04"
+      ],
+      "eos_excluded": [
+        "f52c78a98a678:original",
+        "f52c78a98a678:v01",
+        "f52c78a98a678:v02",
+        "f52c78a98a678:v03",
+        "f52c78a98a678:v04",
+        "f8166b30041eb:v02",
+        "fbb9f34d5124e:original",
+        "fbb9f34d5124e:v01",
+        "fbb9f34d5124e:v02",
+        "fbb9f34d5124e:v04"
+      ],
+      "non_eos_capped_12288": [
+        "f8166b30041eb:v03",
+        "f8166b30041eb:v07",
+        "f8166b30041eb:v08",
+        "f52c78a98a678:v10"
+      ],
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "finite_floating_payload",
+        "exact_case_ids"
+      ],
+      "audit_notebook": "urakovandrey/notebook6585484214/v1 CPU commit pending"
+    },
+    {
+      "queue": "remaining-02",
+      "source": "alexanderurakov/notebookae51c4e88c/v351005815",
+      "expected_ids": [
+        "fbb9f34d5124e:v09",
+        "fbb9f34d5124e:v10",
+        "fef7fe9c1726b:original",
+        "fef7fe9c1726b:v01",
+        "fef7fe9c1726b:v02",
+        "fef7fe9c1726b:v03",
+        "fef7fe9c1726b:v04",
+        "fef7fe9c1726b:v09",
+        "f69cbb0786764:v03",
+        "f69cbb0786764:v06",
+        "f69cbb0786764:v10",
+        "f123ba64c653a:original",
+        "f123ba64c653a:v01",
+        "f123ba64c653a:v02"
+      ],
+      "eos_excluded": [
+        "f123ba64c653a:original",
+        "f123ba64c653a:v01",
+        "f123ba64c653a:v02",
+        "fbb9f34d5124e:v09",
+        "fbb9f34d5124e:v10",
+        "fef7fe9c1726b:original",
+        "fef7fe9c1726b:v01",
+        "fef7fe9c1726b:v02",
+        "fef7fe9c1726b:v03",
+        "fef7fe9c1726b:v04",
+        "fef7fe9c1726b:v09"
+      ],
+      "non_eos_capped_12288": [
+        "f69cbb0786764:v03",
+        "f69cbb0786764:v06",
+        "f69cbb0786764:v10"
+      ],
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "finite_floating_payload",
+        "exact_case_ids"
+      ],
+      "audit_notebook": "alexanderurakov/notebook69712cb8cd/v1 CPU commit pending"
+    },
+    {
+      "queue": "remaining-03",
+      "source": "alexanderurakov/notebookd4ade91d4d/v351006846",
+      "expected_ids": [
+        "f123ba64c653a:v03",
+        "f123ba64c653a:v08",
+        "f123ba64c653a:v09",
+        "f70a9265af380:original",
+        "f70a9265af380:v01",
+        "f70a9265af380:v02",
+        "f70a9265af380:v07",
+        "f70a9265af380:v09",
+        "f70a9265af380:v10",
+        "fae81615e9852:original",
+        "fae81615e9852:v01",
+        "fae81615e9852:v02",
+        "fae81615e9852:v04",
+        "fae81615e9852:v05"
+      ],
+      "eos_excluded": [
+        "f123ba64c653a:v03",
+        "f123ba64c653a:v08",
+        "f123ba64c653a:v09",
+        "f70a9265af380:original",
+        "f70a9265af380:v01",
+        "f70a9265af380:v02",
+        "f70a9265af380:v07",
+        "f70a9265af380:v09",
+        "f70a9265af380:v10",
+        "fae81615e9852:original",
+        "fae81615e9852:v01",
+        "fae81615e9852:v02",
+        "fae81615e9852:v04",
+        "fae81615e9852:v05"
+      ],
+      "non_eos_capped_12288": [],
+      "checks": [
+        "prior CPU audit proof notebookd0a09ce667"
+      ]
+    },
+    {
+      "queue": "remaining-04",
+      "source": "fert1k/notebook80d6ad5ead/v351005814",
+      "expected_ids": [
+        "fae81615e9852:v10",
+        "f9cd9f46d034c:original",
+        "f9cd9f46d034c:v01",
+        "f9cd9f46d034c:v02",
+        "f9cd9f46d034c:v04",
+        "f9cd9f46d034c:v07",
+        "f9cd9f46d034c:v10",
+        "f25194a17ebd5:v01",
+        "f25194a17ebd5:v02",
+        "f25194a17ebd5:v04",
+        "f25194a17ebd5:v06",
+        "f25194a17ebd5:v07",
+        "fe82535fbfe87:original",
+        "fe82535fbfe87:v01"
+      ],
+      "eos_excluded": [
+        "f25194a17ebd5:v07",
+        "f9cd9f46d034c:v01",
+        "f9cd9f46d034c:v02",
+        "f9cd9f46d034c:v04",
+        "f9cd9f46d034c:v07",
+        "f9cd9f46d034c:v10",
+        "fae81615e9852:v10",
+        "fe82535fbfe87:original",
+        "fe82535fbfe87:v01"
+      ],
+      "non_eos_running_32768": [
+        "f9cd9f46d034c:original",
+        "f25194a17ebd5:v01",
+        "f25194a17ebd5:v02",
+        "f25194a17ebd5:v04",
+        "f25194a17ebd5:v06"
+      ],
+      "checks": [
+        "manifest_sha256",
+        "payload_sha256",
+        "finite_floating_payload",
+        "exact_case_ids"
+      ],
+      "running_versions": [
+        "q04-a-v2",
+        "q04-b-v2"
+      ]
+    }
+  ],
+  "counts": {
+    "total_first_pass": 56,
+    "valid_eos_excluded": 44,
+    "non_eos_capped_12288_pending_global_later_eos_dedup": 7,
+    "non_eos_q04_32768_running": 5
+  },
+  "next_gate": "Do not allocate the 7 q01/q02 capped cases until every historical 2048/8192/12288 archive identity is deduplicated and any later valid EOS excludes the case."
+}
