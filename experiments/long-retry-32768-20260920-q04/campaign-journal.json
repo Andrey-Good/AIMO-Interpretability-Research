@@ -1755,5 +1755,46 @@
       "outer_timeout_seconds": 18600,
       "startup_evidence": "Kaggle Active Events showed Version #4 with GPU T4 x2 Running; current visible setup output is pip dependency installation. No guard execution, CUDA collector output, or generated token is claimed."
     }
+  },
+  "heartbeat_2026_09_21_2011z_followup": {
+    "scope": "one bounded actual-viewer/editor observation; no rerun, output read, or queue mutation",
+    "urakov_timebudget_three_v1": {
+      "script_version_id": 351665490,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/log?scriptVersionId=351665490",
+      "status": "failed_before_collection",
+      "runtime": "65.1s on GPU T4 x2",
+      "cause": "preflight AssertionError: mounted balanced-batch-0000 baseline assertion failed",
+      "generated_case_ids": [],
+      "action": "no rerun in this heartbeat"
+    },
+    "iurakova_currentwave_a17_v4": {
+      "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/edit",
+      "actual_collector_progress": {
+        "current": "f257e6904c5d9:v07",
+        "generated_tokens": 691,
+        "seconds": 80.8,
+        "tokens_per_second": 8.549,
+        "completed": 2,
+        "skipped": 2,
+        "errors": 0,
+        "total": 17
+      },
+      "interpretation": "live collector JSON, not a Running badge; no final stop reasons inferred"
+    },
+    "iurakova_currentwave_b18_r2_v1": {
+      "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/edit",
+      "actual_collector_progress": {
+        "current": "fae8b6a5e0429:original",
+        "generated_tokens": 5760,
+        "seconds": 977.6,
+        "tokens_per_second": 5.892,
+        "completed": 4,
+        "skipped": 2,
+        "errors": 0,
+        "total": 18
+      },
+      "interpretation": "live collector JSON, not a Running badge; no final stop reasons inferred"
+    },
+    "alex_guarded_60k_v4": "No additional claim in this follow-up; prior editor history is known stale/inconsistent. Actual Viewer version/output remains required before any diagnosis or rerun."
   }
 }
