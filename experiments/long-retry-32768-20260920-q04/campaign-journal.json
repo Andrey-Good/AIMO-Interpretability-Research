@@ -1665,5 +1665,38 @@
       ],
       "draft_cleanup": "Interactive Session was explicitly stopped and is Cancelled; Version #1 remains the sole Running B18 attempt."
     }
+  },
+  "timebudget_three_urakov_launch_2026_09_21_184x": {
+    "status": "startup_running_not_generation",
+    "notebook_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/edit",
+    "version": 1,
+    "accelerator": "GPU T4 x2",
+    "visibility": "private",
+    "draft_session": "off",
+    "quota_observed_before_launch": "26:22 / 30 hours used; 3:38 remaining; 0 active events",
+    "selected_case_ids": [
+      "fcaef407cd2da:v05",
+      "f50372155adf2:v06",
+      "fc4a9690e0f61:v02"
+    ],
+    "pinned_method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "dtype": "float16",
+      "two_gpu_shard": true,
+      "max_new_tokens": 32768
+    },
+    "limits": {
+      "job_deadline_seconds": 10800,
+      "outer_timeout_seconds": 11400,
+      "buffer_minutes": 28
+    },
+    "output": "/kaggle/working/long-retry-32768-timebudget-three-v1",
+    "result_artifact": "/kaggle/working/long-retry-32768-timebudget-three-result.json",
+    "inputs": [
+      "AIMO activation collection T4x2",
+      "AIMO 12288 memory pilot and next batch"
+    ],
+    "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
   }
 }
