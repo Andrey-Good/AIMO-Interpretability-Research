@@ -1700,9 +1700,9 @@
     "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
   },
   "guarded_60000_alex_pilot_2026_09_21": {
-    "status": "retry_version_4_queued_not_generation",
+    "status": "failed_before_collector_exact_cause_recorded",
     "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
-    "version": "Version #3",
+    "version": "Version #4",
     "accelerator": "GPU T4 x2",
     "visibility": "private",
     "draft_session": "off",
@@ -1754,6 +1754,18 @@
       "job_deadline_seconds": 18000,
       "outer_timeout_seconds": 18600,
       "startup_evidence": "Kaggle Active Events showed Version #4 with GPU T4 x2 Running; current visible setup output is pip dependency installation. No guard execution, CUDA collector output, or generated token is claimed."
+    },
+    "actual_viewer_2026_09_22": {
+      "url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot?scriptVersionId=351667862",
+      "script_version_id": 351667862,
+      "version": "Version #4",
+      "visibility": "private authenticated Alex profile",
+      "runtime": "57.3s on GPU T4 x2",
+      "status": "failed_before_collector",
+      "exact_error": "ValueError: --all-cases requires a passed pilot-gate.json in the same output directory",
+      "generated_case_ids": [],
+      "artifact_result": "none; result-record cell was not executed",
+      "next_action": "Do not blind-rerun. A later authorized retry must invoke exact one-case --pilot, validate its emitted passed pilot-gate.json, then invoke --all-cases with that gate and a fresh numerical quota/reserve check."
     }
   },
   "heartbeat_2026_09_21_2011z_followup": {
