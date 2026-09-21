@@ -797,5 +797,16 @@
     ],
     "startup_evidence": "The private Kaggle Active Events panel showed B Version #4 and C Version #4 as Running on GPU T4 x2, with 2 Active Events. This is startup evidence only; no collector generation result is asserted. Draft Sessions were off before commit.",
     "time_budget_followup": "f69cbb0786764:v10 and f6b230ca194e4:v04 remain separate non-EOS attempts. iurakova was absent from the fresh browser inventory, so no quota or launch was asserted under that account."
+  },
+  "heartbeat_observation_2026_09_21_0938z": {
+    "scope": "One fresh read-only UI pass over the three currently scheduled jobs; no allocation, notebook edit, raw retrieval, or retry.",
+    "urakovandrey": {
+      "uncovered_b_v4": "Running on GPU T4 x2 for 30 minutes; Active Events panel reports 2 total active events.",
+      "uncovered_c_v4": "Running on GPU T4 x2 for 30 minutes; Active Events panel reports 2 total active events.",
+      "generation_evidence": "The available panel exposes status and elapsed time but no emitted collector JSON/log line. Running establishes live execution only, not completed generation or per-case progress.",
+      "immutable_ids": "The private editor panel renders Version #4 for both jobs, but no numeric scriptVersionId in this pass. No ID is inferred."
+    },
+    "fert1k_q04b_v3": "No live fert1k Kaggle tab/profile was present in the fresh browser inventory, so its current status and immutable scriptVersionId were not rechecked; the previous recorded startup remains the latest evidence.",
+    "iurakova_time_budget_followup": "iurakova was absent from the fresh browser inventory (only urakovandrey Edge and fert1k Chrome were available), so no quota or two-ID launch was asserted under another account."
   }
 }
