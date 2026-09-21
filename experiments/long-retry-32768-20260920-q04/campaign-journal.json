@@ -1698,5 +1698,41 @@
       "AIMO 12288 memory pilot and next batch"
     ],
     "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
+  },
+  "guarded_60000_alex_pilot_2026_09_21": {
+    "status": "queued_not_generation",
+    "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
+    "version": "Version #3",
+    "accelerator": "GPU T4 x2",
+    "visibility": "private",
+    "draft_session": "off",
+    "selected_case_ids": [
+      "f69cbb0786764:v10"
+    ],
+    "pinned_method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "dtype": "float16",
+      "two_gpu_shard": true,
+      "max_new_tokens": 60000
+    },
+    "limits": {
+      "job_deadline_seconds": 18000,
+      "outer_timeout_seconds": 18600,
+      "buffer_minutes": 28
+    },
+    "output": "/kaggle/working/long-retry-60000-memory-guard-v1",
+    "result_artifact": "/kaggle/working/long-retry-60000-memory-guard-result.json",
+    "guard_artifact": {
+      "path": "artifacts/60k-memory-guard-payload",
+      "commit": "c3f30e9",
+      "source": "isolated copy of long collector; runtime marker assertions patch the materialized payload only",
+      "protocol": "before token selection at step 0 and each 64: free+max(0,reserved-allocated) against 1GiB+growth+peak; memory_budget preserves censored archive and is never EOS"
+    },
+    "validation": {
+      "py_compile": "passed",
+      "mocked_cpu_contract": "not completed before launch; local direct Python lacked torch and uv test did not finish in the bounded tool window"
+    },
+    "startup_evidence": "Kaggle Save & Run All accepted. Active Events showed Version #3 with GPU T4 x2 Queued; no collector/CUDA/generation claim."
   }
 }
