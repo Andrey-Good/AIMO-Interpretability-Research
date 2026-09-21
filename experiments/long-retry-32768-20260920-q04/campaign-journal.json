@@ -40,7 +40,22 @@
     "f8166b30041eb:original",
     "fae8b6a5e0429:v02",
     "f9cd9f46d034c:original",
-    "f25194a17ebd5:v01"
+    "f25194a17ebd5:v01",
+    "f25194a17ebd5:v02",
+    "f25194a17ebd5:v04",
+    "f25194a17ebd5:v06",
+    "f8166b30041eb:v03",
+    "f8166b30041eb:v07",
+    "f8166b30041eb:v08",
+    "f52c78a98a678:v10",
+    "f69cbb0786764:v03",
+    "f69cbb0786764:v06",
+    "f3c933a7b4dc9:v05",
+    "f50372155adf2:v02",
+    "f50372155adf2:v07",
+    "f6b230ca194e4:original",
+    "fac58c2003448:original",
+    "fac58c2003448:v10"
   ],
   "assignments": [
     {
@@ -654,5 +669,74 @@
     },
     "autonomous_next_action": "none",
     "heartbeat_recommendation": "delete_or_pause_until_an_authenticated_fert1k_or_alexanderurakov_viewer_context_is_available"
+  },
+  "finalization_observation_2026_09_21_0725z": {
+    "scope": "fresh authenticated private-artifact inspection after Chrome profile recovery; no GPU launch, relaunch, raw download, or method change",
+    "profile_inventory": {
+      "fert1k": "Chrome profile Андрей",
+      "urakovandrey": "Edge",
+      "alexanderurakov": "Chrome profile 1",
+      "iurakova": "Chrome profile 2"
+    },
+    "artifact_contract": "Each closed artifact reports root status=audited_capped_retry_attempted and case_status=valid_closed_finite_cases; cap remains max_new_tokens=32768 and full_cap_memory_tested=false for every recorded case.",
+    "q04_b_v2": {
+      "script_version_id": 351238702,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "per_case": [
+        {"case_id": "f25194a17ebd5:v02", "generated_tokens": 18411, "stop_reason": "eos"},
+        {"case_id": "f25194a17ebd5:v04", "generated_tokens": 21998, "stop_reason": "eos"},
+        {"case_id": "f25194a17ebd5:v06", "generated_tokens": 14144, "stop_reason": "eos"}
+      ],
+      "time_and_errors": "No aggregate elapsed/error fields were emitted in the inspected rendered closed summary."
+    },
+    "q01_a_v3": {
+      "script_version_id": 351248847,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "per_case": [
+        {"case_id": "f8166b30041eb:v03", "generated_tokens": 19286, "stop_reason": "eos"},
+        {"case_id": "f8166b30041eb:v07", "generated_tokens": 13453, "stop_reason": "eos"}
+      ],
+      "time_and_errors": "No aggregate elapsed/error fields were emitted in the inspected rendered closed summary."
+    },
+    "q01_b_v3": {
+      "script_version_id": 351248755,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "per_case": [
+        {"case_id": "f8166b30041eb:v08", "generated_tokens": 14588, "stop_reason": "eos"},
+        {"case_id": "f52c78a98a678:v10", "generated_tokens": 14578, "stop_reason": "eos"}
+      ],
+      "time_and_errors": "No aggregate elapsed/error fields were emitted in the inspected rendered closed summary."
+    },
+    "q02_v2": {
+      "script_version_id": 351248300,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "per_case": [
+        {"case_id": "f69cbb0786764:v03", "generated_tokens": 31833, "stop_reason": "eos"},
+        {"case_id": "f69cbb0786764:v06", "generated_tokens": 31153, "stop_reason": "eos"},
+        {"case_id": "f69cbb0786764:v10", "generated_tokens": 22708, "stop_reason": "time_budget"}
+      ],
+      "time_and_errors": "No aggregate elapsed/error fields were emitted in the inspected rendered closed summary; time_budget is not EOS."
+    },
+    "uncovered_a_v1": {
+      "script_version_id": 351277348,
+      "status": "partial_attempt_preserved",
+      "expected": 24,
+      "completed": 5,
+      "skipped": 2,
+      "errors": 0,
+      "missing": 17,
+      "full_result": {"status": "budget_exhausted", "censored": 1, "current": "f6b230ca194e4:v04", "elapsed_seconds": 28552.114367764, "generated_tokens": 86031, "tokens_per_second": 3.013121861725624},
+      "per_case": [
+        {"case_id": "f3c933a7b4dc9:v05", "generated_tokens": 2662, "stop_reason": "eos"},
+        {"case_id": "f50372155adf2:v02", "generated_tokens": 27887, "stop_reason": "eos"},
+        {"case_id": "f50372155adf2:v07", "generated_tokens": 27514, "stop_reason": "eos"},
+        {"case_id": "f6b230ca194e4:original", "generated_tokens": 11060, "stop_reason": "eos"},
+        {"case_id": "f6b230ca194e4:v04", "generated_tokens": 8873, "stop_reason": "time_budget"},
+        {"case_id": "fac58c2003448:original", "generated_tokens": 3252, "stop_reason": "eos"},
+        {"case_id": "fac58c2003448:v10", "generated_tokens": 4783, "stop_reason": "eos"}
+      ]
+    },
+    "dedup_decision": "The 15 newly observed EOS exact IDs were added to eos_exclusions. The two time_budget IDs remain assigned/non-relaunchable but were not marked EOS. Seventeen uncovered-A IDs are still unfinished.",
+    "campaign_guardrail": "Global later-attempt EOS coverage remains incomplete. The provisional 72 is not a global remainder; no further GPU job is safe to allocate from this inspection."
   }
 }
