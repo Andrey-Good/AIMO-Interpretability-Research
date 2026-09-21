@@ -751,5 +751,39 @@
       "fc4a9690e0f61:v02_and_v09": "indices 314 and 317; B 314..354, scriptVersionId 350343594; B attrs audit lists both among exact IDs without any EOS."
     },
     "decision": "These 17 form a deduplicated launchable subset relative to the enumerated late-source proof set. Allocate only after a fresh account-quota check and 8.5-hour concurrent reserve; the two time_budget cases from finalized work remain outside this subset."
+  },
+  "uncovered_a_followup_launch_2026_09_21_0731z": {
+    "scope": "Authorized launch of the deduplicated 17-ID subset only; no time-budget IDs, holdout, labels, splits, TPU, raw artifact retrieval, or method change.",
+    "notebook_url": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-q04-b/edit",
+    "version": {
+      "version_number": 3,
+      "version_name": "uncovered-a-followup-17",
+      "script_version_id": null,
+      "identity_evidence": "Kaggle editor status rendered Version #3 and version name uncovered-a-followup-17. The private UI did not render an immutable scriptVersionId or viewer URL while the run was starting; no guessed ID is recorded."
+    },
+    "status": "running_startup_observed_generation_not_yet_observed",
+    "startup_evidence": "Kaggle rendered Active Events=1 and 'Version #3 with GPU T4 x2' as Running. Draft Session was off. The visible log had dependency-fetch activity only, so this establishes queued/running startup, not collector generation or a passed two-GPU assertion.",
+    "account_and_reserve": {
+      "account": "fert1k",
+      "fresh_quota_used": "18:03 / 30 hrs",
+      "fresh_quota_remaining": "approximately 11h57m",
+      "active_events_before_start": 0,
+      "required_concurrent_reserve": "8h30m plus buffer",
+      "observed_margin": "approximately 3h27m"
+    },
+    "method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "precision": "fp16",
+      "accelerator": "GPU T4 x2",
+      "max_new_tokens": 32768,
+      "runtime_limit_seconds": 30000,
+      "outer_timeout_seconds": 30600,
+      "guards": ["pilot gate", "two-GPU assertion", "minimum free 1 GiB"]
+    },
+    "exact_case_ids": [
+      "fd02aac3e1186:original", "fd02aac3e1186:v03", "fcaef407cd2da:original", "fcaef407cd2da:v03", "f257e6904c5d9:original", "f257e6904c5d9:v04", "fd5b853a07535:original", "f2b9d1e50386f:v01", "f2b9d1e50386f:v07", "f98ef9512962b:v01", "f98ef9512962b:v07", "f693bca280ff5:v07", "fb4b197ff3ae7:v10", "f8166b30041eb:v01", "f69cbb0786764:original", "fc4a9690e0f61:v02", "fc4a9690e0f61:v09"
+    ],
+    "output_identity": "Only a result emitted by this Version #3 / uncovered-a-followup-17 run for exactly this 17-ID queue may count as a new attempt. The prior Q04B scriptVersionId 351238702 output and uncovered-A scriptVersionId 351277348 output are explicitly excluded from follow-up accounting."
   }
 }
