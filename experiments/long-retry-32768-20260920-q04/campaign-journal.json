@@ -1742,7 +1742,7 @@
       "viewer": "authenticated Alex Version 3 viewer"
     },
     "retry_version_4": {
-      "status": "startup_running_not_generation",
+      "status": "platform_provenance_inconsistent_no_result_claim",
       "accelerator": "GPU T4 x2",
       "active_events": 1,
       "draft_session": "off",
