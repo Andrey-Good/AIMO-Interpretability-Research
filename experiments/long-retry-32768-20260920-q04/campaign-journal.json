@@ -1796,5 +1796,42 @@
       "interpretation": "live collector JSON, not a Running badge; no final stop reasons inferred"
     },
     "alex_guarded_60k_v4": "No additional claim in this follow-up; prior editor history is known stale/inconsistent. Actual Viewer version/output remains required before any diagnosis or rerun."
+  },
+  "timebudget_three_urakov_v2_baseline_fix_2026_09_22": {
+    "status": "startup_running_not_generation",
+    "prior_v1": {
+      "script_version_id": 351665490,
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/log?scriptVersionId=351665490",
+      "runtime_seconds": 65.1,
+      "failure": "preflight AssertionError from requiring two input-root directories; no collector or case output"
+    },
+    "notebook_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/edit",
+    "immutable_version": "Version #2",
+    "status_evidence": "Kaggle Active Events: Version #2 with GPU T4 x2, Running",
+    "draft_session": "off",
+    "selection_mode": "exact two-case pilot followed by all-cases with passed pilot-gate",
+    "case_ids": [
+      "fcaef407cd2da:v05",
+      "f50372155adf2:v06",
+      "fc4a9690e0f61:v02"
+    ],
+    "preflight_fix": "requires exactly one mounted balanced-batch-0000/cases/fcaef407cd2da__original.h5 and validates its completed manifest stop reason; no identity check weakened",
+    "method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "dtype": "float16",
+      "accelerator": "GPU T4 x2",
+      "two_gpu_shard": true,
+      "max_new_tokens": 32768
+    },
+    "limits": {
+      "job_deadline_seconds": 10735,
+      "outer_timeout_seconds": 11335,
+      "reserve_minutes": 28,
+      "quota_basis": "last observed 3h38m remaining minus V1 65.1-second failed setup"
+    },
+    "output": "/kaggle/working/long-retry-32768-timebudget-three-v2",
+    "generation_claim": "none; Running and accelerator are startup evidence only",
+    "next_action": "At the next heartbeat inspect this Version #2 Viewer/log for collector JSON or terminal artifact; retain partial results and classify EOS only from explicit stop_reason."
   }
 }
