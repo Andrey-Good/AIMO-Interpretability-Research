@@ -31,6 +31,7 @@ with tempfile.TemporaryDirectory() as d:
     root=Path(d); args=SimpleNamespace(out=root,max_seconds=60,max_new_tokens=3,max_prompt_tokens=32,selection_seed=7,do_sample=False,temperature=1.)
     def fake(_m,_t,case,args,spec,path,**kw):
         return write_completed(path,{'format':c.FORMAT_VERSION,'case_id':case['case_id'],'family_id':case['family_id'],'variant_id':case['variant_id'],'input_sha256':__import__('hashlib').sha256(case['text'].encode()).hexdigest(),'model':spec,'max_new_tokens':args.max_new_tokens,'max_prompt_tokens':args.max_prompt_tokens,'selection_seed':args.selection_seed,'do_sample':args.do_sample,'temperature':args.temperature,'collector_sha256':__import__('hashlib').sha256(Path(c.__file__).read_bytes()).hexdigest(),'store_sha256':__import__('hashlib').sha256(Path(c.__file__).with_name('_activation_store.py').read_bytes()).hexdigest(),'raw_subset':True,'stop_reason':'memory_budget'}, {'x':torch.tensor([1])})
-    result=c.collect_all(None,None,[case],args,{'model':'tiny'},raw={'f'})
+    with patch.object(c,'collect_case',side_effect=fake):
+        result=c.collect_all(None,None,[case],args,{'model':'tiny'},raw={'f'})
     check(result['status']=='memory_budget_exhausted' and result['censored']==1 and result['errors']==0,'collect_all memory censor contract')
 print('memory guard CPU contracts: PASS')
