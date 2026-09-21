@@ -738,5 +738,18 @@
     },
     "dedup_decision": "The 15 newly observed EOS exact IDs were added to eos_exclusions. The two time_budget IDs remain assigned/non-relaunchable but were not marked EOS. Seventeen uncovered-A IDs are still unfinished.",
     "campaign_guardrail": "Global later-attempt EOS coverage remains incomplete. The provisional 72 is not a global remainder; no further GPU job is safe to allocate from this inspection."
+  },
+  "scoped_later_source_check_2026_09_21_0730z": {
+    "scope": "The 17 unfinished uncovered-A IDs only, checked against the recorded late exact partitions and final proof records in AIMO-kaggle-collection; no raw payload inspection or GPU allocation.",
+    "safe_relative_to_enumerated_late_sources": [
+      "fd02aac3e1186:original", "fd02aac3e1186:v03", "fcaef407cd2da:original", "fcaef407cd2da:v03", "f257e6904c5d9:original", "f257e6904c5d9:v04", "fd5b853a07535:original", "f2b9d1e50386f:v01", "f2b9d1e50386f:v07", "f98ef9512962b:v01", "f98ef9512962b:v07", "f693bca280ff5:v07", "fb4b197ff3ae7:v10", "f8166b30041eb:v01", "f69cbb0786764:original", "fc4a9690e0f61:v02", "fc4a9690e0f61:v09"
+    ],
+    "late_source_mapping": {
+      "pre_A134": "13 IDs have canonical indices 30..95 and do not intersect any enumerated late source, whose first range begins at 134.",
+      "f8166b30041eb:v01": "index 211; A 187..234, scriptVersionId 350809687, recorded as its budget-exhausted current case, not EOS.",
+      "f69cbb0786764:original": "index 252; A 234..282, scriptVersionId 350810213; within its recorded closed and CPU-audited prefix before current f69cbb0786764:v02.",
+      "fc4a9690e0f61:v02_and_v09": "indices 314 and 317; B 314..354, scriptVersionId 350343594; B attrs audit lists both among exact IDs without any EOS."
+    },
+    "decision": "These 17 form a deduplicated launchable subset relative to the enumerated late-source proof set. Allocate only after a fresh account-quota check and 8.5-hour concurrent reserve; the two time_budget cases from finalized work remain outside this subset."
   }
 }
