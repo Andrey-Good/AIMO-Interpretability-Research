@@ -1700,7 +1700,7 @@
     "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
   },
   "guarded_60000_alex_pilot_2026_09_21": {
-    "status": "failed_before_collector_diagnosis_pending",
+    "status": "retry_version_4_queued_not_generation",
     "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
     "version": "Version #3",
     "accelerator": "GPU T4 x2",
@@ -1735,6 +1735,24 @@
     },
     "startup_evidence": "Save & Run All was accepted then terminal Failed; no collector/CUDA/generation claim.",
     "terminal_evidence": "Kaggle Active Events displayed Version #3 with GPU T4 x2 Failed and 0 Active Events; no log/error text was exposed by the bounded viewer route.",
-    "traceback_access": "blocked: authenticated Alex Chrome profile/tab disappeared after terminal failure; reopening URL through remaining unauthenticated Chrome returned Kaggle 404 private page. No traceback is inferred."
+    "traceback_access": "blocked: authenticated Alex Chrome profile/tab disappeared after terminal failure; reopening URL through remaining unauthenticated Chrome returned Kaggle 404 private page. No traceback is inferred.",
+    "version_3_failure": {
+      "runtime_seconds": 43,
+      "reason": "SyntaxError: unterminated string literal at runtime patch line 28; no collector/CUDA generation started",
+      "viewer": "authenticated Alex Version 3 viewer"
+    },
+    "retry_version_4": {
+      "status": "queued_not_generation",
+      "accelerator": "GPU T4 x2",
+      "active_events": 1,
+      "draft_session": "off",
+      "fix": "multiline runtime-patch anchors changed to triple-quoted literals",
+      "same_case_ids": [
+        "f69cbb0786764:v10"
+      ],
+      "same_cap": 60000,
+      "job_deadline_seconds": 18000,
+      "outer_timeout_seconds": 18600
+    }
   }
 }
