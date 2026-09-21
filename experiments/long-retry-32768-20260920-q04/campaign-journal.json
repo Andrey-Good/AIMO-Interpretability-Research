@@ -1700,7 +1700,7 @@
     "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
   },
   "guarded_60000_alex_pilot_2026_09_21": {
-    "status": "failed_before_collector_exact_cause_recorded",
+    "status": "pilot_v5_startup_running_not_generation",
     "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
     "version": "Version #4",
     "accelerator": "GPU T4 x2",
@@ -1766,6 +1766,54 @@
       "generated_case_ids": [],
       "artifact_result": "none; result-record cell was not executed",
       "next_action": "Do not blind-rerun. A later authorized retry must invoke exact one-case --pilot, validate its emitted passed pilot-gate.json, then invoke --all-cases with that gate and a fresh numerical quota/reserve check."
+    },
+    "pilot_retry_v5_2026_09_22": {
+      "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
+      "immutable_version": "Version #5",
+      "immutable_script_version_id": null,
+      "status": "Running",
+      "startup_evidence": "Authenticated Alex profile 3 Kaggle Active Events, immediately after Save & Run All: Version #5 with GPU T4 x2, Running.",
+      "generation_claim": "none; no collector/CUDA/token output inspected",
+      "draft_session": "off before Save Version",
+      "selection": {
+        "case_ids": [
+          "f69cbb0786764:v10"
+        ],
+        "mode": "--pilot --pilot-case-ids exact one-case selection",
+        "all_cases_invoked": false
+      },
+      "output_path": "/kaggle/working/long-retry-60000-memory-guard-v1",
+      "result_artifact": "/kaggle/working/long-retry-60000-memory-guard-result.json",
+      "method": {
+        "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+        "dtype": "float16",
+        "accelerator": "GPU T4 x2",
+        "two_gpu_shard": true,
+        "max_new_tokens": 60000,
+        "memory_guard": "existing isolated payload guard before token choice at step 0 and each 64; memory_budget is censored, never EOS"
+      },
+      "limits": {
+        "job_deadline_seconds": 18000,
+        "outer_timeout_seconds": 18600,
+        "buffer_minutes": 28
+      },
+      "quota_basis": "No fresh numeric quota panel was exposed. Conservative last observed 5h38m less V3 43s and V4 57.3s failed setup; no Active Events before V5 Save. Direct authorized pilot limit retained.",
+      "prelaunch_checks": {
+        "whole_final_cell_local_compile": "passed",
+        "argv_contains_pilot": true,
+        "argv_contains_pilot_case_ids": true,
+        "argv_contains_all_cases": false,
+        "required_pilot_gate_validation": "present after collection"
+      },
+      "failure_provenance_preserved": {
+        "version4_script_version_id": 351667862,
+        "runtime_seconds": 57.3,
+        "status": "failed_before_collector",
+        "cause": "ValueError: --all-cases requires a passed pilot-gate.json in the same output directory",
+        "generated_case_ids": []
+      },
+      "next_action": "Heartbeat may inspect immutable V5 viewer/log. Classify EOS only from closed finite artifact manifest explicit stop_reason; a passed pilot-gate alone is not EOS."
     }
   },
   "heartbeat_2026_09_21_2011z_followup": {
