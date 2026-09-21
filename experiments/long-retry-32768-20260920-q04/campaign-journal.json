@@ -1700,7 +1700,7 @@
     "evidence": "Kaggle Active Events displayed Version #1 with GPU T4 x2: Running; no collector/CUDA/generation output inspected yet."
   },
   "guarded_60000_alex_pilot_2026_09_21": {
-    "status": "queued_not_generation",
+    "status": "failed_before_collector_diagnosis_pending",
     "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
     "version": "Version #3",
     "accelerator": "GPU T4 x2",
@@ -1733,6 +1733,7 @@
       "py_compile": "passed",
       "mocked_cpu_contract": "not completed before launch; local direct Python lacked torch and uv test did not finish in the bounded tool window"
     },
-    "startup_evidence": "Kaggle Save & Run All accepted. Active Events showed Version #3 with GPU T4 x2 Queued; no collector/CUDA/generation claim."
+    "startup_evidence": "Save & Run All was accepted then terminal Failed; no collector/CUDA/generation claim.",
+    "terminal_evidence": "Kaggle Active Events displayed Version #3 with GPU T4 x2 Failed and 0 Active Events; no log/error text was exposed by the bounded viewer route."
   }
 }
