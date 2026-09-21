@@ -1734,6 +1734,7 @@
       "mocked_cpu_contract": "not completed before launch; local direct Python lacked torch and uv test did not finish in the bounded tool window"
     },
     "startup_evidence": "Save & Run All was accepted then terminal Failed; no collector/CUDA/generation claim.",
-    "terminal_evidence": "Kaggle Active Events displayed Version #3 with GPU T4 x2 Failed and 0 Active Events; no log/error text was exposed by the bounded viewer route."
+    "terminal_evidence": "Kaggle Active Events displayed Version #3 with GPU T4 x2 Failed and 0 Active Events; no log/error text was exposed by the bounded viewer route.",
+    "traceback_access": "blocked: authenticated Alex Chrome profile/tab disappeared after terminal failure; reopening URL through remaining unauthenticated Chrome returned Kaggle 404 private page. No traceback is inferred."
   }
 }
