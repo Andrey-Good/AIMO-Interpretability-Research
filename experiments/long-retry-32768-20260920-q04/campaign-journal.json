@@ -577,5 +577,55 @@
     "previously_unread_canonical_ids_closed": false,
     "provisional_launchable_count": 72,
     "limitation": "The 72 candidates are exact only relative to the audited A/B plus Q02 source union and the recorded known later-EOS/assigned exclusions; they are not the final exact remainder of all 432."
+  },
+  "finalization_observation_2026_09_21": {
+    "observed_at": "2026-09-21T06:59:54Z",
+    "scope": "one read-only final-artifact inspection; no GPU launch, relaunch, data download, or method change",
+    "q01_a_v3": {
+      "script_version_id": 351248847,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "exact_case_ids": [
+        "f8166b30041eb:v03",
+        "f8166b30041eb:v07"
+      ],
+      "artifact_evidence": "private output long-retry-32768-custom-result.json: status=audited_capped_retry_attempted; expected=completed=2; missing=0; case_status=valid_closed_finite_cases",
+      "eos_cap_time_error": "not extracted: the rendered private artifact exposes the final structural checks but not expanded per-case fields in this inspection"
+    },
+    "q01_b_v3": {
+      "script_version_id": 351248755,
+      "status": "completed_artifact_valid_closed_finite_cases",
+      "exact_case_ids": [
+        "f8166b30041eb:v08",
+        "f52c78a98a678:v10"
+      ],
+      "artifact_evidence": "private output long-retry-32768-custom-result.json: status=audited_capped_retry_attempted; expected=completed=2; missing=0; case_status=valid_closed_finite_cases",
+      "eos_cap_time_error": "not extracted: the rendered private artifact exposes the final structural checks but not expanded per-case fields in this inspection"
+    },
+    "idle_drafts": {
+      "account": "urakovandrey",
+      "status": "none",
+      "evidence": "Kaggle Active Events showed 0 Active Events; no stop action was applicable"
+    },
+    "unverified_private_jobs": [
+      {
+        "attempt": "q04-b-v2",
+        "script_version_id": 351238702,
+        "status": "not_observed",
+        "blocker": "the exact private output URL returned Kaggle 'We can't find that page' in each connected browser profile"
+      },
+      {
+        "attempt": "q02-v2",
+        "script_version_id": 351248300,
+        "status": "not_observed",
+        "blocker": "the exact private output URL returned Kaggle 'We can't find that page' in each connected browser profile"
+      },
+      {
+        "attempt": "uncovered-a-v1",
+        "script_version_id": 351277348,
+        "status": "not_observed",
+        "blocker": "the exact private output URL returned Kaggle 'We can't find that page' in the connected browser profiles"
+      }
+    ],
+    "campaign_guardrail": "Global later-attempt EOS coverage remains incomplete; do not allocate or relaunch from this observation."
   }
 }
