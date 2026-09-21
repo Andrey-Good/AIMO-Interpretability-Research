@@ -1893,5 +1893,47 @@
     "output": "/kaggle/working/long-retry-32768-timebudget-three-v2",
     "generation_claim": "none; Running and accelerator are startup evidence only",
     "next_action": "At the next heartbeat inspect this Version #2 Viewer/log for collector JSON or terminal artifact; retain partial results and classify EOS only from explicit stop_reason."
+  },
+  "heartbeat_2026_09_21_2212z": {
+    "scope": "one bounded actual Viewer/editor pass; no GPU mutation",
+    "alex_guarded_60000_v5": {
+      "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
+      "active_events": "Version #5 with GPU T4 x2 Running; displayed elapsed 2h; one active event",
+      "actual_output_route": "/output defaulted to immutable old Q02 Version 351248300 output (three capped case result), not V5; it is not used as V5 evidence",
+      "result": "running_startup_only; no collector, guard, generated-token, gate, or EOS claim"
+    },
+    "urakov_timebudget_three_v2": {
+      "notebook_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/output",
+      "immutable_version_id": 351684212,
+      "actual_log": "Running for 6794.2s; Accelerator GPU T4 x2; Output 0 B",
+      "limits": {
+        "job_deadline_seconds": 10735,
+        "outer_timeout_seconds": 11335,
+        "approx_remaining_seconds_before_job_deadline": 3940.8
+      },
+      "result": "running; no collector per-case result or EOS claim"
+    },
+    "iurakova_currentwave_a17_v4": {
+      "notebook_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log",
+      "actual_log": "Successfully ran in 18329.7s on GPU T4 x2",
+      "output_route_note": "Default /output presented stale earlier timebudget-two artifact 351571230, not an A17 V4 compact result. No exact case map was inferred.",
+      "result": "terminal_success_runtime_only; exact EOS/cap/time/notrun remains unclassified pending correct immutable V4 artifact"
+    },
+    "iurakova_currentwave_b18_r2_v1": {
+      "notebook_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/edit",
+      "actual_collector_json": {
+        "current": "fc4a9690e0f61:v03",
+        "generated_tokens": 15215,
+        "seconds": 4307.6,
+        "tokens_per_second": 3.532,
+        "completed": 7,
+        "skipped": 2,
+        "errors": 0,
+        "total": 18
+      },
+      "result": "running real collector output; no final stop reasons inferred"
+    },
+    "scheduler": "No observed job is below one hour at its explicit job deadline: Urakov V2 has approximately 65m40s; B18 approximately 7h08m; Alex budget remains 5h. A17 is terminal but needs an immutable result artifact for classifications.",
+    "invariants": "No new GPU, no rerun, no outputs/raw/holdout/labels/splits touched."
   }
 }
