@@ -1935,5 +1935,49 @@
     },
     "scheduler": "No observed job is below one hour at its explicit job deadline: Urakov V2 has approximately 65m40s; B18 approximately 7h08m; Alex budget remains 5h. A17 is terminal but needs an immutable result artifact for classifications.",
     "invariants": "No new GPU, no rerun, no outputs/raw/holdout/labels/splits touched."
+  },
+  "version_selector_followup_2026_09_21_22xxz": {
+    "scope": "one new Version selector / live-editor route per requested job; default /output was not reused as evidence",
+    "alex_v5": {
+      "notebook_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/edit",
+      "version_selector": "Version 5 listed as Save & Run All, Running; Version 4 separately displayed Failed after 57 seconds.",
+      "immutable_version_id": "not displayed by current selector while the version is Running",
+      "live_collector_json": {
+        "current": "f69cbb0786764:v10",
+        "generated_tokens": 19623,
+        "seconds": 6458.4,
+        "tokens_per_second": 3.038,
+        "completed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 1
+      },
+      "guard_related_runtime_evidence": {
+        "cuda_memory": [
+          {
+            "index": 0,
+            "allocated_bytes": 8719822336,
+            "reserved_bytes": 13176406016,
+            "max_allocated_bytes": 9853152768,
+            "max_reserved_bytes": 15487467520
+          },
+          {
+            "index": 1,
+            "allocated_bytes": 10585846784,
+            "reserved_bytes": 12329156608,
+            "max_allocated_bytes": 11719308288,
+            "max_reserved_bytes": 15483273216
+          }
+        ]
+      },
+      "interpretation": "actual collector generation with errors=0; guard did not trigger in this observed snapshot. Neither closed archive, pilot gate, nor EOS is claimed."
+    },
+    "iurakova_a17_v4": {
+      "notebook_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/edit",
+      "selector_route": "Opened authenticated current A17 editor and Show Versions. The selector panel rendered only blank controls/loading state, with no version rows, version ID, Viewer URL, Logs, or custom summary.",
+      "exact_ui_blocker": "The one authorized current-version selector route did not expose an immutable V4 target. The old default output remains excluded because it identifies stale timebudget-two result 351571230.",
+      "result": "A17 exact per-case stop reasons remain unclassified; the earlier terminal runtime evidence is retained only as terminal runtime evidence."
+    },
+    "invariants": "No click ran a cell, saved a version, stopped a session, or changed inputs/outputs."
   }
 }
