@@ -627,5 +627,32 @@
       }
     ],
     "campaign_guardrail": "Global later-attempt EOS coverage remains incomplete; do not allocate or relaunch from this observation."
+  },
+  "followup_observation_2026_09_21_0701z": {
+    "scope": "one bounded read-only follow-up; no GPU launch, relaunch, data download, or method change",
+    "q01_stop_reason_resolution": {
+      "attempts": [
+        "q01-a-v3",
+        "q01-b-v3"
+      ],
+      "result": "unresolved",
+      "eos_exclusions_added": [],
+      "evidence": "The accessible rendered output confirms closed finite 2/2 artifacts, but the per_case stop_reason fields remained collapsed. A direct summary-file download did not emit a download event and created no local file; it was not retried."
+    },
+    "profile_inventory": {
+      "accessible_kaggle_identity": "Urakov Andrey",
+      "accessible_notebooks": [
+        "urakovandrey/aimo-long-retry-32768-q01-a",
+        "urakovandrey/aimo-long-retry-32768-q01-b"
+      ],
+      "active_events": 0,
+      "unavailable_profile_context": "The connected Chrome profiles for the other account contexts were unavailable to automation. No new authenticated profile identity was established for fert1k or alexanderurakov."
+    },
+    "q04b_q02_uncovered_a": {
+      "result": "not retried",
+      "reason": "No new accessible profile context exists after inventory; repeating their known private-404 URLs is prohibited."
+    },
+    "autonomous_next_action": "none",
+    "heartbeat_recommendation": "delete_or_pause_until_an_authenticated_fert1k_or_alexanderurakov_viewer_context_is_available"
   }
 }
