@@ -3131,5 +3131,22 @@
     "accepted_eos": 402,
     "remaining_non_eos": 30,
     "active_jobs": 0
+  },
+  "context_notebook_integration": {
+    "builder": "scripts/build_context_retry_notebook.py",
+    "local_outputs": "dist/context-retry",
+    "shards": 8,
+    "unique_cases": 30,
+    "status": "prepared_not_launched",
+    "resource_fields": "absolute platform deadline and per-job quota allocation required before launch; saving reserve 300 seconds",
+    "checks": [
+      "all generated Python cells compile",
+      "exact 30 non-EOS registry equality and disjoint partition",
+      "expired deadline produces notrun summary without GPU invocation"
+    ],
+    "limitations": [
+      "not GPU validated",
+      "fresh campaign quota and session limit still required"
+    ]
   }
 }
