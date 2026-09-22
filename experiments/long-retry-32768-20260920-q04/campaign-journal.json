@@ -2325,5 +2325,33 @@
     "dedup": "The twelve exact A/B finalized notruns plus fc4a9690e0f61:v02 (existing private Urakov V2 CPU audit confirms absent/notrun) form 13 unique IDs. They do not overlap currentwave EOS, previously assigned current jobs, or each other.",
     "startup_observed": "After submitting both Save & Run All commits, Active Events displayed 2 jobs: A Version #5 GPU T4 x2 Running and B Version #2 GPU T4 x2 Running.",
     "invariants": "Private inputs and output only; no raw export/publication, no labels/splits/holdout change, no TPU, no scientific method change."
+  },
+  "heartbeat_2026_09_22_0510z_iurakova_continuations": {
+    "timestamp_utc": "2026-09-22T05:10:00Z",
+    "observed_versions": {
+      "A": {
+        "script_version_id": 351735084,
+        "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351735084",
+        "status": "Running",
+        "runtime_seconds": 7442.7,
+        "accelerator": "GPU T4 x2",
+        "collector": "Current log records the exact A six-ID selection and active generation of f47c9f80ae45a:v09: 4821 generated tokens at 752.4 collector seconds; errors=0, pilot total=2."
+      },
+      "B": {
+        "script_version_id": 351734863,
+        "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351734863",
+        "status": "Running",
+        "runtime_seconds": 7572,
+        "accelerator": "GPU T4 x2",
+        "collector": "Actual latest Version #2 logs page; its current runtime is visible but no tail collector progress/error was exposed in this bounded read."
+      }
+    },
+    "deadline_estimate": {
+      "outer_seconds": 12600,
+      "A_remaining_seconds_approx": 5157.3,
+      "B_remaining_seconds_approx": 5028,
+      "note": "Version runtime, not case elapsed. These are approximate at the observed snapshot and exclude platform scheduling/teardown uncertainty."
+    },
+    "decision": "Both jobs are healthy active collector runs. No final or additional continuation is claimed; remaining five non-EOS cases and 60000-cap retry remain excluded."
   }
 }
