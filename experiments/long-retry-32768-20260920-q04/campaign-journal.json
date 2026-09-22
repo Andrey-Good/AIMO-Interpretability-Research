@@ -2459,5 +2459,55 @@
       "classification": "fc4a9690e0f61:v02 is a preserved time_budget partial, not EOS. The output surface does not expose a completed-case manifest/H5; its identity and stop_reason remain unclassified, so no EOS is inferred."
     },
     "decision": "No new launch. The three authenticated available accounts disclose quota exhaustion warning and no long-run numeric reserve; the fourth has a real editor/input access failure. Starting a 5h-8.5h or 60k attempt under that evidence would knowingly lack a reasonable chance to finish. The exact resource blocker is retained for user/root."
+  },
+  "final_scoped_fert_and_b7_cpu_audit_2026_09_22_0645z": {
+    "scope": "one fresh Fert route plus private CPU-mounted B7 manifest-attribute audit; no GPU launch",
+    "fert": {
+      "profile": "Fert1k authenticated on fresh Kaggle Code home",
+      "working_notebook": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-currentwave-b-18/edit/run/351508248",
+      "fresh_evidence": {
+        "working_editor": true,
+        "accelerator_options": [
+          "None",
+          "GPU T4 x2",
+          "TPU v5e-8"
+        ],
+        "draft_session": "off"
+      },
+      "numeric_quota_or_reset": "not exposed by the working editor Settings panel",
+      "resource_decision": "no launch: no numerical quota receipt and previous 8h20m52s T4x2 version makes a multi-hour unresolved case unsafe",
+      "old_draft_not_found": "stale notebook route only; not an account-level blocker"
+    },
+    "b7_v2": {
+      "script_version_id": 351734863,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351734863",
+      "known_current_partial": {
+        "case_id": "fc4a9690e0f61:v02",
+        "stop_reason": "time_budget",
+        "generated_tokens": 27718,
+        "source": "collection-result.json"
+      },
+      "six_remaining_candidate_ids": [
+        "fcaef407cd2da:v02",
+        "fcaef407cd2da:v10",
+        "fd02aac3e1186:v02",
+        "fd02aac3e1186:v08",
+        "fd5b853a07535:v03",
+        "fea0f2ecee1da:original"
+      ],
+      "status_of_six": "one completed H5 exists but rendered output omits cases; its identity and the other five notrun identities remain unclassified pending manifest attrs",
+      "cpu_audit": {
+        "notebook_url": "https://www.kaggle.com/code/iurakova/notebookdd959b0713/edit",
+        "accelerator": "None selected",
+        "private_output_mounted": true,
+        "code": "H5 attrs manifest + manifest_sha256 only; no raw export or payload rehash",
+        "state": "session preparing mounted output; no manifest result observed in this bounded pass"
+      }
+    },
+    "accounting": {
+      "new_valid_eos_union": 70,
+      "basis": "prior deduplicated 66 plus four distinct A-cont6 EOS; B7 unidentified completed file excluded"
+    },
+    "real_resource_barrier": "Fert numeric quota/reset is not shown; Iur and Urakov UI explicitly report almost out of quota. CPU audit is pending mount/session preparation, not an EOS claim."
   }
 }
