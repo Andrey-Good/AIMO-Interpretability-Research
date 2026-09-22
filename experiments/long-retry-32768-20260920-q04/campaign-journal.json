@@ -2353,5 +2353,51 @@
       "note": "Version runtime, not case elapsed. These are approximate at the observed snapshot and exclude platform scheduling/teardown uncertainty."
     },
     "decision": "Both jobs are healthy active collector runs. No final or additional continuation is claimed; remaining five non-EOS cases and 60000-cap retry remain excluded."
+  },
+  "user_status_read_2026_09_22_0600z": {
+    "timestamp_utc": "2026-09-22T06:00:00Z",
+    "scope": "Read-only exact immutable Viewer/log inspection of the two active 13-case Iurakova continuation versions; no launch or artifact export.",
+    "active_versions": {
+      "A": {
+        "script_version_id": 351735084,
+        "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351735084",
+        "status": "Running",
+        "runtime_seconds": 11676,
+        "accelerator": "GPU T4 x2",
+        "output_bytes": 0
+      },
+      "B": {
+        "script_version_id": 351734863,
+        "url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351734863",
+        "status": "Running",
+        "runtime_seconds": 11775,
+        "accelerator": "GPU T4 x2",
+        "output_bytes": 0
+      }
+    },
+    "classification": "Neither active run has a terminal manifest/result. No new EOS, cap, time_budget, or notrun result is inferred from Running.",
+    "known_new_eos_union": {
+      "count": 66,
+      "groups": "17 initial new EOS + 27 currentwave EOS + 1 Urakov V2 CPU-audited EOS + 21 finalized Iur A17/B18 EOS; exact queue construction and exclusions make these groups disjoint.",
+      "excluded_from_new_count": "Two preexisting/skipped gate cases are not included; duplicate attempts are deduplicated by case ID."
+    },
+    "known_non_eos_unique": {
+      "count": 5,
+      "time_budget_case_ids": [
+        "f3c933a7b4dc9:v10",
+        "fc4a9690e0f61:v09",
+        "f50372155adf2:v06",
+        "f69cbb0786764:v10"
+      ],
+      "max_new_tokens_case_ids": [
+        "f50372155adf2:v01"
+      ],
+      "note": "Alex 60000 pilot f69cbb0786764:v10 is time_budget at 35143/60000, not EOS."
+    },
+    "remaining_current_assigned": {
+      "count": 13,
+      "A6_B7": "All 13 are currently assigned to the two active immutable versions, so they are neither EOS nor safe notrun continuation candidates yet."
+    },
+    "global_limit": "This is a current campaign union only; it is not a claim that the global 432-case historical audit is complete."
   }
 }
