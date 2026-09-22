@@ -2554,7 +2554,9 @@
     "case_id": "fcaef407cd2da:v02",
     "scope": {
       "pilot": true,
-      "pilot_case_ids": ["fcaef407cd2da:v02"],
+      "pilot_case_ids": [
+        "fcaef407cd2da:v02"
+      ],
       "all_cases": false,
       "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
       "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
@@ -2562,7 +2564,10 @@
       "max_new_tokens": 60000,
       "job_seconds": 9000,
       "outer_seconds": 9600,
-      "memory_guard_commits": ["c3f30e9", "7fdc934"]
+      "memory_guard_commits": [
+        "c3f30e9",
+        "7fdc934"
+      ]
     },
     "startup_observation": {
       "generated_tokens": 302,
@@ -2580,5 +2585,33 @@
       "source": "Kaggle live collector stdout"
     },
     "resource_receipt": "Conservative Fert remainder was authorized from the prior 11:57 remaining-time receipt minus 30051.9 seconds; no numeric quota UI was shown."
+  },
+  "fresh_remaining_account_quota_check_2026_09_22_1220yekat": {
+    "scope": "fresh authenticated Kaggle quota and Active Events inspection for Alex, Urakov, and Iur; healthy Fert Version 5 was not opened or altered",
+    "accounts": {
+      "alexanderurakov": {
+        "gpu_quota": "0h 35m available of 30h",
+        "active_events": 0,
+        "reset_offer_visible": false,
+        "decision": "insufficient for the known long guarded 60000-token run"
+      },
+      "urakovandrey": {
+        "gpu_quota": "0h 37m available of 30h",
+        "active_events": 0,
+        "reset_offer_visible": false,
+        "decision": "insufficient for the known long guarded 60000-token run"
+      },
+      "iurakova": {
+        "gpu_quota": "1h 30m available of 30h",
+        "active_events": 0,
+        "reset_offer_visible": false,
+        "active_history": "only completed, failed, or cancelled notebook events",
+        "decision": "insufficient for the known long guarded 60000-token run"
+      }
+    },
+    "decision": "No parallel launch and no purchase: the three UI receipts leave 0h35m, 0h37m, and 1h30m. Each is too small for the known long guarded cases with a completion reserve; remaining notrun long cases are intentionally left unstarted.",
+    "fert_unchanged": "Fert1k Version 5 remains the sole live guarded 60000-token pilot recorded by bf7d79d.",
+    "observed_at": "2026-09-22T12:19:24+05:00",
+    "source": "authenticated Kaggle account-menu UI and Active Events UI"
   }
 }
