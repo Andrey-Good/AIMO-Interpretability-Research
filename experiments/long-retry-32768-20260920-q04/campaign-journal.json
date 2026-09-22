@@ -2075,5 +2075,39 @@
       "runtime_interpretation": "The 20985.8s immutable version runtime, rather than the prior current-case collector seconds, is the scheduler basis. At a 30000s job limit it left about 9014.2s at inspection."
     },
     "invariants": "Read-only UI inspection; no raw artifact export, no rerun, no session or settings change."
+  },
+  "heartbeat_2026_09_22_0123z_full_actual_pass": {
+    "scope": "One bounded immutable Viewer/log pass over Alex V5, Iur A17 V4 and B18 V1, plus a local-only search for already-present Urakov V2 H5 files. No GPU mutation or raw export.",
+    "alex_60000_v5": {
+      "immutable_script_version_id": 351684768,
+      "log_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/log?scriptVersionId=351684768",
+      "actual_log": "Running for 17989.4s; Accelerator GPU T4 x2; Output 0 B.",
+      "collector_evidence": "Visible V5 log includes pilot f69cbb0786764:v10, cap=60000 and periodic allocator-aware guard records while generation proceeds.",
+      "classification": "running; no closed artifact or explicit EOS/cap/time/memory stop, hence second 60000 case is not eligible."
+    },
+    "iurakova_a17_v4": {
+      "immutable_script_version_id": 351660808,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351660808",
+      "actual_log": "Running for 25648.5s; Accelerator GPU T4 x2; Output 0 B.",
+      "classification": "running; stale V3 351571230 remains excluded; no EOS/cap/time/memory claim.",
+      "approx_seconds_to_30000_job_cap_at_inspection": 4351.5
+    },
+    "iurakova_b18_r2_v1": {
+      "immutable_script_version_id": 351663416,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351663416",
+      "actual_log": "Running for 20985.8s; Accelerator GPU T4 x2; Output 0 B.",
+      "classification": "running; no EOS/cap/time/memory claim.",
+      "approx_seconds_to_30000_job_cap_at_inspection": 9014.2
+    },
+    "urakov_timebudget_v2_h5_attrs": {
+      "requested_local_read": "The only discovered H5 evidence is private Kaggle output; no fcaef407cd2da__v05.h5 or f50372155adf2__v06.h5 existed under C:/Dev or C:/Users/urako for CPU attribute reading.",
+      "browser_visible_existing_artifacts": [
+        "fcaef407cd2da__v05.h5 (24.14 MB)",
+        "f50372155adf2__v06.h5 (68.9 MB)"
+      ],
+      "classification": "No raw output was exported or downloaded. Existing collection-result remains the sufficient aggregate evidence: two saved cases, errors=0, censored budget_exhausted. Individual H5 manifest attributes remain unverified."
+    },
+    "available_next_action": "fc4a9690e0f61:v02 is confirmed not run in V2, but both iurakova slots are active (A17 and B18); evaluate fresh quota only after a slot becomes terminal. No launch in this bounded heartbeat.",
+    "invariants": "No private artifact export, no cells run, no session stopped, no quota inference, and no labels/splits/method change."
   }
 }
