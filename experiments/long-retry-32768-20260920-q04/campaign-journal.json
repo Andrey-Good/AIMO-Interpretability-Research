@@ -2510,7 +2510,7 @@
           "active_events_before_stop": 1
         },
         "error_or_blocker": "Kaggle mounted-output preparation did not expose H5 files to the CPU cell within the bounded pass; no explicit traceback or permission error was rendered.",
-        "cpu_off": "Stop session invoked; UI reported Session is stopping.",
+        "cpu_off": "confirmed by UI: Session stopped; Active Events no longer showed a count.",
         "classification": "fc4a9690e0f61:v02 remains the only B7 V2 per-case classification from existing collection-result; six candidates remain unclassified."
       }
     },
