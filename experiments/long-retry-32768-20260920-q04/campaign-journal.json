@@ -2259,5 +2259,71 @@
       "decision": "No continuation launch. The confirmed notrun pool includes fc4a9690e0f61:v02 from V2 plus the 12 immutable A/B notruns, but a required fresh numeric quota/reserve was unavailable; no quota was inferred from Active Events or successful versions."
     },
     "invariants": "No raw artifact download/export, no labels or splits, no new GPU session, and no automatic 60000 retry."
+  },
+  "notrun_continuation_13_iurakova_launch_2026_09_22_0304z": {
+    "timestamp_utc": "2026-09-22T03:04:00Z",
+    "scope": "Authorized continuation of exactly 13 confirmed currentwave notrun cases; excludes all known EOS, the three time-budget cases, and both 60000-cap cases.",
+    "quota_receipt": {
+      "preflight": "Iurakova editor displayed 05:17 / 30 hrs used (24h43m remaining) before B18 R2 launch while A17 was already active.",
+      "conservative_accounting_seconds": {
+        "receipt_remaining": 88980,
+        "subtract_full_A17": 30034.7,
+        "subtract_full_B18": 30039,
+        "remaining_after_completed_jobs": 28906.3,
+        "new_outer_reservation": 25200,
+        "margin_after_two_new_jobs": 3706.3
+      },
+      "conclusion": "No confirmed unknown long Iurakova GPU job occurred after the receipt. Full A17 and B18 elapsed values are subtracted even though A had partly elapsed at the receipt; the two 12600-second reservations total 7h and retain about 1h01m46s margin."
+    },
+    "method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "dtype": "float16",
+      "accelerator": "GPU T4 x2",
+      "max_new_tokens": 32768,
+      "runtime_budget_seconds": 12000,
+      "outer_seconds": 12600,
+      "minimum_free_bytes_per_gpu": 1073741824,
+      "inputs": "Both existing private notebook inputs were visibly attached; selection preflight asserts mounted baseline and EOS proof.",
+      "draft_session": "off before Save & Run All"
+    },
+    "batches": [
+      {
+        "name": "A-cont6-32768-12000",
+        "notebook": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/edit",
+        "version": "Version #5",
+        "output": "/kaggle/working/long-retry-32768-currentwave-a-17-cont6-v5",
+        "result": "/kaggle/working/long-retry-32768-currentwave-a-17-cont6-v5-result.json",
+        "case_ids": [
+          "f47c9f80ae45a:v09",
+          "f61cb6f79dec8:original",
+          "f61cb6f79dec8:v04",
+          "f693bca280ff5:v01",
+          "f69cbb0786764:v01",
+          "f69cbb0786764:v02"
+        ],
+        "startup": "UI Active Events: Version #5 with GPU T4 x2 Running; no generation result claimed."
+      },
+      {
+        "name": "B-cont7-32768-12000",
+        "notebook": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/edit",
+        "version": "Version #2",
+        "output": "/kaggle/working/long-retry-32768-currentwave-b-18-r2-cont7-v2",
+        "result": "/kaggle/working/long-retry-32768-currentwave-b-18-r2-cont7-v2-result.json",
+        "case_ids": [
+          "fc4a9690e0f61:v02",
+          "fcaef407cd2da:v02",
+          "fcaef407cd2da:v10",
+          "fd02aac3e1186:v02",
+          "fd02aac3e1186:v08",
+          "fd5b853a07535:v03",
+          "fea0f2ecee1da:original"
+        ],
+        "startup": "UI Active Events: Version #2 with GPU T4 x2 Running; no generation result claimed."
+      }
+    ],
+    "dedup": "The twelve exact A/B finalized notruns plus fc4a9690e0f61:v02 (existing private Urakov V2 CPU audit confirms absent/notrun) form 13 unique IDs. They do not overlap currentwave EOS, previously assigned current jobs, or each other.",
+    "startup_observed": "After submitting both Save & Run All commits, Active Events displayed 2 jobs: A Version #5 GPU T4 x2 Running and B Version #2 GPU T4 x2 Running.",
+    "invariants": "Private inputs and output only; no raw export/publication, no labels/splits/holdout change, no TPU, no scientific method change."
   }
 }
