@@ -2625,5 +2625,18 @@
       "time_budget": 1
     },
     "non_eos_case_id": "fea0f2ecee1da:original"
+  },
+  "resolved_private_compact_B_2026_09_22_1235yekat": {
+    "source": "fert1k/notebookf25c29c600",
+    "script_version_id": 350340778,
+    "artifact": "closed-manifest-audit.json",
+    "scope": "per-ID terminal metadata only; no raw activations or payload rehash",
+    "closed": 32,
+    "stop_reasons": {
+      "eos": 24,
+      "max_new_tokens": 7,
+      "time_budget": 1
+    },
+    "eos_union_rule": "Any valid EOS from another attempt remains authoritative."
   }
 }
