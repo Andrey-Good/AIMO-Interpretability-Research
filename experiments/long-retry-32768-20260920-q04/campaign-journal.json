@@ -2183,5 +2183,81 @@
       "dedup": "No duplicate launch; currently assigned A17/B18 sets were not altered."
     },
     "invariants": "Alex V5 and completed Urakov V2 were not re-read. No raw output, labels, splits, GPU test, or public action."
+  },
+  "heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate": {
+    "scope": "One bounded immutable Viewer/output final read for A17 V4 and B18 R2 V1, then the authenticated Iur Active Events and accelerator-panel numeric-quota route. No GPU run, output export, or scientific-method change.",
+    "a17_v4": {
+      "immutable_script_version_id": 351660808,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351660808",
+      "output_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/output?scriptVersionId=351660808",
+      "terminal_log": "Successfully ran in 30034.7s; Accelerator GPU T4 x2; Output 373.59 MB.",
+      "artifact_evidence": "Private output compact result reports partial_attempt_preserved; its in-notebook validation checks completed manifests, finite datasets, stop reasons, generated-token bounds and errors=0.",
+      "counts": {
+        "expected": 17,
+        "completed": 11,
+        "eos": 10,
+        "time_budget": 1,
+        "max_new_tokens": 0,
+        "memory_budget": 0,
+        "notrun": 6
+      },
+      "time_budget_case": {
+        "case_id": "f3c933a7b4dc9:v10",
+        "generated_tokens": 26706,
+        "cap": 32768
+      },
+      "notrun_case_ids": [
+        "f47c9f80ae45a:v09",
+        "f61cb6f79dec8:original",
+        "f61cb6f79dec8:v04",
+        "f693bca280ff5:v01",
+        "f69cbb0786764:v01",
+        "f69cbb0786764:v02"
+      ]
+    },
+    "b18_r2_v1": {
+      "immutable_script_version_id": 351663416,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351663416",
+      "output_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/output?scriptVersionId=351663416",
+      "terminal_log": "Successfully ran in 30039.0s; Accelerator GPU T4 x2; Output 622.21 MB.",
+      "artifact_evidence": "Private output compact result reports partial_attempt_preserved; it exposes per-case manifest summaries and is the existing artifact evidence for the saved finite cases.",
+      "counts": {
+        "expected": 18,
+        "completed": 12,
+        "eos": 11,
+        "time_budget": 1,
+        "max_new_tokens": 0,
+        "memory_budget": 0,
+        "notrun": 6
+      },
+      "time_budget_case": {
+        "case_id": "fc4a9690e0f61:v09",
+        "generated_tokens": 13568,
+        "cap": 32768
+      },
+      "notrun_case_ids": [
+        "fcaef407cd2da:v02",
+        "fcaef407cd2da:v10",
+        "fd02aac3e1186:v02",
+        "fd02aac3e1186:v08",
+        "fd5b853a07535:v03",
+        "fea0f2ecee1da:original"
+      ]
+    },
+    "aggregate_currentwave_finalized": {
+      "eos": 21,
+      "time_budget": 2,
+      "cap": 0,
+      "memory_budget": 0,
+      "notrun": 12,
+      "completed": 23,
+      "expected": 35
+    },
+    "fresh_scheduling_observation": {
+      "active_events": "0 Active Events; both A17 and B18 render Successful with GPU T4 x2.",
+      "numeric_quota": "not exposed by the authenticated editor Settings -> Accelerator menu; it listed None/GPU T4 x2/TPU v5e-8 without used/remaining GPU hours.",
+      "decision": "No continuation launch. The confirmed notrun pool includes fc4a9690e0f61:v02 from V2 plus the 12 immutable A/B notruns, but a required fresh numeric quota/reserve was unavailable; no quota was inferred from Active Events or successful versions."
+    },
+    "invariants": "No raw artifact download/export, no labels or splits, no new GPU session, and no automatic 60000 retry."
   }
 }
