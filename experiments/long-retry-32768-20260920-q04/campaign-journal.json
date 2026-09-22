@@ -2399,5 +2399,65 @@
       "A6_B7": "All 13 are currently assigned to the two active immutable versions, so they are neither EOS nor safe notrun continuation candidates yet."
     },
     "global_limit": "This is a current campaign union only; it is not a claim that the global 432-case historical audit is complete."
+  },
+  "resource_gate_and_continuation_finals_2026_09_22_0635z": {
+    "timestamp_utc": "2026-09-22T06:35:00Z",
+    "scope": "After explicit authorization to continue unresolved cases, fresh profile/UI resource check and immutable final-output inspection only; no new GPU launch because no account supplied a sufficient numerical or conservative long-run reserve.",
+    "resources": {
+      "iurakova": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
+      "alexanderurakov": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
+      "urakovandrey": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
+      "fert1k": "The opened historical Q04B editor rendered Draft Session Error / Not found and No input attached; it is neither a valid reusable private template nor quota evidence."
+    },
+    "A_cont6": {
+      "script_version_id": 351735084,
+      "terminal": "Ran in 3 hours and 20 minutes, GPU T4 x2",
+      "result": "partial_attempt_preserved: expected6, completed5, missing1",
+      "eos": [
+        [
+          "f47c9f80ae45a:v09",
+          11424
+        ],
+        [
+          "f61cb6f79dec8:original",
+          15282
+        ],
+        [
+          "f61cb6f79dec8:v04",
+          12932
+        ],
+        [
+          "f693bca280ff5:v01",
+          2274
+        ]
+      ],
+      "time_budget": [
+        [
+          "f69cbb0786764:v01",
+          7143
+        ]
+      ],
+      "notrun": [
+        "f69cbb0786764:v02"
+      ],
+      "evidence": "Private compact result visibly records exact per-case stop reasons and finite validation contract."
+    },
+    "B_cont7": {
+      "script_version_id": 351734863,
+      "terminal": "Kaggle reports last run had an error; output retains collector files.",
+      "collection_result": {
+        "completed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2,
+        "status": "budget_exhausted",
+        "censored": 1,
+        "current": "fc4a9690e0f61:v02",
+        "generated_tokens": 27718,
+        "elapsed_seconds": 11838.433424536
+      },
+      "classification": "fc4a9690e0f61:v02 is a preserved time_budget partial, not EOS. The output surface does not expose a completed-case manifest/H5; its identity and stop_reason remain unclassified, so no EOS is inferred."
+    },
+    "decision": "No new launch. The three authenticated available accounts disclose quota exhaustion warning and no long-run numeric reserve; the fourth has a real editor/input access failure. Starting a 5h-8.5h or 60k attempt under that evidence would knowingly lack a reasonable chance to finish. The exact resource blocker is retained for user/root."
   }
 }
