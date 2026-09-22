@@ -3104,5 +3104,23 @@
     "artifact": "long-retry-60000-iur-f1089ff039ae4-original-v1-result.json",
     "active_jobs_remaining": 0,
     "next_policy": "User requested no artificial token/time limit; next campaign waits for sufficient platform quota and uses EOS/context plus platform/memory safety stops."
+  },
+  "context_retry_preparation_20260922": {
+    "remaining": [
+      "Fert finite acceptance",
+      "launcher integration of context_limit validation and verified platform deadline",
+      "fresh quota sufficient for parallel campaign"
+    ],
+    "payload": "artifacts/context-retry-payload",
+    "status": "cpu_prepared_not_deployed",
+    "gpu_launches": 0,
+    "protocol": "EOS or model context minus prompt; memory safety and platform deadline remain",
+    "builder": "scripts/prepare_context_retry.py",
+    "queue": "artifacts/remaining-30-queue.json",
+    "tests": [
+      "guard CPU contracts PASS",
+      "context boundary two tokens with atomic manifest PASS",
+      "Python syntax parsed"
+    ]
   }
 }

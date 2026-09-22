@@ -1,0 +1,22 @@
+{
+  "protocol": "eos-or-model-context-v1",
+  "max_new_tokens_argument": "exact model max_position_embeddings",
+  "effective_generated_limit": "model context minus rendered prompt tokens",
+  "normal_completion": "eos",
+  "censored_stops": [
+    "context_limit",
+    "memory_budget",
+    "time_budget"
+  ],
+  "time_budget": "verified platform/session allowance minus save reserve; not a fixed per-case timeout",
+  "launch_status": "CPU source prepared only; launcher integration and execution not performed",
+  "preserve": [
+    "VRAM guard",
+    "atomic partial save",
+    "model",
+    "prompt",
+    "dtype",
+    "RoPE",
+    "backend"
+  ]
+}
