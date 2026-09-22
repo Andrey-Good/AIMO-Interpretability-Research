@@ -1979,5 +1979,56 @@
       "result": "A17 exact per-case stop reasons remain unclassified; the earlier terminal runtime evidence is retained only as terminal runtime evidence."
     },
     "invariants": "No click ran a cell, saved a version, stopped a session, or changed inputs/outputs."
+  },
+  "heartbeat_2026_09_22_0013z_actual_versions": {
+    "scope": "One bounded actual immutable Viewer/log/editor pass. Default old output was excluded; no GPU mutation.",
+    "alex_60000_v5": {
+      "immutable_script_version_id": 351684768,
+      "viewer_log_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/log?scriptVersionId=351684768",
+      "actual_log": "Running for 13902.8s; GPU T4 x2; Output 0 B.",
+      "latest_live_collector_reference": "Earlier actual collector snapshot: current f69cbb0786764:v10, generated_tokens=19623, seconds=6458.4, errors=0.",
+      "classification": "running; no closed artifact, pilot gate, or EOS/cap/time/memory result claimed",
+      "approx_seconds_to_job_deadline_at_inspection": 4097.2
+    },
+    "urakov_timebudget_three_v2": {
+      "immutable_script_version_id": 351684212,
+      "viewer_log_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/log?scriptVersionId=351684212",
+      "actual_log": "Failed after 10767.3s; GPU T4 x2; Output 93.49 MB.",
+      "observed_nonterminal_collector": "fcaef407cd2da:v05 was generating with errors=0 in inspected nonterminal rows; the log tail was not reached.",
+      "known_selected_case_ids": [
+        "fcaef407cd2da:v05",
+        "f50372155adf2:v06",
+        "fc4a9690e0f61:v02"
+      ],
+      "classification": "failed with unclassified cause; no manifest/EOS/cap/time/memory/notrun result claimed and no rerun",
+      "configured_job_seconds": 10800,
+      "configured_outer_seconds": 11400
+    },
+    "iurakova_b18_r2_v1": {
+      "immutable_script_version_id": 351663416,
+      "viewer_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2?scriptVersionId=351663416",
+      "latest_live_collector": {
+        "current": "fc4a9690e0f61:v07",
+        "generated_tokens": 11819,
+        "seconds": 2889.9,
+        "tokens_per_second": 4.09,
+        "completed": 8,
+        "skipped": 2,
+        "errors": 0,
+        "total": 18
+      },
+      "classification": "running; completed and skipped counters are not EOS claims",
+      "approx_seconds_to_job_deadline_at_inspection": 27110.1
+    },
+    "iurakova_a17_v4": {
+      "immutable_script_version_id": 351660808,
+      "viewer_log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351660808",
+      "excluded_stale_default_viewer": "The versionless viewer initially showed stale timebudget-two V3 351571230, successful after 18329.7s; it is not A17 V4 evidence.",
+      "actual_log": "Running for 21512.1s; GPU T4 x2; Output 0 B.",
+      "classification": "running; no custom summary, artifact, or stop reason claimed",
+      "approx_seconds_to_job_deadline_at_inspection": 8487.9,
+      "supersedes": "version_selector_followup_2026_09_21_22xxz A17 blank-selector/stale-V3 interpretation"
+    },
+    "invariants": "No cells run, no session stopped, no new GPU launched, and no private raw output, labels, or splits changed."
   }
 }
