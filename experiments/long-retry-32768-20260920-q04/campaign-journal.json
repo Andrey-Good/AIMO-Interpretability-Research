@@ -2638,5 +2638,26 @@
       "time_budget": 1
     },
     "eos_union_rule": "Any valid EOS from another attempt remains authoritative."
+  },
+  "compact_followup_readonly_2026_09_22_1245yekat": {
+    "scope": "read-only exact-version inspection; no GPU and no modification of the live Fert run",
+    "B_314_398": {
+      "source": "fert1k/notebook5d6a90142b",
+      "script_version_id": 350343594,
+      "observed": "collection-result: completed=40, errors=0, status=budget_exhausted, current=f47c9f80ae45a:v09; collection.json is configuration only",
+      "remaining_gap": "per-ID stop_reason mapping absent from compact JSON outputs"
+    },
+    "remaining_03": {
+      "source": "alexanderurakov/notebookd4ade91d4d",
+      "script_version_id": 351006846,
+      "observed": "collection-result: completed=14/14, errors=0",
+      "remaining_gap": "this result has no per-ID reasons; existing local notebookd0a09ce667 exact-14-EOS proof must be retained as the per-ID source"
+    },
+    "remaining_04": {
+      "source": "fert1k/notebook80d6ad5ead",
+      "script_version_id": 351005814,
+      "observed": "exact version and remaining-04 output directory opened; directory loading at end of bounded read",
+      "remaining_gap": "per-ID terminal compact not yet rendered"
+    }
   }
 }
