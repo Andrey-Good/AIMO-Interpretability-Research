@@ -2510,8 +2510,29 @@
           "active_events_before_stop": 1
         },
         "error_or_blocker": "Kaggle mounted-output preparation did not expose H5 files to the CPU cell within the bounded pass; no explicit traceback or permission error was rendered.",
-        "cpu_off": "confirmed by UI: Session stopped; Active Events no longer showed a count.",
+        "cpu_off": "stop invoked after the 0.345s attrs inspection; Session is stopping in UI.",
         "classification": "fc4a9690e0f61:v02 remains the only B7 V2 per-case classification from existing collection-result; six candidates remain unclassified."
+      },
+      "final_classification": {
+        "attempt": 351734863,
+        "fc4a9690e0f61:v02": {
+          "stop_reason": "time_budget",
+          "generated_tokens": 27718,
+          "evidence": "collection-result plus collector control flow: completed is incremented before time_budget immediate return with current case"
+        },
+        "notrun_exact": [
+          "fcaef407cd2da:v02",
+          "fcaef407cd2da:v10",
+          "fd02aac3e1186:v02",
+          "fd02aac3e1186:v08",
+          "fd5b853a07535:v03",
+          "fea0f2ecee1da:original"
+        ],
+        "completed_count_semantics": "completed=1 is the current fc4 time-censored archive, not an additional unknown H5 or EOS",
+        "mounted_cpu_result": {
+          "execution_seconds": 0.345,
+          "finding": "attached notebook output had 12 H5 but none from the B7 V2 selection; it is the older successful output surface, so it cannot substitute for the failed V2 output"
+        }
       }
     },
     "accounting": {
