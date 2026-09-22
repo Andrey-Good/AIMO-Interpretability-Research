@@ -2030,5 +2030,50 @@
       "supersedes": "version_selector_followup_2026_09_21_22xxz A17 blank-selector/stale-V3 interpretation"
     },
     "invariants": "No cells run, no session stopped, no new GPU launched, and no private raw output, labels, or splits changed."
+  },
+  "urakov_timebudget_v2_result_and_b18_runtime_2026_09_22_00xxz": {
+    "scope": "Targeted immutable Urakov V2 output read and B18 immutable runtime check; no GPU mutation.",
+    "urakov_timebudget_v2": {
+      "immutable_script_version_id": 351684212,
+      "output_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/output?scriptVersionId=351684212",
+      "log_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/log?scriptVersionId=351684212",
+      "terminal_log": "Version 2 failed to run after 10767.3s; Accelerator GPU T4 x2; Output 93.49 MB.",
+      "collection_result": {
+        "completed": 2,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2,
+        "status": "budget_exhausted",
+        "censored": 1,
+        "current": "f50372155adf2:v06",
+        "elapsed_seconds": 10579.101358026,
+        "generated_tokens": 30845,
+        "tokens_per_second": 2.9156540764777685
+      },
+      "existing_case_artifacts": [
+        "fcaef407cd2da__v05.h5 (24.14 MB)",
+        "f50372155adf2__v06.h5 (68.9 MB)"
+      ],
+      "case_accounting": {
+        "fcaef407cd2da:v05": "artifact exists; per-case stop_reason not read from private H5",
+        "f50372155adf2:v06": "artifact exists; collection aggregate identifies it as current at budget exhaustion; per-case stop_reason not inferred",
+        "fc4a9690e0f61:v02": "not run: absent from total=2 and cases directory"
+      },
+      "classification": "collector preserved a censored budget_exhausted partial with errors=0; Kaggle terminal failure follows artifact write. Neither completed counter nor H5 presence is treated as EOS or cap evidence.",
+      "method_evidence": {
+        "max_new_tokens": 32768,
+        "dtype": "float16",
+        "placement": "balanced_two_gpu",
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
+      }
+    },
+    "iurakova_b18_r2_v1": {
+      "immutable_script_version_id": 351663416,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351663416",
+      "actual_log": "Running for 20985.8s; Accelerator GPU T4 x2; Output 0 B.",
+      "version_start_time_ui": "Mon Sep 21 2026 23:31:39 GMT+0500",
+      "runtime_interpretation": "The 20985.8s immutable version runtime, rather than the prior current-case collector seconds, is the scheduler basis. At a 30000s job limit it left about 9014.2s at inspection."
+    },
+    "invariants": "Read-only UI inspection; no raw artifact export, no rerun, no session or settings change."
   }
 }
