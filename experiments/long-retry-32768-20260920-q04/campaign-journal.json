@@ -3148,5 +3148,17 @@
       "not GPU validated",
       "fresh campaign quota and session limit still required"
     ]
+  },
+  "resource_wait_latest": {
+    "checked_at_utc": "2026-09-22T14:52:28.796755+00:00",
+    "account": "iurakova",
+    "source": "Kaggle editor Session options",
+    "quota_used": "29:30 / 30 hrs",
+    "remaining_minutes": 30,
+    "active_events": 0,
+    "draft": "off",
+    "decision": "No full eight-slot campaign: this account has not reset; no GPU launch",
+    "reset_time": "not displayed",
+    "next_check": "scheduled heartbeat; avoid immediate duplicate quota polls"
   }
 }
