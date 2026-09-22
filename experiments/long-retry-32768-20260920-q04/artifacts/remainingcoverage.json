@@ -447,11 +447,11 @@
     "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
   },
   "counts": {
-    "valid_eos_exact_id_union": 75,
-    "closed_non_eos_exact_id_union": 8,
+    "valid_eos_exact_id_union": 115,
+    "closed_non_eos_exact_id_union": 9,
     "assigned_active_no_terminal_manifest": 1,
     "closed_reason_unmapped_exact_ids": 38,
-    "unknown_no_per_id_terminal_proof": 310,
+    "unknown_no_per_id_terminal_proof": 269,
     "canonical_total": 432,
     "partition_check": 432
   },
@@ -1082,167 +1082,292 @@
     },
     {
       "case_id": "fbb3c34327d7f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fbb3c34327d7f:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fbb3c34327d7f:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fbb3c34327d7f:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd49651f9efab:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fd46ba00bd3bf:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f28aaeb72cb3c:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "ff869d965cea7:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "f896fca661392:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fb5ec7be3f25f:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+      ]
     },
     {
       "case_id": "fea0f2ecee1da:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        ]
+      }
     },
     {
       "case_id": "fea0f2ecee1da:v01",
@@ -2676,16 +2801,6 @@
   },
   "aggregate_only_evidence": [
     {
-      "source": "result.json#/closed_manifest_audits/A",
-      "version": "urakovandrey/notebookd77e769131 version 1",
-      "closed_count": 41,
-      "stop_reasons": {
-        "eos": 40,
-        "time_budget": 1
-      },
-      "gap": "no exact case_ids in the compact record"
-    },
-    {
       "source": "result.json#/closed_manifest_audits/B",
       "version": "fert1k/notebookf25c29c600 version 1",
       "closed_count": 32,
@@ -2723,11 +2838,6 @@
   "targeted_followup_artifacts": [
     {
       "needed": "private compact manifest/result with case_id and stop_reason",
-      "for_source": "urakovandrey/notebookd77e769131 v1",
-      "resolves": "41 aggregate A closures"
-    },
-    {
-      "needed": "private compact manifest/result with case_id and stop_reason",
       "for_source": "fert1k/notebookf25c29c600 v1",
       "resolves": "32 aggregate B closures"
     },
@@ -2759,5 +2869,22 @@
     "C:\\Dev\\AIMO-long-traces\\experiments\\long-retry-32768-20260920-q04\\provisional-audited-queue.json",
     "C:\\Dev\\AIMO-long-traces\\experiments\\long-retry-32768-20260920-q04\\campaign-journal.json",
     "C:\\Dev\\AIMO-kaggle-collection\\data\\balanced72-k5-20260914\\case-selection.json"
+  ],
+  "resolved_compact_sources": [
+    {
+      "source": "urakovandrey/notebookd77e769131",
+      "script_version_id": 350339365,
+      "artifact": "closed-manifest-audit.json",
+      "per_id_closed": 41,
+      "stop_reasons": {
+        "eos": 40,
+        "time_budget": 1
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "identity/evidence only"
+      ]
+    }
   ]
 }

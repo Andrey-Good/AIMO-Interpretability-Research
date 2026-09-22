@@ -2613,5 +2613,17 @@
     "fert_unchanged": "Fert1k Version 5 remains the sole live guarded 60000-token pilot recorded by bf7d79d.",
     "observed_at": "2026-09-22T12:19:24+05:00",
     "source": "authenticated Kaggle account-menu UI and Active Events UI"
+  },
+  "resolved_private_compact_A_2026_09_22_1230yekat": {
+    "source": "urakovandrey/notebookd77e769131",
+    "script_version_id": 350339365,
+    "artifact": "closed-manifest-audit.json",
+    "scope": "per-ID terminal metadata only; no raw activations or payload rehash",
+    "closed": 41,
+    "stop_reasons": {
+      "eos": 40,
+      "time_budget": 1
+    },
+    "non_eos_case_id": "fea0f2ecee1da:original"
   }
 }
