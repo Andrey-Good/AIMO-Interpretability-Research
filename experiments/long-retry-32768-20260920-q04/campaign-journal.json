@@ -3089,5 +3089,20 @@
       "state": "running"
     },
     "executor": "Root performed read-only recovery after Terra usage-limit failure; no GPU mutation"
+  },
+  "iur_v6_terminal_20260922": {
+    "observed_at_utc": "2026-09-22T09:25:05.8045674Z",
+    "version": 351797933,
+    "runtime_seconds": 3630.3,
+    "case_id": "f1089ff039ae4:original",
+    "generated_tokens": 13139,
+    "stop_reason": "time_budget",
+    "status": "valid_closed_finite_cases",
+    "missing_case_ids": [],
+    "full_cap_memory_tested": false,
+    "source": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/output?scriptVersionId=351797933",
+    "artifact": "long-retry-60000-iur-f1089ff039ae4-original-v1-result.json",
+    "active_jobs_remaining": 0,
+    "next_policy": "User requested no artificial token/time limit; next campaign waits for sufficient platform quota and uses EOS/context plus platform/memory safety stops."
   }
 }

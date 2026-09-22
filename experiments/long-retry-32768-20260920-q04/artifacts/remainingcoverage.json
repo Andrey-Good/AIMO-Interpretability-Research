@@ -449,12 +449,13 @@
   },
   "counts": {
     "valid_eos_exact_id_union": 401,
-    "closed_non_eos_exact_id_union": 29,
-    "assigned_active_no_terminal_manifest": 2,
+    "closed_non_eos_exact_id_union": 30,
+    "assigned_active_no_terminal_manifest": 0,
     "closed_reason_unmapped_exact_ids": 0,
     "unknown_no_per_id_terminal_proof": 0,
     "canonical_total": 432,
-    "partition_check": 432
+    "partition_check": 432,
+    "eos_reported_pending_integrity": 1
   },
   "records": [
     {
@@ -780,10 +781,16 @@
     },
     {
       "case_id": "fcaef407cd2da:v02",
-      "coverage": "assigned_active_no_terminal_manifest",
+      "coverage": "eos_reported_pending_integrity",
       "evidence": [
         "campaign-journal.json#/fert1k_guarded_fcaef407_v02_launch_2026_09_22_1209yekat"
-      ]
+      ],
+      "latest_terminal": {
+        "finite_verified": false,
+        "version": 351782516,
+        "stop_reason": "eos",
+        "generated_tokens": 4022
+      }
     },
     {
       "case_id": "fcaef407cd2da:v03",
@@ -2734,7 +2741,7 @@
     },
     {
       "case_id": "f1089ff039ae4:original",
-      "coverage": "assigned_active_no_terminal_manifest",
+      "coverage": "closed_non_eos",
       "prior_terminal_stop_reasons": {
         "max_new_tokens": [
           "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
@@ -2766,6 +2773,12 @@
           "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
         },
         "status": "running_no_terminal_manifest"
+      },
+      "latest_terminal": {
+        "finite_verified": true,
+        "version": 351797933,
+        "stop_reason": "time_budget",
+        "generated_tokens": 13139
       }
     },
     {
