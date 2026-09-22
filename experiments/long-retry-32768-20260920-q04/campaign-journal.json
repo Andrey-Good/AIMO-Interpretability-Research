@@ -3159,6 +3159,13 @@
     "draft": "off",
     "decision": "No full eight-slot campaign: this account has not reset; no GPU launch",
     "reset_time": "not displayed",
-    "next_check": "scheduled heartbeat; avoid immediate duplicate quota polls"
+    "next_check": "scheduled heartbeat; avoid immediate duplicate quota polls",
+    "reset_documentation": {
+      "official_source": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "finding": "weekly reset; exact current per-account timestamp not confirmed",
+      "historical_source": "https://www.kaggle.com/discussions/product-feedback/173129",
+      "historical_statement": "Saturday midnight UTC; not adopted as confirmed current schedule"
+    },
+    "consecutive_blocked_turns": 2
   }
 }
