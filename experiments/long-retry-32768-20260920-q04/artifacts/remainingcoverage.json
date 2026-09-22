@@ -1053,12 +1053,15 @@
     },
     {
       "case_id": "f693bca280ff5:v01",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/eos (v351735084 exact compact result); generated_tokens=2274"
+      ]
     },
     {
       "case_id": "f693bca280ff5:v02",
@@ -1224,155 +1227,287 @@
     },
     {
       "case_id": "f1fd5cdd49ebb:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "feab8ba700d51:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "feab8ba700d51:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "feab8ba700d51:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "feab8ba700d51:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "feab8ba700d51:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "feab8ba700d51:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "fad61580f8f72:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fad61580f8f72:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "fad61580f8f72:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fad61580f8f72:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fad61580f8f72:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fad61580f8f72:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "f007050c425bb:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fe96866f684b6:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fa06494c562e1:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+      ]
     },
     {
       "case_id": "fbb3c34327d7f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "fbb3c34327d7f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
     },
     {
       "case_id": "fbb3c34327d7f:v02",
@@ -2211,12 +2346,15 @@
     },
     {
       "case_id": "f61cb6f79dec8:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/eos (v351735084 exact compact result); generated_tokens=15282"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:v01",
@@ -2241,12 +2379,15 @@
     },
     {
       "case_id": "f61cb6f79dec8:v04",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/eos (v351735084 exact compact result); generated_tokens=12932"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:v10",
@@ -3021,12 +3162,15 @@
     },
     {
       "case_id": "f47c9f80ae45a:v09",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "time_budget": [
           "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/eos (v351735084 exact compact result); generated_tokens=11424"
+      ]
     },
     {
       "case_id": "f94085ee2df76:original",
@@ -3844,6 +3988,29 @@
       "stored_fields": [
         "case_id",
         "stop_reason",
+        "identity/evidence only"
+      ]
+    },
+    {
+      "source": "urakovandrey/aimo-long-answer-pilot-and-batch-0096",
+      "script_version_id": 350005580,
+      "artifact": "batch0096-attrs.json",
+      "scope": "CPU-only H5 manifest attributes; no activation payload reads or rehash",
+      "per_id_records": 39,
+      "resolved_previous_unknown": 38,
+      "stop_reasons": {
+        "eos": 29,
+        "max_new_tokens": 9,
+        "time_budget": 1
+      },
+      "identity": {
+        "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "generated_tokens",
         "identity/evidence only"
       ]
     }

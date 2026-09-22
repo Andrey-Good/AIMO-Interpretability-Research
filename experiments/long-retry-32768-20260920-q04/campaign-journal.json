@@ -2772,5 +2772,54 @@
       ],
       "finding": "no occurrence in local historical archive attrs, first-pass queues/closures, partition result, or campaign journal; absence is not recorded as notrun"
     }
+  },
+  "global_coverage_reconciliation_2026_09_22_1254yekat": {
+    "scope": "CPU-only batch0096 manifest-attribute audit plus monotonic later-EOS reconciliation; no new GPU collection.",
+    "batch0096": {
+      "source": "urakovandrey/aimo-long-answer-pilot-and-batch-0096",
+      "script_version_id": 350005580,
+      "artifact": "batch0096-attrs.json",
+      "files": 39,
+      "previously_unknown_resolved": 38,
+      "stop_reasons": {
+        "eos": 29,
+        "max_new_tokens": 9,
+        "time_budget": 1
+      },
+      "identity": "DeepSeek-R1-0528-Qwen3-8B @ 6e8885a6ff5c1dc5201574c8fd700323f23c25fa; H5 manifest attributes only"
+    },
+    "later_eos_promotions": [
+      {
+        "case_id": "f47c9f80ae45a:v09",
+        "generated_tokens": 11424,
+        "source": "A_cont6 v351735084 exact compact result"
+      },
+      {
+        "case_id": "f61cb6f79dec8:original",
+        "generated_tokens": 15282,
+        "source": "A_cont6 v351735084 exact compact result"
+      },
+      {
+        "case_id": "f61cb6f79dec8:v04",
+        "generated_tokens": 12932,
+        "source": "A_cont6 v351735084 exact compact result"
+      },
+      {
+        "case_id": "f693bca280ff5:v01",
+        "generated_tokens": 2274,
+        "source": "A_cont6 v351735084 exact compact result"
+      }
+    ],
+    "monotonicity": {
+      "initial_registry_commit": "1a2329e",
+      "initial_valid_eos": 75,
+      "initial_eos_retained": 75,
+      "lost_initial_eos": 0
+    },
+    "registry_counts": {
+      "valid_eos": 365,
+      "closed_non_eos": 66,
+      "assigned_active_no_terminal_manifest": 1
+    }
   }
 }
