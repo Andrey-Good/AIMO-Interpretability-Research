@@ -2109,5 +2109,58 @@
     },
     "available_next_action": "fc4a9690e0f61:v02 is confirmed not run in V2, but both iurakova slots are active (A17 and B18); evaluate fresh quota only after a slot becomes terminal. No launch in this bounded heartbeat.",
     "invariants": "No private artifact export, no cells run, no session stopped, no quota inference, and no labels/splits/method change."
+  },
+  "cpu_manifest_audit_and_alex_v5_final_2026_09_22_0630yekat": {
+    "scope": "CPU-only private mounted manifest-attribute audit of two existing Urakov V2 H5 artifacts, then one final immutable Alex V5 snapshot. No GPU launch, public sharing, raw export, payload rehash, labels, or split changes.",
+    "urakov_timebudget_v2_cpu_manifest_audit": {
+      "audit_notebook_url": "https://www.kaggle.com/code/urakovandrey/aimo-timebudget-v2-manifest-audit-cpu/edit",
+      "source_output_url": "https://www.kaggle.com/code/urakovandrey/aimo-long-retry-32768-timebudget-three/output?scriptVersionId=351684212",
+      "source_immutable_script_version_id": 351684212,
+      "execution": "Draft CPU session, accelerator=None and Internet off; one cell completed in 0.351s and session was stopped afterwards.",
+      "checks": "Read H5 manifest attributes only; verified manifest_sha256 against canonical manifest and case_id. No payload/dataset rehash and no raw H5 export.",
+      "cases": {
+        "fcaef407cd2da:v05": {
+          "generated_tokens": 6256,
+          "stop_reason": "eos",
+          "max_new_tokens": 32768
+        },
+        "f50372155adf2:v06": {
+          "generated_tokens": 24589,
+          "stop_reason": "time_budget",
+          "max_new_tokens": 32768
+        },
+        "fc4a9690e0f61:v02": "not run in source V2; absent from its two saved H5 artifacts and not mounted for this two-H5 audit."
+      },
+      "identity_common": {
+        "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+        "dtype": "float16",
+        "placement": "balanced_two_gpu"
+      },
+      "classification": "One valid EOS exclusion (fcaef407cd2da:v05); f50372155adf2:v06 is a preserved censored time_budget partial, not EOS or cap."
+    },
+    "alex_60000_v5_final_snapshot": {
+      "immutable_script_version_id": 351684768,
+      "log_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/log?scriptVersionId=351684768",
+      "output_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/output?scriptVersionId=351684768",
+      "terminal_log": "Successfully ran in 18034.4s; Accelerator GPU T4 x2; Output 87.26 MB.",
+      "compact_result": {
+        "case_id": "f69cbb0786764:v10",
+        "status": "valid_closed_finite_case",
+        "completed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 1,
+        "collection_status": "budget_exhausted",
+        "censored": 1,
+        "stop_reason": "time_budget",
+        "elapsed_seconds": 17852.800503814,
+        "generated_tokens": 35143,
+        "cap": 60000
+      },
+      "guard_evidence": "Immutable log records active pilot, cap=60000 and allocator-aware pre-token/64-step guard; compact result is valid_closed_finite_case.",
+      "classification": "Closed finite time_budget partial, not EOS, cap, or memory_budget. The second 60000 capped case is not enabled by this pilot."
+    },
+    "invariants": "Existing A17/B18 jobs were not inspected or changed. CPU session stopped after audit. No raw H5 content was exported or placed in Git."
   }
 }
