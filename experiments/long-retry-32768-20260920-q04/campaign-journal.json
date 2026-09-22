@@ -2713,5 +2713,64 @@
       "canonical_total": 432,
       "partition_check": 432
     }
+  },
+  "remaining_02_per_id_proof_registered_2026_09_22_1345yekat": {
+    "scope": "local immutable first-pass audit reconciliation; no GPU or Kaggle interaction",
+    "source": "alexanderurakov/notebookae51c4e88c",
+    "script_version_id": 351005815,
+    "exact_ids": 11,
+    "stop_reason": "eos",
+    "effect": {
+      "valid_eos_exact_id_union": 332,
+      "closed_non_eos_exact_id_union": 61,
+      "assigned_active_no_terminal_manifest": 1,
+      "closed_reason_unmapped_exact_ids": 0,
+      "unknown_no_per_id_terminal_proof": 38,
+      "canonical_total": 432,
+      "partition_check": 432
+    },
+    "residual_source_gap": {
+      "exact_ids": [
+        "f1fd5cdd49ebb:original",
+        "f1fd5cdd49ebb:v01",
+        "f1fd5cdd49ebb:v02",
+        "f1fd5cdd49ebb:v06",
+        "f1fd5cdd49ebb:v07",
+        "f1fd5cdd49ebb:v08",
+        "feab8ba700d51:original",
+        "feab8ba700d51:v01",
+        "feab8ba700d51:v02",
+        "feab8ba700d51:v04",
+        "feab8ba700d51:v09",
+        "feab8ba700d51:v10",
+        "fad61580f8f72:original",
+        "fad61580f8f72:v01",
+        "fad61580f8f72:v02",
+        "fad61580f8f72:v08",
+        "fad61580f8f72:v09",
+        "fad61580f8f72:v10",
+        "f007050c425bb:original",
+        "f007050c425bb:v01",
+        "f007050c425bb:v02",
+        "f007050c425bb:v04",
+        "f007050c425bb:v07",
+        "f007050c425bb:v08",
+        "fe96866f684b6:original",
+        "fe96866f684b6:v01",
+        "fe96866f684b6:v02",
+        "fe96866f684b6:v04",
+        "fe96866f684b6:v07",
+        "fe96866f684b6:v10",
+        "fa06494c562e1:original",
+        "fa06494c562e1:v01",
+        "fa06494c562e1:v02",
+        "fa06494c562e1:v05",
+        "fa06494c562e1:v06",
+        "fa06494c562e1:v09",
+        "fbb3c34327d7f:original",
+        "fbb3c34327d7f:v01"
+      ],
+      "finding": "no occurrence in local historical archive attrs, first-pass queues/closures, partition result, or campaign journal; absence is not recorded as notrun"
+    }
   }
 }

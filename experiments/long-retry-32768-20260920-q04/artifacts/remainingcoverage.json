@@ -447,11 +447,11 @@
     "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
   },
   "counts": {
-    "valid_eos_exact_id_union": 321,
+    "valid_eos_exact_id_union": 332,
     "closed_non_eos_exact_id_union": 61,
     "assigned_active_no_terminal_manifest": 1,
     "closed_reason_unmapped_exact_ids": 0,
-    "unknown_no_per_id_terminal_proof": 49,
+    "unknown_no_per_id_terminal_proof": 38,
     "canonical_total": 432,
     "partition_check": 432
   },
@@ -2071,35 +2071,59 @@
     },
     {
       "case_id": "fbb9f34d5124e:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fbb9f34d5124e:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fef7fe9c1726b:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:original",
@@ -2293,15 +2317,24 @@
     },
     {
       "case_id": "f123ba64c653a:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "f123ba64c653a:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "f123ba64c653a:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/1/eos_excluded (notebookae51c4e88c v351005815)"
+      ]
     },
     {
       "case_id": "f123ba64c653a:v03",
@@ -3793,6 +3826,20 @@
         "eos": 114,
         "max_new_tokens": 11,
         "time_budget": 2
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "identity/evidence only"
+      ]
+    },
+    {
+      "source": "alexanderurakov/notebookae51c4e88c",
+      "script_version_id": 351005815,
+      "artifact": "first-pass-closure-inventory.json explicit eos_excluded",
+      "per_id_closed": 11,
+      "stop_reasons": {
+        "eos": 11
       },
       "stored_fields": [
         "case_id",
