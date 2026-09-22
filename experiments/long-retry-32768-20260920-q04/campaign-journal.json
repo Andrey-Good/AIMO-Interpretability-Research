@@ -2501,13 +2501,23 @@
         "accelerator": "None selected",
         "private_output_mounted": true,
         "code": "H5 attrs manifest + manifest_sha256 only; no raw export or payload rehash",
-        "state": "session preparing mounted output; no manifest result observed in this bounded pass"
+        "state": "stopped_after_bounded CPU-only mount stall",
+        "observed": {
+          "private_output_mounted": true,
+          "cpu_session_started": true,
+          "elapsed_ui": "1m",
+          "cell": "still executing, no stdout/stderr/result after mounted source preparation",
+          "active_events_before_stop": 1
+        },
+        "error_or_blocker": "Kaggle mounted-output preparation did not expose H5 files to the CPU cell within the bounded pass; no explicit traceback or permission error was rendered.",
+        "cpu_off": "Stop session invoked; UI reported Session is stopping.",
+        "classification": "fc4a9690e0f61:v02 remains the only B7 V2 per-case classification from existing collection-result; six candidates remain unclassified."
       }
     },
     "accounting": {
       "new_valid_eos_union": 70,
       "basis": "prior deduplicated 66 plus four distinct A-cont6 EOS; B7 unidentified completed file excluded"
     },
-    "real_resource_barrier": "Fert numeric quota/reset is not shown; Iur and Urakov UI explicitly report almost out of quota. CPU audit is pending mount/session preparation, not an EOS claim."
+    "real_resource_barrier": "B7 private output mount stalls before H5 attrs become readable in the CPU session; stopped CPU. Fert has no displayed numeric quota/reset."
   }
 }
