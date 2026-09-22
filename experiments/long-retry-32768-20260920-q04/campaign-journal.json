@@ -2162,5 +2162,26 @@
       "classification": "Closed finite time_budget partial, not EOS, cap, or memory_budget. The second 60000 capped case is not enabled by this pilot."
     },
     "invariants": "Existing A17/B18 jobs were not inspected or changed. CPU session stopped after audit. No raw H5 content was exported or placed in Git."
+  },
+  "heartbeat_2026_09_22_0233z_iur_final_watch": {
+    "scope": "One bounded read-only immutable Viewer/log pass for iurakova currentwave A17 V4 and B18 R2 V1. No polling loop, GPU mutation, or stale versionless output.",
+    "a17_v4": {
+      "immutable_script_version_id": 351660808,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/log?scriptVersionId=351660808",
+      "actual_log": "Running for 29832.5s; Accelerator GPU T4 x2; Output 0 B.",
+      "classification": "still running; no final artifact or per-case EOS/cap/time/notrun result available in this bounded pass."
+    },
+    "b18_r2_v1": {
+      "immutable_script_version_id": 351663416,
+      "log_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/log?scriptVersionId=351663416",
+      "actual_log": "Running for 29025.9s; Accelerator GPU T4 x2; Output 0 B.",
+      "classification": "still running; no final artifact or per-case EOS/cap/time/notrun result available in this bounded pass."
+    },
+    "continuation_gate": {
+      "fc4a9690e0f61:v02": "confirmed not-run from Urakov V2; remains unassigned in this pass.",
+      "slots": "iurakova Active Events showed two running jobs (A17 and B18); no free Iur slot, so no fresh numeric quota/slot scheduling or continuation launch was attempted.",
+      "dedup": "No duplicate launch; currently assigned A17/B18 sets were not altered."
+    },
+    "invariants": "Alex V5 and completed Urakov V2 were not re-read. No raw output, labels, splits, GPU test, or public action."
   }
 }
