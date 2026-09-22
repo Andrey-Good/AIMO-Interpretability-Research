@@ -444,14 +444,15 @@
     "valid_eos": "only an explicit per-ID eos stop reason, an explicit eos_case_ids/eos_exclusions record, or the C_398_432 all-34-eos audit.",
     "closed_non_eos": "explicit terminal stop reason; a valid EOS from another attempt takes precedence for coverage.",
     "closed_reason_unmapped": "a local compact audit names exact closed IDs but supplies only an aggregate stop-reason distribution.",
-    "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
+    "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS.",
+    "assigned_active_no_terminal_manifest": "an authorized immutable Kaggle version is running; it is excluded from the remaining queue until a terminal manifest is observed."
   },
   "counts": {
-    "valid_eos_exact_id_union": 332,
-    "closed_non_eos_exact_id_union": 61,
-    "assigned_active_no_terminal_manifest": 1,
+    "valid_eos_exact_id_union": 401,
+    "closed_non_eos_exact_id_union": 29,
+    "assigned_active_no_terminal_manifest": 2,
     "closed_reason_unmapped_exact_ids": 0,
-    "unknown_no_per_id_terminal_proof": 38,
+    "unknown_no_per_id_terminal_proof": 0,
     "canonical_total": 432,
     "partition_check": 432
   },
@@ -2733,11 +2734,38 @@
     },
     {
       "case_id": "f1089ff039ae4:original",
-      "coverage": "closed_non_eos",
-      "stop_reasons": {
+      "coverage": "assigned_active_no_terminal_manifest",
+      "prior_terminal_stop_reasons": {
         "max_new_tokens": [
           "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
         ]
+      },
+      "active_attempt": {
+        "source": "Kaggle iurakova/aimo-long-retry-32768-currentwave-a-17",
+        "script_version_id": 351797933,
+        "version_name": "iur-f1089ff039ae4-60000-onecase",
+        "observed_start_yekat": "2026-09-22T13:15:47+05:00",
+        "observed_generation": {
+          "generated_tokens": 340,
+          "errors": 0,
+          "tokens_per_second": 8.4,
+          "log_elapsed_seconds": 304.2
+        },
+        "configuration": {
+          "case_ids": [
+            "f1089ff039ae4:original"
+          ],
+          "pilot": true,
+          "max_new_tokens": 60000,
+          "job_deadline_seconds": 3600,
+          "outer_timeout_seconds": 4200,
+          "accelerator": "GPU T4 x2",
+          "context": 131072,
+          "dtype": "float16",
+          "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+          "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
+        },
+        "status": "running_no_terminal_manifest"
       }
     },
     {

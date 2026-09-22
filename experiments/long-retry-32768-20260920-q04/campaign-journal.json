@@ -3030,5 +3030,40 @@
       "closed_non_eos": 30,
       "assigned_active_no_terminal_manifest": 1
     }
+  },
+  "iur_60000_f1089ff039ae4_launch_2026_09_22_1315yekat": {
+    "scope": "one authorized bounded Kaggle pilot; no new labels, split, payload, or raw activation stored locally",
+    "source": "Kaggle iurakova/aimo-long-retry-32768-currentwave-a-17",
+    "script_version_id": 351797933,
+    "version_name": "iur-f1089ff039ae4-60000-onecase",
+    "privacy": "private",
+    "observed_start_yekat": "2026-09-22T13:15:47+05:00",
+    "configuration": {
+      "case_id": "f1089ff039ae4:original",
+      "pilot": true,
+      "max_new_tokens": 60000,
+      "job_deadline_seconds": 3600,
+      "outer_timeout_seconds": 4200,
+      "accelerator": "GPU T4 x2",
+      "context": 131072,
+      "dtype": "float16",
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
+    },
+    "generation_observation": {
+      "log_elapsed_seconds": 304.2,
+      "generated_tokens": 340,
+      "tokens_per_second": 8.4,
+      "errors": 0,
+      "status": "running_no_terminal_manifest"
+    },
+    "evidence": "Kaggle private Logs for immutable scriptVersionId 351797933; a live counter is launch health only and does not classify terminal coverage.",
+    "registry_effect": {
+      "valid_eos": 401,
+      "closed_non_eos_remaining": 29,
+      "active_no_terminal_manifest": 2,
+      "canonical_total": 432,
+      "exact_remaining_queue": "artifacts/remaining-29-queue.json"
+    }
   }
 }

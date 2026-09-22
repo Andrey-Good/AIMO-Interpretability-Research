@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "scope": "exact terminal non-EOS queue after two active immutable Kaggle attempts; no EOS inference and no raw activations or labels",
+  "created_yekat": "2026-09-22T13:21:43+05:00",
+  "counts": {
+    "closed_non_eos": 29,
+    "active_no_terminal_manifest": 2,
+    "valid_eos": 401,
+    "canonical_total": 432
+  },
+  "active_attempts": [
+    {
+      "case_id": "fcaef407cd2da:v02",
+      "source": "existing Fert guarded attempt; terminal status awaits heartbeat"
+    },
+    {
+      "case_id": "f1089ff039ae4:original",
+      "source": "Kaggle iurakova/aimo-long-retry-32768-currentwave-a-17",
+      "script_version_id": 351797933,
+      "status": "running; target generation observed"
+    }
+  ],
+  "records": [
+    {
+      "case_id": "f50372155adf2:v01",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/max_new_tokens_case_ids",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/max_new_tokens_case_ids",
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "f50372155adf2:v06",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "time_budget": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/time_budget_case_ids",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v10",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": 26706,
+      "evidence": {
+        "time_budget": [
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "fd02aac3e1186:v02",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "fd02aac3e1186:v08",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "fcaef407cd2da:v10",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "fd5b853a07535:v03",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:original",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:v01",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:v02",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:v04",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:v09",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "feab8ba700d51:v10",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "fad61580f8f72:v01",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "fbb3c34327d7f:original",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "fbb3c34327d7f:v01",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/aimo-long-answer-pilot-and-batch-0096 v350005580 batch0096-attrs.json (CPU H5 manifest attributes only)"
+        ]
+      }
+    },
+    {
+      "case_id": "fea0f2ecee1da:original",
+      "known_stop_reasons": [
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "time_budget": [
+          "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "f69cbb0786764:v01",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "time_budget": [
+          "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/time_budget"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "f69cbb0786764:v02",
+      "known_stop_reasons": [
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "time_budget": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
+    },
+    {
+      "case_id": "f69cbb0786764:v10",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": 35143,
+      "evidence": {
+        "max_new_tokens": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/iurakova_timebudget_two_v3/per_case/0"
+        ],
+        "time_budget": [
+          "campaign-journal.json#/cpu_manifest_audit_and_alex_v5_final_2026_09_22_0630yekat/alex_60000_v5_final_snapshot/compact_result",
+          "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q02_v2/per_case/2",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f1089ff039ae4:v01",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "f1089ff039ae4:v02",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "f1089ff039ae4:v03",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "f1089ff039ae4:v06",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "f1089ff039ae4:v07",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "fc4a9690e0f61:original",
+      "known_stop_reasons": [
+        "max_new_tokens"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "max_new_tokens": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "fc4a9690e0f61:v01",
+      "known_stop_reasons": [
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": null,
+      "evidence": {
+        "time_budget": [
+          "Kaggle private compact closed-manifest-audit.json; fert1k/notebookf25c29c600 v1 scriptVersionId=350340778"
+        ]
+      }
+    },
+    {
+      "case_id": "fc4a9690e0f61:v02",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": 27718,
+      "evidence": {
+        "time_budget": [
+          "campaign-journal.json#/final_scoped_fert_and_b7_cpu_audit_2026_09_22_0645z/b7_v2/known_current_partial",
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
+    },
+    {
+      "case_id": "fc4a9690e0f61:v09",
+      "known_stop_reasons": [
+        "max_new_tokens",
+        "time_budget"
+      ],
+      "max_observed_generated_tokens": 13568,
+      "evidence": {
+        "time_budget": [
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
+    }
+  ],
+  "length_note": "max_observed_generated_tokens is emitted only where a local journal records it; null means no numeric token count was retained in the compact proof."
+}
