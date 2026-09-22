@@ -3065,5 +3065,29 @@
       "canonical_total": 432,
       "exact_remaining_queue": "artifacts/remaining-29-queue.json"
     }
+  },
+  "root_terminal_observation_20260922": {
+    "observed_at_utc": "2026-09-22T08:40:11.0519037Z",
+    "fert": {
+      "artifact": "long-retry-60000-fert-fcaef407-v02-pilot-result.json",
+      "case_id": "fcaef407cd2da:v02",
+      "state": "successful",
+      "collection_elapsed_seconds": 599.460970366,
+      "integrity": "compact terminal EOS observed; separate finite/manifest acceptance pending",
+      "source": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-currentwave-b-18/output?scriptVersionId=351782516",
+      "version": 351782516,
+      "version_label": 5,
+      "runtime_seconds": 792.5,
+      "generated_tokens": 4022,
+      "stop_reason": "eos",
+      "errors": 0
+    },
+    "iur": {
+      "version": 351797933,
+      "source": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17?scriptVersionId=351797933",
+      "observed_runtime_seconds": 1423.1,
+      "state": "running"
+    },
+    "executor": "Root performed read-only recovery after Terra usage-limit failure; no GPU mutation"
   }
 }
