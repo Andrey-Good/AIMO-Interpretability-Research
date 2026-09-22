@@ -2540,5 +2540,45 @@
       "basis": "prior deduplicated 66 plus four distinct A-cont6 EOS; B7 unidentified completed file excluded"
     },
     "real_resource_barrier": "B7 private output mount stalls before H5 attrs become readable in the CPU session; stopped CPU. Fert has no displayed numeric quota/reset."
+  },
+  "fert1k_guarded_fcaef407_v02_launch_2026_09_22_1209yekat": {
+    "immutable_version": {
+      "notebook": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-currentwave-b-18",
+      "version_label": "Fert1k Version 5",
+      "kind": "Save & Run All",
+      "created_at": "2026-09-22T12:09:11+05:00",
+      "runtime": "GPU T4 x2",
+      "state": "running"
+    },
+    "attempt": "fert-fcaef407-v02-60000-pilot",
+    "case_id": "fcaef407cd2da:v02",
+    "scope": {
+      "pilot": true,
+      "pilot_case_ids": ["fcaef407cd2da:v02"],
+      "all_cases": false,
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "dtype": "float16",
+      "max_new_tokens": 60000,
+      "job_seconds": 9000,
+      "outer_seconds": 9600,
+      "memory_guard_commits": ["c3f30e9", "7fdc934"]
+    },
+    "startup_observation": {
+      "generated_tokens": 302,
+      "seconds": 35.4,
+      "tokens_per_second": 8.53,
+      "completed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "cuda_memory": {
+        "gpu0_allocated_bytes": 7450126848,
+        "gpu0_reserved_bytes": 7493124096,
+        "gpu1_allocated_bytes": 8998728704,
+        "gpu1_reserved_bytes": 9042919424
+      },
+      "source": "Kaggle live collector stdout"
+    },
+    "resource_receipt": "Conservative Fert remainder was authorized from the prior 11:57 remaining-time receipt minus 30051.9 seconds; no numeric quota UI was shown."
   }
 }
