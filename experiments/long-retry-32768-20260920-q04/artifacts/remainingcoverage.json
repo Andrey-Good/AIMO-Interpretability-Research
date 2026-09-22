@@ -570,12 +570,15 @@
     },
     {
       "case_id": "f3c933a7b4dc9:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f3c933a7b4dc9:v05",
@@ -621,12 +624,15 @@
     },
     {
       "case_id": "f6b230ca194e4:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f6b230ca194e4:v04",
@@ -644,12 +650,15 @@
     },
     {
       "case_id": "f6b230ca194e4:v10",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:original",
@@ -695,12 +704,15 @@
     },
     {
       "case_id": "fd02aac3e1186:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fd02aac3e1186:v01",
@@ -720,12 +732,15 @@
     },
     {
       "case_id": "fd02aac3e1186:v03",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fd02aac3e1186:v06",
@@ -745,12 +760,15 @@
     },
     {
       "case_id": "fcaef407cd2da:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fcaef407cd2da:v01",
@@ -768,16 +786,19 @@
     },
     {
       "case_id": "fcaef407cd2da:v03",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fcaef407cd2da:v05",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "time_budget": [
           "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/time_budget_case_ids"
@@ -785,7 +806,10 @@
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/cpu_manifest_audit_and_alex_v5_final_2026_09_22_0630yekat/urakov_timebudget_v2_cpu_manifest_audit/cases/fcaef407cd2da:v05 (v351684212 H5 attrs: eos, generated_tokens=6256)"
+      ]
     },
     {
       "case_id": "fcaef407cd2da:v10",
@@ -847,57 +871,75 @@
     },
     {
       "case_id": "f257e6904c5d9:v01",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f257e6904c5d9:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f257e6904c5d9:v04",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f257e6904c5d9:v06",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f257e6904c5d9:v07",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fd5b853a07535:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fd5b853a07535:v01",
@@ -938,111 +980,147 @@
     },
     {
       "case_id": "f2b9d1e50386f:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:v01",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:v03",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:v07",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:v10",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:v01",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:v06",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:v07",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f98ef9512962b:v09",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f693bca280ff5:original",
@@ -1086,12 +1164,15 @@
     },
     {
       "case_id": "f693bca280ff5:v07",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:original",
@@ -1193,21 +1274,27 @@
     },
     {
       "case_id": "fb4b197ff3ae7:v02",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:v03",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:v09",
@@ -1218,12 +1305,15 @@
     },
     {
       "case_id": "fb4b197ff3ae7:v10",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f1fd5cdd49ebb:original",
@@ -1918,12 +2008,15 @@
     },
     {
       "case_id": "fae8b6a5e0429:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "time_budget": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fae8b6a5e0429:v01",
@@ -2095,12 +2188,15 @@
     },
     {
       "case_id": "f8166b30041eb:v01",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "time_budget": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f8166b30041eb:v02",
@@ -2398,12 +2494,15 @@
     },
     {
       "case_id": "f69cbb0786764:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/uncovered_a_followup_launch_2026_09_21_0731z/exact_case_ids + #/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue, eos=15, fc4:v02=time_budget, fc4:v09=notrun)"
+      ]
     },
     {
       "case_id": "f69cbb0786764:v01",
@@ -2887,21 +2986,27 @@
     },
     {
       "case_id": "fc4a9690e0f61:v03",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fc4a9690e0f61:v07",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "max_new_tokens": [
           "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416: exact queue 18; 11 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "fc4a9690e0f61:v09",
@@ -3426,12 +3531,15 @@
     },
     {
       "case_id": "f25194a17ebd5:original",
-      "coverage": "closed_non_eos",
+      "coverage": "valid_eos",
       "stop_reasons": {
         "time_budget": [
           "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
-      }
+      },
+      "evidence": [
+        "campaign-journal.json#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808: exact queue 17; 10 eos, named time_budget and 6 notrun)"
+      ]
     },
     {
       "case_id": "f25194a17ebd5:v01",

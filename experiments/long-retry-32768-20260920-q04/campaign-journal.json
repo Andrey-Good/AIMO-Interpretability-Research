@@ -2820,6 +2820,215 @@
       "valid_eos": 365,
       "closed_non_eos": 66,
       "assigned_active_no_terminal_manifest": 1
+    },
+    "q04b_v3_terminal_deduction": {
+      "script_version_id": 351508248,
+      "exact_queue": 17,
+      "terminal_counts": {
+        "eos": 15,
+        "time_budget": 1,
+        "notrun": 1
+      },
+      "time_budget_case_id": "fc4a9690e0f61:v02",
+      "notrun_case_id": "fc4a9690e0f61:v09",
+      "promoted_later_eos_ids": [
+        "f257e6904c5d9:v04",
+        "f2b9d1e50386f:v01",
+        "f2b9d1e50386f:v07",
+        "f693bca280ff5:v07",
+        "f69cbb0786764:original",
+        "f8166b30041eb:v01",
+        "f98ef9512962b:v01",
+        "f98ef9512962b:v07",
+        "fb4b197ff3ae7:v10",
+        "fcaef407cd2da:original",
+        "fcaef407cd2da:v03",
+        "fd02aac3e1186:original",
+        "fd02aac3e1186:v03",
+        "fd5b853a07535:original"
+      ],
+      "already_valid_eos_id": "f257e6904c5d9:original",
+      "proof": "exact queue plus named non-EOS/notrun leaves 15 EOS; no per-case inference beyond this partition accounting"
+    },
+    "registry_counts_after_q04b_v3": {
+      "valid_eos": 379,
+      "closed_non_eos": 52,
+      "assigned_active_no_terminal_manifest": 1
+    },
+    "currentwave_a17_b18_terminal_deduction": {
+      "a17": {
+        "script_version_id": 351660808,
+        "exact_queue": 17,
+        "terminal_counts": {
+          "eos": 10,
+          "time_budget": 1,
+          "notrun": 6
+        },
+        "promoted_later_eos_ids": [
+          "f25194a17ebd5:original",
+          "f257e6904c5d9:v01",
+          "f257e6904c5d9:v02",
+          "f257e6904c5d9:v06",
+          "f257e6904c5d9:v07",
+          "f2b9d1e50386f:original",
+          "f2b9d1e50386f:v02",
+          "f2b9d1e50386f:v03",
+          "f2b9d1e50386f:v10",
+          "f3c933a7b4dc9:v02"
+        ],
+        "compact_result_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-a-17/output?scriptVersionId=351660808",
+        "compact_artifact": "long-retry-32768-currentwave-a-17-result.json",
+        "time_budget_case_id": "f3c933a7b4dc9:v10",
+        "notrun_case_ids": [
+          "f47c9f80ae45a:v09",
+          "f61cb6f79dec8:original",
+          "f61cb6f79dec8:v04",
+          "f693bca280ff5:v01",
+          "f69cbb0786764:v01",
+          "f69cbb0786764:v02"
+        ]
+      },
+      "b18_r2": {
+        "script_version_id": 351663416,
+        "exact_queue": 18,
+        "terminal_counts": {
+          "eos": 11,
+          "time_budget": 1,
+          "notrun": 6
+        },
+        "promoted_later_eos_ids": [
+          "f6b230ca194e4:v02",
+          "f6b230ca194e4:v10",
+          "f98ef9512962b:original",
+          "f98ef9512962b:v02",
+          "f98ef9512962b:v06",
+          "f98ef9512962b:v09",
+          "fae8b6a5e0429:original",
+          "fb4b197ff3ae7:v02",
+          "fb4b197ff3ae7:v03",
+          "fc4a9690e0f61:v03",
+          "fc4a9690e0f61:v07"
+        ],
+        "compact_result_url": "https://www.kaggle.com/code/iurakova/aimo-long-retry-32768-currentwave-b-18-r2/output?scriptVersionId=351663416",
+        "compact_artifact": "long-retry-32768-currentwave-b-18-r2-result.json",
+        "time_budget_case_id": "fc4a9690e0f61:v09",
+        "notrun_case_ids": [
+          "fcaef407cd2da:v02",
+          "fcaef407cd2da:v10",
+          "fd02aac3e1186:v02",
+          "fd02aac3e1186:v08",
+          "fd5b853a07535:v03",
+          "fea0f2ecee1da:original"
+        ]
+      },
+      "proof": "For each immutable compact, exact queue minus named time-budget and exact notrun list equals its terminal EOS count."
+    },
+    "registry_counts_after_currentwave": {
+      "valid_eos": 400,
+      "closed_non_eos": 31,
+      "assigned_active_no_terminal_manifest": 1
+    },
+    "late_eos_union_reconciled": {
+      "count": 70,
+      "disjoint_groups": {
+        "initial_17": {
+          "count": 17,
+          "case_ids": [
+            "f25194a17ebd5:v01",
+            "f9cd9f46d034c:original",
+            "f25194a17ebd5:v02",
+            "f25194a17ebd5:v04",
+            "f25194a17ebd5:v06",
+            "f8166b30041eb:v03",
+            "f8166b30041eb:v07",
+            "f8166b30041eb:v08",
+            "f52c78a98a678:v10",
+            "f69cbb0786764:v03",
+            "f69cbb0786764:v06",
+            "f3c933a7b4dc9:v05",
+            "f50372155adf2:v02",
+            "f50372155adf2:v07",
+            "f6b230ca194e4:original",
+            "fac58c2003448:original",
+            "fac58c2003448:v10"
+          ],
+          "source_pointers": [
+            "#/corrected_running_attempts/0/per_case (q04-a v351240221, 2 EOS)",
+            "#/finalization_observation_2026_09_21_0725z/q04_b_v2/per_case (v351238702, 3 EOS)",
+            "#/finalization_observation_2026_09_21_0725z/q01_a_v3/per_case + q01_b_v3/per_case (v351248847/v351248755, 4 EOS)",
+            "#/finalization_observation_2026_09_21_0725z/q02_v2/per_case (v351248300, 2 EOS)",
+            "#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case (v351277348, 6 EOS)"
+          ],
+          "registry_state": "all 17 already valid_eos before this reconciliation"
+        },
+        "currentwave_27": {
+          "count": 27,
+          "case_ids": [
+            "f257e6904c5d9:original",
+            "f257e6904c5d9:v04",
+            "f2b9d1e50386f:v01",
+            "f2b9d1e50386f:v07",
+            "f693bca280ff5:v07",
+            "f69cbb0786764:original",
+            "f8166b30041eb:v01",
+            "f98ef9512962b:v01",
+            "f98ef9512962b:v07",
+            "fb4b197ff3ae7:v10",
+            "fcaef407cd2da:original",
+            "fcaef407cd2da:v03",
+            "fd02aac3e1186:original",
+            "fd02aac3e1186:v03",
+            "fd5b853a07535:original",
+            "f3c933a7b4dc9:original",
+            "f3c933a7b4dc9:v07",
+            "f50372155adf2:original",
+            "f50372155adf2:v03",
+            "f6b230ca194e4:v01",
+            "f6b230ca194e4:v09",
+            "fac58c2003448:v02",
+            "fcaef407cd2da:v01",
+            "fd02aac3e1186:v01",
+            "fd02aac3e1186:v06",
+            "fac58c2003448:v09",
+            "f6b230ca194e4:v04"
+          ],
+          "source_pointers": [
+            "#/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3 (v351508248 exact queue17, eos15, time_budget fc4a9690e0f61:v02, notrun fc4a9690e0f61:v09)",
+            "#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4 + urakov_uncovered_c_v4 (v351530232/v351530381, explicit EOS case lists 10+1)",
+            "#/heartbeat_assigned_finals_2026_09_21_1810z/iurakova_timebudget_two_v3/per_case/1 (v351571230, f6b230ca194e4:v04 EOS)"
+          ]
+        },
+        "a17_b18_21": {
+          "count": 21,
+          "source_pointers": [
+            "#/currentwave_notrun_continuation_launch_2026_09_21_1822z/batches/0/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/a17_v4 (v351660808 exact queue17, eos10, time_budget f3c933a7b4dc9:v10, six named notrun)",
+            "#/currentwave_b18_iurakova_r2_launch_2026_09_21_1833z/launch/case_ids + #/heartbeat_2026_09_22_0256z_iur_finals_and_quota_gate/b18_r2_v1 (v351663416 exact queue18, eos11, time_budget fc4a9690e0f61:v09, six named notrun)"
+          ]
+        },
+        "urakov_v2_1": {
+          "count": 1,
+          "case_ids": [
+            "fcaef407cd2da:v05"
+          ],
+          "source_pointer": "#/cpu_manifest_audit_and_alex_v5_final_2026_09_22_0630yekat/urakov_timebudget_v2_cpu_manifest_audit/cases/fcaef407cd2da:v05 (v351684212 attrs, EOS)"
+        },
+        "a_cont6_4": {
+          "count": 4,
+          "case_ids": [
+            "f47c9f80ae45a:v09",
+            "f61cb6f79dec8:original",
+            "f61cb6f79dec8:v04",
+            "f693bca280ff5:v01"
+          ],
+          "source_pointer": "#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/eos (v351735084 private compact, explicit EOS)"
+        }
+      },
+      "validation": "All 70 case IDs are unique across these groups and are valid_eos in remainingcoverage.json; no EOS is inferred from a running counter or aggregate lacking an exact EOS count and exact queue/non-EOS partition."
+    },
+    "registry_counts_after_late_eos_union": {
+      "valid_eos": 401,
+      "closed_non_eos": 30,
+      "assigned_active_no_terminal_manifest": 1
     }
   }
 }
