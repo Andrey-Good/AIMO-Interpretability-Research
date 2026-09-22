@@ -448,14 +448,14 @@
     "assigned_active_no_terminal_manifest": "an authorized immutable Kaggle version is running; it is excluded from the remaining queue until a terminal manifest is observed."
   },
   "counts": {
-    "valid_eos_exact_id_union": 401,
+    "valid_eos_exact_id_union": 402,
     "closed_non_eos_exact_id_union": 30,
     "assigned_active_no_terminal_manifest": 0,
     "closed_reason_unmapped_exact_ids": 0,
     "unknown_no_per_id_terminal_proof": 0,
     "canonical_total": 432,
     "partition_check": 432,
-    "eos_reported_pending_integrity": 1
+    "eos_reported_pending_integrity": 0
   },
   "records": [
     {
@@ -781,9 +781,10 @@
     },
     {
       "case_id": "fcaef407cd2da:v02",
-      "coverage": "eos_reported_pending_integrity",
+      "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/fert1k_guarded_fcaef407_v02_launch_2026_09_22_1209yekat"
+        "campaign-journal.json#/fert1k_guarded_fcaef407_v02_launch_2026_09_22_1209yekat",
+        "artifacts/fert-v351782516-integrity.json"
       ],
       "latest_terminal": {
         "finite_verified": false,

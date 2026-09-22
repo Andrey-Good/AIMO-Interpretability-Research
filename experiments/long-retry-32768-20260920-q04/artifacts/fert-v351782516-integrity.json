@@ -1,0 +1,12 @@
+{
+  "version": 351782516,
+  "case_id": "fcaef407cd2da:v02",
+  "generated_tokens": 4022,
+  "stop_reason": "eos",
+  "manifest_sha_and_payload_sha": "passed",
+  "finite_numeric_datasets": "passed",
+  "dataset_count": 22,
+  "file_sha256": "4165f27f5c0cdc27ca56887c07aeda49d1ace1fb8dc4d54a433061d41a8c4ed6",
+  "source": "https://www.kaggle.com/code/fert1k/aimo-long-retry-32768-currentwave-b-18/output?scriptVersionId=351782516",
+  "audit": "local CPU of UI-downloaded closed H5; raw file excluded from Git"
+}

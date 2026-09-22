@@ -673,7 +673,7 @@
   "finalization_observation_2026_09_21_0725z": {
     "scope": "fresh authenticated private-artifact inspection after Chrome profile recovery; no GPU launch, relaunch, raw download, or method change",
     "profile_inventory": {
-      "fert1k": "Chrome profile Андрей",
+      "fert1k": "Chrome profile \u0420\u0452\u0420\u0405\u0420\u0491\u0421\u0402\u0420\u00b5\u0420\u2116",
       "urakovandrey": "Edge",
       "alexanderurakov": "Chrome profile 1",
       "iurakova": "Chrome profile 2"
@@ -2404,9 +2404,9 @@
     "timestamp_utc": "2026-09-22T06:35:00Z",
     "scope": "After explicit authorization to continue unresolved cases, fresh profile/UI resource check and immutable final-output inspection only; no new GPU launch because no account supplied a sufficient numerical or conservative long-run reserve.",
     "resources": {
-      "iurakova": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
-      "alexanderurakov": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
-      "urakovandrey": "Authenticated editor: Active Events 0, visible 'You’re almost out of quota' notification, no numeric remaining hours exposed.",
+      "iurakova": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
+      "alexanderurakov": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
+      "urakovandrey": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
       "fert1k": "The opened historical Q04B editor rendered Draft Session Error / Not found and No input attached; it is neither a valid reusable private template nor quota evidence."
     },
     "A_cont6": {
@@ -3107,7 +3107,6 @@
   },
   "context_retry_preparation_20260922": {
     "remaining": [
-      "Fert finite acceptance",
       "launcher integration of context_limit validation and verified platform deadline",
       "fresh quota sufficient for parallel campaign"
     ],
@@ -3122,5 +3121,15 @@
       "context boundary two tokens with atomic manifest PASS",
       "Python syntax parsed"
     ]
+  },
+  "fert_integrity_acceptance_20260922": {
+    "version": 351782516,
+    "case_id": "fcaef407cd2da:v02",
+    "status": "valid_eos",
+    "tokens": 4022,
+    "proof": "artifacts/fert-v351782516-integrity.json",
+    "accepted_eos": 402,
+    "remaining_non_eos": 30,
+    "active_jobs": 0
   }
 }
