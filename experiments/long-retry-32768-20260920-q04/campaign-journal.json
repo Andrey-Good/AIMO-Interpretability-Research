@@ -2667,5 +2667,51 @@
     "exact_ids": 14,
     "stop_reason": "eos",
     "effect": "registered all 14 remaining-03 IDs in remainingcoverage.json; no aggregate inference"
+  },
+  "historical_a_per_id_registry_union_2026_09_22_1320yekat": {
+    "scope": "read-only private compact JSON; no raw activation payload retained",
+    "source": "urakovandrey/notebook6585484214",
+    "script_version_id": 351243535,
+    "artifact": "historical-attrs-inventory.json",
+    "per_id_records": 213,
+    "unique_case_ids": 209,
+    "stop_reason_counts": {
+      "eos": 138,
+      "max_new_tokens": 71,
+      "time_budget": 4
+    },
+    "union_rule": "EOS from any source remains authoritative; active Fert identity remains active pending terminal manifest",
+    "effect": {
+      "valid_eos_exact_id_union": 250,
+      "closed_non_eos_exact_id_union": 57,
+      "assigned_active_no_terminal_manifest": 1,
+      "closed_reason_unmapped_exact_ids": 38,
+      "unknown_no_per_id_terminal_proof": 86,
+      "canonical_total": 432,
+      "partition_check": 432
+    }
+  },
+  "historical_b_per_id_registry_union_2026_09_22_1330yekat": {
+    "scope": "read-only private compact JSON; no raw activation payload retained",
+    "source": "fert1k/notebookf98c5d1236",
+    "script_version_id": 351244301,
+    "artifact": "b-historical-attrs.json",
+    "per_id_records": 127,
+    "unique_case_ids": 126,
+    "stop_reason_counts": {
+      "eos": 114,
+      "max_new_tokens": 11,
+      "time_budget": 2
+    },
+    "union_rule": "EOS from any source remains authoritative",
+    "effect": {
+      "valid_eos_exact_id_union": 321,
+      "closed_non_eos_exact_id_union": 61,
+      "assigned_active_no_terminal_manifest": 1,
+      "closed_reason_unmapped_exact_ids": 0,
+      "unknown_no_per_id_terminal_proof": 49,
+      "canonical_total": 432,
+      "partition_check": 432
+    }
   }
 }

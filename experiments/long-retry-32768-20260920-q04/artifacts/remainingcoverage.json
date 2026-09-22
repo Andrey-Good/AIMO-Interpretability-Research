@@ -447,11 +447,11 @@
     "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
   },
   "counts": {
-    "valid_eos_exact_id_union": 153,
-    "closed_non_eos_exact_id_union": 17,
+    "valid_eos_exact_id_union": 321,
+    "closed_non_eos_exact_id_union": 61,
     "assigned_active_no_terminal_manifest": 1,
-    "closed_reason_unmapped_exact_ids": 38,
-    "unknown_no_per_id_terminal_proof": 223,
+    "closed_reason_unmapped_exact_ids": 0,
+    "unknown_no_per_id_terminal_proof": 49,
     "canonical_total": 432,
     "partition_check": 432
   },
@@ -466,7 +466,10 @@
     },
     {
       "case_id": "fac58c2003448:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fac58c2003448:v02",
@@ -477,7 +480,10 @@
     },
     {
       "case_id": "fac58c2003448:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fac58c2003448:v09",
@@ -507,7 +513,8 @@
       "stop_reasons": {
         "max_new_tokens": [
           "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/max_new_tokens_case_ids",
-          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/max_new_tokens_case_ids"
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/max_new_tokens_case_ids",
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
@@ -533,6 +540,9 @@
         "time_budget": [
           "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/time_budget_case_ids",
           "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
@@ -553,11 +563,19 @@
     },
     {
       "case_id": "f3c933a7b4dc9:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f3c933a7b4dc9:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f3c933a7b4dc9:v05",
@@ -580,6 +598,9 @@
       "stop_reasons": {
         "time_budget": [
           "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
@@ -600,7 +621,12 @@
     },
     {
       "case_id": "f6b230ca194e4:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f6b230ca194e4:v04",
@@ -618,35 +644,63 @@
     },
     {
       "case_id": "f6b230ca194e4:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fbd5e5db37a2f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbd5e5db37a2f:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fd02aac3e1186:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd02aac3e1186:v01",
@@ -657,11 +711,21 @@
     },
     {
       "case_id": "fd02aac3e1186:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd02aac3e1186:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd02aac3e1186:v06",
@@ -672,11 +736,21 @@
     },
     {
       "case_id": "fd02aac3e1186:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fcaef407cd2da:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fcaef407cd2da:v01",
@@ -694,7 +768,12 @@
     },
     {
       "case_id": "fcaef407cd2da:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fcaef407cd2da:v05",
@@ -702,36 +781,62 @@
       "stop_reasons": {
         "time_budget": [
           "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
     {
       "case_id": "fcaef407cd2da:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f5cea0143aa2c:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5cea0143aa2c:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5cea0143aa2c:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5cea0143aa2c:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5cea0143aa2c:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5cea0143aa2c:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f257e6904c5d9:original",
@@ -742,191 +847,380 @@
     },
     {
       "case_id": "f257e6904c5d9:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f257e6904c5d9:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f257e6904c5d9:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f257e6904c5d9:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f257e6904c5d9:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd5b853a07535:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd5b853a07535:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fd5b853a07535:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fd5b853a07535:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fd5b853a07535:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fd5b853a07535:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f2b9d1e50386f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f2b9d1e50386f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f2b9d1e50386f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f2b9d1e50386f:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f2b9d1e50386f:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f2b9d1e50386f:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f98ef9512962b:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f693bca280ff5:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f693bca280ff5:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f693bca280ff5:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f693bca280ff5:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f693bca280ff5:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f693bca280ff5:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fc0ff693b3c32:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fc0ff693b3c32:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f05367e98d1ee:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fb4b197ff3ae7:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fb4b197ff3ae7:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fb4b197ff3ae7:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f1fd5cdd49ebb:original",
@@ -1084,280 +1378,320 @@
       "case_id": "fbb3c34327d7f:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fbb3c34327d7f:v04",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fbb3c34327d7f:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fbb3c34327d7f:v08",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd49651f9efab:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:v03",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fd46ba00bd3bf:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:v08",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f28aaeb72cb3c:v10",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:v08",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "ff869d965cea7:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:v03",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "f896fca661392:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:original",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
       "case_id": "fb5ec7be3f25f:v10",
       "coverage": "valid_eos",
       "evidence": [
-        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+        "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
       ]
     },
     {
@@ -1365,61 +1699,103 @@
       "coverage": "closed_non_eos",
       "stop_reasons": {
         "time_budget": [
-          "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365"
+          "Kaggle private compact closed-manifest-audit.json; urakovandrey/notebookd77e769131 v1 scriptVersionId=350339365",
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
     {
       "case_id": "fea0f2ecee1da:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fea0f2ecee1da:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fea0f2ecee1da:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fea0f2ecee1da:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fea0f2ecee1da:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fe0a2356d283a:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fae8b6a5e0429:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "fae8b6a5e0429:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fae8b6a5e0429:v02",
@@ -1430,87 +1806,150 @@
     },
     {
       "case_id": "fae8b6a5e0429:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fae8b6a5e0429:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fae8b6a5e0429:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f80f12abbb70f:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f5b7ba739866f:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f76ee6968bf66:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f8166b30041eb:original",
@@ -1521,11 +1960,19 @@
     },
     {
       "case_id": "f8166b30041eb:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f8166b30041eb:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f8166b30041eb:v03",
@@ -1553,23 +2000,38 @@
     },
     {
       "case_id": "f52c78a98a678:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f52c78a98a678:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f52c78a98a678:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f52c78a98a678:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f52c78a98a678:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f52c78a98a678:v10",
@@ -1581,19 +2043,31 @@
     },
     {
       "case_id": "fbb9f34d5124e:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbb9f34d5124e:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbb9f34d5124e:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbb9f34d5124e:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fbb9f34d5124e:v09",
@@ -1629,79 +2103,142 @@
     },
     {
       "case_id": "fa958a4e7f0e2:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "fa958a4e7f0e2:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f688510ebe3ba:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f61cb6f79dec8:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f61cb6f79dec8:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f61cb6f79dec8:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+      ]
     },
     {
       "case_id": "f69cbb0786764:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f69cbb0786764:v01",
@@ -1709,12 +2246,20 @@
       "stop_reasons": {
         "time_budget": [
           "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/time_budget"
+        ],
+        "max_new_tokens": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
         ]
       }
     },
     {
       "case_id": "f69cbb0786764:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle urakovandrey/notebook6585484214 v351243535 historical-attrs-inventory.json"
+        ]
+      }
     },
     {
       "case_id": "f69cbb0786764:v03",
@@ -1860,7 +2405,8 @@
       "case_id": "fae81615e9852:v10",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
@@ -1876,35 +2422,40 @@
       "case_id": "f9cd9f46d034c:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9cd9f46d034c:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9cd9f46d034c:v04",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9cd9f46d034c:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9cd9f46d034c:v10",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
@@ -2154,22 +2705,29 @@
         "time_budget": [
           "campaign-journal.json#/final_scoped_fert_and_b7_cpu_audit_2026_09_22_0645z/b7_v2/known_current_partial",
           "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
       }
     },
     {
       "case_id": "fc4a9690e0f61:v03",
-      "coverage": "closed_reason_unmapped",
-      "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
-      ]
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
     },
     {
       "case_id": "fc4a9690e0f61:v07",
-      "coverage": "closed_reason_unmapped",
-      "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
-      ]
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
     },
     {
       "case_id": "fc4a9690e0f61:v09",
@@ -2177,408 +2735,526 @@
       "stop_reasons": {
         "time_budget": [
           "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ],
+        "max_new_tokens": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
         ]
       }
     },
     {
       "case_id": "f88f82c17e84b:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f88f82c17e84b:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f88f82c17e84b:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f88f82c17e84b:v05",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f88f82c17e84b:v09",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f88f82c17e84b:v10",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:v04",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:v06",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ff2819accf94c:v10",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:v03",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:v07",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f9978eaf34693:v08",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:v03",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:v06",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fbf2ecfc7aa8c:v09",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:v08",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:v09",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "ffb9f90bf3054:v10",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:original",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:v01",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:v02",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:v03",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:v08",
-      "coverage": "closed_reason_unmapped",
+      "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f47c9f80ae45a:v09",
-      "coverage": "closed_reason_unmapped",
-      "evidence": [
-        "result.json#/closed_manifest_audits/B_314_398"
-      ]
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
     },
     {
       "case_id": "f94085ee2df76:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f94085ee2df76:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f94085ee2df76:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f94085ee2df76:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f94085ee2df76:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f94085ee2df76:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f8c747f58c902:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f24801c164b7c:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "ff53e722ea2a2:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:v06",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "fdaffe8fd75d5:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f2571ffc6e4eb:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+      ]
     },
     {
       "case_id": "f25194a17ebd5:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
+        ]
+      }
     },
     {
       "case_id": "f25194a17ebd5:v01",
@@ -2617,259 +3293,296 @@
       "case_id": "f25194a17ebd5:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:original",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "campaign-journal.json#/eos_exclusions"
+        "campaign-journal.json#/eos_exclusions",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fe82535fbfe87:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:original",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:v04",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f5c1cfa0f0da6:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:original",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:v08",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "fdb3ba5939cbd:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:original",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:v07",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f6c0cb34d47e0:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:original",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:v03",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:v04",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f0e37a45ac592:v10",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:original",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:v01",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:v02",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:v05",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:v06",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     },
     {
       "case_id": "f7f9a0b160afb:v09",
       "coverage": "valid_eos",
       "evidence": [
-        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)",
+        "Kaggle fert1k/notebookf98c5d1236 v351244301 b-historical-attrs.json"
       ]
     }
   ],
@@ -3046,6 +3759,40 @@
       "per_id_closed": 14,
       "stop_reasons": {
         "eos": 14
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "identity/evidence only"
+      ]
+    },
+    {
+      "source": "urakovandrey/notebook6585484214",
+      "script_version_id": 351243535,
+      "artifact": "historical-attrs-inventory.json",
+      "per_id_records": 213,
+      "unique_case_ids": 209,
+      "stop_reasons": {
+        "eos": 138,
+        "max_new_tokens": 71,
+        "time_budget": 4
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "identity/evidence only"
+      ]
+    },
+    {
+      "source": "fert1k/notebookf98c5d1236",
+      "script_version_id": 351244301,
+      "artifact": "b-historical-attrs.json",
+      "per_id_records": 127,
+      "unique_case_ids": 126,
+      "stop_reasons": {
+        "eos": 114,
+        "max_new_tokens": 11,
+        "time_budget": 2
       },
       "stored_fields": [
         "case_id",
