@@ -1,0 +1,2763 @@
+{
+  "schema": 1,
+  "scope": "ID-level global-432 coverage registry from local compact proofs only; no raw activations or labels.",
+  "canonical_universe": {
+    "count": 432,
+    "source": "../../../../AIMO-kaggle-collection/data/balanced72-k5-20260914/case-selection.json#/case_ids",
+    "ids_in_selection_order": [
+      "fac58c2003448:original",
+      "fac58c2003448:v01",
+      "fac58c2003448:v02",
+      "fac58c2003448:v08",
+      "fac58c2003448:v09",
+      "fac58c2003448:v10",
+      "f50372155adf2:original",
+      "f50372155adf2:v01",
+      "f50372155adf2:v02",
+      "f50372155adf2:v03",
+      "f50372155adf2:v06",
+      "f50372155adf2:v07",
+      "f3c933a7b4dc9:original",
+      "f3c933a7b4dc9:v01",
+      "f3c933a7b4dc9:v02",
+      "f3c933a7b4dc9:v05",
+      "f3c933a7b4dc9:v07",
+      "f3c933a7b4dc9:v10",
+      "f6b230ca194e4:original",
+      "f6b230ca194e4:v01",
+      "f6b230ca194e4:v02",
+      "f6b230ca194e4:v04",
+      "f6b230ca194e4:v09",
+      "f6b230ca194e4:v10",
+      "fbd5e5db37a2f:original",
+      "fbd5e5db37a2f:v01",
+      "fbd5e5db37a2f:v02",
+      "fbd5e5db37a2f:v07",
+      "fbd5e5db37a2f:v08",
+      "fbd5e5db37a2f:v10",
+      "fd02aac3e1186:original",
+      "fd02aac3e1186:v01",
+      "fd02aac3e1186:v02",
+      "fd02aac3e1186:v03",
+      "fd02aac3e1186:v06",
+      "fd02aac3e1186:v08",
+      "fcaef407cd2da:original",
+      "fcaef407cd2da:v01",
+      "fcaef407cd2da:v02",
+      "fcaef407cd2da:v03",
+      "fcaef407cd2da:v05",
+      "fcaef407cd2da:v10",
+      "f5cea0143aa2c:original",
+      "f5cea0143aa2c:v01",
+      "f5cea0143aa2c:v02",
+      "f5cea0143aa2c:v04",
+      "f5cea0143aa2c:v05",
+      "f5cea0143aa2c:v09",
+      "f257e6904c5d9:original",
+      "f257e6904c5d9:v01",
+      "f257e6904c5d9:v02",
+      "f257e6904c5d9:v04",
+      "f257e6904c5d9:v06",
+      "f257e6904c5d9:v07",
+      "fd5b853a07535:original",
+      "fd5b853a07535:v01",
+      "fd5b853a07535:v02",
+      "fd5b853a07535:v03",
+      "fd5b853a07535:v04",
+      "fd5b853a07535:v06",
+      "f2b9d1e50386f:original",
+      "f2b9d1e50386f:v01",
+      "f2b9d1e50386f:v02",
+      "f2b9d1e50386f:v03",
+      "f2b9d1e50386f:v07",
+      "f2b9d1e50386f:v10",
+      "f98ef9512962b:original",
+      "f98ef9512962b:v01",
+      "f98ef9512962b:v02",
+      "f98ef9512962b:v06",
+      "f98ef9512962b:v07",
+      "f98ef9512962b:v09",
+      "f693bca280ff5:original",
+      "f693bca280ff5:v01",
+      "f693bca280ff5:v02",
+      "f693bca280ff5:v03",
+      "f693bca280ff5:v04",
+      "f693bca280ff5:v07",
+      "fc0ff693b3c32:original",
+      "fc0ff693b3c32:v01",
+      "fc0ff693b3c32:v02",
+      "fc0ff693b3c32:v04",
+      "fc0ff693b3c32:v05",
+      "fc0ff693b3c32:v06",
+      "f05367e98d1ee:original",
+      "f05367e98d1ee:v01",
+      "f05367e98d1ee:v02",
+      "f05367e98d1ee:v03",
+      "f05367e98d1ee:v08",
+      "f05367e98d1ee:v09",
+      "fb4b197ff3ae7:original",
+      "fb4b197ff3ae7:v01",
+      "fb4b197ff3ae7:v02",
+      "fb4b197ff3ae7:v03",
+      "fb4b197ff3ae7:v09",
+      "fb4b197ff3ae7:v10",
+      "f1fd5cdd49ebb:original",
+      "f1fd5cdd49ebb:v01",
+      "f1fd5cdd49ebb:v02",
+      "f1fd5cdd49ebb:v06",
+      "f1fd5cdd49ebb:v07",
+      "f1fd5cdd49ebb:v08",
+      "feab8ba700d51:original",
+      "feab8ba700d51:v01",
+      "feab8ba700d51:v02",
+      "feab8ba700d51:v04",
+      "feab8ba700d51:v09",
+      "feab8ba700d51:v10",
+      "fad61580f8f72:original",
+      "fad61580f8f72:v01",
+      "fad61580f8f72:v02",
+      "fad61580f8f72:v08",
+      "fad61580f8f72:v09",
+      "fad61580f8f72:v10",
+      "f007050c425bb:original",
+      "f007050c425bb:v01",
+      "f007050c425bb:v02",
+      "f007050c425bb:v04",
+      "f007050c425bb:v07",
+      "f007050c425bb:v08",
+      "fe96866f684b6:original",
+      "fe96866f684b6:v01",
+      "fe96866f684b6:v02",
+      "fe96866f684b6:v04",
+      "fe96866f684b6:v07",
+      "fe96866f684b6:v10",
+      "fa06494c562e1:original",
+      "fa06494c562e1:v01",
+      "fa06494c562e1:v02",
+      "fa06494c562e1:v05",
+      "fa06494c562e1:v06",
+      "fa06494c562e1:v09",
+      "fbb3c34327d7f:original",
+      "fbb3c34327d7f:v01",
+      "fbb3c34327d7f:v02",
+      "fbb3c34327d7f:v04",
+      "fbb3c34327d7f:v07",
+      "fbb3c34327d7f:v08",
+      "fd49651f9efab:original",
+      "fd49651f9efab:v01",
+      "fd49651f9efab:v02",
+      "fd49651f9efab:v05",
+      "fd49651f9efab:v06",
+      "fd49651f9efab:v07",
+      "fd46ba00bd3bf:original",
+      "fd46ba00bd3bf:v01",
+      "fd46ba00bd3bf:v02",
+      "fd46ba00bd3bf:v03",
+      "fd46ba00bd3bf:v05",
+      "fd46ba00bd3bf:v09",
+      "f28aaeb72cb3c:original",
+      "f28aaeb72cb3c:v01",
+      "f28aaeb72cb3c:v02",
+      "f28aaeb72cb3c:v05",
+      "f28aaeb72cb3c:v08",
+      "f28aaeb72cb3c:v10",
+      "ff869d965cea7:original",
+      "ff869d965cea7:v01",
+      "ff869d965cea7:v02",
+      "ff869d965cea7:v05",
+      "ff869d965cea7:v08",
+      "ff869d965cea7:v09",
+      "f896fca661392:original",
+      "f896fca661392:v01",
+      "f896fca661392:v02",
+      "f896fca661392:v03",
+      "f896fca661392:v05",
+      "f896fca661392:v06",
+      "fb5ec7be3f25f:original",
+      "fb5ec7be3f25f:v01",
+      "fb5ec7be3f25f:v02",
+      "fb5ec7be3f25f:v05",
+      "fb5ec7be3f25f:v07",
+      "fb5ec7be3f25f:v10",
+      "fea0f2ecee1da:original",
+      "fea0f2ecee1da:v01",
+      "fea0f2ecee1da:v02",
+      "fea0f2ecee1da:v03",
+      "fea0f2ecee1da:v08",
+      "fea0f2ecee1da:v10",
+      "fe0a2356d283a:original",
+      "fe0a2356d283a:v01",
+      "fe0a2356d283a:v02",
+      "fe0a2356d283a:v03",
+      "fe0a2356d283a:v06",
+      "fe0a2356d283a:v08",
+      "fae8b6a5e0429:original",
+      "fae8b6a5e0429:v01",
+      "fae8b6a5e0429:v02",
+      "fae8b6a5e0429:v04",
+      "fae8b6a5e0429:v06",
+      "fae8b6a5e0429:v07",
+      "f80f12abbb70f:original",
+      "f80f12abbb70f:v01",
+      "f80f12abbb70f:v02",
+      "f80f12abbb70f:v04",
+      "f80f12abbb70f:v07",
+      "f80f12abbb70f:v10",
+      "f5b7ba739866f:original",
+      "f5b7ba739866f:v01",
+      "f5b7ba739866f:v02",
+      "f5b7ba739866f:v05",
+      "f5b7ba739866f:v06",
+      "f5b7ba739866f:v08",
+      "f76ee6968bf66:original",
+      "f76ee6968bf66:v01",
+      "f76ee6968bf66:v02",
+      "f76ee6968bf66:v06",
+      "f76ee6968bf66:v07",
+      "f76ee6968bf66:v10",
+      "f8166b30041eb:original",
+      "f8166b30041eb:v01",
+      "f8166b30041eb:v02",
+      "f8166b30041eb:v03",
+      "f8166b30041eb:v07",
+      "f8166b30041eb:v08",
+      "f52c78a98a678:original",
+      "f52c78a98a678:v01",
+      "f52c78a98a678:v02",
+      "f52c78a98a678:v03",
+      "f52c78a98a678:v04",
+      "f52c78a98a678:v10",
+      "fbb9f34d5124e:original",
+      "fbb9f34d5124e:v01",
+      "fbb9f34d5124e:v02",
+      "fbb9f34d5124e:v04",
+      "fbb9f34d5124e:v09",
+      "fbb9f34d5124e:v10",
+      "fef7fe9c1726b:original",
+      "fef7fe9c1726b:v01",
+      "fef7fe9c1726b:v02",
+      "fef7fe9c1726b:v03",
+      "fef7fe9c1726b:v04",
+      "fef7fe9c1726b:v09",
+      "fa958a4e7f0e2:original",
+      "fa958a4e7f0e2:v01",
+      "fa958a4e7f0e2:v02",
+      "fa958a4e7f0e2:v05",
+      "fa958a4e7f0e2:v06",
+      "fa958a4e7f0e2:v08",
+      "f688510ebe3ba:original",
+      "f688510ebe3ba:v01",
+      "f688510ebe3ba:v02",
+      "f688510ebe3ba:v03",
+      "f688510ebe3ba:v05",
+      "f688510ebe3ba:v08",
+      "f61cb6f79dec8:original",
+      "f61cb6f79dec8:v01",
+      "f61cb6f79dec8:v02",
+      "f61cb6f79dec8:v03",
+      "f61cb6f79dec8:v04",
+      "f61cb6f79dec8:v10",
+      "f69cbb0786764:original",
+      "f69cbb0786764:v01",
+      "f69cbb0786764:v02",
+      "f69cbb0786764:v03",
+      "f69cbb0786764:v06",
+      "f69cbb0786764:v10",
+      "f123ba64c653a:original",
+      "f123ba64c653a:v01",
+      "f123ba64c653a:v02",
+      "f123ba64c653a:v03",
+      "f123ba64c653a:v08",
+      "f123ba64c653a:v09",
+      "f70a9265af380:original",
+      "f70a9265af380:v01",
+      "f70a9265af380:v02",
+      "f70a9265af380:v07",
+      "f70a9265af380:v09",
+      "f70a9265af380:v10",
+      "fae81615e9852:original",
+      "fae81615e9852:v01",
+      "fae81615e9852:v02",
+      "fae81615e9852:v04",
+      "fae81615e9852:v05",
+      "fae81615e9852:v10",
+      "f9cd9f46d034c:original",
+      "f9cd9f46d034c:v01",
+      "f9cd9f46d034c:v02",
+      "f9cd9f46d034c:v04",
+      "f9cd9f46d034c:v07",
+      "f9cd9f46d034c:v10",
+      "f1089ff039ae4:original",
+      "f1089ff039ae4:v01",
+      "f1089ff039ae4:v02",
+      "f1089ff039ae4:v03",
+      "f1089ff039ae4:v06",
+      "f1089ff039ae4:v07",
+      "f404f994cf358:original",
+      "f404f994cf358:v01",
+      "f404f994cf358:v02",
+      "f404f994cf358:v06",
+      "f404f994cf358:v07",
+      "f404f994cf358:v08",
+      "fb243b7324408:original",
+      "fb243b7324408:v01",
+      "fb243b7324408:v02",
+      "fb243b7324408:v07",
+      "fb243b7324408:v08",
+      "fb243b7324408:v09",
+      "fc6ca46c0cccf:original",
+      "fc6ca46c0cccf:v01",
+      "fc6ca46c0cccf:v02",
+      "fc6ca46c0cccf:v04",
+      "fc6ca46c0cccf:v05",
+      "fc6ca46c0cccf:v07",
+      "fb3ef916dd77e:original",
+      "fb3ef916dd77e:v01",
+      "fb3ef916dd77e:v02",
+      "fb3ef916dd77e:v03",
+      "fb3ef916dd77e:v04",
+      "fb3ef916dd77e:v09",
+      "fc4a9690e0f61:original",
+      "fc4a9690e0f61:v01",
+      "fc4a9690e0f61:v02",
+      "fc4a9690e0f61:v03",
+      "fc4a9690e0f61:v07",
+      "fc4a9690e0f61:v09",
+      "f88f82c17e84b:original",
+      "f88f82c17e84b:v01",
+      "f88f82c17e84b:v02",
+      "f88f82c17e84b:v05",
+      "f88f82c17e84b:v09",
+      "f88f82c17e84b:v10",
+      "ff2819accf94c:original",
+      "ff2819accf94c:v01",
+      "ff2819accf94c:v02",
+      "ff2819accf94c:v04",
+      "ff2819accf94c:v06",
+      "ff2819accf94c:v10",
+      "f9978eaf34693:original",
+      "f9978eaf34693:v01",
+      "f9978eaf34693:v02",
+      "f9978eaf34693:v03",
+      "f9978eaf34693:v07",
+      "f9978eaf34693:v08",
+      "fbf2ecfc7aa8c:original",
+      "fbf2ecfc7aa8c:v01",
+      "fbf2ecfc7aa8c:v02",
+      "fbf2ecfc7aa8c:v03",
+      "fbf2ecfc7aa8c:v06",
+      "fbf2ecfc7aa8c:v09",
+      "ffb9f90bf3054:original",
+      "ffb9f90bf3054:v01",
+      "ffb9f90bf3054:v02",
+      "ffb9f90bf3054:v08",
+      "ffb9f90bf3054:v09",
+      "ffb9f90bf3054:v10",
+      "f47c9f80ae45a:original",
+      "f47c9f80ae45a:v01",
+      "f47c9f80ae45a:v02",
+      "f47c9f80ae45a:v03",
+      "f47c9f80ae45a:v08",
+      "f47c9f80ae45a:v09",
+      "f94085ee2df76:original",
+      "f94085ee2df76:v01",
+      "f94085ee2df76:v02",
+      "f94085ee2df76:v03",
+      "f94085ee2df76:v05",
+      "f94085ee2df76:v09",
+      "f8c747f58c902:original",
+      "f8c747f58c902:v01",
+      "f8c747f58c902:v02",
+      "f8c747f58c902:v04",
+      "f8c747f58c902:v06",
+      "f8c747f58c902:v09",
+      "f24801c164b7c:original",
+      "f24801c164b7c:v01",
+      "f24801c164b7c:v02",
+      "f24801c164b7c:v03",
+      "f24801c164b7c:v04",
+      "f24801c164b7c:v07",
+      "ff53e722ea2a2:original",
+      "ff53e722ea2a2:v01",
+      "ff53e722ea2a2:v02",
+      "ff53e722ea2a2:v03",
+      "ff53e722ea2a2:v06",
+      "ff53e722ea2a2:v09",
+      "fdaffe8fd75d5:original",
+      "fdaffe8fd75d5:v01",
+      "fdaffe8fd75d5:v02",
+      "fdaffe8fd75d5:v04",
+      "fdaffe8fd75d5:v06",
+      "fdaffe8fd75d5:v10",
+      "f2571ffc6e4eb:original",
+      "f2571ffc6e4eb:v01",
+      "f2571ffc6e4eb:v02",
+      "f2571ffc6e4eb:v05",
+      "f2571ffc6e4eb:v08",
+      "f2571ffc6e4eb:v10",
+      "f25194a17ebd5:original",
+      "f25194a17ebd5:v01",
+      "f25194a17ebd5:v02",
+      "f25194a17ebd5:v04",
+      "f25194a17ebd5:v06",
+      "f25194a17ebd5:v07",
+      "fe82535fbfe87:original",
+      "fe82535fbfe87:v01",
+      "fe82535fbfe87:v02",
+      "fe82535fbfe87:v05",
+      "fe82535fbfe87:v06",
+      "fe82535fbfe87:v07",
+      "f5c1cfa0f0da6:original",
+      "f5c1cfa0f0da6:v01",
+      "f5c1cfa0f0da6:v02",
+      "f5c1cfa0f0da6:v04",
+      "f5c1cfa0f0da6:v07",
+      "f5c1cfa0f0da6:v09",
+      "fdb3ba5939cbd:original",
+      "fdb3ba5939cbd:v01",
+      "fdb3ba5939cbd:v02",
+      "fdb3ba5939cbd:v06",
+      "fdb3ba5939cbd:v08",
+      "fdb3ba5939cbd:v09",
+      "f6c0cb34d47e0:original",
+      "f6c0cb34d47e0:v01",
+      "f6c0cb34d47e0:v02",
+      "f6c0cb34d47e0:v06",
+      "f6c0cb34d47e0:v07",
+      "f6c0cb34d47e0:v09",
+      "f0e37a45ac592:original",
+      "f0e37a45ac592:v01",
+      "f0e37a45ac592:v02",
+      "f0e37a45ac592:v03",
+      "f0e37a45ac592:v04",
+      "f0e37a45ac592:v10",
+      "f7f9a0b160afb:original",
+      "f7f9a0b160afb:v01",
+      "f7f9a0b160afb:v02",
+      "f7f9a0b160afb:v05",
+      "f7f9a0b160afb:v06",
+      "f7f9a0b160afb:v09"
+    ],
+    "partitions_reference": "../../../../AIMO-kaggle-collection/experiments/nextbatch-12288-20260915/partitions.json"
+  },
+  "classification_rule": {
+    "valid_eos": "only an explicit per-ID eos stop reason, an explicit eos_case_ids/eos_exclusions record, or the C_398_432 all-34-eos audit.",
+    "closed_non_eos": "explicit terminal stop reason; a valid EOS from another attempt takes precedence for coverage.",
+    "closed_reason_unmapped": "a local compact audit names exact closed IDs but supplies only an aggregate stop-reason distribution.",
+    "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
+  },
+  "counts": {
+    "valid_eos_exact_id_union": 75,
+    "closed_non_eos_exact_id_union": 8,
+    "assigned_active_no_terminal_manifest": 1,
+    "closed_reason_unmapped_exact_ids": 38,
+    "unknown_no_per_id_terminal_proof": 310,
+    "canonical_total": 432,
+    "partition_check": 432
+  },
+  "records": [
+    {
+      "case_id": "fac58c2003448:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/5"
+      ]
+    },
+    {
+      "case_id": "fac58c2003448:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fac58c2003448:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "fac58c2003448:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fac58c2003448:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "fac58c2003448:v10",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/6"
+      ]
+    },
+    {
+      "case_id": "f50372155adf2:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f50372155adf2:v01",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/max_new_tokens_case_ids",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/max_new_tokens_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f50372155adf2:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f50372155adf2:v03",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f50372155adf2:v06",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_c_v4/time_budget_case_ids",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f50372155adf2:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/2"
+      ]
+    },
+    {
+      "case_id": "f3c933a7b4dc9:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v05",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f3c933a7b4dc9:v10",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f6b230ca194e4:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/uncovered_a_v1/per_case/3"
+      ]
+    },
+    {
+      "case_id": "f6b230ca194e4:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f6b230ca194e4:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f6b230ca194e4:v04",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/iurakova_timebudget_two_v3/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f6b230ca194e4:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "f6b230ca194e4:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbd5e5db37a2f:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd02aac3e1186:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd02aac3e1186:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "fd02aac3e1186:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd02aac3e1186:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd02aac3e1186:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "fd02aac3e1186:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fcaef407cd2da:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fcaef407cd2da:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/eos_case_ids"
+      ]
+    },
+    {
+      "case_id": "fcaef407cd2da:v02",
+      "coverage": "assigned_active_no_terminal_manifest",
+      "evidence": [
+        "campaign-journal.json#/fert1k_guarded_fcaef407_v02_launch_2026_09_22_1209yekat"
+      ]
+    },
+    {
+      "case_id": "fcaef407cd2da:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fcaef407cd2da:v05",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/urakov_uncovered_b_v4/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "fcaef407cd2da:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5cea0143aa2c:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f257e6904c5d9:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/fert1k_q04b_v3_final_2026_09_21_1600z/fert1k_q04b_v3/manifest_spot_check"
+      ]
+    },
+    {
+      "case_id": "f257e6904c5d9:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f257e6904c5d9:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f257e6904c5d9:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f257e6904c5d9:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f257e6904c5d9:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd5b853a07535:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2b9d1e50386f:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f98ef9512962b:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f693bca280ff5:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc0ff693b3c32:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f05367e98d1ee:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb4b197ff3ae7:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1fd5cdd49ebb:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "feab8ba700d51:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fad61580f8f72:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f007050c425bb:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe96866f684b6:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa06494c562e1:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb3c34327d7f:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd49651f9efab:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fd46ba00bd3bf:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f28aaeb72cb3c:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff869d965cea7:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f896fca661392:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb5ec7be3f25f:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fea0f2ecee1da:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fe0a2356d283a:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae8b6a5e0429:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae8b6a5e0429:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae8b6a5e0429:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "fae8b6a5e0429:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae8b6a5e0429:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae8b6a5e0429:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f80f12abbb70f:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f5b7ba739866f:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f76ee6968bf66:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8166b30041eb:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f8166b30041eb:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8166b30041eb:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8166b30041eb:v03",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q01_a_v3/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f8166b30041eb:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q01_a_v3/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f8166b30041eb:v08",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q01_b_v3/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f52c78a98a678:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f52c78a98a678:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f52c78a98a678:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f52c78a98a678:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f52c78a98a678:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f52c78a98a678:v10",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q01_b_v3/per_case/1"
+      ]
+    },
+    {
+      "case_id": "fbb9f34d5124e:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb9f34d5124e:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb9f34d5124e:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb9f34d5124e:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb9f34d5124e:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fbb9f34d5124e:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fef7fe9c1726b:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fa958a4e7f0e2:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f688510ebe3ba:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f61cb6f79dec8:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f69cbb0786764:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f69cbb0786764:v01",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/resource_gate_and_continuation_finals_2026_09_22_0635z/A_cont6/time_budget"
+        ]
+      }
+    },
+    {
+      "case_id": "f69cbb0786764:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f69cbb0786764:v03",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q02_v2/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f69cbb0786764:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q02_v2/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f69cbb0786764:v10",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "max_new_tokens": [
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/iurakova_timebudget_two_v3/per_case/0"
+        ],
+        "time_budget": [
+          "campaign-journal.json#/cpu_manifest_audit_and_alex_v5_final_2026_09_22_0630yekat/alex_60000_v5_final_snapshot/compact_result",
+          "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q02_v2/per_case/2",
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f123ba64c653a:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f123ba64c653a:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f123ba64c653a:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f123ba64c653a:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f123ba64c653a:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f123ba64c653a:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f70a9265af380:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fae81615e9852:v10",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/corrected_running_attempts/0/per_case/1",
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/health_observations/1/jobs/0/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:v04",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f9cd9f46d034c:v10",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "f1089ff039ae4:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1089ff039ae4:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1089ff039ae4:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1089ff039ae4:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1089ff039ae4:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f1089ff039ae4:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f404f994cf358:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb243b7324408:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc6ca46c0cccf:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fb3ef916dd77e:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc4a9690e0f61:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc4a9690e0f61:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fc4a9690e0f61:v02",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/final_scoped_fert_and_b7_cpu_audit_2026_09_22_0645z/b7_v2/known_current_partial",
+          "campaign-journal.json#/heartbeat_assigned_finals_2026_09_21_1810z/fert1k_q04b_v3/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "fc4a9690e0f61:v03",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fc4a9690e0f61:v07",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fc4a9690e0f61:v09",
+      "coverage": "closed_non_eos",
+      "stop_reasons": {
+        "time_budget": [
+          "campaign-journal.json#/user_status_read_2026_09_22_0600z/known_non_eos_unique/time_budget_case_ids"
+        ]
+      }
+    },
+    {
+      "case_id": "f88f82c17e84b:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f88f82c17e84b:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f88f82c17e84b:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f88f82c17e84b:v05",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f88f82c17e84b:v09",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f88f82c17e84b:v10",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:v04",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:v06",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ff2819accf94c:v10",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:v03",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:v07",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f9978eaf34693:v08",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:v03",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:v06",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "fbf2ecfc7aa8c:v09",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:v08",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:v09",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "ffb9f90bf3054:v10",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:original",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:v01",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:v02",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:v03",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:v08",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f47c9f80ae45a:v09",
+      "coverage": "closed_reason_unmapped",
+      "evidence": [
+        "result.json#/closed_manifest_audits/B_314_398"
+      ]
+    },
+    {
+      "case_id": "f94085ee2df76:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f94085ee2df76:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f94085ee2df76:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f94085ee2df76:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f94085ee2df76:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f94085ee2df76:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f8c747f58c902:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f24801c164b7c:v07",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:v03",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "ff53e722ea2a2:v09",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:v04",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:v06",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "fdaffe8fd75d5:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:v01",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:v02",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:v05",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:v08",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f2571ffc6e4eb:v10",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f25194a17ebd5:original",
+      "coverage": "unknown_no_per_id_terminal_proof"
+    },
+    {
+      "case_id": "f25194a17ebd5:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/corrected_running_attempts/0/per_case/0",
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/health_observations/1/jobs/0/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f25194a17ebd5:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q04_b_v2/per_case/0"
+      ]
+    },
+    {
+      "case_id": "f25194a17ebd5:v04",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q04_b_v2/per_case/1"
+      ]
+    },
+    {
+      "case_id": "f25194a17ebd5:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions",
+        "campaign-journal.json#/finalization_observation_2026_09_21_0725z/q04_b_v2/per_case/2"
+      ]
+    },
+    {
+      "case_id": "f25194a17ebd5:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "campaign-journal.json#/eos_exclusions"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:v05",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fe82535fbfe87:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:v04",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f5c1cfa0f0da6:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:v08",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "fdb3ba5939cbd:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:v07",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f6c0cb34d47e0:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:v03",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:v04",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f0e37a45ac592:v10",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:original",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:v01",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:v02",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:v05",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:v06",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    },
+    {
+      "case_id": "f7f9a0b160afb:v09",
+      "coverage": "valid_eos",
+      "evidence": [
+        "result.json#/closed_manifest_audits/C_398_432 (34/34 eos)"
+      ]
+    }
+  ],
+  "provisional_context": {
+    "source": "provisional-audited-queue.json",
+    "provisional_unique_count": 86,
+    "launchable_count_recorded": 72,
+    "launchable_ids_intersect_canonical": [
+      "f25194a17ebd5:original",
+      "f257e6904c5d9:original",
+      "f257e6904c5d9:v01",
+      "f257e6904c5d9:v02",
+      "f257e6904c5d9:v04",
+      "f257e6904c5d9:v06",
+      "f257e6904c5d9:v07",
+      "f2b9d1e50386f:original",
+      "f2b9d1e50386f:v01",
+      "f2b9d1e50386f:v02",
+      "f2b9d1e50386f:v03",
+      "f2b9d1e50386f:v07",
+      "f2b9d1e50386f:v10",
+      "f3c933a7b4dc9:original",
+      "f3c933a7b4dc9:v02",
+      "f3c933a7b4dc9:v05",
+      "f3c933a7b4dc9:v07",
+      "f3c933a7b4dc9:v10",
+      "f47c9f80ae45a:v09",
+      "f50372155adf2:original",
+      "f50372155adf2:v01",
+      "f50372155adf2:v02",
+      "f50372155adf2:v03",
+      "f50372155adf2:v06",
+      "f50372155adf2:v07",
+      "f61cb6f79dec8:original",
+      "f61cb6f79dec8:v04",
+      "f693bca280ff5:v01",
+      "f693bca280ff5:v07",
+      "f69cbb0786764:original",
+      "f69cbb0786764:v01",
+      "f69cbb0786764:v02",
+      "f6b230ca194e4:original",
+      "f6b230ca194e4:v01",
+      "f6b230ca194e4:v02",
+      "f6b230ca194e4:v04",
+      "f6b230ca194e4:v09",
+      "f6b230ca194e4:v10",
+      "f8166b30041eb:v01",
+      "f98ef9512962b:original",
+      "f98ef9512962b:v01",
+      "f98ef9512962b:v02",
+      "f98ef9512962b:v06",
+      "f98ef9512962b:v07",
+      "f98ef9512962b:v09",
+      "fac58c2003448:original",
+      "fac58c2003448:v02",
+      "fac58c2003448:v09",
+      "fac58c2003448:v10",
+      "fae8b6a5e0429:original",
+      "fb4b197ff3ae7:v02",
+      "fb4b197ff3ae7:v03",
+      "fb4b197ff3ae7:v10",
+      "fc4a9690e0f61:v02",
+      "fc4a9690e0f61:v03",
+      "fc4a9690e0f61:v07",
+      "fc4a9690e0f61:v09",
+      "fcaef407cd2da:original",
+      "fcaef407cd2da:v01",
+      "fcaef407cd2da:v02",
+      "fcaef407cd2da:v03",
+      "fcaef407cd2da:v05",
+      "fcaef407cd2da:v10",
+      "fd02aac3e1186:original",
+      "fd02aac3e1186:v01",
+      "fd02aac3e1186:v02",
+      "fd02aac3e1186:v03",
+      "fd02aac3e1186:v06",
+      "fd02aac3e1186:v08",
+      "fd5b853a07535:original",
+      "fd5b853a07535:v03",
+      "fea0f2ecee1da:original"
+    ],
+    "warning": "This 72-ID provisional queue is not a global remaining registry and inclusion does not establish a terminal outcome."
+  },
+  "aggregate_only_evidence": [
+    {
+      "source": "result.json#/closed_manifest_audits/A",
+      "version": "urakovandrey/notebookd77e769131 version 1",
+      "closed_count": 41,
+      "stop_reasons": {
+        "eos": 40,
+        "time_budget": 1
+      },
+      "gap": "no exact case_ids in the compact record"
+    },
+    {
+      "source": "result.json#/closed_manifest_audits/B",
+      "version": "fert1k/notebookf25c29c600 version 1",
+      "closed_count": 32,
+      "stop_reasons": {
+        "eos": 24,
+        "max_new_tokens": 7,
+        "time_budget": 1
+      },
+      "gap": "no exact case_ids in the compact record"
+    },
+    {
+      "source": "result.json#/closed_manifest_audits/B_314_398",
+      "version": "notebook5d6a90142b/v350343594",
+      "closed_count": 40,
+      "stop_reasons": {
+        "eos": 35,
+        "max_new_tokens": 4,
+        "time_budget": 1
+      },
+      "gap": "40 exact IDs exist; 38 remain reason-unmapped after stronger local evidence is applied"
+    },
+    {
+      "source": "final-audited-remaining-launches.json#/jobs/2",
+      "version": "alexanderurakov/notebookd4ade91d4d v351006846",
+      "queue": "remaining-03",
+      "gap": "successful Viewer run, but collection-result counts and stop reasons were unread"
+    },
+    {
+      "source": "final-audited-remaining-launches.json#/jobs/3",
+      "version": "fert1k/notebook80d6ad5ead v351005814",
+      "queue": "remaining-04",
+      "gap": "successful Viewer run, but collection-result counts and stop reasons were unread"
+    }
+  ],
+  "targeted_followup_artifacts": [
+    {
+      "needed": "private compact manifest/result with case_id and stop_reason",
+      "for_source": "urakovandrey/notebookd77e769131 v1",
+      "resolves": "41 aggregate A closures"
+    },
+    {
+      "needed": "private compact manifest/result with case_id and stop_reason",
+      "for_source": "fert1k/notebookf25c29c600 v1",
+      "resolves": "32 aggregate B closures"
+    },
+    {
+      "needed": "private compact manifest/result mapping each ID to stop_reason",
+      "for_source": "notebook5d6a90142b/v350343594",
+      "resolves": "B_314_398 exact closed IDs whose aggregate distribution is insufficient"
+    },
+    {
+      "needed": "private collection-result or compact manifest summary",
+      "for_source": "alexanderurakov/notebookd4ade91d4d v351006846",
+      "resolves": "remaining-03 per-ID terminal outcomes"
+    },
+    {
+      "needed": "private collection-result or compact manifest summary",
+      "for_source": "fert1k/notebook80d6ad5ead v351005814",
+      "resolves": "remaining-04 per-ID terminal outcomes"
+    }
+  ],
+  "specific_current_corrections": {
+    "b7_v2": "fc4a9690e0f61:v02 is explicit time_budget (27718 tokens); B7 therefore has one time partial and six exact notrun candidates, not an inferred extra EOS.",
+    "fert_active": "fcaef407cd2da:v02 is recorded as the active guarded Fert attempt and is excluded from unassigned/launchable classifications until terminal evidence exists."
+  },
+  "sources_read": [
+    "C:\\Dev\\AIMO-kaggle-collection\\experiments\\nextbatch-12288-20260915\\partitions.json",
+    "C:\\Dev\\AIMO-kaggle-collection\\experiments\\nextbatch-12288-20260915\\result.json",
+    "C:\\Dev\\AIMO-kaggle-collection\\experiments\\nextbatch-12288-20260915\\final-audited-remaining-launches.json",
+    "C:\\Dev\\AIMO-kaggle-collection\\experiments\\nextbatch-12288-20260915\\audited-remaining-first-pass-queues.json",
+    "C:\\Dev\\AIMO-long-traces\\experiments\\long-retry-32768-20260920-q04\\provisional-audited-queue.json",
+    "C:\\Dev\\AIMO-long-traces\\experiments\\long-retry-32768-20260920-q04\\campaign-journal.json",
+    "C:\\Dev\\AIMO-kaggle-collection\\data\\balanced72-k5-20260914\\case-selection.json"
+  ]
+}
