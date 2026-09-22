@@ -447,11 +447,11 @@
     "unknown": "no per-ID terminal classification is available from these compact local proofs; successful job counts are not treated as EOS."
   },
   "counts": {
-    "valid_eos_exact_id_union": 139,
+    "valid_eos_exact_id_union": 153,
     "closed_non_eos_exact_id_union": 17,
     "assigned_active_no_terminal_manifest": 1,
     "closed_reason_unmapped_exact_ids": 38,
-    "unknown_no_per_id_terminal_proof": 237,
+    "unknown_no_per_id_terminal_proof": 223,
     "canonical_total": 432,
     "partition_check": 432
   },
@@ -1760,59 +1760,101 @@
     },
     {
       "case_id": "f123ba64c653a:v03",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f123ba64c653a:v08",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f123ba64c653a:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:v07",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:v09",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "f70a9265af380:v10",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:original",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:v01",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:v02",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:v04",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:v05",
-      "coverage": "unknown_no_per_id_terminal_proof"
+      "coverage": "valid_eos",
+      "evidence": [
+        "first-pass-closure-inventory.json#/audits/2/eos_excluded (prior CPU audit proof notebookd0a09ce667)"
+      ]
     },
     {
       "case_id": "fae81615e9852:v10",
@@ -2991,6 +3033,19 @@
         "eos": 24,
         "max_new_tokens": 7,
         "time_budget": 1
+      },
+      "stored_fields": [
+        "case_id",
+        "stop_reason",
+        "identity/evidence only"
+      ]
+    },
+    {
+      "source": "notebookd0a09ce667",
+      "artifact": "prior CPU audit proof reflected by first-pass-closure-inventory.json",
+      "per_id_closed": 14,
+      "stop_reasons": {
+        "eos": 14
       },
       "stored_fields": [
         "case_id",

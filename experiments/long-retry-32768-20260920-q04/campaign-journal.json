@@ -2659,5 +2659,13 @@
       "observed": "exact version and remaining-04 output directory opened; directory loading at end of bounded read",
       "remaining_gap": "per-ID terminal compact not yet rendered"
     }
+  },
+  "remaining_03_per_id_proof_registered_2026_09_22_1305yekat": {
+    "scope": "local registry reconciliation only; no GPU or Kaggle interaction",
+    "source": "notebookd0a09ce667 prior CPU proof via first-pass-closure-inventory.json#/audits/2",
+    "script_version_id": 351006846,
+    "exact_ids": 14,
+    "stop_reason": "eos",
+    "effect": "registered all 14 remaining-03 IDs in remainingcoverage.json; no aggregate inference"
   }
 }
