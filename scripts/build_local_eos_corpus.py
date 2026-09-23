@@ -103,7 +103,32 @@ def main():
               'missing_archives': [cid for cid, x in rows.items() if not x['h5_path']],
               'historical_labels_note': 'Historical family labels; keep families together in train/test splits.'}
     (out / 'status.json').write_text(json.dumps(status, indent=2) + '\n', encoding='utf8')
-    (out / 'README.md').write_text('''# Local EOS corpus (private)\n\nOpen `ready.csv` for rows with a verified local HDF5 archive. `index.csv` lists all 402 accepted EOS cases and shows which HDF5 archives still need downloading. The `problem`, `historical_robust`, and `decoded_output` columns are ready to use. `h5_path` is relative to this folder; open it with `h5py.File(path, "r")` to read token IDs and activation arrays. Keep all variants of a family in the same train/test split. Raw HDF5 and labels must not be committed or published.\n''', encoding='utf8')
+    (out / 'README.md').write_text('''# Корпус завершённых ответов AIMO (приватный)
+
+`index.csv` содержит все 402 случая с текстами и историческими семейными метками.
+`ready.csv` содержит случаи с локально доступными полным ответом и H5.
+`status.json` показывает число и ID пока не скачанных H5.
+Пустой `h5_path` означает отсутствие локального архива. Непустой путь ведёт
+к готовому файлу в `cases/`; `decoded_output` содержит полный текст ответа.
+
+Пример работы прямо из этой папки:
+
+```python
+import csv
+from pathlib import Path
+import h5py
+
+root = Path.cwd()
+with (root / 'ready.csv').open(encoding='utf-8-sig', newline='') as f:
+    row = next(csv.DictReader(f))
+print(row['case_id'], row['problem'], row['decoded_output'])
+with h5py.File(root / row['h5_path'], 'r') as h5:
+    print(list(h5.keys()))
+```
+
+Все версии одного `family_id` держите в одной части при разделении выборки.
+Сырые H5 и метки нельзя публиковать или добавлять в Git.
+''', encoding='utf8')
     print(f"Verified local EOS archives: {status['local_archives']}/402; {len(status['missing_archives'])} pending download")
 
 
