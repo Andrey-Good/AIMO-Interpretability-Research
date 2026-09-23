@@ -3167,5 +3167,15 @@
       "historical_statement": "Saturday midnight UTC; not adopted as confirmed current schedule"
     },
     "consecutive_blocked_turns": 2
+  },
+  "quota_check_20260923": {
+    "observed_at_utc": "2026-09-23T06:09:28.209830+00:00",
+    "account": "urakovandrey",
+    "remaining_gpu_minutes": 37,
+    "weekly_gpu_hours": 30,
+    "source": "Kaggle account menu",
+    "browser_inventory": "Edge only; Chrome profiles not connected",
+    "gpu_launches": 0,
+    "decision": "Quota still insufficient; retain prepared notebooks without execution"
   }
 }
