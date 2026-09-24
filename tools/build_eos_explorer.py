@@ -12,6 +12,7 @@ import csv
 import json
 from pathlib import Path
 from _eos_tutorial import notebook as tutorial_notebook
+from _eos_plain_catalog import describe
 
 
 COMMON_FIELDS = [
@@ -75,6 +76,7 @@ def catalog_rows() -> list[dict]:
     rows += [
         {"field": "manifest (HDF5 attr)", "category": "metadata", "dtype_shape": "JSON", "coverage": "402/402", "cadence": "per case", "interpretation": "Версия, case/family/variant ID, модель, слои, кодировка, фазы и параметры сбора.", "limitations": "Содержит приватные input_text/rendered_prompt/decoded_output: не экспортировать.", "ml_input": "Проверка совместимости и provenance, не числовой вход."},
         {"field": "payload (HDF5 attr)", "category": "metadata", "dtype_shape": "JSON", "coverage": "402/402", "cadence": "per case", "interpretation": "Форма, dtype и SHA-256 каждого dataset.", "limitations": "Не измерение модели.", "ml_input": "Целостность."},
+        {"field": "manifest_sha256 (HDF5 attr)", "category": "metadata", "dtype_shape": "64-char SHA-256 hex", "coverage": "402/402", "cadence": "per case", "interpretation": "Контрольный отпечаток JSON-манифеста.", "limitations": "Не измерение модели и не замена проверки payload.", "ml_input": "Целостность метаданных."},
     ]
     rows += [
         {"field": "geometry channel: " + name, "category": "measured subdimension", "dtype_shape": "float32 scalar", "coverage": "prompt/generated: 402/402", "cadence": "каждый token × 36 blocks", "interpretation": formula + "; " + meaning, "limitations": "Скаляр; не восстанавливает векторы r/a/u/m/h.", "ml_input": "Траектория, phase mean/M2."}
@@ -138,6 +140,7 @@ def catalog_rows() -> list[dict]:
         {"field": "historical_robust (ready.csv)", "category": "target label", "dtype_shape": "bool-like CSV", "coverage": "402/402", "cadence": "per case/family", "interpretation": "Историческая семейная метка, не HDF5 измерение.", "limitations": "Не менять; split строго family-level; предсказание не доказывает причинность.", "ml_input": "Только y после family split."},
     ]
     for row in rows:
+        row.update(describe(row))
         name = row["field"]
         if name in {"prompt_ids", "generated_ids", "top_ids"} or name.startswith("top_ids rank"):
             example = "Условно: token ID 42 (для текста нужен токенизатор)."
@@ -183,8 +186,10 @@ def catalog_rows() -> list[dict]:
 def write_catalog(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = catalog_rows()
+    columns = ["field", "plain_kind", "where_measured", "number_means", "plain_example",
+               "compare_or_predict", "limitations", "dtype_shape", "coverage", "guide"]
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
         writer.writeheader(); writer.writerows(rows)
 
 
@@ -203,18 +208,27 @@ def write_catalog_html(path: Path) -> None:
     def esc(value): return html.escape(str(value), quote=True)
     overview = "".join(f'<tr><th>{esc(label)}</th><td>{len(names)}</td><td>{", ".join(f"<a href=\"#{esc(name)}\">{esc(name)}</a>" for name in names)}</td></tr>' for label,*names in groups)
     rows_html = "".join(
-        f'<tr id="{esc(r["field"])}"><td><code>{esc(r["field"])}</code></td><td>{esc(r["category"])}</td><td>{esc(r["dtype_shape"])}</td><td>{esc(r["coverage"])}</td><td>{esc(r["cadence"])}</td><td>{esc(r["interpretation"])}</td><td>{esc(r["synthetic_example"])}</td><td>{esc(r["limitations"])}</td><td>{esc(r["ml_input"])}</td><td><a href="model_map.svg">карта</a> · <a href="{esc(r["guide"].split(" | ")[0])}">раздел урока</a></td></tr>'
-        for r in records)
+        f'<tr id="{esc(r["field"])}"><td><code>{esc(r["field"])}</code></td>'
+        f'<td>{esc(r["plain_kind"])}</td><td>{esc(r["number_means"])}</td>'
+        f'<td><details><summary>Где, пример и применение</summary>'
+        f'<p><b>Где:</b> {esc(r["where_measured"])}</p>'
+        f'<p><b>Пример:</b> {esc(r["plain_example"])}</p>'
+        f'<p><b>Что сравнить:</b> {esc(r["compare_or_predict"])}</p>'
+        f'<p><b>Ограничение:</b> {esc(r["limitations"])}</p>'
+        f'<p><b>Техническая форма:</b> {esc(r["dtype_shape"])}; {esc(r["coverage"])}</p>'
+        f'<a href="model_map.svg">карта</a> · <a href="{esc(r["guide"].split(" | ")[0])}">урок</a>'
+        f'</details></td></tr>' for r in records)
     page = f'''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EOS — полный поиск измерений</title><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:1500px;margin:auto;padding:1rem;color:#182633}}
-table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #bdcbd4;padding:.42rem;vertical-align:top}}th{{background:#e8f3f6;text-align:left}}tr:nth-child(even){{background:#f7fafb}}
-input{{font:inherit;width:min(100%,40rem);padding:.6rem;border:2px solid #176a83;border-radius:.3rem}}.scroll{{overflow-x:auto}}a{{color:#075b76}}code{{white-space:nowrap}}.small{{font-size:.88rem}}</style>
-<h1>EOS: быстрый поиск по всем измерениям</h1><p>Начните с обзорной таблицы; ниже найдите поле, канал, ранг, код роли или атрибут по имени либо смыслу. Каталог описывает схему, не содержит приватных примеров.</p>
+<title>EOS — понятный каталог измерений</title><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:1500px;margin:auto;padding:1rem;color:#182633}}
+table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #bdcbd4;padding:.55rem;vertical-align:top}}th{{background:#e8f3f6;text-align:left;position:sticky;top:0}}tr:nth-child(even){{background:#f7fafb}}
+input{{font:inherit;width:min(100%,40rem);padding:.6rem;border:2px solid #176a83;border-radius:.3rem}}.scroll{{overflow-x:auto}}a{{color:#075b76}}code{{white-space:nowrap}}.small{{font-size:.94rem}}details p{{margin:.45rem 0}}summary{{cursor:pointer;color:#075b76;font-weight:600}}#catalog td:first-child{{width:18%}}#catalog td:nth-child(2){{width:15%}}</style>
+<h1>EOS: что означает каждое сохранённое число</h1><p>Сначала выберите семейство данных. Затем ищите поле или обычное слово, например «неопределённость» или «конец ответа». В каждой строке сразу написано, что означает значение; «Где, пример и применение» раскрывает подробности. Здесь только придуманные примеры без приватных данных.</p>
 <p><a href="model_map.svg">Карта прохода модели</a> · <a href="feature_catalog.csv">CSV для фильтра Excel</a> · <a href="README.md">Как запустить учебный ноутбук</a></p>
 <h2>Шесть семейств данных: 22 общих + 8 дополнительных HDF5 полей</h2><div class="scroll"><table><thead><tr><th>Семейство</th><th>Полей</th><th>Имена</th></tr></thead><tbody>{overview}</tbody></table></div>
-<p>Обозначения: P — токены промпта, G — токены генерации, S≤32 — выбранные содержательные позиции, Qraw≤32, Graw≤96. Блоки 0–35, размер скрытого вектора 4096, геометрических каналов 13. FP16 хранится в uint16 как биты. Индексы в CSV/Python начинаются с нуля; ранги top-20 здесь показаны как 1–20. <b>mean/M2</b>: variance=M2/(n−1) при n&gt;1. Значения при n=0 не являются наблюдениями.</p>
 <label for="search"><b>Поиск:</b></label> <input id="search" type="search" placeholder="Например: h2, raw_g, logZ, service, M2, role 2"> <span id="count" aria-live="polite"></span>
-<div class="scroll"><table id="catalog" class="small"><thead><tr><th>Поле/подполе</th><th>Тип</th><th>dtype/оси</th><th>Частота</th><th>Когда</th><th>Смысл/формула</th><th>Условный пример</th><th>Граница</th><th>Допустимое применение</th><th>Материалы</th></tr></thead><tbody>{rows_html}</tbody></table></div>
+<details><summary>Короткий словарь для первого чтения</summary><p>Токен — часть текста или служебный знак; его ID — номер в словаре модели. Промпт — вход с шаблоном чата; генерация — созданные токены. Блок — один из 36 этапов обработки. Скрытый вектор — 4096 чисел в одной позиции блока. Логит — балл кандидата, ещё не вероятность. Ранг — место кандидата среди 20 лидеров, начиная с 1. Фаза — группа токенов: вопрос Q, рассуждение R, ответ A либо неразмеченная генерация G. Среднее — сумма значений, делённая на число токенов n. M2 — сумма квадратов отклонений; выборочная дисперсия равна M2/(n−1) только при n&gt;1. FP16 — способ хранения дробного числа; битовые uint16 нужно декодировать, а не использовать как обычные целые.</p>
+<p>В формах P — число токенов промпта, G — генерации, S — число выбранных точек. Индексы массивов начинаются с нуля, а ранги кандидатов здесь — с 1. Пустая фаза с n=0 не содержит наблюдений.</p></details>
+<div class="scroll"><table id="catalog" class="small"><thead><tr><th>Поле / часть поля</th><th>Что это</th><th>Что означает число</th><th>Подробнее</th></tr></thead><tbody>{rows_html}</tbody></table></div>
 <script>const input=document.getElementById('search'),rows=[...document.querySelectorAll('#catalog tbody tr')],count=document.getElementById('count');
 function filter(){{const terms=input.value.toLocaleLowerCase('ru').trim().split(/\\s+/).filter(Boolean);let n=0;for(const row of rows){{let show=terms.every(t=>row.textContent.toLocaleLowerCase('ru').includes(t));row.hidden=!show;if(show)n++;}}count.textContent=n+' из '+rows.length+' строк';}}
 input.addEventListener('input',filter);filter();</script></html>'''
