@@ -9,10 +9,9 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
-from textwrap import dedent
+from _eos_tutorial import notebook as tutorial_notebook
 
 
 COMMON_FIELDS = [
@@ -59,214 +58,6 @@ GEOMETRY = [
 ]
 
 
-def markdown_cell(source: str) -> dict:
-    clean = dedent(source).strip() + "\n"
-    return {"cell_type": "markdown", "id": hashlib.sha256(clean.encode()).hexdigest()[:12], "metadata": {}, "source": clean}
-
-
-def code_cell(source: str) -> dict:
-    clean = dedent(source).strip() + "\n"
-    return {"cell_type": "code", "id": hashlib.sha256(clean.encode()).hexdigest()[:12], "execution_count": None, "metadata": {}, "outputs": [], "source": clean}
-
-
-def notebook(root: Path) -> dict:
-    root_literal = json.dumps(str(root))
-    cells = [
-        markdown_cell("""
-        # Локальный обозреватель EOS-измерений AIMO
-
-        ## Цель
-        Этот учебный маршрут открывает **ровно пять** реальных HDF5-случаев из локального корпуса, не загружая весь корпус и не печатая условие задачи или полный ответ. Он показывает фактические поля, небольшие численные срезы, предтокенные top-20 логиты, геометрию и границы покрытия состояний.
-
-        **Важно.** `historical_robust` — историческая семейная метка в `ready.csv`, а не измерение модели и не доказательство причинности. Никогда не разносите варианты одного `family_id` между train/test.
-
-        ## Настройка
-        Нужны локальные `data/eos-corpus/ready.csv`, `cases/*.h5` и пакеты `h5py`, `numpy`, `matplotlib`. Весь маршрут CPU-only; он читает только метаданные пяти файлов и небольшие HDF5-срезы.
-        """),
-        code_cell(f"""
-        from pathlib import Path
-        import csv, json
-        import h5py
-        import numpy as np
-        import matplotlib.pyplot as plt
-        from matplotlib.colors import ListedColormap
-
-        ROOT = Path({root_literal})
-        CORPUS = ROOT / "data" / "eos-corpus"
-        assert (CORPUS / "ready.csv").exists(), f"Не найден {{CORPUS / 'ready.csv'}}"
-        assert (CORPUS / "cases").is_dir(), f"Не найдена {{CORPUS / 'cases'}}"
-        plt.rcParams.update({{"figure.dpi": 120, "axes.spines.top": False, "axes.spines.right": False}})
-
-        with (CORPUS / "ready.csv").open(encoding="utf-8-sig", newline="") as f:
-            rows = list(csv.DictReader(f))
-        assert len(rows) == 402, f"Ожидалось 402 ready-строки, получено {{len(rows)}}"
-        print(f"Корпус: {{len(rows)}} случаев; HDF5 открываются только по требованию.")
-        """),
-        markdown_cell("""
-        ## Шаг 1. Детерминированные пять превью
-
-        Выбор сделан только по длине генерации: минимум, первый квартиль, медиана, третий квартиль и максимум. Это даёт разные длины, не используя метку, и открывает ровно пять HDF5 по умолчанию. Для предметного контекста выводятся первые 200 символов условия и ответа; полный приватный текст можно включить локальным параметром. Raw-покрытие объясняется ниже и доступно при явной смене `CASE_ID` на случай с `raw_subset=True`.
-        """),
-        code_cell("""
-        def manifest_for(row):
-            with h5py.File(CORPUS / row["h5_path"], "r") as h5:
-                return json.loads(h5.attrs["manifest"])
-
-        by_length = sorted(rows, key=lambda row: (int(row["generated_tokens"]), row["case_id"]))
-        quintile_indices = [round(q * (len(by_length) - 1) / 4) for q in range(5)]
-        selected = [by_length[i] for i in quintile_indices]
-        manifests = {row["case_id"]: manifest_for(row) for row in selected}
-        assert len(selected) == 5, "Ожидались пять разных случаев"
-
-        SHOW_FULL_PRIVATE_TEXT = False  # локально: True печатает весь input_text и decoded_output
-        def private_snippet(text, limit=200):
-            text = text.replace("\\n", " ")
-            return text if len(text) <= limit else text[:limit] + "…"
-
-        for row in selected:
-            manifest = manifests.setdefault(row["case_id"], manifest_for(row))
-            print({
-                "case_id": row["case_id"], "family_id": row["family_id"], "variant": row["variant_id"],
-                "historical_robust": row["historical_robust"], "generated_tokens": int(row["generated_tokens"]),
-                "raw_subset": manifest["raw_subset"], "phase_status": manifest["phase_status"],
-                "h5": str(CORPUS / row["h5_path"]),
-            })
-            print("  problem[:200]:", private_snippet(manifest["input_text"]))
-            print("  decoded_output[:200]:", private_snippet(manifest["decoded_output"]))
-            if SHOW_FULL_PRIVATE_TEXT:
-                print("  FULL problem:\\n", manifest["input_text"])
-                print("  FULL decoded_output:\\n", manifest["decoded_output"])
-        """),
-        markdown_cell("""
-        ## Шаг 2. Выбрать случай и увидеть реальные HDF5-поля
-
-        Меняйте `CASE_INDEX` в диапазоне 0–4. Ниже читаются только имена, форма, dtype и короткие первые численные срезы: ни условие, ни декодированный ответ не выводятся.
-        """),
-        code_cell("""
-        CASE_INDEX = 2       # параметр по умолчанию: 0..4
-        CASE_ID = None       # необязательный параметр: любой case_id из ready.csv
-        PREVIEW_VALUES = 6   # параметр: максимум чисел из одного поля
-        assert 0 <= CASE_INDEX < len(selected)
-        rows_by_id = {row["case_id"]: row for row in rows}
-        case = rows_by_id[CASE_ID] if CASE_ID is not None else selected[CASE_INDEX]
-        case_path = CORPUS / case["h5_path"]
-
-        def bounded_preview(dataset, n=PREVIEW_VALUES):
-            if dataset.size == 0:
-                return []
-            # один линейный срез вместо dataset[...] — не читаем большой массив
-            index = [0] * dataset.ndim
-            index[-1] = slice(0, min(n, dataset.shape[-1]))
-            return np.asarray(dataset[tuple(index)]).reshape(-1).tolist()
-
-        with h5py.File(case_path, "r") as h5:
-            manifest = json.loads(h5.attrs["manifest"])
-            print("Файл:", case_path)
-            print("Манифест:", {k: manifest[k] for k in ("case_id", "model", "layers", "geometry_channels", "state_dtype", "state_encoding", "phase_status", "raw_subset")})
-            for name in sorted(h5.keys()):
-                ds = h5[name]
-                print(f"{{name:24s}} shape={{tuple(ds.shape)!s:20s}} dtype={{str(ds.dtype):8s}} preview={{bounded_preview(ds)}}")
-        """),
-        markdown_cell("""
-        ## Шаг 3. Временная шкала и top-20 логитов
-
-        Для позиции `p` строка `top_logits[p]` и `output_metrics[p]` снята **до** выбора `generated_ids[p]`. Top-20 — только ранжированные кандидаты; полный вектор словаря не сохранён. Параметр `TOKEN_POSITION` выбирает токен, а `MAX_POINTS` ограничивает график длинного ответа.
-        """),
-        code_cell("""
-        TOKEN_POSITION = 0  # параметр: 0..G-1
-        MAX_POINTS = 600    # параметр: ограничение визуализации, не чтение всего массива
-        with h5py.File(case_path, "r") as h5:
-            G = h5["generated_ids"].shape[0]
-            assert 0 <= TOKEN_POSITION < G
-            top_ids = h5["top_ids"][TOKEN_POSITION, :]
-            top_logits = h5["top_logits"][TOKEN_POSITION, :]
-            metrics = h5["output_metrics"][TOKEN_POSITION, :]
-            chosen = int(h5["generated_ids"][TOKEN_POSITION])
-            print("p=", TOKEN_POSITION, "chosen_id=", chosen)
-            print("output_metrics [logZ, entropy, logp(chosen), policy_logp(chosen)] =", metrics.tolist())
-            print("rank | token_id | logit (pre-token)")
-            for rank, (token_id, logit) in enumerate(zip(top_ids, top_logits), start=1):
-                print(f"{{rank:>4}} | {{int(token_id):>8}} | {{float(logit): .6f}}")
-
-            step = max(1, int(np.ceil(G / MAX_POINTS)))
-            positions = np.arange(0, G, step)
-            entropy = h5["output_metrics"][positions, 1]
-            roles = h5["generated_roles"][positions]
-        fig, ax = plt.subplots(figsize=(10, 3.2))
-        ax.plot(positions, entropy, lw=0.9, color="#1f77b4", label="энтропия до выбора")
-        for role, color, label in [(1, "#4daf4a", "R"), (2, "#e41a1c", "A"), (3, "#984ea3", "service"), (4, "#ff7f00", "unknown")]:
-            hit = roles == role
-            if hit.any(): ax.scatter(positions[hit], entropy[hit], s=6, color=color, label=label)
-        ax.set(title="Предтокенная энтропия на ограниченной сетке", xlabel="позиция генерации p", ylabel="entropy (nats)")
-        ax.legend(ncol=5, fontsize=8); ax.grid(alpha=.25); plt.show()
-        """),
-        markdown_cell("""
-        ## Шаг 4. Геометрия и фазы
-
-        Hook-точки исходного Qwen-блока: `r` — вход в `input_layernorm` (decoder residual); `a` — выход `self_attn.o_proj`; `u` — вход в `post_attention_layernorm` (residual после attention); `m` — выход `mlp.down_proj`; `h` — выход блока. Каналы — скалярные произведения этих реальных захватов; `generated_geometry[p]` относится к посттокенному проходу после подачи выбранного токена p.
-
-        Фазы: Q — токены вопроса по `q_mask`; R/A — до/после единственного `</think>` без самого маркера; `service` — маркер/EOS; если маркер отсутствует или неоднозначен, R/A не интерпретируются, а content идёт в `G_unsegmented`.
-        """),
-        code_cell("""
-        LAYER_INDEX = 0       # параметр: индекс блока 0..35
-        CHANNEL_INDEX = 12    # параметр: 0..12, h_minus_r2 по умолчанию
-        CHANNELS = ["r2","a2","m2","ra","rm","am","a_plus_m2","h2","u2","ru","uh","rh","h_minus_r2"]
-        assert 0 <= LAYER_INDEX < 36 and 0 <= CHANNEL_INDEX < len(CHANNELS)
-        with h5py.File(case_path, "r") as h5:
-            G = h5["generated_geometry"].shape[0]
-            step = max(1, int(np.ceil(G / MAX_POINTS)))
-            pos = np.arange(0, G, step)
-            values = h5["generated_geometry"][pos, LAYER_INDEX, CHANNEL_INDEX]
-            phase_n = h5["phase_geometry_n"][:]
-            phase_mean = h5["phase_geometry_mean"][:, LAYER_INDEX * 13 + CHANNEL_INDEX]
-        print("phase_geometry_n [Q,R,A,G_unsegmented] =", phase_n.tolist())
-        print("phase mean для блока/channel =", dict(zip(["Q","R","A","G_unsegmented"], phase_mean.tolist())))
-        fig, ax = plt.subplots(figsize=(10, 3.2))
-        ax.plot(pos, values, color="#2c7fb8", lw=.8)
-        ax.set(title="Post-token geometry: блок " + str(LAYER_INDEX) + ", " + CHANNELS[CHANNEL_INDEX], xlabel="позиция генерации p", ylabel=CHANNELS[CHANNEL_INDEX])
-        ax.grid(alpha=.25); plt.show()
-        """),
-        markdown_cell("""
-        ## Шаг 5. Полное, sparse и raw покрытие состояний
-
-        Полные векторные состояния не сохранены для всех токенов. `prompt_geometry` и `generated_geometry` покрывают все токены, но лишь 13 скаляров на блок. `sparse_h_fp16` — h только на S≤32 content-позициях и 12 слоях. Raw-вектора `h/a/m` есть лишь в 18 архивах на ограниченном наборе позиций и всех 36 слоях. Для FP16 используется reinterpretation исходных `uint16` битов, а не численное приведение uint16.
-        """),
-        code_cell("""
-        with h5py.File(case_path, "r") as h5:
-            sparse_pos = h5["sparse_positions"][:]
-            sparse_roles = h5["sparse_selection_roles"][:]
-            G = h5["generated_ids"].shape[0]
-            print("Сохранённые sparse позиции:", len(sparse_pos), "из", G, "; слои [2,5,...,35].")
-            print("Первые роли отбора (бит 1=first8, 2=hash16, 4=last8):", list(zip(sparse_pos[:12].tolist(), sparse_roles[:12].tolist())))
-            if "raw_g_h_fp16" in h5:
-                raw = h5["raw_g_h_fp16"]
-                raw_values = raw[0, 0, :6].view("<f2").astype(np.float32)
-                print("Raw доступен:", raw.shape, "; пример raw_g_h_fp16[0,0,:6] после float16 reinterpretation:", raw_values.tolist())
-            else:
-                print("Raw-вектора отсутствуют: это нормально, raw_subset=False.")
-
-        # 3=all-token, 2=aggregate, 1=limited/selected, 0=not saved.
-        # A scalar trajectory and a selected vector must never share the "all tokens" cell.
-        coverage = np.array([[3, 2, 0, 3], [0, 2, 1, 1], [0, 0, 1, 1], [0, 0, 0, 0]])
-        fig, ax = plt.subplots(figsize=(8.5, 2.6))
-        ax.imshow(coverage, cmap=ListedColormap(["#eceff1", "#ffd79a", "#b9d9ee", "#b9e4c9"]), vmin=0, vmax=3, aspect="auto")
-        ax.set(yticks=range(4), yticklabels=["geometry scalars", "h", "raw h/a/m (18 H5)", "r/u vectors"], xticks=range(4), xticklabels=["все P/G токены", "агрегаты фаз", "выбранные позиции", "все 36 блоков"])
-        ax.set_title("Карта покрытия: зелёное=all-token, синее=агрегат, оранжевое=ограниченно")
-        labels = np.array([["all", "aggregate", "нет", "all"], ["нет", "aggregate", "sparse≤32", "anchors/raw"], ["нет", "нет", "raw", "raw"], ["нет", "нет", "нет", "нет"]])
-        for y in range(4):
-            for x in range(4): ax.text(x, y, labels[y, x], ha="center", va="center", fontsize=8)
-        fig.text(.5, -.06, "h: sparse только ≤32 позициях и 12 слоях; all-36 h есть лишь в 3 anchors и raw subset. raw h/a/m: 18/402 H5.", ha="center", fontsize=8)
-        plt.show()
-        """),
-        markdown_cell("""
-        ## Проверки и дальнейшая работа
-
-        Ноутбук проверяет наличие 402 строк и пяти разных файлов; каждое чтение большого поля ограничено срезом. Полный каталог: `docs/eos-explorer/feature_catalog.csv`; схема: `docs/eos-explorer/model_map.svg`. Для ML: входы строят только из измеренных массивов/агрегатов, а `historical_robust` используют как целевую историческую метку из `ready.csv`, сохраняя `family_id` целиком в split-е.
-        """),
-    ]
-    return {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python", "version": "3"}}, "nbformat": 4, "nbformat_minor": 5}
-
-
 def catalog_rows() -> list[dict]:
     rows = []
     for name, kind, shape, coverage, meaning, limitations, ml in COMMON_FIELDS + RAW_FIELDS:
@@ -294,6 +85,45 @@ def catalog_rows() -> list[dict]:
         for rank in range(1, 21)
     ]
     rows += [
+        {"field": f"top_ids rank {rank}", "category": "measured subdimension", "dtype_shape": f"uint32 token ID at top_ids[:,{rank-1}]", "coverage": "402/402", "cadence": "каждая generated position", "interpretation": f"ID кандидата ранга {rank}, парен с top_logits[:,{rank-1}].", "limitations": "Без исходного токенизатора ID не является текстом; кандидаты за пределами top-20 отсутствуют.", "ml_input": "Анализ рангов, не целевая метка."}
+        for rank in range(1, 21)
+    ]
+    rows += [
+        {"field": f"output_metrics[{i}] {name}", "category": "measured subdimension", "dtype_shape": "float32 scalar", "coverage": "402/402", "cadence": "до каждого generated token", "interpretation": explanation, "limitations": caveat, "ml_input": "Предтокенный временной признак; не смешивать с post-token без выравнивания."}
+        for i, name, explanation, caveat in (
+            (0,"logZ","logsumexp всех логитов словаря; нормировщик для logp.","Не восстанавливается по одним top-20."),
+            (1,"entropy","−Σ probability·log(probability) по полному словарю, nats.","Не бинарная уверенность и не ответ модели."),
+            (2,"logp_chosen","logit выбранного ID минус logZ; exp(logp) — базовая вероятность.","При sampling не равна policy_logp."),
+            (3,"policy_logp_chosen","log-вероятность в политике выбора; 0 при greedy, иначе softmax(logits/temperature).","Для greedy 0 не означает базовую вероятность 1."),
+        )
+    ]
+    rows += [
+        {"field": f"generated_roles code {code}", "category": "role code", "dtype_shape": "uint8", "coverage": "402/402", "cadence": "каждая G позиция", "interpretation": meaning, "limitations": "R/A допустимы только при manifest.phase_status=confirmed; service_mask и whitespace-фильтр фаз — не одно и то же.", "ml_input": "Маска/стратификация, не признак результата."}
+        for code, meaning in ((1,"R: reasoning content до </think>."),(2,"A: answer content после </think>."),(3,"service: маркер </think> или EOS."),(4,"unknown: фаза не подтверждена."))
+    ]
+    rows += [
+        {"field": f"anchor index {i} {name}", "category": "selected location", "dtype_shape": "uint16 [36,4096] native FP16 bits", "coverage": "402/402", "cadence": "одна позиция на случай", "interpretation": meaning, "limitations": "anchor_present=0 означает отсутствие; это не все позиции.", "ml_input": "Выбранный вектор h после reinterpretation FP16."}
+        for i, name, meaning in ((0,"question_end","Последний q_mask-токен в промпте."),(1,"prompt_end","Последний токен промпта."),(2,"generation_end","Последний содержательный токен генерации."))
+    ]
+    rows += [
+        {"field": f"sparse_selection_roles bit {bit}", "category": "selection code", "dtype_shape": "uint8 bit", "coverage": "402/402", "cadence": "до 32 выбранных G позиций", "interpretation": meaning, "limitations": "Биты складываются при пересечении; это причина отбора, не R/A роль.", "ml_input": "Учитывать механизм отбора."}
+        for bit, meaning in ((1,"Первых 8 содержательных токенов."),(2,"16 по стабильному hash."),(4,"Последних 8 содержательных токенов."))
+    ]
+    manifest_attrs = {
+        "format":"версия формата", "case_id":"идентификатор случая", "family_id":"семья вариантов; ключ разбиения", "variant_id":"вариант задачи",
+        "input_sha256":"хеш текста задачи", "model":"идентификатор/спецификация модели", "max_new_tokens":"лимит генерации", "max_prompt_tokens":"лимит промпта",
+        "do_sample":"greedy или sampling", "temperature":"температура выбора", "layers":"индексы 12 sparse-блоков", "geometry_channels":"число каналов = 13",
+        "phase_status":"подтверждена ли граница R/A", "selection_seed":"seed отбора позиций", "selection_algorithm":"правило sparse-отбора",
+        "collector_sha256":"хеш кода сборщика", "store_sha256":"хеш кода HDF5-хранилища", "raw_subset":"наличие дополнительных raw-полей",
+        "state_dtype":"FP16 или BF16 исходного состояния", "state_encoding":"кодировка uint16 битов", "input_text":"приватное условие задачи",
+        "rendered_prompt":"приватный текст шаблона чата", "decoded_output":"приватный декодированный ответ", "generated_tokens":"число G позиций",
+        "prompt_tokens":"число P позиций", "sample_seed":"seed генерации", "stop_reason":"почему завершилась генерация", "peak_vector_frames":"пиковое число кадров в буфере",
+    }
+    rows += [
+        {"field": "manifest."+name, "category": "manifest attribute", "dtype_shape": "JSON scalar/text", "coverage": "402/402", "cadence": "один на случай", "interpretation": meaning, "limitations": "Метаданные, не активация; приватные тексты остаются локально.", "ml_input": "Provenance/контроль совместимости; не включать текст/метку в X."}
+        for name, meaning in manifest_attrs.items()
+    ]
+    rows += [
         {"field": "state location: r", "category": "measured location", "dtype_shape": "vector during collection; scalar geometry only persisted", "coverage": "geometry 402/402", "cadence": "все P/G tokens × 36 blocks", "interpretation": "Вход block.input_layernorm: decoder residual.", "limitations": "Вектор r не сохранён.", "ml_input": "Только 13 geometry channels."},
         {"field": "state location: a", "category": "measured location", "dtype_shape": "vector; raw uint16 [*,36,4096] where present", "coverage": "geometry 402/402; raw 18/402", "cadence": "all-token scalar / selected raw vector", "interpretation": "Выход self_attn.o_proj.", "limitations": "Полный токенный вектор a не сохранён.", "ml_input": "Geometry или raw a."},
         {"field": "state location: u", "category": "measured location", "dtype_shape": "vector during collection; scalar geometry only persisted", "coverage": "geometry 402/402", "cadence": "все P/G tokens × 36 blocks", "interpretation": "Вход post_attention_layernorm: residual после attention.", "limitations": "Вектор u не сохранён.", "ml_input": "Только 13 geometry channels."},
@@ -307,6 +137,46 @@ def catalog_rows() -> list[dict]:
         {"field": "phase: G_unsegmented", "category": "derived grouping", "dtype_shape": "n/mean/M2", "coverage": "non-confirmed only", "cadence": "content generated positions", "interpretation": "Вся генерация, если </think> отсутствует/неоднозначен.", "limitations": "Не R и не A.", "ml_input": "Fallback вход."},
         {"field": "historical_robust (ready.csv)", "category": "target label", "dtype_shape": "bool-like CSV", "coverage": "402/402", "cadence": "per case/family", "interpretation": "Историческая семейная метка, не HDF5 измерение.", "limitations": "Не менять; split строго family-level; предсказание не доказывает причинность.", "ml_input": "Только y после family split."},
     ]
+    for row in rows:
+        name = row["field"]
+        if name in {"prompt_ids", "generated_ids", "top_ids"} or name.startswith("top_ids rank"):
+            example = "Условно: token ID 42 (для текста нужен токенизатор)."
+        elif "fp16" in name:
+            example = "Условно: uint16 bits 0x3c00 → FP16 1.0."
+        elif "positions" in name:
+            example = "Условно: позиции [0, 2, 5] (индексы с нуля)."
+        elif "mask" in name or "present" in name:
+            example = "Условно: [0, 1, 1] (0/1)."
+        elif "_n" in name or "generated_roles" in name:
+            example = "Условно: n=2 или роль 1=R."
+        elif "_m2" in name:
+            example = "Условно: для [2,4] M2=2; variance=2/(2−1)."
+        elif "_mean" in name:
+            example = "Условно: для [2,4] mean=3."
+        elif name.startswith("geometry channel: h2"):
+            example = "Условно: h=(3,4) → h²=25."
+        elif "geometry" in name:
+            example = "Условно: r·a=3.5, h²=25 (единицы состояния²)."
+        elif "logit" in name or "logZ" in name:
+            example = "Условно: logits [3,1] → top-1=3."
+        elif "entropy" in name:
+            example = "Условно: два равных кандидата → ln(2) nats."
+        elif "logp" in name:
+            example = "Условно: exp(logp)=0.25 → logp≈−1.386."
+        else:
+            example = "См. учебный пример в локальном ноутбуке; схема без приватных значений."
+        row["synthetic_example"] = example
+        if name.startswith(("phase_", "phase:")) or name in {"q_mask", "generated_roles", "service_mask"}:
+            section = "eos-phases"
+        elif name.startswith(("raw_", "sparse_", "anchor")) or name.startswith("state location:"):
+            section = "eos-vectors"
+        elif "geometry" in name or name.startswith("geometry channel:"):
+            section = "eos-geometry"
+        elif name.startswith(("top_", "output_metrics")) or name == "generated_ids":
+            section = "eos-token"
+        else:
+            section = "eos-fields"
+        row["guide"] = "../../data/eos-explorer/eos_explorer_ru.html#" + section + " | model_map.svg"
     return rows
 
 
@@ -318,6 +188,39 @@ def write_catalog(path: Path) -> None:
         writer.writeheader(); writer.writerows(rows)
 
 
+def write_catalog_html(path: Path) -> None:
+    """A portable search page; data definitions are embedded, never private values."""
+    import html
+    records = catalog_rows()
+    groups = [
+        ("Поток токенов", "prompt_ids", "generated_ids", "q_mask", "generated_roles", "service_mask"),
+        ("Выбор токена", "top_ids", "top_logits", "output_metrics"),
+        ("Геометрия каждого токена", "prompt_geometry", "generated_geometry"),
+        ("Сводки Q/R/A/G", "phase_geometry_n", "phase_geometry_mean", "phase_geometry_m2", "phase_h_n", "phase_h_mean", "phase_h_m2"),
+        ("Выбранные векторы", "anchor_positions", "anchor_present", "anchors_h_fp16", "sparse_positions", "sparse_selection_roles", "sparse_h_fp16"),
+        ("Дополнительно в raw subset", "raw_q_positions", "raw_g_positions", "raw_q_h_fp16", "raw_q_a_fp16", "raw_q_m_fp16", "raw_g_h_fp16", "raw_g_a_fp16", "raw_g_m_fp16"),
+    ]
+    def esc(value): return html.escape(str(value), quote=True)
+    overview = "".join(f'<tr><th>{esc(label)}</th><td>{len(names)}</td><td>{", ".join(f"<a href=\"#{esc(name)}\">{esc(name)}</a>" for name in names)}</td></tr>' for label,*names in groups)
+    rows_html = "".join(
+        f'<tr id="{esc(r["field"])}"><td><code>{esc(r["field"])}</code></td><td>{esc(r["category"])}</td><td>{esc(r["dtype_shape"])}</td><td>{esc(r["coverage"])}</td><td>{esc(r["cadence"])}</td><td>{esc(r["interpretation"])}</td><td>{esc(r["synthetic_example"])}</td><td>{esc(r["limitations"])}</td><td>{esc(r["ml_input"])}</td><td><a href="model_map.svg">карта</a> · <a href="{esc(r["guide"].split(" | ")[0])}">раздел урока</a></td></tr>'
+        for r in records)
+    page = f'''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EOS — полный поиск измерений</title><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:1500px;margin:auto;padding:1rem;color:#182633}}
+table{{border-collapse:collapse;width:100%}}th,td{{border:1px solid #bdcbd4;padding:.42rem;vertical-align:top}}th{{background:#e8f3f6;text-align:left}}tr:nth-child(even){{background:#f7fafb}}
+input{{font:inherit;width:min(100%,40rem);padding:.6rem;border:2px solid #176a83;border-radius:.3rem}}.scroll{{overflow-x:auto}}a{{color:#075b76}}code{{white-space:nowrap}}.small{{font-size:.88rem}}</style>
+<h1>EOS: быстрый поиск по всем измерениям</h1><p>Начните с обзорной таблицы; ниже найдите поле, канал, ранг, код роли или атрибут по имени либо смыслу. Каталог описывает схему, не содержит приватных примеров.</p>
+<p><a href="model_map.svg">Карта прохода модели</a> · <a href="feature_catalog.csv">CSV для фильтра Excel</a> · <a href="README.md">Как запустить учебный ноутбук</a></p>
+<h2>Шесть семейств данных: 22 общих + 8 дополнительных HDF5 полей</h2><div class="scroll"><table><thead><tr><th>Семейство</th><th>Полей</th><th>Имена</th></tr></thead><tbody>{overview}</tbody></table></div>
+<p>Обозначения: P — токены промпта, G — токены генерации, S≤32 — выбранные содержательные позиции, Qraw≤32, Graw≤96. Блоки 0–35, размер скрытого вектора 4096, геометрических каналов 13. FP16 хранится в uint16 как биты. Индексы в CSV/Python начинаются с нуля; ранги top-20 здесь показаны как 1–20. <b>mean/M2</b>: variance=M2/(n−1) при n&gt;1. Значения при n=0 не являются наблюдениями.</p>
+<label for="search"><b>Поиск:</b></label> <input id="search" type="search" placeholder="Например: h2, raw_g, logZ, service, M2, role 2"> <span id="count" aria-live="polite"></span>
+<div class="scroll"><table id="catalog" class="small"><thead><tr><th>Поле/подполе</th><th>Тип</th><th>dtype/оси</th><th>Частота</th><th>Когда</th><th>Смысл/формула</th><th>Условный пример</th><th>Граница</th><th>Допустимое применение</th><th>Материалы</th></tr></thead><tbody>{rows_html}</tbody></table></div>
+<script>const input=document.getElementById('search'),rows=[...document.querySelectorAll('#catalog tbody tr')],count=document.getElementById('count');
+function filter(){{const terms=input.value.toLocaleLowerCase('ru').trim().split(/\\s+/).filter(Boolean);let n=0;for(const row of rows){{let show=terms.every(t=>row.textContent.toLocaleLowerCase('ru').includes(t));row.hidden=!show;if(show)n++;}}count.textContent=n+' из '+rows.length+' строк';}}
+input.addEventListener('input',filter);filter();</script></html>'''
+    path.write_text(page, encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -326,8 +229,9 @@ def main() -> None:
     out = root / "data" / "eos-explorer"
     out.mkdir(parents=True, exist_ok=True)
     nb_path = out / "eos_explorer_ru.ipynb"
-    nb_path.write_text(json.dumps(notebook(root), ensure_ascii=False, indent=1), encoding="utf-8")
+    nb_path.write_text(json.dumps(tutorial_notebook(root), ensure_ascii=False, indent=1), encoding="utf-8")
     write_catalog(root / "docs" / "eos-explorer" / "feature_catalog.csv")
+    write_catalog_html(root / "docs" / "eos-explorer" / "feature_catalog.html")
     print(nb_path)
     print(root / "docs" / "eos-explorer" / "feature_catalog.csv")
 
