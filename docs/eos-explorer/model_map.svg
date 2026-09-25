@@ -1,38 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="950" viewBox="0 0 1440 950" role="img" aria-labelledby="title desc">
-<title id="title">Проход токена через модель и сохранённые EOS-измерения</title>
-<desc id="desc">Промпт или ранее выбранный токен проходит через 36 блоков. В блоке отмечены residual r, выход attention a, pre-MLP u, выход MLP m и выход блока h. Затем логиты предсказывают следующий токен. Цвет показывает частоту сохранения.</desc>
-<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#182633}.title{font-size:27px;font-weight:bold}.head{font-size:19px;font-weight:bold}.body{font-size:15px}.small{font-size:13px}.node{fill:#f8fbfd;stroke:#41677a;stroke-width:2;rx:9}.block{fill:#f4f9fc;stroke:#24495f;stroke-width:2;rx:17}.every{fill:#d5eee0;stroke:#25805c;stroke-width:2;rx:8}.aggregate{fill:#dbeafb;stroke:#336ea6;stroke-width:2;rx:8}.selected{fill:#fff0cd;stroke:#ba7900;stroke-width:2;rx:8}.missing{fill:#eef0f2;stroke:#7a838a;stroke-width:2;rx:8}.arrow{stroke:#23465c;stroke-width:2.3;fill:none;marker-end:url(#tip)}</style>
-<defs><marker id="tip" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><path d="M0 0 L10 3.5 L0 7 Z" fill="#23465c"/></marker></defs>
-<text x="36" y="44" class="title">EOS: как модель выбирает токен и что осталось в архиве</text>
-<text x="36" y="69" class="body">P — токены промпта; G — токены генерации; каждый блок обрабатывает 4096-мерный скрытый вектор.</text>
-<rect x="35" y="113" width="245" height="90" class="node"/><text x="52" y="143" class="head">Токены на входе</text><text x="52" y="167" class="body">prompt_ids [P]</text><text x="52" y="188" class="body">затем generated_ids[p]</text>
-<path d="M280 158 H332" class="arrow"/><rect x="335" y="126" width="160" height="65" class="node"/><text x="352" y="155" class="head">Embedding</text><text x="352" y="179" class="body">вектор токена</text><path d="M495 158 H535" class="arrow"/>
-<rect x="538" y="100" width="540" height="420" class="block"/><text x="555" y="131" class="head">Decoder block ℓ = 0…35</text><text x="555" y="153" class="small">Повторяется 36 раз; нормализации в этой схеме опущены.</text>
-<rect x="557" y="182" width="118" height="60" class="node"/><text x="575" y="207" class="head">r</text><text x="575" y="229" class="small">вход блока</text><path d="M675 212 H704" class="arrow"/>
-<rect x="707" y="182" width="148" height="60" class="node"/><text x="725" y="207" class="head">Внимание</text><text x="725" y="229" class="small">учёт контекста</text><path d="M855 212 H886" class="arrow"/>
-<rect x="889" y="182" width="160" height="60" class="node"/><text x="906" y="207" class="head">a</text><text x="906" y="229" class="small">после o_proj</text>
-<path d="M616 242 V268 H769 V283" class="arrow"/><path d="M970 242 V268 H838 V283" class="arrow"/>
-<rect x="742" y="286" width="145" height="59" class="node"/><text x="760" y="312" class="head">u</text><text x="760" y="334" class="small">после внимания</text><path d="M815 345 V369 H725" class="arrow"/>
-<rect x="557" y="371" width="173" height="60" class="node"/><text x="575" y="399" class="head">MLP</text><text x="575" y="420" class="small">преобразование</text><path d="M730 400 H773" class="arrow"/>
-<rect x="776" y="371" width="135" height="60" class="node"/><text x="793" y="398" class="head">m</text><text x="793" y="420" class="small">после down_proj</text>
-<path d="M843 431 V457 H948 V469" class="arrow"/><path d="M887 315 H983 V469" class="arrow"/>
-<rect x="919" y="470" width="135" height="42" class="node"/><text x="936" y="498" class="head">h: выход</text>
-<path d="M1054 491 H1090 V302 H1120" class="arrow"/><rect x="1123" y="251" width="280" height="103" class="node"/><text x="1140" y="281" class="head">Баллы кандидатов</text><text x="1140" y="306" class="body">логиты всего словаря</text><text x="1140" y="330" class="small">до выбора следующего токена</text>
-<path d="M1264 354 V384" class="arrow"/><rect x="1123" y="387" width="280" height="123" class="node"/><text x="1140" y="418" class="head">Выбор токена p</text><text x="1140" y="443" class="body">greedy / sampling</text><text x="1140" y="467" class="small">generated_ids[p]; далее новый проход</text><text x="1140" y="488" class="small">для post-token состояния</text>
-<path d="M1123 480 H1100 V556 H160 V205" class="arrow"/><text x="300" y="548" class="small">для p=0 сначала подают весь промпт; потом по одному выбранному токену</text>
-
-<text x="36" y="604" class="head">Какие измерения сохранены</text>
-<a href="feature_catalog.html#prompt_geometry"><rect x="36" y="625" width="360" height="81" class="every"/><text x="51" y="650" class="head">Каждый токен × блок</text><text x="51" y="674" class="body">prompt/generated_geometry [P/G,36,13]</text><text x="51" y="694" class="small">13 чисел вычислены из векторов, не сами векторы</text></a>
-<a href="feature_catalog.html#phase_h_mean"><rect x="413" y="625" width="302" height="81" class="aggregate"/><text x="428" y="650" class="head">Вычисленные сводки фаз</text><text x="428" y="674" class="body">Q/R/A/G: n, среднее, разброс</text><text x="428" y="694" class="small">для geometry и h; порядок утрачен</text></a>
-<a href="feature_catalog.html#sparse_h_fp16"><rect x="732" y="625" width="360" height="81" class="selected"/><text x="747" y="650" class="head">Выбранные сырые векторы</text><text x="747" y="674" class="body">h: ≤32 G × 12 блоков; 3 якоря × 36</text><text x="747" y="694" class="small">raw h/a/m: 18 из 402 HDF5</text></a>
-<a href="feature_catalog.html"><rect x="1109" y="625" width="294" height="81" class="missing"/><text x="1124" y="650" class="head">Нет в архиве</text><text x="1124" y="674" class="body">векторы r/u; полные потоки</text><text x="1124" y="694" class="small">h/a/m и полный logits словарь</text></a>
-
-<a href="feature_catalog.html#top_logits"><rect x="36" y="727" width="664" height="86" class="every"/><text x="51" y="753" class="head">До выбора generated_ids[p]</text><text x="51" y="777" class="body">top_ids/top_logits [G,20]; output_metrics [G,4]</text><text x="51" y="799" class="small">logZ, entropy и logp считались по полному словарю; его вектор не сохранён</text></a>
-<a href="feature_catalog.html#generated_geometry"><rect x="719" y="727" width="684" height="86" class="every"/><text x="734" y="753" class="head">После подачи generated_ids[p]</text><text x="734" y="777" class="body">generated_geometry[p,ℓ,channel] — post-token скаляр</text><text x="734" y="799" class="small">Он не является состоянием, которое предсказало сам токен p</text></a>
-<rect x="36" y="837" width="20" height="18" class="every"/><text x="65" y="852" class="small">каждый токен</text>
-<rect x="223" y="837" width="20" height="18" class="aggregate"/><text x="252" y="852" class="small">агрегаты фаз</text>
-<rect x="428" y="837" width="20" height="18" class="selected"/><text x="457" y="852" class="small">выбранные позиции</text>
-<rect x="675" y="837" width="20" height="18" class="missing"/><text x="704" y="852" class="small">не сохранено</text>
-<text x="36" y="895" class="body">Q — текст вопроса по q_mask; R/A — содержимое до/после подтверждённого маркера; иначе G_unsegmented.</text>
-<text x="36" y="924" class="small">Hook-и: r=input_layernorm pre; a=self_attn.o_proj out; u=post_attention_layernorm pre; m=mlp.down_proj out; h=block out.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" role="img" aria-labelledby="title desc">
+<title id="title">Декодер Qwen3 и реально сохранённые измерения EOS</title>
+<desc id="desc">Сверху показан путь токена через 36 decoder blocks. Ниже один блок раскрыт на Q, K, V, RoPE, masked attention, остаточное сложение и gated MLP. Цветные r, a, u, m, h связаны с сохранёнными полями; серые промежуточные значения не сохранены.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#416177"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#183047}.heading{font-size:30px;font-weight:750}.section{font-size:22px;font-weight:700}.boxtitle{font-size:17px;font-weight:700}.sub{font-size:14px}.note{font-size:15px}.plain rect{fill:#f5f9fc;stroke:#718fa4;stroke-width:2}.internal rect{fill:#edf0f3;stroke:#8b949e;stroke-width:2}.saved rect{fill:#dff4e6;stroke:#2b8260;stroke-width:2}.rare rect{fill:#fff0d4;stroke:#b27820;stroke-width:2}.summary rect{fill:#e2eafa;stroke:#4667a3;stroke-width:2}.group{fill:#f9fbfd;stroke:#52718a;stroke-width:2;rx:20}.path{fill:none;stroke:#416177;stroke-width:2.6}.thin{fill:none;stroke:#718fa4;stroke-width:2;stroke-dasharray:6 5}.band{fill:#f0f5fa;stroke:none;rx:16}.tag{font-size:15px;font-weight:700}</style>
+<rect width="1800" height="1240" fill="#fff"/>
+<text x="40" y="49" class="heading">Один проход декодера Qwen3: вычисления и архив EOS</text>
+<text x="40" y="78" class="note">Токены промпта обрабатываются вместе; затем каждый выбранный токен снова поступает на вход для следующего предсказания.</text>
+<rect class="band" x="35" y="102" width="1730" height="143"/>
+<g class="saved"><rect x="55" y="126" width="220" height="88" rx="13"/><text x="70" y="155" class="boxtitle">Текст → токенизатор</text><text x="70" y="177" class="sub">prompt_ids [P] / затем ID ответа</text></g>
+<g class="internal"><rect x="322" y="126" width="208" height="88" rx="13"/><text x="337" y="155" class="boxtitle">Embedding</text><text x="337" y="177" class="sub">ID → вектор ширины 4096</text></g>
+<g class="plain"><rect x="574" y="119" width="357" height="102" rx="13"/><text x="589" y="148" class="boxtitle">Decoder blocks × 36</text><text x="589" y="170" class="sub">Один блок подробно ниже</text><text x="589" y="189" class="sub">r → attention → u → MLP → h</text></g>
+<g class="internal"><rect x="977" y="126" width="186" height="88" rx="13"/><text x="992" y="155" class="boxtitle">Final RMSNorm</text><text x="992" y="177" class="sub">после блока 35</text></g>
+<g class="internal"><rect x="1206" y="126" width="180" height="88" rx="13"/><text x="1221" y="155" class="boxtitle">lm_head</text><text x="1221" y="177" class="sub">логиты всего словаря</text></g>
+<g class="saved"><rect x="1428" y="126" width="292" height="88" rx="13"/><text x="1443" y="155" class="boxtitle">Выбор следующего ID</text><text x="1443" y="177" class="sub">greedy / sampling; top-20 и метрики</text></g>
+<path class="path" d="M275 170 H318" marker-end="url(#arrow)"/>
+<path class="path" d="M530 170 H570" marker-end="url(#arrow)"/>
+<path class="path" d="M931 170 H973" marker-end="url(#arrow)"/>
+<path class="path" d="M1163 170 H1202" marker-end="url(#arrow)"/>
+<path class="path" d="M1386 170 H1424" marker-end="url(#arrow)"/>
+<text x="40" y="286" class="section">Внутри одного блока ℓ: вычислительный путь (повторяется для ℓ = 0…35)</text>
+<rect class="group" x="35" y="307" width="1730" height="759"/>
+<text x="57" y="337" class="tag">1. Causal grouped-query self-attention</text>
+<g class="saved"><rect x="54" y="354" width="172" height="82" rx="13"/><text x="69" y="383" class="boxtitle">r: вход блока</text><text x="69" y="405" class="sub">скаляры геометрии</text></g>
+<g class="internal"><rect x="266" y="354" width="179" height="82" rx="13"/><text x="281" y="383" class="boxtitle">RMSNorm</text><text x="281" y="405" class="sub">input_layernorm</text></g>
+<g class="internal"><rect x="504" y="354" width="165" height="70" rx="13"/><text x="519" y="383" class="boxtitle">q_proj</text><text x="519" y="405" class="sub">запросы Q</text></g>
+<g class="internal"><rect x="504" y="437" width="165" height="70" rx="13"/><text x="519" y="466" class="boxtitle">k_proj</text><text x="519" y="488" class="sub">ключи K</text></g>
+<g class="internal"><rect x="504" y="520" width="165" height="70" rx="13"/><text x="519" y="549" class="boxtitle">v_proj</text><text x="519" y="571" class="sub">значения V</text></g>
+<g class="internal"><rect x="721" y="354" width="170" height="70" rx="13"/><text x="736" y="383" class="boxtitle">Q: RMSNorm</text><text x="736" y="405" class="sub">q_norm по голове</text></g>
+<g class="internal"><rect x="721" y="437" width="170" height="70" rx="13"/><text x="736" y="466" class="boxtitle">K: RMSNorm</text><text x="736" y="488" class="sub">k_norm по голове</text></g>
+<g class="internal"><rect x="944" y="355" width="184" height="146" rx="13"/><text x="959" y="384" class="boxtitle">RoPE / YaRN</text><text x="959" y="406" class="sub">поворот Q, K</text><text x="959" y="425" class="sub">V не вращается</text></g>
+<g class="internal"><rect x="1180" y="355" width="209" height="146" rx="13"/><text x="1195" y="384" class="boxtitle">Оценки Q·Kᵀ/√d</text><text x="1195" y="406" class="sub">K/V из доступной истории</text><text x="1195" y="425" class="sub">causal mask: без будущего</text></g>
+<g class="internal"><rect x="1443" y="355" width="270" height="146" rx="13"/><text x="1458" y="384" class="boxtitle">softmax → Σ вес·V</text><text x="1458" y="406" class="sub">32 Q, 8 K/V голов</text><text x="1458" y="425" class="sub">4 Q на одну пару K/V</text></g>
+<g class="internal"><rect x="1443" y="543" width="270" height="76" rx="13"/><text x="1458" y="572" class="boxtitle">Слияние голов</text><text x="1458" y="594" class="sub">затем o_proj</text></g>
+<g class="rare"><rect x="1195" y="543" width="194" height="76" rx="13"/><text x="1210" y="572" class="boxtitle">a: вклад внимания</text><text x="1210" y="594" class="sub">геометрия: 402</text><text x="1210" y="613" class="sub">raw: 18, выбранные</text></g>
+<g class="internal"><rect x="942" y="543" width="188" height="76" rx="13"/><text x="957" y="572" class="boxtitle">⊕: r + a</text><text x="957" y="594" class="sub">первый residual</text></g>
+<g class="saved"><rect x="720" y="543" width="174" height="76" rx="13"/><text x="735" y="572" class="boxtitle">u: после attention</text><text x="735" y="594" class="sub">только геометрия</text></g>
+<g class="internal"><rect x="496" y="676" width="190" height="76" rx="13"/><text x="511" y="705" class="boxtitle">RMSNorm</text><text x="511" y="727" class="sub">post_attention_layernorm</text></g>
+<g class="internal"><rect x="757" y="676" width="235" height="76" rx="13"/><text x="772" y="705" class="boxtitle">gate_proj → SiLU</text><text x="772" y="727" class="sub">параллельно up_proj</text></g>
+<g class="internal"><rect x="1044" y="676" width="207" height="76" rx="13"/><text x="1059" y="705" class="boxtitle">⊙: произведение</text><text x="1059" y="727" class="sub">gate × up</text></g>
+<g class="rare"><rect x="1305" y="676" width="207" height="76" rx="13"/><text x="1320" y="705" class="boxtitle">down_proj → m</text><text x="1320" y="727" class="sub">геометрия: 402</text><text x="1320" y="746" class="sub">raw: 18, выбранные</text></g>
+<g class="internal"><rect x="1305" y="835" width="207" height="76" rx="13"/><text x="1320" y="864" class="boxtitle">⊕: u + m</text><text x="1320" y="886" class="sub">второй residual</text></g>
+<g class="saved"><rect x="1008" y="835" width="229" height="76" rx="13"/><text x="1023" y="864" class="boxtitle">h: выход блока</text><text x="1023" y="886" class="sub">геометрия/фазы: 402</text><text x="1023" y="905" class="sub">векторы: выбранные</text></g>
+<path class="path" d="M226 394 H262" marker-end="url(#arrow)"/>
+<path class="path" d="M445 394 H500" marker-end="url(#arrow)"/>
+<path class="path" d="M445 394 H472 V472 H500" marker-end="url(#arrow)"/>
+<path class="path" d="M445 394 H463 V555 H500" marker-end="url(#arrow)"/>
+<path class="path" d="M669 390 H717" marker-end="url(#arrow)"/>
+<path class="path" d="M669 472 H717" marker-end="url(#arrow)"/>
+<path class="path" d="M891 390 H940" marker-end="url(#arrow)"/>
+<path class="path" d="M891 472 H917 V440 H940" marker-end="url(#arrow)"/>
+<path class="path" d="M669 555 H697 V322 H1570 V351" marker-end="url(#arrow)"/>
+<path class="path" d="M1128 428 H1176" marker-end="url(#arrow)"/>
+<path class="path" d="M1389 428 H1439" marker-end="url(#arrow)"/>
+<path class="path" d="M1578 501 V539" marker-end="url(#arrow)"/>
+<path class="path" d="M1443 581 H1393" marker-end="url(#arrow)"/>
+<path class="path" d="M1195 581 H1134" marker-end="url(#arrow)"/>
+<path class="path" d="M942 581 H898" marker-end="url(#arrow)"/>
+<path class="path" d="M135 436 V635 H1036 V622" marker-end="url(#arrow)"/>
+<path class="path" d="M807 619 V655 H590 V672" marker-end="url(#arrow)"/>
+<path class="path" d="M686 714 H753" marker-end="url(#arrow)"/>
+<path class="path" d="M992 714 H1040" marker-end="url(#arrow)"/>
+<path class="path" d="M1251 714 H1301" marker-end="url(#arrow)"/>
+<path class="path" d="M1408 752 V831" marker-end="url(#arrow)"/>
+<path class="path" d="M807 619 V801 H1400 V831" marker-end="url(#arrow)"/>
+<path class="path" d="M1305 873 H1241" marker-end="url(#arrow)"/>
+<text x="60" y="789" class="tag">2. Позиционный gated MLP (одинаковая операция над каждым токеном)</text>
+<text x="60" y="954" class="note">Наблюдаемые хуки: r = pre input_layernorm; a = out o_proj; u = pre post_attention_layernorm;</text>
+<text x="60" y="979" class="note">m = out down_proj; h = out decoder block. ⊕ — сложение с residual; ⊙ — покоординатное умножение.</text>
+<text x="60" y="1004" class="note">Q/K/V, матрицы внимания, softmax и выходы отдельных голов — вычисления архитектуры, в HDF5 их нет.</text>
+<text x="40" y="1105" class="section">Что реально осталось в архиве</text>
+<g class="saved"><rect x="40" y="1123" width="409" height="77" rx="13"/><text x="55" y="1152" class="boxtitle">Зелёный: все 402 файла</text><text x="55" y="1174" class="sub">13 скаляров геометрии на токен × блок</text></g>
+<g class="summary"><rect x="466" y="1123" width="398" height="77" rx="13"/><text x="481" y="1152" class="boxtitle">Синий: сводки фаз</text><text x="481" y="1174" class="sub">n, mean, M2 для geometry и h</text></g>
+<g class="rare"><rect x="881" y="1123" width="414" height="77" rx="13"/><text x="896" y="1152" class="boxtitle">Янтарный: редкие векторы</text><text x="896" y="1174" class="sub">h: якоря/sparse; h/a/m: 18 raw файлов</text></g>
+<g class="internal"><rect x="1312" y="1123" width="449" height="77" rx="13"/><text x="1327" y="1152" class="boxtitle">Серый: не сохранено</text><text x="1327" y="1174" class="sub">Q/K/V, веса/головы, полные потоки векторов</text></g>
 </svg>
