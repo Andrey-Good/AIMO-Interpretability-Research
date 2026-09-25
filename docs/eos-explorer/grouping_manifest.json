@@ -1,0 +1,766 @@
+{
+  "source_of_truth": [
+    "data/eos-corpus/_staging_results_zip/aimo-src/research/_collector.py",
+    "data/eos-corpus/_staging_results_zip/aimo-src/research/_activation_store.py"
+  ],
+  "principle": "Один канал или самостоятельное поле имеет ровно одну строку либо явное исключение. Контейнеры output_metrics и geometry делятся на каналы и сами не дублируют признак.",
+  "rows": [
+    {
+      "id": "input-text",
+      "name": "Условие и готовый текст входа",
+      "classification": "auxiliary sequence feature candidate",
+      "sources": [
+        "manifest.input_text",
+        "manifest.rendered_prompt"
+      ]
+    },
+    {
+      "id": "prompt-ids",
+      "name": "Номера токенов входа",
+      "classification": "auxiliary sequence feature candidate",
+      "sources": [
+        "prompt_ids"
+      ]
+    },
+    {
+      "id": "generated-ids",
+      "name": "Выбранные токены продолжения",
+      "classification": "auxiliary sequence feature candidate",
+      "sources": [
+        "generated_ids"
+      ]
+    },
+    {
+      "id": "decoded-output",
+      "name": "Декодированный ответ",
+      "classification": "auxiliary sequence feature candidate",
+      "sources": [
+        "manifest.decoded_output"
+      ]
+    },
+    {
+      "id": "top-ids",
+      "name": "Номера двадцати лучших кандидатов",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "top_ids"
+      ]
+    },
+    {
+      "id": "top-logits",
+      "name": "Баллы двадцати лучших кандидатов",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "top_logits"
+      ]
+    },
+    {
+      "id": "logz",
+      "name": "Нормировщик выходных баллов",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "output_metrics[0]"
+      ]
+    },
+    {
+      "id": "entropy",
+      "name": "Энтропия следующего токена",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "output_metrics[1]"
+      ]
+    },
+    {
+      "id": "base-logp",
+      "name": "Базовая логарифмическая вероятность выбранного токена",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "output_metrics[2]"
+      ]
+    },
+    {
+      "id": "policy-logp",
+      "name": "Логарифмическая вероятность по правилу выбора",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "output_metrics[3]"
+      ]
+    },
+    {
+      "id": "geometry-r2",
+      "name": "Квадрат длины входа блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[0]",
+        "generated_geometry[0]"
+      ]
+    },
+    {
+      "id": "geometry-a2",
+      "name": "Квадрат длины вклада внимания",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[1]",
+        "generated_geometry[1]"
+      ]
+    },
+    {
+      "id": "geometry-m2",
+      "name": "Квадрат длины вклада MLP",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[2]",
+        "generated_geometry[2]"
+      ]
+    },
+    {
+      "id": "geometry-ra",
+      "name": "Согласование входа с вниманием",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[3]",
+        "generated_geometry[3]"
+      ]
+    },
+    {
+      "id": "geometry-rm",
+      "name": "Согласование входа с MLP",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[4]",
+        "generated_geometry[4]"
+      ]
+    },
+    {
+      "id": "geometry-am",
+      "name": "Согласование внимания и MLP",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[5]",
+        "generated_geometry[5]"
+      ]
+    },
+    {
+      "id": "geometry-a-plus-m2",
+      "name": "Квадрат длины суммы двух вкладов",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[6]",
+        "generated_geometry[6]"
+      ]
+    },
+    {
+      "id": "geometry-h2",
+      "name": "Квадрат длины выхода блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[7]",
+        "generated_geometry[7]"
+      ]
+    },
+    {
+      "id": "geometry-u2",
+      "name": "Квадрат длины после внимания",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[8]",
+        "generated_geometry[8]"
+      ]
+    },
+    {
+      "id": "geometry-ru",
+      "name": "Согласование входа и состояния после внимания",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[9]",
+        "generated_geometry[9]"
+      ]
+    },
+    {
+      "id": "geometry-uh",
+      "name": "Согласование середины и выхода блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[10]",
+        "generated_geometry[10]"
+      ]
+    },
+    {
+      "id": "geometry-rh",
+      "name": "Согласование входа и выхода блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[11]",
+        "generated_geometry[11]"
+      ]
+    },
+    {
+      "id": "geometry-h-minus-r2",
+      "name": "Квадрат длины фактического изменения блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "prompt_geometry[12]",
+        "generated_geometry[12]"
+      ]
+    },
+    {
+      "id": "phase-counts",
+      "name": "Число токенов в сводке фазы",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "phase_geometry_n",
+        "phase_h_n"
+      ]
+    },
+    {
+      "id": "phase-geometry-mean",
+      "name": "Средняя геометрия части текста",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "phase_geometry_mean"
+      ]
+    },
+    {
+      "id": "phase-geometry-m2",
+      "name": "Разброс геометрии части текста",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "phase_geometry_m2"
+      ]
+    },
+    {
+      "id": "phase-h-mean",
+      "name": "Средний выходной вектор блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "phase_h_mean"
+      ]
+    },
+    {
+      "id": "phase-h-m2",
+      "name": "Покоординатный разброс выхода блока",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "phase_h_m2"
+      ]
+    },
+    {
+      "id": "anchor-h",
+      "name": "Выходные векторы в трёх опорных местах",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "anchors_h_fp16"
+      ]
+    },
+    {
+      "id": "sparse-h",
+      "name": "Редкие выходные векторы ответа",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "sparse_h_fp16"
+      ]
+    },
+    {
+      "id": "raw-h",
+      "name": "Дополнительные выходные векторы всех блоков",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "raw_q_h_fp16",
+        "raw_g_h_fp16"
+      ]
+    },
+    {
+      "id": "raw-a",
+      "name": "Дополнительные векторы вклада внимания",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "raw_q_a_fp16",
+        "raw_g_a_fp16"
+      ]
+    },
+    {
+      "id": "raw-m",
+      "name": "Дополнительные векторы вклада MLP",
+      "classification": "direct activation/output feature candidate",
+      "sources": [
+        "raw_q_m_fp16",
+        "raw_g_m_fp16"
+      ]
+    }
+  ],
+  "containers": {
+    "output_metrics": {
+      "classification": "direct activation/output feature candidate",
+      "reason": "Четыре разных выходных показателя разнесены по каналам; контейнер не дублирует отдельную строку.",
+      "channels": [
+        "output_metrics[0]",
+        "output_metrics[1]",
+        "output_metrics[2]",
+        "output_metrics[3]"
+      ]
+    },
+    "prompt_geometry": {
+      "classification": "direct activation/output feature candidate",
+      "reason": "Тринадцать разных величин для токенов входа разнесены по каналам.",
+      "channels": [
+        "prompt_geometry[0]",
+        "prompt_geometry[1]",
+        "prompt_geometry[2]",
+        "prompt_geometry[3]",
+        "prompt_geometry[4]",
+        "prompt_geometry[5]",
+        "prompt_geometry[6]",
+        "prompt_geometry[7]",
+        "prompt_geometry[8]",
+        "prompt_geometry[9]",
+        "prompt_geometry[10]",
+        "prompt_geometry[11]",
+        "prompt_geometry[12]"
+      ]
+    },
+    "generated_geometry": {
+      "classification": "direct activation/output feature candidate",
+      "reason": "Тринадцать тех же величин для токенов ответа разнесены по каналам.",
+      "channels": [
+        "generated_geometry[0]",
+        "generated_geometry[1]",
+        "generated_geometry[2]",
+        "generated_geometry[3]",
+        "generated_geometry[4]",
+        "generated_geometry[5]",
+        "generated_geometry[6]",
+        "generated_geometry[7]",
+        "generated_geometry[8]",
+        "generated_geometry[9]",
+        "generated_geometry[10]",
+        "generated_geometry[11]",
+        "generated_geometry[12]"
+      ]
+    }
+  },
+  "expected_dataset_counts": {
+    "anchor_positions": 402,
+    "anchor_present": 402,
+    "anchors_h_fp16": 402,
+    "generated_geometry": 402,
+    "generated_ids": 402,
+    "generated_roles": 402,
+    "output_metrics": 402,
+    "phase_geometry_m2": 402,
+    "phase_geometry_mean": 402,
+    "phase_geometry_n": 402,
+    "phase_h_m2": 402,
+    "phase_h_mean": 402,
+    "phase_h_n": 402,
+    "prompt_geometry": 402,
+    "prompt_ids": 402,
+    "q_mask": 402,
+    "raw_g_a_fp16": 18,
+    "raw_g_h_fp16": 18,
+    "raw_g_m_fp16": 18,
+    "raw_g_positions": 18,
+    "raw_q_a_fp16": 18,
+    "raw_q_h_fp16": 18,
+    "raw_q_m_fp16": 18,
+    "raw_q_positions": 18,
+    "service_mask": 402,
+    "sparse_h_fp16": 402,
+    "sparse_positions": 402,
+    "sparse_selection_roles": 402,
+    "top_ids": 402,
+    "top_logits": 402
+  },
+  "expected_manifest_fields": [
+    "case_id",
+    "collector_sha256",
+    "decoded_output",
+    "do_sample",
+    "family_id",
+    "format",
+    "generated_tokens",
+    "geometry_channels",
+    "input_sha256",
+    "input_text",
+    "layers",
+    "max_new_tokens",
+    "max_prompt_tokens",
+    "model",
+    "peak_vector_frames",
+    "phase_status",
+    "prompt_tokens",
+    "raw_subset",
+    "rendered_prompt",
+    "sample_seed",
+    "selection_algorithm",
+    "selection_seed",
+    "state_dtype",
+    "state_encoding",
+    "stop_reason",
+    "store_sha256",
+    "temperature",
+    "variant_id"
+  ],
+  "expected_h5_attrs": [
+    "manifest",
+    "manifest_sha256",
+    "payload"
+  ],
+  "assignments": {
+    "anchor_positions": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Позиции трёх якорей; используют вместе с anchors_h_fp16."
+    },
+    "anchor_present": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Показывает, какие якорные векторы настоящие, а где нулевой заполнитель."
+    },
+    "anchors_h_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "anchor-h"
+    },
+    "attr.manifest": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "JSON-оболочка всех полей manifest.*."
+    },
+    "attr.manifest_sha256": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Контрольная сумма манифеста."
+    },
+    "attr.payload": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Схема и контрольные суммы H5-наборов."
+    },
+    "generated_geometry[0]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-r2"
+    },
+    "generated_geometry[10]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-uh"
+    },
+    "generated_geometry[11]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-rh"
+    },
+    "generated_geometry[12]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-h-minus-r2"
+    },
+    "generated_geometry[1]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-a2"
+    },
+    "generated_geometry[2]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-m2"
+    },
+    "generated_geometry[3]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-ra"
+    },
+    "generated_geometry[4]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-rm"
+    },
+    "generated_geometry[5]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-am"
+    },
+    "generated_geometry[6]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-a-plus-m2"
+    },
+    "generated_geometry[7]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-h2"
+    },
+    "generated_geometry[8]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-u2"
+    },
+    "generated_geometry[9]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-ru"
+    },
+    "generated_ids": {
+      "classification": "auxiliary sequence feature candidate",
+      "row": "generated-ids"
+    },
+    "generated_roles": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Разметка частей ответа после генерации; выбирает токены для фазовых сводок."
+    },
+    "manifest.case_id": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Идентичность случая."
+    },
+    "manifest.collector_sha256": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Хэш кода сборщика для воспроизводимости."
+    },
+    "manifest.decoded_output": {
+      "classification": "auxiliary sequence feature candidate",
+      "row": "decoded-output"
+    },
+    "manifest.do_sample": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Правило выбора токенов при сборе."
+    },
+    "manifest.family_id": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Семья вариантов; все варианты одной семьи остаются в одном split."
+    },
+    "manifest.format": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Версия формата архива."
+    },
+    "manifest.generated_tokens": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Дублирует длину generated_ids, полезно для проверки."
+    },
+    "manifest.geometry_channels": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Число геометрических каналов, проверка схемы."
+    },
+    "manifest.input_sha256": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Контрольная сумма исходного условия."
+    },
+    "manifest.input_text": {
+      "classification": "auxiliary sequence feature candidate",
+      "row": "input-text"
+    },
+    "manifest.layers": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Номера блоков для sparse-векторов."
+    },
+    "manifest.max_new_tokens": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Лимит генерации, а не наблюдаемая активация."
+    },
+    "manifest.max_prompt_tokens": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Лимит длины входа."
+    },
+    "manifest.model": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Имя и ревизия checkpoint для интерпретации измерений."
+    },
+    "manifest.peak_vector_frames": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Диагностика памяти сборщика, не сигнал сети."
+    },
+    "manifest.phase_status": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Качество границы между частями ответа."
+    },
+    "manifest.prompt_tokens": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Дублирует длину prompt_ids, полезно для проверки."
+    },
+    "manifest.raw_subset": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Флаг наличия шести дополнительных raw-векторов и двух массивов позиций."
+    },
+    "manifest.rendered_prompt": {
+      "classification": "auxiliary sequence feature candidate",
+      "row": "input-text"
+    },
+    "manifest.sample_seed": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Зерно случайного выбора токенов."
+    },
+    "manifest.selection_algorithm": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Алгоритм отбора редких кадров."
+    },
+    "manifest.selection_seed": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Зерно отбора редких кадров."
+    },
+    "manifest.state_dtype": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Исходный тип чисел внутренних состояний."
+    },
+    "manifest.state_encoding": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Как интерпретировать сохранённые биты векторов."
+    },
+    "manifest.stop_reason": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Причина окончания сбора; контекст наблюдения."
+    },
+    "manifest.store_sha256": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Хэш кода записи для воспроизводимости."
+    },
+    "manifest.temperature": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Температура правила выбора; нужна для толкования policy_logp."
+    },
+    "manifest.variant_id": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Идентичность варианта условия."
+    },
+    "output_metrics[0]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "logz"
+    },
+    "output_metrics[1]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "entropy"
+    },
+    "output_metrics[2]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "base-logp"
+    },
+    "output_metrics[3]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "policy-logp"
+    },
+    "phase_geometry_m2": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-geometry-m2"
+    },
+    "phase_geometry_mean": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-geometry-mean"
+    },
+    "phase_geometry_n": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-counts"
+    },
+    "phase_h_m2": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-h-m2"
+    },
+    "phase_h_mean": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-h-mean"
+    },
+    "phase_h_n": {
+      "classification": "direct activation/output feature candidate",
+      "row": "phase-counts"
+    },
+    "prompt_geometry[0]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-r2"
+    },
+    "prompt_geometry[10]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-uh"
+    },
+    "prompt_geometry[11]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-rh"
+    },
+    "prompt_geometry[12]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-h-minus-r2"
+    },
+    "prompt_geometry[1]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-a2"
+    },
+    "prompt_geometry[2]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-m2"
+    },
+    "prompt_geometry[3]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-ra"
+    },
+    "prompt_geometry[4]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-rm"
+    },
+    "prompt_geometry[5]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-am"
+    },
+    "prompt_geometry[6]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-a-plus-m2"
+    },
+    "prompt_geometry[7]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-h2"
+    },
+    "prompt_geometry[8]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-u2"
+    },
+    "prompt_geometry[9]": {
+      "classification": "direct activation/output feature candidate",
+      "row": "geometry-ru"
+    },
+    "prompt_ids": {
+      "classification": "auxiliary sequence feature candidate",
+      "row": "prompt-ids"
+    },
+    "q_mask": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Отмечает токены исходного условия внутри оформленного промпта."
+    },
+    "raw_g_a_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-a"
+    },
+    "raw_g_h_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-h"
+    },
+    "raw_g_m_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-m"
+    },
+    "raw_g_positions": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Индексы токенов ответа для редких raw-векторов."
+    },
+    "raw_q_a_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-a"
+    },
+    "raw_q_h_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-h"
+    },
+    "raw_q_m_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "raw-m"
+    },
+    "raw_q_positions": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Индексы токенов условия для редких raw-векторов."
+    },
+    "ready.csv.historical_robust": {
+      "classification": "label/leakage",
+      "excluded_reason": "Историческая целевая метка семейства; запрещена как входной признак."
+    },
+    "service_mask": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Метка служебных токенов, исключаемых из содержательных фазовых сводок."
+    },
+    "sparse_h_fp16": {
+      "classification": "direct activation/output feature candidate",
+      "row": "sparse-h"
+    },
+    "sparse_positions": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Индексы выбранных токенов для sparse_h_fp16."
+    },
+    "sparse_selection_roles": {
+      "classification": "needed-to-decode metadata/control",
+      "excluded_reason": "Причины отбора кадров; это схема выборки, а не измерение модели."
+    },
+    "top_ids": {
+      "classification": "direct activation/output feature candidate",
+      "row": "top-ids"
+    },
+    "top_logits": {
+      "classification": "direct activation/output feature candidate",
+      "row": "top-logits"
+    }
+  }
+}
