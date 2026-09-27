@@ -3300,5 +3300,16 @@
       "EOS or model context minus prompt; platform deadline and memory guard may stop incomplete cases",
       "No raw or public upload"
     ]
+  },
+  "status_check_20260927_1414z": {
+    "observed_at_utc": "2026-09-27T14:14:13Z",
+    "source": "One-pass read-only private Kaggle immutable Viewer Logs for all six scriptVersionIds",
+    "state": "all_six_running_no_terminal_outputs",
+    "running_versions": [353279867, 353280335, 353280634, 353281965, 353281805, 353283314],
+    "runtime_seconds_observed": [3404.2, 8391.7, 3426.7, 2969.9, 3023.4, 7705.3],
+    "collector_progress_visible_this_pass": false,
+    "previous_startup_proof": "shard-02 and shard-06 progress preserved in startup_observation_2026_09_27_1208z; not newly observed here",
+    "remaining_unassigned": ["context-retry-shard-07", "context-retry-shard-08"],
+    "decision": "Healthy Running jobs left untouched; no free slots for remaining shards; next check on two-hour cadence"
   }
 }
