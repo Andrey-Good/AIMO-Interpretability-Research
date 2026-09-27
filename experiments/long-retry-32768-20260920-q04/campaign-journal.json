@@ -3373,5 +3373,64 @@
     },
     "remaining_unassigned": ["context-retry-shard-08"],
     "decision": "Launched exactly one new shard; did not launch shard-08 or any fert1k work."
+  },
+  "heartbeat_20260927_2012z": {
+    "scope": "One bounded read-only pass over the assigned immutable private Viewer pages; no launch or alteration of healthy jobs.",
+    "viewer_observations": {
+      "context-retry-shard-01": {
+        "script_version_id": 353279867,
+        "status": "terminal_output_present_not_accepted",
+        "returncodes": [0],
+        "per_case_count": 1,
+        "notrun": ["f1089ff039ae4:v06", "fea0f2ecee1da:original", "feab8ba700d51:v01"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer per_case record did not expose its exact case ID or stop_reason in this pass; do not infer valid EOS."
+      },
+      "context-retry-shard-02": {
+        "script_version_id": 353280335,
+        "status": "running",
+        "running_seconds_observed": 30067.4,
+        "accelerator": "GPU T4 x2",
+        "output_bytes": 0
+      },
+      "context-retry-shard-03": {
+        "script_version_id": 353280634,
+        "status": "terminal_output_present_not_accepted",
+        "returncodes": [0],
+        "per_case_count": 1,
+        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer per_case record did not expose its exact case ID or stop_reason in this pass; do not infer valid EOS."
+      },
+      "context-retry-shard-07": {
+        "script_version_id": 353379632,
+        "status": "running_collector",
+        "running_seconds_observed": 6754.1,
+        "accelerator": "GPU T4 x2",
+        "current_case": "fbb3c34327d7f:original",
+        "generated_tokens_observed": 1538,
+        "completed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2,
+        "memory_guard_visible": true
+      },
+      "context-retry-shard-04": {
+        "script_version_id": 353281965,
+        "status": "not_reclassified",
+        "caveat": "The Viewer connection was lost before a bounded state rendered; no inference from stale output or account event count."
+      },
+      "context-retry-shard-05": {
+        "script_version_id": 353281805,
+        "status": "not_reclassified",
+        "caveat": "The Viewer connection was lost before a bounded state rendered; no inference from stale output or account event count."
+      }
+    },
+    "shard08": {
+      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "status": "not_launched",
+      "decision": "No launch: the only fresh numerical resource receipt was 20h22m available before shard-07; it cannot reserve another 12-hour session while retaining the full reservation for the still-running shard-07. No fresh sufficient quota receipt was obtained for another account."
+    },
+    "decision": "Do not alter shard-02 or shard-07, do not infer shard-04/05 states, do not accept terminal partial outputs without exact terminal per-case fields, and do not launch shard-08."
   }
 }
