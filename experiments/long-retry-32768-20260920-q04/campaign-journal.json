@@ -3518,5 +3518,35 @@
       "decision": "Not launched: 16h58m cannot cover a fresh 12-hour bounded session plus the remaining possible platform allocation for active shard-04 and a reserve buffer."
     },
     "decision": "No shard-01 compact acceptance was needed because the resource gate failed before any launch decision; retain its prior terminal-not-accepted classification."
+  },
+  "shard08_launch_20260927_2227z": {
+    "observed_at_utc": "2026-09-27T22:30:00Z",
+    "scope": "Exactly one private shard-08 launch on Edge urakovandrey; the old virtualized shard-04 draft and other active jobs were left untouched.",
+    "source": {
+      "prepared_notebook": "dist/context-retry/context-retry-shard-08.ipynb",
+      "launch_copy": "dist/context-retry/context-retry-shard-08-launch.ipynb",
+      "launch_copy_sha256": "e8cf1e8541813ccd3d2fba3951302b2fa871070c47795411b8662276ff6f2060",
+      "import_method": "Kaggle File > Import Notebook into a separate new private notebook",
+      "validation": "Three code cells compiled locally; exact shard-08 IDs once each; embedded source and both task JSON inputs present; no shard-04 IDs."
+    },
+    "resource_gate": {
+      "active_events_before_launch": 0,
+      "editor_quota_used": "14:06 / 30 hrs",
+      "accelerator": "GPU T4 x2",
+      "draft_session": false,
+      "runtime_budget": "12-hour runtime deadline, 42900-second quota allocation, 300-second save reserve"
+    },
+    "launch": {
+      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "notebook": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-shard-08?scriptVersionId=353426153",
+      "version_label": "context-retry-shard-08-20260928",
+      "version_number": 1,
+      "script_version_id": 353426153,
+      "privacy": "private",
+      "status_observed": "running_bootstrap_loading_weights",
+      "startup_evidence": "Immutable Viewer Logs showed Running on GPU T4 x2 for 164.7 seconds; the two-device CUDA assertion passed, pinned packages installed, model files fetched, and weight loading reached at least 52%.",
+      "collector_startup_confirmed": false,
+      "caveat": "No collector token progress or terminal per-case output was observed in this bounded launch check."
+    }
   }
 }
