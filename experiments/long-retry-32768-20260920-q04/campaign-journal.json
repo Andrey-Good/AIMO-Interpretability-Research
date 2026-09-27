@@ -3432,5 +3432,34 @@
       "decision": "No launch: the only fresh numerical resource receipt was 20h22m available before shard-07; it cannot reserve another 12-hour session while retaining the full reservation for the still-running shard-07. No fresh sufficient quota receipt was obtained for another account."
     },
     "decision": "Do not alter shard-02 or shard-07, do not infer shard-04/05 states, do not accept terminal partial outputs without exact terminal per-case fields, and do not launch shard-08."
+  },
+  "edge_quota_gate_20260927_2012z": {
+    "scope": "One bounded read-only Kaggle Edge urakovandrey check; no new session, no change to running shard-04.",
+    "active_events": {
+      "context-retry-shard-04": {
+        "script_version_id": 353281965,
+        "version_label": 6,
+        "accelerator": "GPU T4 x2",
+        "status": "Running",
+        "runtime_display": "7h"
+      },
+      "context-retry-shard-01": {
+        "script_version_id": 353279867,
+        "version_label": 5,
+        "accelerator": "GPU T4 x2",
+        "status": "Successful"
+      },
+      "active_event_count": 1
+    },
+    "quota": {
+      "account": "urakovandrey",
+      "fresh_account_menu": "GPU 16h 58m available of 30h"
+    },
+    "shard08": {
+      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "dedup": "No valid-EOS acceptance for any shard-08 exact ID is recorded in the authoritative journal.",
+      "decision": "Not launched: 16h58m cannot cover a fresh 12-hour bounded session plus the remaining possible platform allocation for active shard-04 and a reserve buffer."
+    },
+    "decision": "No shard-01 compact acceptance was needed because the resource gate failed before any launch decision; retain its prior terminal-not-accepted classification."
   }
 }
