@@ -3433,6 +3433,63 @@
     },
     "decision": "Do not alter shard-02 or shard-07, do not infer shard-04/05 states, do not accept terminal partial outputs without exact terminal per-case fields, and do not launch shard-08."
   },
+  "heartbeat_20260927_2213z": {
+    "scope": "One bounded private Kaggle immutable-Viewer pass in the assigned Edge, iurakova Chrome, and alexanderurakov Chrome profiles; no raw/public action.",
+    "terminal": {
+      "context-retry-shard-01": {
+        "script_version_id": 353279867,
+        "returncodes": [0],
+        "per_case": [{"case_id": "f50372155adf2:v01", "generated_tokens": 39040, "stop_reason": "memory_budget", "effective_generation_limit": 131016}],
+        "notrun": ["f1089ff039ae4:v06", "fea0f2ecee1da:original", "feab8ba700d51:v01"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed"
+      },
+      "context-retry-shard-03": {
+        "script_version_id": 353280634,
+        "returncodes": [0],
+        "per_case_count": 1,
+        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The immutable Viewer exposed no exact saved case ID or stop_reason; it is not valid-EOS acceptance."
+      },
+      "context-retry-shard-04": {
+        "script_version_id": 353281965,
+        "returncodes": [0, 0],
+        "per_case": [
+          {"case_id": "f69cbb0786764:v10", "generated_tokens": 39040, "stop_reason": "memory_budget", "effective_generation_limit": 130996},
+          {"case_id": "fd02aac3e1186:v02", "generated_tokens": 2409, "stop_reason": "eos", "effective_generation_limit": 131056},
+          {"case_id": "feab8ba700d51:v09", "generated_tokens": 19859, "stop_reason": "eos", "effective_generation_limit": 130957}
+        ],
+        "notrun": ["fc4a9690e0f61:v01"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed"
+      },
+      "context-retry-shard-07": {
+        "script_version_id": 353379632,
+        "returncodes": [0, 0],
+        "per_case_count": 3,
+        "notrun": [],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer did not expose individual IDs or stop reasons in this pass; do not infer valid EOS."
+      }
+    },
+    "running": {
+      "context-retry-shard-02": {"script_version_id": 353280335, "running_seconds_observed": 37463.6, "accelerator": "GPU T4 x2", "output_bytes": 0},
+      "context-retry-shard-05": {"script_version_id": 353281805, "running_seconds_observed": 32078.6, "accelerator": "GPU T4 x2", "output_present": false}
+    },
+    "edge_resource_gate": {
+      "state_change": "shard-04 became terminal",
+      "account": "urakovandrey",
+      "fresh_account_menu": "GPU 15h 53m available of 30h",
+      "editor": "GPU T4 x2; 14:06 used of 30 hrs",
+      "dedup": "No valid-EOS acceptance for the three exact shard-08 IDs is recorded.",
+      "decision": "The numerical quota and released Edge slot would permit one 12-hour bounded shard-08 session."
+    },
+    "shard08": {
+      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "status": "not_launched",
+      "blocker": "The Edge notebook draft still contained shard-04 IDs and deadline. A bounded in-editor replacement did not preserve the full virtualized large payload; after undo, the editor still rendered a duplicate stale old-ID fragment, so the draft was not verified and no private version was published."
+    },
+    "decision": "Leave the healthy iur jobs untouched, record only exact terminal fields, and do not run shard-08 from an unverified draft."
+  },
   "edge_quota_gate_20260927_2012z": {
     "scope": "One bounded read-only Kaggle Edge urakovandrey check; no new session, no change to running shard-04.",
     "active_events": {
