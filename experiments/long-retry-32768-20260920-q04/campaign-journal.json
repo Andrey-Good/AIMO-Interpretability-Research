@@ -3322,5 +3322,56 @@
     "errors_explicitly_zero_for": ["context-retry-shard-02", "context-retry-shard-03"],
     "caveat": "Some virtualized log rows lack completed/errors and may be stale; do not infer case completion or terminal outputs from them",
     "decision": "Leave running jobs untouched; no confirmed free slot for shards07-08; next check in two hours"
+  },
+  "shard06_acceptance_and_shard07_launch_20260927_1824z": {
+    "observed_at_utc": "2026-09-27T18:24:32Z",
+    "scope": "Private immutable Kaggle acceptance and one bounded launch on alexanderurakov Chrome profile 1; no raw/public upload and no label, split, or holdout change.",
+    "shard06_acceptance": {
+      "script_version_id": 353283314,
+      "output_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/output?scriptVersionId=353283314",
+      "protocol": "eos-or-model-context-v1",
+      "returncodes": [0, 0],
+      "notrun": [],
+      "integrity": "manifest/payload SHA and finite numeric datasets passed",
+      "per_case": [
+        {"case_id": "fcaef407cd2da:v10", "generated_tokens": 4708, "stop_reason": "eos", "effective_generation_limit": 131044},
+        {"case_id": "fad61580f8f72:v01", "generated_tokens": 8194, "stop_reason": "eos", "effective_generation_limit": 131042},
+        {"case_id": "f1089ff039ae4:v01", "generated_tokens": 16994, "stop_reason": "eos", "effective_generation_limit": 131046},
+        {"case_id": "fc4a9690e0f61:v09", "generated_tokens": 23928, "stop_reason": "eos", "effective_generation_limit": 131022}
+      ],
+      "decision": "Accepted as complete valid-EOS coverage for the four exact immutable IDs."
+    },
+    "resource_gate": {
+      "account": "alexanderurakov",
+      "browser_profile": "Chrome profile 1",
+      "fresh_gpu_quota": "20h 22m available of 30h",
+      "editor_quota_used": "09:43 / 30 hrs",
+      "active_events_before_launch": 1,
+      "existing_active_event": "Version #6, GPU T4 x2, Running",
+      "new_session_budget": "12h platform cap; 42900-second allocation plus 300-second save reserve",
+      "decision": "One released slot and sufficient fresh quota permitted one full bounded session."
+    },
+    "dedup": {
+      "selected_shard": "context-retry-shard-07",
+      "case_ids": ["fd5b853a07535:v03", "fbb3c34327d7f:original", "f1089ff039ae4:v02"],
+      "valid_eos_overlap_with_accepted_shard06": [],
+      "decision": "All three remain unresolved/no valid-EOS record; shard-07 is disjoint from accepted shard-06."
+    },
+    "launch": {
+      "notebook": "aimo-long-retry-60000-guarded-pilot",
+      "version_label": "context-retry-shard-07-20260927",
+      "script_version_id": 353379632,
+      "viewer_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot?scriptVersionId=353379632",
+      "privacy": "private",
+      "accelerator": "GPU T4 x2",
+      "draft_session": false,
+      "resource_config": {"platform_deadline_unix": 1790576418, "quota_allocation_seconds": 42900, "save_reserve_seconds": 300},
+      "method_invariants": "Pinned DeepSeek FP16 greedy prompt/RoPE, context 131072, memory guard, save cadence 300 seconds; unchanged labels, holdout, and split.",
+      "status_observed": "Running",
+      "startup_evidence": "Active Events showed Version #8 GPU T4 x2 Running. The first cell passed its preceding two-device CUDA assertion, completed transformers installation, and began model configuration loading.",
+      "caveat": "Startup is not a terminal collector result."
+    },
+    "remaining_unassigned": ["context-retry-shard-08"],
+    "decision": "Launched exactly one new shard; did not launch shard-08 or any fert1k work."
   }
 }
