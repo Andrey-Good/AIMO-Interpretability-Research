@@ -3311,5 +3311,16 @@
     "previous_startup_proof": "shard-02 and shard-06 progress preserved in startup_observation_2026_09_27_1208z; not newly observed here",
     "remaining_unassigned": ["context-retry-shard-07", "context-retry-shard-08"],
     "decision": "Healthy Running jobs left untouched; no free slots for remaining shards; next check on two-hour cadence"
+  },
+  "status_check_20260927_1616z": {
+    "observed_at_utc": "2026-09-27T16:16:37Z",
+    "source": "One bounded read-only pass of private immutable Kaggle Viewer Logs in the three proper browser profiles",
+    "state": "all_six_running_no_terminal_outputs",
+    "collector_progress_seen_for_all_six": true,
+    "runtime_seconds_observed": [10801.5, 15772.7, 10790.7, 10359.1, 10397.9, 15064.2],
+    "visible_current_cases_by_shard": ["f50372155adf2:v01", "f50372155adf2:v06", "f3c933a7b4dc9:v10", "feab8ba700d51:v09", "feab8ba700d51:v10", "fcaef407cd2da:v10"],
+    "errors_explicitly_zero_for": ["context-retry-shard-02", "context-retry-shard-03"],
+    "caveat": "Some virtualized log rows lack completed/errors and may be stale; do not infer case completion or terminal outputs from them",
+    "decision": "Leave running jobs untouched; no confirmed free slot for shards07-08; next check in two hours"
   }
 }
