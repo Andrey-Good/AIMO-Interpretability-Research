@@ -3177,5 +3177,128 @@
     "browser_inventory": "Edge only; Chrome profiles not connected",
     "gpu_launches": 0,
     "decision": "Quota still insufficient; retain prepared notebooks without execution"
+  },
+  "context_retry_launch_20260927": {
+    "observed_at_utc": "2026-09-27T11:56:39.5588513Z",
+    "scope": "private Kaggle Save & Run All commits; queued status is not treated as collector startup",
+    "quota_proof": {
+      "urakovandrey": {
+        "account_menu": "GPU 30h available of 30h",
+        "editor_session_options": "GPU T4 x2; Quota: 00:00 / 30 hrs",
+        "active_events_before": 0
+      },
+      "iurakova": {
+        "editor_session_options": "GPU T4 x2; Quota: 00:00 / 30 hrs",
+        "active_events_before": 0,
+        "interpretation": "The identical editor quota field on urakovandrey was corroborated by its account-menu 30h available of 30h receipt."
+      },
+      "alexanderurakov": {
+        "editor_session_options": "GPU T4 x2; Quota: 00:00 / 30 hrs",
+        "active_events_before": 0,
+        "interpretation": "The identical editor quota field on urakovandrey was corroborated by its account-menu 30h available of 30h receipt."
+      }
+    },
+    "platform_deadline": {
+      "save_run_all_gpu_seconds": 43200,
+      "atomic_save_reserve_seconds": 300,
+      "quota_allocation_seconds": 42900,
+      "source": "Kaggle Notebooks documentation: Save & Run All GPU cap"
+    },
+    "assignments": [
+      {
+        "shard": "context-retry-shard-01",
+        "account": "urakovandrey",
+        "notebook": "aimo-long-retry-32768-uncovered-c",
+        "version_label": "context-retry-shard-01-20260927",
+        "version_number": 5,
+        "script_version_id": 353279867,
+        "status_observed": "queued",
+        "case_ids": ["f50372155adf2:v01", "feab8ba700d51:v01", "fea0f2ecee1da:original", "f1089ff039ae4:v06"]
+      },
+      {
+        "shard": "context-retry-shard-02",
+        "account": "iurakova",
+        "notebook": "aimo-long-retry-32768-currentwave-a-17",
+        "version_label": "context-retry-shard-02-20260927",
+        "version_number": 7,
+        "script_version_id": 353280335,
+        "status_observed": "queued",
+        "case_ids": ["f50372155adf2:v06", "feab8ba700d51:v02", "f69cbb0786764:v01", "f1089ff039ae4:v07"]
+      },
+      {
+        "shard": "context-retry-shard-03",
+        "account": "alexanderurakov",
+        "notebook": "aimo-long-retry-60000-guarded-pilot",
+        "version_label": "context-retry-shard-03-20260927",
+        "version_number": 6,
+        "script_version_id": 353280634,
+        "status_observed": "queued",
+        "case_ids": ["f3c933a7b4dc9:v10", "feab8ba700d51:v04", "f69cbb0786764:v02", "fc4a9690e0f61:original"]
+      },
+      {
+        "shard": "context-retry-shard-04",
+        "account": "urakovandrey",
+        "notebook": "aimo-long-retry-32768-uncovered-c",
+        "version_label": "context-retry-shard-04-20260927",
+        "version_number": 6,
+        "script_version_id": 353281965,
+        "status_observed": "starting",
+        "case_ids": ["fd02aac3e1186:v02", "feab8ba700d51:v09", "f69cbb0786764:v10", "fc4a9690e0f61:v01"]
+      },
+      {
+        "shard": "context-retry-shard-05",
+        "account": "iurakova",
+        "notebook": "aimo-long-retry-32768-currentwave-a-17",
+        "version_label": "context-retry-shard-05-20260927",
+        "version_number": 8,
+        "script_version_id": 353281805,
+        "status_observed": "starting",
+        "case_ids": ["fd02aac3e1186:v08", "feab8ba700d51:v10", "f1089ff039ae4:original", "fc4a9690e0f61:v02"]
+      },
+      {
+        "shard": "context-retry-shard-06",
+        "account": "alexanderurakov",
+        "notebook": "aimo-long-retry-60000-guarded-pilot",
+        "version_label": "context-retry-shard-06-20260927",
+        "version_number": 7,
+        "script_version_id": 353283314,
+        "status_observed": "running",
+        "case_ids": ["fcaef407cd2da:v10", "fad61580f8f72:v01", "f1089ff039ae4:v01", "fc4a9690e0f61:v09"]
+      }
+    ],
+    "launch_followup_observed_at_utc": "2026-09-27T12:05:30Z",
+    "launch_followup_evidence": "Fresh private Kaggle version histories showed Edge #5/#6, Chrome2 #7/#8, Chrome1 #6/#7 and exactly two Active Events on each account; Chrome1 #7 showed Running after Save & Run All. Queued and Starting are not collector startup proof. Chrome1 session options: GPU T4 x2, Quota 00:00 / 30 hrs, Draft off. Shard-06 absolute deadline: 2026-09-28T00:03:37Z, 300-second save reserve.",
+    "startup_observation_2026_09_27_1208z": {
+      "source": "Fresh immutable private Kaggle Viewer Logs, each addressed by scriptVersionId",
+      "running_collectors": [
+        {
+          "shard": "context-retry-shard-02",
+          "script_version_id": 353280335,
+          "first_case_id": "f50372155adf2:v06",
+          "observed_generated_tokens": 3520,
+          "errors": 0,
+          "evidence": "Collector progress JSON and live memory guard readings after model startup"
+        },
+        {
+          "shard": "context-retry-shard-06",
+          "script_version_id": 353283314,
+          "first_case_id": "fcaef407cd2da:v10",
+          "observed_generated_tokens": 192,
+          "evidence": "T4 x2 model loaded with 16/20 layers, memory guard passed and collector emitted token progress"
+        }
+      ],
+      "queued_without_collector_startup": [
+        "context-retry-shard-01",
+        "context-retry-shard-03",
+        "context-retry-shard-04",
+        "context-retry-shard-05"
+      ],
+      "interpretation": "All six disjoint immutable versions are active or queued. Only 02 and 06 have actual collector startup proof so far. No terminal results yet."
+    },
+    "guardrails": [
+      "DeepSeek-R1-0528-Qwen3-8B revision 6e8885a6ff5c1dc5201574c8fd700323f23c25fa FP16 balanced greedy",
+      "EOS or model context minus prompt; platform deadline and memory guard may stop incomplete cases",
+      "No raw or public upload"
+    ]
   }
 }

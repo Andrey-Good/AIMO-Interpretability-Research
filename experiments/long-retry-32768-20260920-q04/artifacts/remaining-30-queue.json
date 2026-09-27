@@ -1,5 +1,12 @@
 {
-  "active_assignments": [],
+  "active_assignments": [
+    {"shard": "context-retry-shard-01", "account": "urakovandrey", "script_version_id": 353279867, "case_ids": ["f50372155adf2:v01", "feab8ba700d51:v01", "fea0f2ecee1da:original", "f1089ff039ae4:v06"]},
+    {"shard": "context-retry-shard-02", "account": "iurakova", "script_version_id": 353280335, "case_ids": ["f50372155adf2:v06", "feab8ba700d51:v02", "f69cbb0786764:v01", "f1089ff039ae4:v07"]},
+    {"shard": "context-retry-shard-03", "account": "alexanderurakov", "script_version_id": 353280634, "case_ids": ["f3c933a7b4dc9:v10", "feab8ba700d51:v04", "f69cbb0786764:v02", "fc4a9690e0f61:original"]},
+    {"shard": "context-retry-shard-04", "account": "urakovandrey", "script_version_id": 353281965, "case_ids": ["fd02aac3e1186:v02", "feab8ba700d51:v09", "f69cbb0786764:v10", "fc4a9690e0f61:v01"]},
+    {"shard": "context-retry-shard-05", "account": "iurakova", "script_version_id": 353281805, "case_ids": ["fd02aac3e1186:v08", "feab8ba700d51:v10", "f1089ff039ae4:original", "fc4a9690e0f61:v02"]},
+    {"shard": "context-retry-shard-06", "account": "alexanderurakov", "script_version_id": 353283314, "case_ids": ["fcaef407cd2da:v10", "fad61580f8f72:v01", "f1089ff039ae4:v01", "fc4a9690e0f61:v09"]}
+  ],
   "source": "remainingcoverage.json",
   "case_ids": [
     "f50372155adf2:v01",
@@ -35,5 +42,5 @@
   ],
   "format": 1,
   "stopping_protocol": "eos-or-model-context-v1",
-  "launch_status": "not launched; sufficient quota and launcher integration required"
+  "launch_status": "24 of 30 disjoint cases assigned to six private active or queued Kaggle versions; exact status and proof in campaign-journal.json; shards 07 and 08 unlaunched"
 }
