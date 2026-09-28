@@ -3618,5 +3618,29 @@
     "result": "No authorized profile-specific compact-output retrieval path is available locally. The single urakovandrey credential cannot establish access to the requested iurakova/alexanderurakov private versions, so no network retrieval was attempted.",
     "retained_terminal_evidence": "heartbeat_20260928_0014z remains authoritative for counts, notrun lists, integrity, and the one visible shard-05 EOS; collapsed per-case fields remain unaccepted.",
     "decision": "Do not infer the missing IDs, stop reasons, or EOS status; await an authenticated profile-specific compact JSON or manifest path."
+  },
+  "cpu_private_shard05_manifest_attrs_20260928_0718yekat": {
+    "scope": "One private CPU-only mounted-input audit of shard-05 manifest attributes; no GPU, Internet, raw activation read/export, model, label, split, or public action.",
+    "source": {
+      "notebook": "iurakova/aimo-long-retry-32768-currentwave-a-17",
+      "script_version_id": 353281805,
+      "input_attachment": "Kaggle notebook output mounted in private audit draft"
+    },
+    "execution": {
+      "audit_notebook": "https://www.kaggle.com/code/iurakova/aimo-shard05-compact-manifest-audit-cpu/edit",
+      "accelerator": "None",
+      "internet": "off",
+      "access": "H5 manifest attribute only; datasets were not opened",
+      "result_artifact": "/kaggle/working/manifest-attrs.json (session scratch only)",
+      "session": "stopped after the one completed cell"
+    },
+    "records": [
+      {"case_id": "f1089ff039ae4:original", "generated_tokens": 34886, "stop_reason": "eos", "max_new_tokens": 131072},
+      {"case_id": "fc4a9690e0f61:v02", "generated_tokens": 31746, "stop_reason": "eos", "max_new_tokens": 131072},
+      {"case_id": "fd02aac3e1186:v08", "generated_tokens": 2586, "stop_reason": "eos", "max_new_tokens": 131072},
+      {"case_id": "feab8ba700d51:v10", "generated_tokens": 12557, "stop_reason": "eos", "max_new_tokens": 131072}
+    ],
+    "acceptance": "The cell asserted exact equality with the four shard-05 IDs before writing its compact JSON. This resolves the three previously collapsed stop reasons as EOS; it establishes terminal manifest metadata only, not causal conclusions.",
+    "reproducible_pattern": "Attach the exact private notebook output to a new private draft, set Accelerator=None and Internet off, enumerate only .h5 paths, parse h5.attrs['manifest'], assert the requested case-ID set, emit a compact JSON, then stop the CPU session."
   }
 }
