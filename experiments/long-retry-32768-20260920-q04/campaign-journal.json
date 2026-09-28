@@ -3714,5 +3714,16 @@
     ],
     "integrity": "manifest/payload SHA and finite numeric datasets passed",
     "decision": "Accept all three exact IDs as valid EOS; no repeat."
+  },
+  "onecase_v07_status_20260928_0815z": {
+    "source": "One bounded read-only private immutable Kaggle Viewer check, alexanderurakov/notebookd87da48d42 scriptVersionId 353480787",
+    "status": "running_collector",
+    "accelerator": "GPU T4 x2",
+    "viewer_runtime_seconds": 13423.0,
+    "output_bytes": 0,
+    "case_id": "f1089ff039ae4:v07",
+    "last_visible_progress": {"generated_tokens": 3583, "collector_seconds": 502.1, "tokens_per_second": 7.136, "completed": 0, "skipped": 0, "errors": 0, "total": 1, "memory_guard": "passing on both GPUs"},
+    "caveat": "Virtualized log tail is older than Viewer runtime; visible progress is not current token count. No EOS, stop_reason, terminal output or H5 integrity yet.",
+    "decision": "Leave healthy job untouched; no duplicate launch."
   }
 }
