@@ -3604,5 +3604,19 @@
       }
     },
     "decision": "Leave shard-08 untouched; retain terminal partial outputs without EOS acceptance where exact per-case stop fields remain collapsed; no new queue action."
+  },
+  "cpu_private_compact_access_audit_20260928_0020z": {
+    "scope": "CPU-only local access audit for the four completed private context-retry versions; no UI, GPU launch, raw activation, H5, or public action.",
+    "versions_requested": [353280335, 353280634, 353281805, 353379632],
+    "local_access_observed": {
+      "existing_kaggle_credential_account": "urakovandrey",
+      "kaggle_cli": "not installed",
+      "python_kaggle_client": "not installed",
+      "profile_specific_iurakova_or_alexanderurakov_credential": "not found in standard local Kaggle configuration locations",
+      "matching_download_or_mounted_compact_manifest": "not found under the campaign artifacts or Downloads"
+    },
+    "result": "No authorized profile-specific compact-output retrieval path is available locally. The single urakovandrey credential cannot establish access to the requested iurakova/alexanderurakov private versions, so no network retrieval was attempted.",
+    "retained_terminal_evidence": "heartbeat_20260928_0014z remains authoritative for counts, notrun lists, integrity, and the one visible shard-05 EOS; collapsed per-case fields remain unaccepted.",
+    "decision": "Do not infer the missing IDs, stop reasons, or EOS status; await an authenticated profile-specific compact JSON or manifest path."
   }
 }
