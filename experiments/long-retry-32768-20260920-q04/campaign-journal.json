@@ -3548,5 +3548,61 @@
       "collector_startup_confirmed": false,
       "caveat": "No collector token progress or terminal per-case output was observed in this bounded launch check."
     }
+  },
+  "heartbeat_20260928_0014z": {
+    "scope": "One bounded read-only pass over immutable private Kaggle Viewers; no launch, retry, quota action, or alteration of existing jobs.",
+    "terminal": {
+      "context-retry-shard-02": {
+        "script_version_id": 353280335,
+        "returncodes": [0, 0],
+        "per_case_count": 3,
+        "notrun": ["f1089ff039ae4:v07"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer did not expose exact per-case IDs or stop reasons in this pass."
+      },
+      "context-retry-shard-03": {
+        "script_version_id": 353280634,
+        "returncodes": [0],
+        "per_case_count": 1,
+        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer did not expose the exact saved case ID or stop reason in this pass."
+      },
+      "context-retry-shard-05": {
+        "script_version_id": 353281805,
+        "returncodes": [0, 0],
+        "per_case_count": 4,
+        "notrun": [],
+        "visible_per_case": [{"case_id": "f1089ff039ae4:original", "generated_tokens": 34886, "stop_reason": "eos", "effective_generation_limit": 131026}],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The other three collapsed per-case records were not expanded in this bounded pass."
+      },
+      "context-retry-shard-07": {
+        "script_version_id": 353379632,
+        "returncodes": [0, 0],
+        "per_case_count": 3,
+        "notrun": [],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "acceptance_caveat": "The collapsed Viewer did not expose exact per-case IDs or stop reasons in this pass."
+      }
+    },
+    "running": {
+      "context-retry-shard-08": {
+        "script_version_id": 353426153,
+        "status": "running_collector",
+        "running_seconds_observed": 6575.1,
+        "accelerator": "GPU T4 x2",
+        "output_bytes": 0,
+        "current_case": "feab8ba700d51:original",
+        "generated_tokens_visible": 3417,
+        "completed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 2,
+        "memory_guard_visible": true,
+        "caveat": "Visible collector rows are an earlier emitted tail (about 676 seconds) while the Viewer status reports 6575.1 seconds; they prove startup and zero errors at that emitted point, not current completion."
+      }
+    },
+    "decision": "Leave shard-08 untouched; retain terminal partial outputs without EOS acceptance where exact per-case stop fields remain collapsed; no new queue action."
   }
 }
