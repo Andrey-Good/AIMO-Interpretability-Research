@@ -3753,5 +3753,39 @@
       "finite_numeric_payload": null
     },
     "acceptance": "The one cell asserted case_id == f1089ff039ae4:v07. The immutable terminal Viewer separately reported returncode 0 and integrity 'manifest/payload SHA and finite numeric datasets passed'; hash and finite fields are absent from this H5 manifest attribute, so this CPU audit did not infer them."
+  },
+  "onecase_feab8ba700d51_v04_launch_20260928_2123yekat": {
+    "scope": "One authorized private Kaggle Save & Run All on Edge urakovandrey for the unresolved exact ID feab8ba700d51:v04; no labels, holdout, TPU, public output, or raw-data export.",
+    "source": {
+      "repaired_notebook": "dist/context-retry/context-retry-onecase-f1089ff039ae4-v07-repaired.ipynb",
+      "sha256": "df2f4eb7dc515a3cdceac9c5f3efc81ebbba8fbed9797edb5640824431ba0932",
+      "local_validation": "All three code cells compiled. The exact v04 ID occurs once, the obsolete v07 ID zero times, PAYLOAD has one assignment, and the pinned revision, T4x2 assertion, FP16 command, memory guard, and 300-second reserve are present."
+    },
+    "resource_gate": {
+      "account": "urakovandrey",
+      "fresh_account_quota": "GPU 11h36m available of 30h",
+      "active_events_before_launch": 0,
+      "accelerator": "GPU T4 x2",
+      "quota_allocation_seconds": 41460,
+      "save_reserve_seconds": 300,
+      "platform_deadline_unix": 1790655381,
+      "parallel_second_launch": "Not started: the first run alone is allocated 41460 seconds of the observed 41760 seconds, so a concurrent second case would exceed the available quota in its worst case."
+    },
+    "launch": {
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v04?scriptVersionId=353644529",
+      "script_version_id": 353644529,
+      "version_number": 1,
+      "version_name": "context-retry-onecase-feab8ba700d51-v04-20260928",
+      "privacy": "private",
+      "status_observed": "running_collector",
+      "immutable_viewer_evidence": {
+        "runtime_seconds": 205.2,
+        "accelerator": "GPU T4 x2",
+        "model_fetch": "Fetched 2 pinned model files and loaded 399 weights.",
+        "memory_guard": "Passed before generation; device 0 required 1149671936 bytes with 8027551744 available, device 1 required 1185087488 with 6515756032 available.",
+        "collector_progress": {"current": "feab8ba700d51:v04", "generated_tokens": 28, "seconds": 5.0, "tokens_per_second": 5.556, "completed": 0, "skipped": 0, "errors": 0, "total": 1}
+      },
+      "decision": "Leave the healthy run untouched. This is startup evidence only, not an EOS or terminal result."
+    }
   }
 }
