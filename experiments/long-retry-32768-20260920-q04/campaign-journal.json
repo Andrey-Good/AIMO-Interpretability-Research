@@ -3643,6 +3643,61 @@
     "acceptance": "The cell asserted exact equality with the four shard-05 IDs before writing its compact JSON. This resolves the three previously collapsed stop reasons as EOS; it establishes terminal manifest metadata only, not causal conclusions.",
     "reproducible_pattern": "Attach the exact private notebook output to a new private draft, set Accelerator=None and Internet off, enumerate only .h5 paths, parse h5.attrs['manifest'], assert the requested case-ID set, emit a compact JSON, then stop the CPU session."
   },
+  "context_retry_onecase_v07_launch_20260928_0429z": {
+    "scope": "One authorized private Kaggle Save & Run All on alexanderurakov Chrome profile 1 for exact ID f1089ff039ae4:v07; no other queue action.",
+    "source": {
+      "prepared_notebook": "dist/context-retry/context-retry-onecase-f1089ff039ae4-v07.ipynb",
+      "sha256": "a32577956ea13d5e5ef38dd200147cd6a5dca5cdcd47155da01c8d3e194e021f",
+      "draft": "alexanderurakov/notebookd87da48d42"
+    },
+    "resource_gate": {
+      "active_events_before_launch": 0,
+      "editor_quota_used": "13:37 / 30 hrs",
+      "accelerator": "GPU T4 x2",
+      "platform_deadline_unix": 1790612763,
+      "quota_allocation_seconds": 42900,
+      "save_reserve_seconds": 300
+    },
+    "ui_recovery": "The prior GPU selection left Kaggle's separate confirmation dialog open; clicking Turn on GPU T4 x2 and waiting for the editor update made the selected accelerator persist.",
+    "launch": {
+      "url": "https://www.kaggle.com/code/alexanderurakov/notebookd87da48d42?scriptVersionId=353480199",
+      "script_version_id": 353480199,
+      "version_number": 1,
+      "version_name": "context-retry-onecase-f1089ff039ae4-v07-20260928",
+      "privacy": "private",
+      "status_observed": "failed",
+      "runtime_seconds": 33.9,
+      "startup_evidence": "Immutable Viewer showed GPU T4 x2; cell 1 set the exact case ID, then cell 2 failed with NameError: name 'PAYLOAD' is not defined while entering the embedded-source write loop. Model loading and collector startup did not occur.",
+      "retry": "A single repaired version was later launched after verifying the missing source, exact ID and quota."
+    },
+    "decision": "Do not treat this failed version as a collector attempt; verify the missing source and bounded resource gate before one corrected version."
+  },
+  "context_retry_onecase_v07_repair_20260928_0433z": {
+    "scope": "One corrected private version in the same alexanderurakov notebook after the first version failed before model loading.",
+    "source": {
+      "repaired_notebook": "dist/context-retry/context-retry-onecase-f1089ff039ae4-v07-repaired.ipynb",
+      "sha256": "b57a85ae1eca0010739514e6faea01b01bdcd1424b2a5bbcfe4043c55681982b",
+      "repair": "Restored the missing PAYLOAD assignment from the previously successful shard-08 launch notebook, unchanged for all nine embedded files; preserved the exact one-case ID and collector code, refreshed only the absolute platform deadline.",
+      "validation": "All three code cells compiled locally; PAYLOAD dict matched shard-08 exactly; first-cell exact ID was f1089ff039ae4:v07 only."
+    },
+    "resource_gate": {
+      "active_events_before_launch": 0,
+      "editor_quota_used": "13:37 / 30 hrs",
+      "accelerator": "GPU T4 x2",
+      "platform_deadline_unix": 1790613102,
+      "quota_allocation_seconds": 42900,
+      "save_reserve_seconds": 300
+    },
+    "launch": {
+      "url": "https://www.kaggle.com/code/alexanderurakov/notebookd87da48d42?scriptVersionId=353480787",
+      "script_version_id": 353480787,
+      "version_number": 2,
+      "version_name": "context-retry-onecase-f1089ff039ae4-v07-repaired",
+      "privacy": "private",
+      "status_observed": "running_model_fetch",
+      "startup_evidence": "Immutable Viewer showed Running on GPU T4 x2 through 85.0 seconds; execution passed the missing-PAYLOAD step, installed pinned transformers==5.13.0 and huggingface-hub==1.22.0, read the pinned DeepSeek config, and reached Fetching 2 files. Collector startup and token progress were not yet observed."
+    }
+  },
   "shard08_final_20260928_0415z": {
     "source": "One bounded read-only check of the private immutable Kaggle Viewer for urakovandrey/aimo-context-retry-shard-08 scriptVersionId 353426153",
     "status": "successful",
