@@ -3725,5 +3725,33 @@
     "last_visible_progress": {"generated_tokens": 3583, "collector_seconds": 502.1, "tokens_per_second": 7.136, "completed": 0, "skipped": 0, "errors": 0, "total": 1, "memory_guard": "passing on both GPUs"},
     "caveat": "Virtualized log tail is older than Viewer runtime; visible progress is not current token count. No EOS, stop_reason, terminal output or H5 integrity yet.",
     "decision": "Leave healthy job untouched; no duplicate launch."
+  },
+  "cpu_private_onecase_v07_manifest_attrs_20260928_1528yekat": {
+    "scope": "One private CPU-only mounted-input audit of terminal exact v2; no GPU, internet, raw activation read/export, model, label, split, or public action.",
+    "source": {
+      "notebook": "alexanderurakov/notebookd87da48d42",
+      "script_version_id": 353480787,
+      "input_attachment": "Kaggle notebook output mounted by slug in a same-account private draft"
+    },
+    "execution": {
+      "audit_notebook": "https://www.kaggle.com/code/alexanderurakov/notebookdb1692b3c2/edit",
+      "accelerator": "None",
+      "internet": "off",
+      "access": "Enumerated H5 paths and read h5.attrs['manifest'] only; no H5 datasets were opened.",
+      "result_artifact": "/kaggle/working/manifest-attrs.json (session scratch only)",
+      "session": "stopped after one completed cell"
+    },
+    "record": {
+      "source_h5": "f1089ff039ae4__v07.h5",
+      "case_id": "f1089ff039ae4:v07",
+      "generated_tokens": 36979,
+      "stop_reason": "eos",
+      "effective_generation_limit": 131040,
+      "stopping_protocol": "eos-or-model-context-v1",
+      "manifest_sha256": null,
+      "payload_sha256": null,
+      "finite_numeric_payload": null
+    },
+    "acceptance": "The one cell asserted case_id == f1089ff039ae4:v07. The immutable terminal Viewer separately reported returncode 0 and integrity 'manifest/payload SHA and finite numeric datasets passed'; hash and finite fields are absent from this H5 manifest attribute, so this CPU audit did not infer them."
   }
 }
