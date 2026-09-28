@@ -3642,5 +3642,22 @@
     ],
     "acceptance": "The cell asserted exact equality with the four shard-05 IDs before writing its compact JSON. This resolves the three previously collapsed stop reasons as EOS; it establishes terminal manifest metadata only, not causal conclusions.",
     "reproducible_pattern": "Attach the exact private notebook output to a new private draft, set Accelerator=None and Internet off, enumerate only .h5 paths, parse h5.attrs['manifest'], assert the requested case-ID set, emit a compact JSON, then stop the CPU session."
+  },
+  "shard08_final_20260928_0415z": {
+    "source": "One bounded read-only check of the private immutable Kaggle Viewer for urakovandrey/aimo-context-retry-shard-08 scriptVersionId 353426153",
+    "status": "successful",
+    "runtime_seconds": 15446.0,
+    "accelerator": "GPU T4 x2",
+    "output_files": 26,
+    "returncodes": [0, 0],
+    "notrun": [],
+    "collector": {"completed": 1, "skipped": 2, "errors": 0, "total": 3},
+    "per_case": [
+      {"case_id": "feab8ba700d51:original", "generated_tokens": 23432, "stop_reason": "eos", "effective_generation_limit": 130916},
+      {"case_id": "fbb3c34327d7f:v01", "generated_tokens": 9169, "stop_reason": "eos", "effective_generation_limit": 131045},
+      {"case_id": "f1089ff039ae4:v03", "generated_tokens": 15514, "stop_reason": "eos", "effective_generation_limit": 131043}
+    ],
+    "integrity": "manifest/payload SHA and finite numeric datasets passed",
+    "decision": "Accept all three exact IDs as valid EOS; no repeat."
   }
 }
