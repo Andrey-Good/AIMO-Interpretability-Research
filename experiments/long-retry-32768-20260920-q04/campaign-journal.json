@@ -3777,7 +3777,7 @@
       "version_number": 1,
       "version_name": "context-retry-onecase-feab8ba700d51-v04-20260928",
       "privacy": "private",
-      "status_observed": "running_collector",
+      "status_observed": "successful_terminal",
       "immutable_viewer_evidence": {
         "runtime_seconds": 205.2,
         "accelerator": "GPU T4 x2",
@@ -3785,7 +3785,17 @@
         "memory_guard": "Passed before generation; device 0 required 1149671936 bytes with 8027551744 available, device 1 required 1185087488 with 6515756032 available.",
         "collector_progress": {"current": "feab8ba700d51:v04", "generated_tokens": 28, "seconds": 5.0, "tokens_per_second": 5.556, "completed": 0, "skipped": 0, "errors": 0, "total": 1}
       },
-      "decision": "Leave the healthy run untouched. This is startup evidence only, not an EOS or terminal result."
+      "terminal_viewer_evidence": {
+        "runtime_seconds": 7402.7,
+        "accelerator": "GPU T4 x2",
+        "returncodes": [0],
+        "collector": {"done": 1, "total": 1, "completed": 1, "skipped": 0, "errors": 0, "seconds": 7188.1},
+        "per_case": {"case_id": "feab8ba700d51:v04", "generated_tokens": 20726, "stop_reason": "eos", "effective_generation_limit": 130964},
+        "notrun": [],
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "output_files": 24
+      },
+      "decision": "Accept as a new exact EOS result; the terminal immutable Viewer reports successful integrity verification."
     }
   }
 }
