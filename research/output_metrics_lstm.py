@@ -1,8 +1,10 @@
 """Проверка связи метрик выхода с исторической меткой семьи.
 
-Запуск: .venv/Scripts/python.exe research/output_metrics_lstm.py --sweep
-Без --sweep повторяется исходная модель hidden=8, lr=0.001.
+Запуск: .venv/Scripts/python.exe research/output_metrics_lstm.py --more-folds --device auto
+Без --more-folds и --sweep повторяется исходная модель hidden=8, lr=0.001.
 Быстрая проверка кода: добавьте --smoke (её метрики не научный результат).
+CUDA wheel в этой .venv: uv pip install --python .venv/Scripts/python.exe
+"torch==2.12.1+cu130" --index-url https://download.pytorch.org/whl/cu130
 
 Карта файла: 1 — H5, 2 — последовательности, 3 — семьи и нормировка,
 4 — LSTM, 5 — обучение, 6 — метрики и сравнение с длиной.
@@ -15,6 +17,7 @@ import json
 import random
 import time
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import h5py
@@ -37,6 +40,22 @@ DEFAULT_EPOCHS = 3
 DEFAULT_FOLDS = 5
 HIDDEN_GRID = (4, 8, 16, 32)
 LR_GRID = (0.0003, 0.001, 0.003)
+# Более долгий опыт: все три checkpoint снимаются с одной траектории обучения.
+MORE_FOLDS = 10
+INNER_VALIDATION_FRACTION = 0.12  # 8 семей из 64–65 внешних train-семей
+MORE_HIDDEN_GRID = (8, 16, 32)
+MORE_LR_GRID = (0.0003, 0.001, 0.003)
+EPOCH_CHECKPOINTS = (3, 5, 7)
+MORE_CPU_WORKERS = 2  # независимые внешние folds, без общей записи файлов
+
+
+def resolve_device(requested):
+    if requested == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("--device cuda requested, but this PyTorch build cannot use CUDA. "
+                           "Check torch.version.cuda and torch.cuda.is_available().")
+    if requested == "auto":
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    return requested
 
 
 # 1. Читаем только локальные завершённые EOS-ответы.
@@ -127,8 +146,9 @@ def normalize(sequences, train_rows):
     return mean, std
 
 
-# 4. Компактная архитектура: вход [время, 3], состояние [1, 1, hidden].
-# Последнее состояние сводит всю последовательность к одному числу для ответа.
+# 4. Компактная архитектура: вход [время, 3]. LSTM хранит h (выход) и c
+# (память ячейки); оба имеют форму [слои=1, ответы=1, hidden_size].
+# Последний h сводит весь ответ к одному числу для двоичной метки.
 class SmallLSTM(nn.Module):
     def __init__(self, hidden):
         super().__init__()
@@ -136,24 +156,24 @@ class SmallLSTM(nn.Module):
         self.head = nn.Linear(hidden, 1)
 
     def forward(self, steps):
-        _, (last, _) = self.lstm(steps.unsqueeze(0))
-        return self.head(last[-1]).squeeze()
+        _, (last_h, last_c) = self.lstm(steps.unsqueeze(0))
+        return self.head(last_h[-1]).squeeze()
 
 
-def score_rows(model, rows, sequences, mean, std):
+def score_rows(model, rows, sequences, mean, std, device="cpu"):
     model.eval()
     scores = []
     with torch.no_grad():
         for row in rows:
-            x = torch.from_numpy(((sequences[row["case_id"]] - mean) / std).astype(np.float32))
-            scores.append(float(torch.sigmoid(model(x))))
+            x = torch.from_numpy(((sequences[row["case_id"]] - mean) / std).astype(np.float32)).to(device)
+            scores.append(float(torch.sigmoid(model(x)).detach().cpu()))
     return np.asarray(scores)
 
 
 # 5. Обучение без GPU; лучшая эпоха и порог выбираются только по validation.
-def train_lstm(train, val, sequences, mean, std, hidden, epochs, lr, seed):
+def train_lstm(train, val, sequences, mean, std, hidden, epochs, lr, seed, device="cpu"):
     torch.manual_seed(seed)
-    model = SmallLSTM(hidden)
+    model = SmallLSTM(hidden).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.BCEWithLogitsLoss()
     best_loss, best_state = float("inf"), None
@@ -161,26 +181,12 @@ def train_lstm(train, val, sequences, mean, std, hidden, epochs, lr, seed):
     history = []
     for epoch in range(epochs):
         epoch_started = time.perf_counter()
-        order = train[:]
-        rng.shuffle(order)
-        model.train()
-        losses = []
-        for row in order:
-            x = torch.from_numpy(((sequences[row["case_id"]] - mean) / std).astype(np.float32))
-            y = torch.tensor(float(row["historical_robust"] == "True"))
-            optimizer.zero_grad()
-            loss = criterion(model(x), y)
-            if not torch.isfinite(loss):
-                raise ValueError("NaN/Inf loss: опыт остановлен")
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            optimizer.step()
-            losses.append(float(loss.detach()))
-        val_score = score_rows(model, val, sequences, mean, std)
+        train_loss = train_one_epoch(model, optimizer, criterion, train, sequences, mean, std, rng, device)
+        val_score = score_rows(model, val, sequences, mean, std, device)
         val_y = labels_of(val)
         val_loss = float(np.mean(-val_y * np.log(np.clip(val_score, 1e-7, 1))
                                  - (1 - val_y) * np.log(np.clip(1 - val_score, 1e-7, 1))))
-        history.append({"epoch": epoch + 1, "train_loss": float(np.mean(losses)),
+        history.append({"epoch": epoch + 1, "train_loss": train_loss,
                         "val_loss": val_loss, "wall_seconds": round(time.perf_counter() - epoch_started, 3)})
         if val_loss < best_loss:
             best_loss = val_loss
@@ -188,6 +194,51 @@ def train_lstm(train, val, sequences, mean, std, hidden, epochs, lr, seed):
         print(f"epoch {epoch + 1}: train_loss={history[-1]['train_loss']:.4f} val_loss={val_loss:.4f}", flush=True)
     model.load_state_dict(best_state)
     return model, history
+
+
+def train_one_epoch(model, optimizer, criterion, train, sequences, mean, std, rng, device):
+    """Все токены каждого ответа проходят LSTM; градиент обновляется после ответа."""
+    order = train[:]
+    rng.shuffle(order)
+    model.train()
+    losses = []
+    for row in order:
+        x = torch.from_numpy(((sequences[row["case_id"]] - mean) / std).astype(np.float32)).to(device)
+        y = torch.tensor(float(row["historical_robust"] == "True"), device=device)
+        optimizer.zero_grad()
+        loss = criterion(model(x), y)
+        if not torch.isfinite(loss):
+            raise ValueError("NaN/Inf loss: опыт остановлен")
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+        losses.append(float(loss.detach()))
+    return float(np.mean(losses))
+
+
+def train_checkpoint_trajectory(train, val, sequences, mean, std, hidden, lr, seed, device):
+    """Один запуск для пары hidden/lr; оценки только в заданные эпохи."""
+    torch.manual_seed(seed)
+    model = SmallLSTM(hidden).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+    criterion = nn.BCEWithLogitsLoss()
+    rng = random.Random(seed)
+    checkpoints = []
+    trajectory_started = time.perf_counter()
+    for epoch in range(1, max(EPOCH_CHECKPOINTS) + 1):
+        train_loss = train_one_epoch(model, optimizer, criterion, train, sequences, mean, std, rng, device)
+        if epoch in EPOCH_CHECKPOINTS:
+            probabilities = score_rows(model, val, sequences, mean, std, device)
+            family_score = family_validation(val, probabilities)
+            checkpoints.append({"epoch": epoch, "train_loss": train_loss,
+                                "validation": family_score,
+                                "wall_seconds_through_checkpoint": round(
+                                    time.perf_counter() - trajectory_started, 3),
+                                "weights": {k: v.detach().clone() for k, v in model.state_dict().items()},
+                                "validation_probabilities": probabilities})
+            print(f"    epoch {epoch}: train_loss={train_loss:.4f} "
+                  f"family_val_loss={family_score['family_log_loss']:.4f}", flush=True)
+    return checkpoints
 
 
 # 6. Длина — обязательный контроль: умеет ли сеть больше простого числа токенов?
@@ -203,16 +254,29 @@ def length_baseline(train, val, test, sequences):
 
 def family_validation(rows, scores):
     """Один голос на семью: средняя вероятность её вариантов."""
-    groups = defaultdict(list)
-    for row, score in zip(rows, scores):
-        groups[row["family_id"]].append((int(row["historical_robust"] == "True"), float(score)))
-    y = np.asarray([items[0][0] for items in groups.values()])
-    p = np.asarray([np.mean([score for _, score in items]) for items in groups.values()])
+    _, y, p = family_points(rows, scores)
     clipped = np.clip(p, 1e-7, 1 - 1e-7)
     loss = float(np.mean(-y * np.log(clipped) - (1 - y) * np.log(1 - clipped)))
     return {"family_auroc": float(roc_auc_score(y, p)),
             "family_pr_auc": float(average_precision_score(y, p)),
             "family_log_loss": loss}
+
+
+def family_points(rows, scores):
+    groups = defaultdict(list)
+    for row, score in zip(rows, scores):
+        groups[row["family_id"]].append((int(row["historical_robust"] == "True"), float(score)))
+    ids = list(groups)
+    y = np.asarray([items[0][0] for items in groups.values()])
+    p = np.asarray([np.mean([score for _, score in items]) for items in groups.values()])
+    return ids, y, p
+
+
+def family_threshold(rows, scores):
+    _, y, p = family_points(rows, scores)
+    ordered = np.sort(np.unique(p))
+    candidates = np.r_[0, (ordered[:-1] + ordered[1:]) / 2, 1]
+    return float(max(candidates, key=lambda t: (balanced_accuracy_score(y, p >= t), -abs(t - 0.5))))
 
 
 def choose_threshold(rows, scores):
@@ -274,8 +338,9 @@ def evaluate_fold(families, sequences, train_ids, val_ids, test_ids, args, fold)
     for hidden, lr in candidates:
         print(f"  hidden={hidden} lr={lr:g}", flush=True)
         model, history = train_lstm(train, val, sequences, mean, std,
-                                    hidden, args.epochs, lr, args.seed + fold)
-        validation = score_rows(model, val, sequences, mean, std)
+                                    hidden, args.epochs, lr, args.seed + fold,
+                                    args.actual_device)
+        validation = score_rows(model, val, sequences, mean, std, args.actual_device)
         family_score = family_validation(val, validation)
         # Параметры выбирает только inner validation. AUROC — главный критерий,
         # log loss разрешает ничью; меньшая сеть и lr разрешают полную ничью.
@@ -288,7 +353,7 @@ def evaluate_fold(families, sequences, train_ids, val_ids, test_ids, args, fold)
                 key, model, validation, history, {"hidden": hidden, "lr": lr})
     # Внешний тест открывается ровно после выбора пары и лучшей эпохи.
     model, history, lstm_val = best_model, best_history, best_val
-    lstm_test = score_rows(model, test, sequences, mean, std)
+    lstm_test = score_rows(model, test, sequences, mean, std, args.actual_device)
     length_val, length_test = length_baseline(train, val, test, sequences)
     result = {"fold": fold, "split": {"train_families": len(train_ids),
                                        "val_families": len(val_ids), "test_families": len(test_ids),
@@ -314,7 +379,8 @@ def summarize_folds(folds):
     for model in ("lstm", "length_only"):
         summary[model] = {}
         for metric in ("auroc", "pr_auc", "accuracy", "balanced_accuracy"):
-            values = [fold["models"][model]["test"][metric] for fold in folds]
+            values = [fold["models"][model]["test" if "test" in fold["models"][model]
+                                             else "test_rows"][metric] for fold in folds]
             if any(v is None for v in values):
                 summary[model][metric] = None
             else:
@@ -335,6 +401,126 @@ def summarize_folds(folds):
     return summary
 
 
+def evaluate_more_fold(families, sequences, train_ids, val_ids, test_ids, args, fold):
+    """Вся настройка внутри fold; тест читается моделью лишь после выбора."""
+    started = time.perf_counter()
+    if set(train_ids) & set(val_ids) or set(train_ids) & set(test_ids) or set(val_ids) & set(test_ids):
+        raise ValueError("Утечка family_id между train/validation/test")
+    train = select_rows(families, train_ids, sequences, args.smoke)
+    val = select_rows(families, val_ids, sequences, args.smoke)
+    test = select_rows(families, test_ids, sequences, args.smoke)
+    if any(set(labels_of(part)) != {0, 1} for part in (train, val, test)):
+        raise ValueError("В одной из частей нет обоих классов")
+    mean, std = normalize(sequences, train)
+    candidates = []
+    best_key, best_weights, best_pair, best_validation = None, None, None, None
+    for hidden in MORE_HIDDEN_GRID:
+        for lr in MORE_LR_GRID:
+            print(f"fold {fold}: hidden={hidden} lr={lr:g}", flush=True)
+            trajectory = train_checkpoint_trajectory(train, val, sequences, mean, std,
+                                                     hidden, lr, args.seed + fold,
+                                                     args.actual_device)
+            for checkpoint in trajectory:
+                epoch = checkpoint["epoch"]
+                family = checkpoint["validation"]
+                # При восьми val-семьях AUROC слишком дискретна (по четыре
+                # каждого класса). Log loss учитывает качество вероятностей.
+                key = (-family["family_log_loss"], family["family_auroc"],
+                       -hidden, -lr, -epoch)
+                candidates.append({"hidden": hidden, "lr": lr, "epoch": epoch,
+                                   "train_loss": checkpoint["train_loss"],
+                                   "validation": family,
+                                   "wall_seconds_through_checkpoint": checkpoint[
+                                       "wall_seconds_through_checkpoint"]})
+                if best_key is None or key > best_key:
+                    best_key = key
+                    best_weights = checkpoint["weights"]
+                    best_pair = {"hidden": hidden, "lr": lr, "epoch": epoch}
+                    best_validation = checkpoint["validation_probabilities"]
+    model = SmallLSTM(best_pair["hidden"]).to(args.actual_device)
+    model.load_state_dict(best_weights)
+    lstm_test = score_rows(model, test, sequences, mean, std, args.actual_device)
+    length_val, length_test = length_baseline(train, val, test, sequences)
+    fold_result = {"fold": fold,
+                   "split": {"train_families": len(train_ids), "val_families": len(val_ids),
+                             "test_families": len(test_ids), "train_rows": len(train),
+                             "val_rows": len(val), "test_rows": len(test),
+                             "train_positive_families": sum(families[f][0]["historical_robust"] == "True"
+                                                            for f in train_ids),
+                             "val_positive_families": sum(families[f][0]["historical_robust"] == "True"
+                                                          for f in val_ids),
+                             "test_positive_families": sum(families[f][0]["historical_robust"] == "True"
+                                                           for f in test_ids)},
+                   "normalization": {"train_mean": mean.tolist(), "train_std": std.tolist()},
+                   "selected": best_pair, "inner_candidates": candidates, "models": {}}
+    point_rows = {}
+    for name, validation, prediction in (("lstm", best_validation, lstm_test),
+                                         ("length_only", length_val, length_test)):
+        threshold = family_threshold(val, validation)
+        fold_result["models"][name] = {"test_rows": metrics(test, prediction, threshold)}
+        ids, labels, family_scores = family_points(test, prediction)
+        for family, label, score in zip(ids, labels, family_scores):
+            item = point_rows.setdefault(family, {"family_id": family, "label": int(label)})
+            item[name + "_score"] = float(score)
+            item[name + "_pred"] = int(score >= threshold)
+    fold_result["wall_seconds"] = round(time.perf_counter() - started, 3)
+    # Сырые семейные предсказания остаются только в памяти главного процесса.
+    return fold_result, list(point_rows.values())
+
+
+def run_more_fold(job):
+    """Независимый CPU процесс для одного fold; он ничего не пишет на диск."""
+    fold, train_ids, val_ids, test_ids, args = job
+    torch.set_num_threads(1)
+    rows, families = load_rows()
+    sequences = prepare_sequences(rows)
+    return evaluate_more_fold(families, sequences, train_ids, val_ids, test_ids, args, fold)
+
+
+def pooled_family_metrics(y, score, prediction):
+    return {"auroc": float(roc_auc_score(y, score)),
+            "pr_auc": float(average_precision_score(y, score)),
+            "accuracy": float(accuracy_score(y, prediction)),
+            "balanced_accuracy": float(balanced_accuracy_score(y, prediction))}
+
+
+def summarize_oof_family(points, repeats, seed):
+    """Каждая семья один раз в OOF; bootstrap перевыбирает целые семьи парами."""
+    if len({p["family_id"] for p in points}) != len(points):
+        raise ValueError("Одна семья повторилась во внешнем тесте")
+    y = np.asarray([p["label"] for p in points])
+    if set(y) != {0, 1}:
+        raise ValueError("Pooled OOF содержит только один класс")
+    arrays = {name: (np.asarray([p[name + "_score"] for p in points]),
+                     np.asarray([p[name + "_pred"] for p in points]))
+              for name in ("lstm", "length_only")}
+    observed = {name: pooled_family_metrics(y, *values) for name, values in arrays.items()}
+    keys = ("auroc", "pr_auc", "accuracy", "balanced_accuracy")
+    observed["lstm_minus_length_only"] = {k: observed["lstm"][k] - observed["length_only"][k]
+                                           for k in keys}
+    rng = np.random.default_rng(seed)
+    positions = {label: np.flatnonzero(y == label) for label in (0, 1)}
+    draws = {name: defaultdict(list) for name in observed}
+    for _ in range(repeats):
+        sample = np.concatenate([rng.choice(positions[label], len(positions[label]), replace=True)
+                                 for label in (0, 1)])
+        scores = {name: pooled_family_metrics(y[sample], values[0][sample], values[1][sample])
+                  for name, values in arrays.items()}
+        for key in keys:
+            for name in arrays:
+                draws[name][key].append(scores[name][key])
+            draws["lstm_minus_length_only"][key].append(
+                scores["lstm"][key] - scores["length_only"][key])
+    return {"families": len(points), "positive_families": int(y.sum()),
+            "negative_families": int(len(y) - y.sum()),
+            "models": {name: {"metrics": observed[name],
+                              "family_bootstrap_95pct": {
+                                  key: [float(np.quantile(draws[name][key], 0.025)),
+                                        float(np.quantile(draws[name][key], 0.975))]
+                                  for key in keys}}
+                       for name in observed}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
@@ -344,16 +530,26 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=500)
     parser.add_argument("--smoke", action="store_true", help="3 семьи каждого класса на часть")
     parser.add_argument("--sweep", action="store_true", help="12 пар hidden × lr, выбор внутри каждого fold")
-    parser.add_argument("--folds", type=int, default=DEFAULT_FOLDS,
+    parser.add_argument("--more-folds", action="store_true", help="10 folds; 8 inner val families; epoch checkpoints")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--folds", type=int, default=None,
                         help="число внешних family folds; smoke использует 1 split")
     parser.add_argument("--result", type=Path, default=None)
     args = parser.parse_args()
+    if args.sweep and args.more_folds:
+        parser.error("Выберите один режим: --sweep или --more-folds")
+    if args.folds is None:
+        args.folds = MORE_FOLDS if args.more_folds else DEFAULT_FOLDS
     if args.hidden < 1 or args.epochs < 1 or args.bootstrap < 1 or args.lr <= 0 or args.folds < 2:
         parser.error("hidden, epochs, bootstrap, lr > 0; folds >= 2")
+    args.actual_device = resolve_device(args.device)
+    if args.actual_device == "cuda":
+        torch.cuda.set_device(0)
     torch.set_num_threads(1)
     started = time.perf_counter()
     if args.result is None:
-        name = "output-metrics-lstm-sweep-v1" if args.sweep else "output-metrics-lstm-v1"
+        name = ("output-metrics-lstm-more-folds-v1" if args.more_folds else
+                "output-metrics-lstm-sweep-v1" if args.sweep else "output-metrics-lstm-v1")
         args.result = ROOT / "experiments" / name / "result.json"
     rows, families = load_rows()
     sequences = prepare_sequences(rows)
@@ -362,7 +558,11 @@ def main():
               "limitations": ["EOS-only selected corpus; selection bias is possible",
                               "historical family label is not a causal outcome",
                               "only 12 inner validation families per fold; estimates may be unstable"],
-              "settings": vars(args) | {"result": str(args.result), "device": "cpu", "input_size": 3},
+              "settings": vars(args) | {"result": str(args.result), "input_size": 3,
+                                         "torch_version": torch.__version__,
+                                         "torch_build_cuda": torch.version.cuda,
+                                         "device_name": torch.cuda.get_device_name(0)
+                                         if args.actual_device == "cuda" else None},
               "corpus": {"rows": len(rows), "families": len(families),
                          "positive_families": sum(v[0]["historical_robust"] == "True" for v in families.values()),
                          "negative_families": sum(v[0]["historical_robust"] == "False" for v in families.values()),
@@ -376,7 +576,76 @@ def main():
                                          "then smaller hidden and learning rate",
                             "epoch_selection": "lowest inner row-level log loss",
                             "outer_test": "only the selected model is scored"}
-    if args.smoke:
+    if args.more_folds:
+        # В этом режиме значения hidden/lr/epochs задаёт search, а не флаги
+        # одиночной модели; не записываем неиспользованные defaults как настройки.
+        for name in ("hidden", "lr", "epochs"):
+            answer["settings"].pop(name)
+        answer["limitations"] = ["EOS-only selected corpus; selection bias is possible",
+                                 "historical family label is not a causal outcome",
+                                 "only eight inner validation families; hyperparameter choice is noisy",
+                                 "pooled OOF scores come from different trained models and may differ in calibration",
+                                 "earlier studies already inspected this corpus and related folds; exploratory, "
+                                 "not a fresh confirmation"]
+        answer["search"] = {"hidden_sizes": list(MORE_HIDDEN_GRID),
+                            "learning_rates": list(MORE_LR_GRID),
+                            "epoch_checkpoints": list(EPOCH_CHECKPOINTS),
+                            "selection": "lowest inner family log loss; tie: higher family AUROC, "
+                                         "then smaller hidden, learning rate, and epoch",
+                            "training": "one trajectory per hidden/lr pair, checkpoint at each listed epoch",
+                            "outer_test": "only selected checkpoint is scored"}
+        answer["protocol"] = (f"{args.folds}-fold stratified family CV; "
+                              f"{INNER_VALIDATION_FRACTION:.0%} of outer-train families "
+                              "for inner validation; no family crosses parts")
+        jobs = []
+        if args.smoke:
+            train_ids, val_ids, test_ids = split_families(families, args.seed)
+            jobs.append((0, train_ids, val_ids, test_ids, args))
+            answer["protocol"] += "; smoke selects shortest variants only"
+        else:
+            ids = sorted(families)
+            y = [int(families[f][0]["historical_robust"] == "True") for f in ids]
+            cv = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.seed)
+            for fold, (outer_train, outer_test) in enumerate(cv.split(ids, y), start=1):
+                eligible = [ids[i] for i in outer_train]
+                train_ids, val_ids = train_test_split(
+                    eligible, test_size=INNER_VALIDATION_FRACTION,
+                    stratify=[y[i] for i in outer_train], random_state=args.seed + fold)
+                jobs.append((fold, train_ids, val_ids, [ids[i] for i in outer_test], args))
+        completed = []
+        try:
+            if args.actual_device == "cuda" or args.smoke:
+                # На одной GPU не запускаем несколько folds одновременно.
+                for fold, train_ids, val_ids, test_ids, _ in jobs:
+                    print(f"fold {fold}/{len(jobs)}: train={len(train_ids)} "
+                          f"val={len(val_ids)} test={len(test_ids)} families", flush=True)
+                    completed.append(evaluate_more_fold(families, sequences, train_ids,
+                                                        val_ids, test_ids, args, fold))
+            else:
+                # Два независимых CPU процесса; H5 читается локально каждым,
+                # файлы результатов пишет только главный процесс после сборки.
+                with ProcessPoolExecutor(max_workers=MORE_CPU_WORKERS) as executor:
+                    futures = [executor.submit(run_more_fold, job) for job in jobs]
+                    for future in as_completed(futures):
+                        result = future.result()
+                        print(f"fold {result[0]['fold']}/{len(jobs)} completed", flush=True)
+                        completed.append(result)
+        except RuntimeError as exc:
+            if "out of memory" in str(exc).lower():
+                answer["status"] = "failed_oom"
+                answer["failure"] = str(exc).splitlines()[0][:400]
+                answer["completed_folds"] = len(completed)
+                args.result.parent.mkdir(parents=True, exist_ok=True)
+                args.result.write_text(json.dumps(answer, ensure_ascii=False, indent=2,
+                                                  allow_nan=False) + "\n", encoding="utf-8")
+            raise
+        completed.sort(key=lambda item: item[0]["fold"])
+        answer["status"] = "smoke_only" if args.smoke else "completed_group_cv_with_inner_search"
+        answer["folds"] = [item[0] for item in completed]
+        answer["fold_summary_rows"] = summarize_folds(answer["folds"]) if not args.smoke else None
+        points = [point for _, fold_points in completed for point in fold_points]
+        answer["pooled_oof_family"] = summarize_oof_family(points, args.bootstrap, args.seed)
+    elif args.smoke:
         train_ids, val_ids, test_ids = split_families(families, args.seed)
         answer["protocol"] = "single family split; shortest variants selected for smoke only"
         answer["folds"] = [evaluate_fold(families, sequences, train_ids, val_ids, test_ids, args, 0)]
