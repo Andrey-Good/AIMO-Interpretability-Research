@@ -4281,5 +4281,16 @@
     "acceptance": "Both terminal records explicitly identify the requested case, stop_reason=eos, and passed manifest/payload-SHA plus finite-dataset integrity. They are eligible for ordinary private-output ingestion only after a local H5 is acquired and validated; no raw H5 was downloaded, copied, or added to Git here.",
     "resource_decision": "Preserved all three healthy runs. Did not launch fea0f2ecee1da:original, a second Edge job, or any retry; Edge reservation remains governed by the prior 34320-second gate.",
     "followup": "A later bounded import may download only these two immutable private output archives, compute local H5 SHA-256, validate manifests and finiteness via the existing ingestion script, then import confirmed EOS without Git raw data. Do not retry the failed download route blindly."
+  },
+  "heartbeat_20260930_1005z_terminal_followup": {
+    "source": "Immutable private Kaggle Viewer Output pages in the assigned Chrome profiles; each compact context-retry-result.json explicitly reports exact case_id, stop_reason, generated_tokens, returncode 0, notrun [], and manifest/payload SHA plus finite numeric datasets passed.",
+    "observed": [
+      {"case_id": "f69cbb0786764:v02", "account": "alexanderurakov", "script_version_id": 354057974, "status": "terminal_success", "runtime_seconds": 14129.5, "generated_tokens": 30588, "stop_reason": "time_budget", "output_size": "83.98 MB"},
+      {"case_id": "fc4a9690e0f61:original", "account": "alexanderurakov", "script_version_id": 354058348, "status": "terminal_success", "runtime_seconds": 8614.2, "generated_tokens": 22898, "stop_reason": "eos", "output_size": "65.28 MB"},
+      {"case_id": "fc4a9690e0f61:v01", "account": "iurakova", "script_version_id": 354058173, "status": "terminal_success", "runtime_seconds": 10591.7, "generated_tokens": 25859, "stop_reason": "eos", "output_size": "72.43 MB"}
+    ],
+    "accounting": "Along with the preceding immutable followup, all five jobs are terminal: four remote EOS and one time_budget. Starting from 417 locally verified EOS, the four new remote EOS remain pending local private H5 acquisition and ingestion; do not report 421 locally verified until that audit passes.",
+    "resource_decision": "No new job was launched. fea0f2ecee1da:original remains unassigned; quota and slot reserve not freshly checked in this bounded terminal audit. Historical unknown-stop and memory_budget cases were not retried.",
+    "followup": "Acquire immutable private output H5 by a justified download route, validate local SHA/finite/exact identity, and ingest only EOS through the existing local pipeline. Recheck fresh numeric quota and free slots before any new GPU run."
   }
 }
