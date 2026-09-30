@@ -4293,4 +4293,92 @@
     "resource_decision": "No new job was launched. fea0f2ecee1da:original remains unassigned; quota and slot reserve not freshly checked in this bounded terminal audit. Historical unknown-stop and memory_budget cases were not retried.",
     "followup": "Acquire immutable private output H5 by a justified download route, validate local SHA/finite/exact identity, and ingest only EOS through the existing local pipeline. Recheck fresh numeric quota and free slots before any new GPU run."
   }
+,
+  "heartbeat_20260930_local_four_eos_ingestion": {
+  "scope": "One bounded direct-file UI download and incremental private ingestion of the four immutable remote EOS; no new GPU job, predictor run, labels, split, holdout, historical retry or public output.",
+  "acquisition_route": "Selected visible H5 in immutable Output file tree, used per-file Download once. Chrome files reached their ordinary H5 names. Edge download event timed out, but stable 51535932-byte crdownload passed the closed-H5 manifest/payload SHA plus finite-float/encoded-state audit and its private copy passed again; browser source preserved. edge://downloads inspection was rejected by browser URL policy; no workaround attempted.",
+  "verified_outputs": [
+    {
+      "case_id": "feab8ba700d51:v01",
+      "script_version_id": 354055508,
+      "generated_tokens": 17397,
+      "stop_reason": "eos",
+      "sha256": "deb0fb3bd142eb88c7f19ed8e0c0f4391d7b6073a6989a8ef884f57725714db3",
+      "bytes": 51535932,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "fc4a9690e0f61:original",
+      "script_version_id": 354058348,
+      "generated_tokens": 22898,
+      "stop_reason": "eos",
+      "sha256": "274ee75283cb5491c9273aab50c61eb8adeda00293d0b05b34a77d5eed9d2c36",
+      "bytes": 64826700,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "fc4a9690e0f61:v01",
+      "script_version_id": 354058173,
+      "generated_tokens": 25859,
+      "stop_reason": "eos",
+      "sha256": "12c41f9d80bb852324c6c35d91f02e117c28508b9e2eaad60c55e98ba31f012b",
+      "bytes": 71974880,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "f1089ff039ae4:v06",
+      "script_version_id": 354058493,
+      "generated_tokens": 18133,
+      "stop_reason": "eos",
+      "sha256": "30f965f638c0c28c2695d07b94a3dd302add37a61f28f868dd774b444d855db7",
+      "bytes": 53135652,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    }
+  ],
+  "ingestion_counts": {
+    "h5_in_zip": 4,
+    "added": 4,
+    "already_local": 0,
+    "other_or_partial": 0,
+    "invalid": 0
+  },
+  "merge_verification": {
+    "prior_verified_eos": 417,
+    "added_verified_eos": 4,
+    "local_verified_eos": 421,
+    "unique_index_rows": 421,
+    "unique_ready_rows": 421,
+    "existing_rows_and_labels_preserved": true,
+    "manifest_payload_sha_finite": "passed for four new H5",
+    "canonical_exact_ids": true,
+    "missing_archives": [],
+    "new_case_ids": [
+      "f1089ff039ae4:v06",
+      "fc4a9690e0f61:original",
+      "fc4a9690e0f61:v01",
+      "feab8ba700d51:v01"
+    ],
+    "issues": []
+  },
+  "private_receipts": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/ingestion-20260930/receipt.json and merge-verification.json; raw H5/ZIP remain ignored and private.",
+  "pipeline_fix": {
+    "branch": "research/corpus-ingest-followup",
+    "commit": "d15556e",
+    "change": "Canonical exact-ID gate, locally verified EOS and finite datasets, dynamic counts, preserve prior problem/family metadata; historical remainingcoverage402 no longer truncates current corpus.",
+    "cpu_check": "Canonical finite EOS accepted; NaN, time_budget and outside-selection ID rejected. Existing417 rows/labels/hashes/decoded outputs preserved, only source_h5 provenance may change."
+  },
+  "resource_gate": {
+    "account": "urakovandrey",
+    "gpu_available": "8h available of30h",
+    "active_events": 0,
+    "fresh_ui": "Account quota menu and new immutable Viewer Active Events showed No Active Events /0 Active Events.",
+    "candidate": "fea0f2ecee1da:original",
+    "candidate_not_in_ready": true,
+    "decision": "Not launched: exact case has historical time_budget and recent notrun metadata but no case-specific numeric runtime/completion-duration evidence in the bounded journal/registry lookup. Fresh8h and free0 alone do not establish a sufficient allocation with save300s; no blind full12h allocation."
+  }
+}
 }
