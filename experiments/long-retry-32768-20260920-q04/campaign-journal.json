@@ -4213,6 +4213,15 @@
       "input_picker": "The private Notebook Output picker lists the source notebook but exposes no version selector; its Add action mounts the notebook current output (latest Version 8), not immutable scriptVersionId 353280634.",
       "cleanup": "Removed the current-output attachment. The CPU audit cell was not executed with a non-version-pinned source."
     },
-    "result": "No version-specific mounted-input path was available in this single new route. Do not infer the historical saved case ID or stop_reason, and do not repeat this picker route without an immutable-version attachment option or compact manifest artifact."
+    "result": "The one imported CPU route failed before any manifest read because it had no mounted H5. The only available picker attachment is latest/current notebook output without an immutable-version selector, so it cannot repair this version-specific audit. Do not infer the historical saved case ID or stop_reason, and do not repeat this route without an immutable-version attachment option or compact manifest artifact.",
+    "execution": {
+      "imported_cpu_version": 354059606,
+      "accelerator": "None",
+      "runtime_seconds": 20.7,
+      "terminal_status": "failed_before_any_manifest_read",
+      "immutable_log": "At 11.4 seconds the first-cell assertion `assert len(rows)==1, rows` failed with `AssertionError: []`; no H5 paths were present, Output was 0 B.",
+      "cause": "Kaggle Import immediately published/executed the notebook before an input could be attached.",
+      "followup": "The current-output attachment was subsequently tested only in the draft picker, then removed; no second CPU run was made."
+    }
   }
 }
