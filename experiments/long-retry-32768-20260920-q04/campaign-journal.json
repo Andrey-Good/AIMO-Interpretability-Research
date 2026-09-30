@@ -4612,5 +4612,74 @@
   "checks": "Closed manifest SHA, every payload dataset SHA/schema, finite floats/encoded states, exactID/EOS/token counts, stable source during audit and matching canonicalcopySHA. Existing421rows preserved exactly; index/ready426unique,72families, no missing archives.",
   "accounting": "426localverifiedEOS/432. No saved-unknown stop reasons remain among the7resolved records; two additional memory_budget outputs classified separately.",
   "launch": "No new job launched in this ingestion step. A separate fresh Edge resource gate may assess remaining feaoriginal based on comparable family histories."
+},
+  "feaoriginal_launch_20260930_354161273": {
+  "observed_at_utc": "2026-09-30T14:01:15.097108+00:00",
+  "case_ids": [
+    "fea0f2ecee1da:original"
+  ],
+  "attempt": "context-retry-onecase-fea0f2ecee1da-original-20260930",
+  "owner": "urakovandrey",
+  "notebook_slug": "aimo-context-retry-onecase-feab8ba700d51-v01",
+  "script_version_id": 354161273,
+  "version_number": 2,
+  "version_label": "fea0f2ecee1da-original-20260930",
+  "viewer_url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01?scriptVersionId=354161273",
+  "save_mode": "Save & Run All (Commit)",
+  "privacy": "PRIVATE visibly confirmed in immutable viewer",
+  "status": "Running for 316.5s visibly confirmed",
+  "accelerator": "GPU T4 x2",
+  "active_events": 1,
+  "draft_session": "off after Save & Run All",
+  "prelaunch_resource_receipt": {
+    "observed_at_utc_approx": "2026-09-30T13:49:00Z",
+    "account_gpu_available_hours": 8,
+    "session_options_gpu_used": "21:59 / 30 hours",
+    "active_events": 0,
+    "draft_session": "off",
+    "internet": "on",
+    "environment_selection": "Pin original environment",
+    "exact_ready_dedup": "candidate absent from actual ready426"
+  },
+  "budget": {
+    "quota_allocation_seconds": 27900,
+    "platform_deadline_unix": 1790804174,
+    "save_reserve_seconds": 300,
+    "collection_deadline": "min(platform UTC deadline minus current UTC, allocation) minus save reserve; setup included",
+    "reasoning": "Family EOS token counts 3381,5103,3103,2412,2910. Conservative 2 tokens/s from comparable 30588 tokens/14129.5s including setup gives 5103/2=2551.5s plus setup, well below allocation. Estimate only; future original EOS duration unknown."
+  },
+  "method": {
+    "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+    "max_position_embeddings": 131072,
+    "stop_policy": "EOS or model context, no arbitrary token cap",
+    "memory_guard": "unchanged; 1GiB minimum free",
+    "prompt_context_and_payload": "unchanged existing first and third cells; second-cell IDS/ATTEMPT overrides precede selection construction",
+    "submission_route": "CodeMirror whole second cell Ctrl+A/paste, then visible Save & Run All"
+  },
+  "startup": {
+    "weights_loaded": "399/399 at 208.9s",
+    "memory_guard_config": "device0 local_layers16 bytes_per_token65536; device1 local_layers20 bytes_per_token81920",
+    "actual_current": "fea0f2ecee1da:original",
+    "generated_tokens": 784,
+    "generation_seconds": 101.1,
+    "tokens_per_second": 7.757,
+    "errors": 0,
+    "total": 1,
+    "completed": 0,
+    "skipped": 0,
+    "log_time_seconds": 310.9,
+    "memory_guard_at_tokens": 768,
+    "guard_available_bytes": [
+      8011761152,
+      6454211584
+    ],
+    "guard_required_bytes": [
+      1126807040,
+      1127425536
+    ]
+  },
+  "outcome_limit": "Generation still Running, no terminal stop or saved H5 proof yet; corpus remains426.",
+  "private_receipt": "data/eos-corpus/ingestion-five-20260930/launch-receipt.json"
 }
 }
