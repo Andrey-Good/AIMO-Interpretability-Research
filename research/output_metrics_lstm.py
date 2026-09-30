@@ -1,8 +1,12 @@
-"""Проверка связи метрики выхода с исторической меткой семьи.
+"""Проверка связи метрик выхода с исторической меткой семьи.
 
-Запуск: .venv/Scripts/python.exe research/output_metrics_lstm.py
-Быстрая проверка: добавьте --smoke. Значения опыта задаются аргументами ниже.
-Это исследовательская модель для локального EOS-корпуса, не решение Codabench.
+Запуск: .venv/Scripts/python.exe research/output_metrics_lstm.py --sweep
+Без --sweep повторяется исходная модель hidden=8, lr=0.001.
+Быстрая проверка кода: добавьте --smoke (её метрики не научный результат).
+
+Карта файла: 1 — H5, 2 — последовательности, 3 — семьи и нормировка,
+4 — LSTM, 5 — обучение, 6 — метрики и сравнение с длиной.
+Все настройки запуска находятся сразу ниже. Модель локальная, не Codabench.
 """
 
 import argparse
@@ -26,6 +30,13 @@ from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / "data/eos-corpus/ready.csv"
+
+# Настройки легко менять здесь или аргументами командной строки.
+DEFAULT_SEED = 42
+DEFAULT_EPOCHS = 3
+DEFAULT_FOLDS = 5
+HIDDEN_GRID = (4, 8, 16, 32)
+LR_GRID = (0.0003, 0.001, 0.003)
 
 
 # 1. Читаем только локальные завершённые EOS-ответы.
@@ -190,6 +201,20 @@ def length_baseline(train, val, test, sequences):
     return model.predict_proba(feature(val))[:, 1], model.predict_proba(feature(test))[:, 1]
 
 
+def family_validation(rows, scores):
+    """Один голос на семью: средняя вероятность её вариантов."""
+    groups = defaultdict(list)
+    for row, score in zip(rows, scores):
+        groups[row["family_id"]].append((int(row["historical_robust"] == "True"), float(score)))
+    y = np.asarray([items[0][0] for items in groups.values()])
+    p = np.asarray([np.mean([score for _, score in items]) for items in groups.values()])
+    clipped = np.clip(p, 1e-7, 1 - 1e-7)
+    loss = float(np.mean(-y * np.log(clipped) - (1 - y) * np.log(1 - clipped)))
+    return {"family_auroc": float(roc_auc_score(y, p)),
+            "family_pr_auc": float(average_precision_score(y, p)),
+            "family_log_loss": loss}
+
+
 def choose_threshold(rows, scores):
     y = labels_of(rows)
     candidates = np.r_[0, (np.sort(np.unique(scores))[:-1] + np.sort(np.unique(scores))[1:]) / 2, 1]
@@ -241,9 +266,28 @@ def evaluate_fold(families, sequences, train_ids, val_ids, test_ids, args, fold)
     if any(not {0, 1}.issubset(set(labels_of(part))) for part in (train, val, test)):
         raise ValueError("В одной из частей нет обоих классов")
     mean, std = normalize(sequences, train)
-    model, history = train_lstm(train, val, sequences, mean, std,
-                                args.hidden, args.epochs, args.lr, args.seed + fold)
-    lstm_val = score_rows(model, val, sequences, mean, std)
+    candidates = [(args.hidden, args.lr)]
+    if args.sweep:
+        candidates = [(hidden, lr) for hidden in HIDDEN_GRID for lr in LR_GRID]
+    inner_scores = []
+    best_key, best_model, best_val, best_history, best_pair = None, None, None, None, None
+    for hidden, lr in candidates:
+        print(f"  hidden={hidden} lr={lr:g}", flush=True)
+        model, history = train_lstm(train, val, sequences, mean, std,
+                                    hidden, args.epochs, lr, args.seed + fold)
+        validation = score_rows(model, val, sequences, mean, std)
+        family_score = family_validation(val, validation)
+        # Параметры выбирает только inner validation. AUROC — главный критерий,
+        # log loss разрешает ничью; меньшая сеть и lr разрешают полную ничью.
+        key = (family_score["family_auroc"], -family_score["family_log_loss"], -hidden, -lr)
+        inner_scores.append({"hidden": hidden, "lr": lr, "best_epoch": min(
+            history, key=lambda item: item["val_loss"])["epoch"],
+            "validation": family_score, "epoch_history": history})
+        if best_key is None or key > best_key:
+            best_key, best_model, best_val, best_history, best_pair = (
+                key, model, validation, history, {"hidden": hidden, "lr": lr})
+    # Внешний тест открывается ровно после выбора пары и лучшей эпохи.
+    model, history, lstm_val = best_model, best_history, best_val
     lstm_test = score_rows(model, test, sequences, mean, std)
     length_val, length_test = length_baseline(train, val, test, sequences)
     result = {"fold": fold, "split": {"train_families": len(train_ids),
@@ -252,7 +296,8 @@ def evaluate_fold(families, sequences, train_ids, val_ids, test_ids, args, fold)
                                        "test_positive_families": sum(families[f][0]["historical_robust"] == "True"
                                                                      for f in test_ids)},
               "normalization": {"train_mean": mean.tolist(), "train_std": std.tolist()},
-              "history": history, "models": {}}
+              "history": history, "selected_pair": best_pair,
+              "inner_candidates": inner_scores, "models": {}}
     for name, validation, prediction in (("lstm", lstm_val, lstm_test),
                                          ("length_only", length_val, length_test)):
         threshold = choose_threshold(val, validation)
@@ -292,31 +337,45 @@ def summarize_folds(folds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--hidden", type=int, default=8)
-    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--bootstrap", type=int, default=500)
     parser.add_argument("--smoke", action="store_true", help="3 семьи каждого класса на часть")
-    parser.add_argument("--folds", type=int, default=5, help="число внешних family folds; smoke использует 1 split")
-    parser.add_argument("--result", type=Path, default=ROOT / "experiments/output-metrics-lstm-v1/result.json")
+    parser.add_argument("--sweep", action="store_true", help="12 пар hidden × lr, выбор внутри каждого fold")
+    parser.add_argument("--folds", type=int, default=DEFAULT_FOLDS,
+                        help="число внешних family folds; smoke использует 1 split")
+    parser.add_argument("--result", type=Path, default=None)
     args = parser.parse_args()
     if args.hidden < 1 or args.epochs < 1 or args.bootstrap < 1 or args.lr <= 0 or args.folds < 2:
         parser.error("hidden, epochs, bootstrap, lr > 0; folds >= 2")
     torch.set_num_threads(1)
     started = time.perf_counter()
+    if args.result is None:
+        name = "output-metrics-lstm-sweep-v1" if args.sweep else "output-metrics-lstm-v1"
+        args.result = ROOT / "experiments" / name / "result.json"
     rows, families = load_rows()
     sequences = prepare_sequences(rows)
     answer = {"status": "smoke_only" if args.smoke else "completed_single_split",
               "question": "output_metrics[0:3] sequence -> historical_robust",
               "limitations": ["EOS-only selected corpus; selection bias is possible",
                               "historical family label is not a causal outcome",
-                              "one family split cannot establish reliable generalization"],
+                              "only 12 inner validation families per fold; estimates may be unstable"],
               "settings": vars(args) | {"result": str(args.result), "device": "cpu", "input_size": 3},
               "corpus": {"rows": len(rows), "families": len(families),
                          "positive_families": sum(v[0]["historical_robust"] == "True" for v in families.values()),
                          "negative_families": sum(v[0]["historical_robust"] == "False" for v in families.values()),
                          "tokens": sum(map(len, sequences.values()))}}
+    if args.sweep:
+        answer["limitations"].append(
+            "outer folds were already inspected in the earlier fixed-model study; "
+            "this comparison is exploratory, not an untouched confirmation")
+        answer["search"] = {"hidden_sizes": list(HIDDEN_GRID), "learning_rates": list(LR_GRID),
+                            "selection": "highest inner family AUROC; tie: lower family log loss, "
+                                         "then smaller hidden and learning rate",
+                            "epoch_selection": "lowest inner row-level log loss",
+                            "outer_test": "only the selected model is scored"}
     if args.smoke:
         train_ids, val_ids, test_ids = split_families(families, args.seed)
         answer["protocol"] = "single family split; shortest variants selected for smoke only"
@@ -329,7 +388,8 @@ def main():
         y = [int(families[f][0]["historical_robust"] == "True") for f in ids]
         cv = StratifiedKFold(n_splits=args.folds, shuffle=True, random_state=args.seed)
         answer["status"] = "completed_group_cross_validation"
-        answer["protocol"] = f"{args.folds}-fold stratified family CV; 20% of outer-train families as inner validation"
+        answer["protocol"] = (f"{args.folds}-fold stratified family CV; 20% of outer-train families "
+                              "as inner validation; outer test used once after inner selection")
         answer["folds"] = []
         for fold, (outer_train, outer_test) in enumerate(cv.split(ids, y), start=1):
             eligible = [ids[i] for i in outer_train]
@@ -341,6 +401,19 @@ def main():
             answer["folds"].append(evaluate_fold(families, sequences, train_ids, val_ids,
                                                  test_ids, args, fold))
         answer["fold_summary"] = summarize_folds(answer["folds"])
+        if args.sweep:
+            reference = ROOT / "experiments/output-metrics-lstm-v1/result.json"
+            if reference.exists():
+                previous = json.loads(reference.read_text(encoding="utf-8"))
+                answer["reference_fixed_model"] = {
+                    "path": str(reference.relative_to(ROOT)),
+                    "settings": {"hidden": previous["settings"]["hidden"],
+                                 "lr": previous["settings"]["lr"],
+                                 "epochs": previous["settings"]["epochs"]},
+                    "fold_summary": previous["fold_summary"],
+                    "sweep_minus_fixed_auroc": float(
+                        answer["fold_summary"]["lstm"]["auroc"]["fold_mean"]
+                        - previous["fold_summary"]["lstm"]["auroc"]["fold_mean"])}
     answer["total_wall_seconds"] = round(time.perf_counter() - started, 3)
     args.result.parent.mkdir(parents=True, exist_ok=True)
     args.result.write_text(json.dumps(answer, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
