@@ -3797,5 +3797,34 @@
       },
       "decision": "Accept as a new exact EOS result; the terminal immutable Viewer reports successful integrity verification."
     }
+  },
+  "onecase_feab8ba700d51_v01_launch_20260930_0529z": {
+    "scope": "One authorized private Kaggle Save & Run All on Edge urakovandrey for unresolved exact ID feab8ba700d51:v01; no label, holdout, TPU, public-output, or raw-data action.",
+    "source": {
+      "prepared_notebook": "dist/context-retry/context-retry-onecase-feab8ba700d51-v01-launch.ipynb",
+      "sha256": "a2383b4443d16751b943db0c9134659ce5f8ab44fb25af465d716a9d893b53ba",
+      "import": "Kaggle File > Import Notebook, browser-specific file chooser plus setFiles",
+      "validation": "All three code cells compiled locally; exact case ID occurs once; PAYLOAD assignment occurs once; T4x2 assertion, FP16, pinned 131072 context, and 300-second save reserve are present."
+    },
+    "resource_gate": {
+      "account": "urakovandrey",
+      "fresh_account_quota": "GPU 9h32m available of 30h",
+      "active_events_before_launch": 0,
+      "accelerator": "GPU T4 x2",
+      "runtime_budget_seconds": 14400,
+      "save_reserve_seconds": 300,
+      "platform_deadline_unix": 1790760500,
+      "runtime_basis": "feab8ba700d51:v04 completed EOS at 20726 tokens in 7188.1 seconds; scaling that observed rate to 36979 tokens gives 12850 seconds, leaving about 25 minutes before the 4-hour budget."
+    },
+    "launch": {
+      "url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01?scriptVersionId=354055508",
+      "script_version_id": 354055508,
+      "version_number": 1,
+      "version_name": "feab8ba700d51-v01-20260930",
+      "privacy": "private",
+      "status_observed": "running",
+      "startup_evidence": "Kaggle Active Events showed Version #1 with GPU T4 x2 as Running immediately after Save & Run All.",
+      "acceptance": "No terminal output, stop reason, H5, or integrity result has been observed; do not count as EOS or relaunch while healthy."
+    }
   }
 }
