@@ -1,0 +1,43 @@
+group,description,features,nonrobust_families_observed,robust_families_observed,status,inferential
+G,Компактный geometry predictor block,468,36,36,"{""descriptive"": 468}",descriptive
+L,Length baseline,7,36,36,"{""constant"": 3, ""descriptive"": 4}",descriptive
+anchor,Три anchors и направления между ними,1404,36,36,"{""descriptive"": 1404}",24 predeclared scalars only
+derived,12 cosine/ratio/Gram quantities,2880,36,36,"{""descriptive"": 2880}",24 predeclared scalars only
+early,Early output/geometry,166,36,36,"{""descriptive"": 166}",descriptive
+early_L,Early length,2,36,36,"{""descriptive"": 1, ""constant"": 1}",descriptive
+geometry,Все 13 geometry channels по времени и глубине,28600,36,36,"{""descriptive"": 28600}",descriptive
+geometry_transformed,Energy log1p / signed dot asinh,481,36,36,"{""descriptive"": 481}",24 predeclared scalars only
+ids,Категориальные token ID summaries,72,36,36,"{""descriptive"": 60, ""constant"": 12}",descriptive
+metadata,"Counts, masks, roles, availability, positions",26,36,36,"{""descriptive"": 17, ""constant"": 9}",descriptive
+next_token,next_token,78,36,36,"{""descriptive"": 78}",descriptive
+output,Выходное распределение и все top20 ранги,2695,36,36,"{""descriptive"": 2620, ""constant"": 75}",24 predeclared scalars only
+phase_geometry,Фазовые geometry mean/variance и contrasts,4680,36,36,"{""descriptive"": 3744, ""absent"": 936}",descriptive
+phase_h,Фазовые h mean/variance/directions/projections,2016,36,36,"{""descriptive"": 2016}",24 predeclared scalars only
+prompt_Q,Геометрия условия Q,2600,36,36,"{""descriptive"": 2600}",descriptive
+raw,"Raw Q/generated h/a/m, только descriptive",4104,2,4,"{""descriptive"": 4104}",descriptive
+s01_entropy,s01_entropy,1,36,36,"{""descriptive"": 1}",descriptive
+s02_surprisal,s02_surprisal,1,36,36,"{""descriptive"": 1}",descriptive
+s03_margin,s03_margin,1,36,36,"{""descriptive"": 1}",descriptive
+s04_tail_mass,s04_tail_mass,1,36,36,"{""descriptive"": 1}",descriptive
+s05_entropy_sd,s05_entropy_sd,1,36,36,"{""descriptive"": 1}",descriptive
+s06_entropy_slope,s06_entropy_slope,1,36,36,"{""descriptive"": 1}",descriptive
+s07_entropy_late_early,s07_entropy_late_early,1,36,36,"{""descriptive"": 1}",descriptive
+s08_loga2,s08_loga2,1,36,36,"{""descriptive"": 1}",descriptive
+s09_logm2,s09_logm2,1,36,36,"{""descriptive"": 1}",descriptive
+s10_logr2,s10_logr2,1,36,36,"{""descriptive"": 1}",descriptive
+s11_logh2,s11_logh2,1,36,36,"{""descriptive"": 1}",descriptive
+s12_cosam,s12_cosam,1,36,36,"{""descriptive"": 1}",descriptive
+s13_cosra,s13_cosra,1,36,36,"{""descriptive"": 1}",descriptive
+s14_cosrm,s14_cosrm,1,36,36,"{""descriptive"": 1}",descriptive
+s15_update_ratio,s15_update_ratio,1,36,36,"{""descriptive"": 1}",descriptive
+s16_branch_cancel,s16_branch_cancel,1,36,36,"{""descriptive"": 1}",descriptive
+s17_cosrh,s17_cosrh,1,36,36,"{""descriptive"": 1}",descriptive
+s18_R_mean_norm,s18_R_mean_norm,1,36,36,"{""descriptive"": 1}",descriptive
+s19_R_trace_var,s19_R_trace_var,1,36,36,"{""descriptive"": 1}",descriptive
+s20_R_cancellation,s20_R_cancellation,1,36,36,"{""descriptive"": 1}",descriptive
+s21_QR_cos,s21_QR_cos,1,36,36,"{""descriptive"": 1}",descriptive
+s22_RA_cos,s22_RA_cos,1,36,36,"{""descriptive"": 1}",descriptive
+s23_anchor_QG_cos,s23_anchor_QG_cos,1,36,36,"{""descriptive"": 1}",descriptive
+s24_sparse_adj_cos,s24_sparse_adj_cos,1,36,36,"{""descriptive"": 1}",descriptive
+sparse,Sparse first/hash/last snapshots,864,36,36,"{""descriptive"": 864}",24 predeclared scalars only
+provenance,Collector/limit category proportions,11,36,36,"{""descriptive"": 11}",descriptive

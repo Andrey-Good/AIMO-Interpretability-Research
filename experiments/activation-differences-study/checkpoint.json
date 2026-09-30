@@ -1,0 +1,101 @@
+{
+  "status": "fixed_checkpoint_awaiting_fresh_review",
+  "units": {
+    "completed": 100,
+    "total": 1000,
+    "protocol_code_freeze": 58,
+    "case_extraction": 42,
+    "remaining": 900
+  },
+  "pilot_coverage": {
+    "cases": 42,
+    "families": 35,
+    "raw_cases": 2
+  },
+  "measurements": {
+    "elapsed_seconds": 60.4399926999904,
+    "extraction_seconds": 56.690147799949045,
+    "peak_rss_bytes": 778764288,
+    "physical_read_bytes": 2492509972,
+    "physical_read_counter_scope": "Windows process IO transfer bytes; cache/file-system physical disk service is not separately observable",
+    "pilot_physical_h5_bytes": 1207855166,
+    "logical_elements": 362766150,
+    "cache_bytes": 29185930,
+    "chunk_size": 256,
+    "cases_completed": 42,
+    "forecast_extraction_seconds": 812.7401584162611,
+    "forecast_total_execution_seconds": 15216.490003316303,
+    "forecast_inputs": {
+      "totals": {
+        "physical_h5_bytes": 11495775718,
+        "logical_elements": 3467205851,
+        "cases": 417
+      },
+      "safety_factor": 1.5,
+      "remaining_stage_caps_seconds": 14400,
+      "already_done_extraction_seconds": 56.690147799949045
+    }
+  },
+  "pilot_rework": {
+    "elapsed_seconds": 60.4399926999904,
+    "cache_recomputed_cases": 42,
+    "old_cache_archived": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\activation-differences-study-v1\\retired-pilot-v1"
+  },
+  "feature_version": "activation-differences-features-v2-cosine-energy-relative-catalogue",
+  "code_hashes": {
+    "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\research\\activation_differences.py": "56816cad2f12abe7f6735d6b204f05a8b00775cfbc0f6ed44c3096b836a7d2b4",
+    "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\research\\activation_differences_predictor.py": "8ce22c0fec7a60c70d5ab336a7cb62ed1fd68dcf24bdc8fe86e99df052c2d841",
+    "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\research\\activation_differences_run.py": "4c8b26f8abb5050082b373077bd7ab1d27982ed1f7f03edf0a56c04263668a99"
+  },
+  "synthetic_checks": {
+    "features": {
+      "status": "passed",
+      "checks": [
+        "native FP16 reinterpretation",
+        "selected-token bins partition",
+        "zero denominator missing",
+        "normalized Gram determinants",
+        "energy identity with sample M2",
+        "orthogonal/zero vector cosine",
+        "block/depth order"
+      ],
+      "predictor_fits": 0,
+      "real_predictor_evaluations": 0,
+      "statistical_inference_runs": 0
+    },
+    "predictor": {
+      "status": "passed",
+      "train_only_transform": true,
+      "review_gate": true,
+      "fits": 0,
+      "metrics_evaluations": 0
+    },
+    "wrappers": {
+      "status": "passed",
+      "checks": [
+        "OOF family/fold/order audit",
+        "duplicate rejection",
+        "known pooled/fold metrics",
+        "known paired logloss difference and toyCI",
+        "summary missingness",
+        "report JSON/Markdown wiring"
+      ],
+      "toy_bootstrap_repeats": 8,
+      "real_fits": 0,
+      "real_metrics": 0,
+      "real_statistical_runs": 0
+    },
+    "pilot_cache_audit": "42/42 passed",
+    "O_head_columns_and_values": "unchanged across all42",
+    "old_features_changed_values": 0,
+    "new_descriptive_columns": 1568,
+    "compatibility": "v1 caches archived, all42 v2 recomputed; mixed version rejected"
+  },
+  "private_packet_path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\activation-differences-study-v1\\fixed-neutral-pre-review-packet.json",
+  "executed": {
+    "predictor_fits": 0,
+    "predictor_evaluations": 0,
+    "effects_permutations_bootstraps": 0
+  },
+  "acceptance": "not accepted; fresh pre-run review required"
+}
