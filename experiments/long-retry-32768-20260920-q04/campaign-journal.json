@@ -4802,5 +4802,34 @@
     },
     "private_receipt": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/launch-f69v02-long-20260930/receipt.json; startup-logs.txt and immutable-running.png remain private/ignored",
     "outcome_limit": "Corpus remains427verifiedEOS/432; launched job is not a terminal EOS result."
-  }
+  },
+  "f69v02_bounded_monitor_20260930_2016": {
+  "observed_at_utc": "2026-09-30T20:16:00Z",
+  "script_version_id": 354217880,
+  "viewer_url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01?scriptVersionId=354217880",
+  "actual_case_id": "f69cbb0786764:v02",
+  "privacy": "PRIVATE",
+  "accelerator": "GPU T4 x2",
+  "active_events": 1,
+  "status": "Running for 6809.3s",
+  "latest_log_time_seconds": 6820.4,
+  "generated_tokens": 19847,
+  "generation_seconds": 6633.4,
+  "tokens_per_second": 2.992,
+  "completed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "total": 1,
+  "memory_guard_at_tokens": 19840,
+  "guard_available_bytes": [
+    6762926592,
+    4893412352
+  ],
+  "guard_required_bytes": [
+    2225621504,
+    2226801152
+  ],
+  "observation_route": "Fresh existing Edge extension immutable viewer DOM; native minimized-window activation unavailable, browser extension remained usable.",
+  "outcome_limit": "Running, no terminal stop/H5 audit. Corpus remains427verifiedEOS; no download/ingestion/new GPU jobs."
+}
 }
