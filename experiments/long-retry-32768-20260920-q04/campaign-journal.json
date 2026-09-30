@@ -4381,4 +4381,37 @@
     "decision": "Not launched: exact case has historical time_budget and recent notrun metadata but no case-specific numeric runtime/completion-duration evidence in the bounded journal/registry lookup. Fresh8h and free0 alone do not establish a sufficient allocation with save300s; no blind full12h allocation."
   }
 }
+,
+  "heartbeat_20260930_historical_direct_json_probe": {
+  "scope": "One bounded historical tiny-JSON download probe using the newly successful visible direct-file route; no GPU, H5 acquisition, code, labels, split or corpus regeneration.",
+  "target": {
+    "account": "alexanderurakov",
+    "browser_profile": "Chrome1",
+    "shard": "context-retry-shard-03",
+    "script_version_id": 353280634,
+    "immutable_output_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/output?scriptVersionId=353280634"
+  },
+  "observed": {
+    "authenticated_private": true,
+    "version_banner": "old version6of8",
+    "selected_file": "context-retry-result.json",
+    "file_bytes": 507,
+    "returncodes": [
+      0
+    ],
+    "per_case_count": 1,
+    "per_case_record": "collapsed; exact stop_reason not newly acquired",
+    "notrun": [
+      "f69cbb0786764:v02",
+      "fc4a9690e0f61:original",
+      "feab8ba700d51:v04"
+    ],
+    "integrity_preview": "manifest/payload SHA and finite numeric datasets passed",
+    "download_action": "Visible per-file Download clicked exactly once; archive Download was not used.",
+    "local_result": "Two scoped read-only Downloads checks found no context-retry-result JSON and no file written in the preceding5minutes. No download completion or private JSON acquisition established."
+  },
+  "decision": "Stop this route without retries: local tiny JSON was not acquired. Do not infer permission failure, download cause, exact per-case stop reason, or EOS. Historical02/07 were not opened; no unknown-stop record was changed.",
+  "local_verified_eos_unchanged": 421,
+  "launch": "No feaoriginal launch; prior runtime budget gate unchanged."
+}
 }
