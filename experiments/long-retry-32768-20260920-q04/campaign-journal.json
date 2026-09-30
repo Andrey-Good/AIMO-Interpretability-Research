@@ -3826,5 +3826,69 @@
       "startup_evidence": "Kaggle Active Events showed Version #1 with GPU T4 x2 as Running immediately after Save & Run All.",
       "acceptance": "No terminal output, stop reason, H5, or integrity result has been observed; do not count as EOS or relaunch while healthy."
     }
+  },
+  "parallel_unresolved_launches_20260930_0543z": {
+    "scope": "Four distinct authorized private Kaggle Save & Run All jobs for confirmed unresolved exact IDs, after fresh account/auth/quota checks; no labels, holdout, TPU, public output, or raw-data action.",
+    "common_validation": "Every uploaded notebook has exactly three compiling Python cells, its exact ID once, one PAYLOAD assignment, pinned DeepSeek revision, FP16 greedy collection, context 131072, T4x2 assertion, memory guard, and a 300-second final-save reserve.",
+    "resource_gate": {
+      "alexanderurakov": "GPU 10h54m available of 30h and 0 active events before the first of two 4-hour allocations; both T4 x2 launch confirmations showed 10 hours remaining.",
+      "iurakova": "GPU 8h22m available of 30h and 0 active events before the first of two 4-hour allocations; both T4 x2 launch confirmations showed 8 hours remaining.",
+      "allocation": "Each one-case job has QUOTA_ALLOCATION_SECONDS=14400 and SAVE_RESERVE_SECONDS=300. Two jobs per account are within the fresh observed availability and retain the in-job save reserve."
+    },
+    "launches": [
+      {
+        "case_id": "f69cbb0786764:v02",
+        "account": "alexanderurakov",
+        "prepared_notebook": "dist/context-retry/launch-20260930/alex-f69cbb0786764-v02.ipynb",
+        "sha256": "f7c75d4a80193be336085885bc441af59f8430143f3672d02dfe911871209809",
+        "url": "https://www.kaggle.com/code/alexanderurakov/alex-f69cbb0786764-v02?scriptVersionId=354057974",
+        "script_version_id": 354057974,
+        "version_name": "alex-f69cbb0786764-v02-20260930",
+        "privacy": "private",
+        "accelerator": "GPU T4 x2",
+        "status_observed": "running",
+        "startup_evidence": "Immutable Viewer showed model fetch and all 399 weights loaded, memory guard passed, then collector progress at 128 generated tokens, 7.964 tokens/s, completed=0, errors=0."
+      },
+      {
+        "case_id": "fc4a9690e0f61:original",
+        "account": "alexanderurakov",
+        "prepared_notebook": "dist/context-retry/launch-20260930/alex-fc4a9690e0f61-original.ipynb",
+        "sha256": "adb7aafb32733d76fc5db7a387263d8e78ec405c5df4b1b887ba27046c472fdc",
+        "url": "https://www.kaggle.com/code/alexanderurakov/alex-fc4a9690e0f61-original?scriptVersionId=354058348",
+        "script_version_id": 354058348,
+        "version_name": "alex-fc4a9690e0f61-original-20260930",
+        "privacy": "private",
+        "accelerator": "GPU T4 x2",
+        "status_observed": "running",
+        "startup_evidence": "Immutable Viewer is Running with GPU T4 x2 and package installation completed; no collector error or terminal result observed."
+      },
+      {
+        "case_id": "fc4a9690e0f61:v01",
+        "account": "iurakova",
+        "prepared_notebook": "dist/context-retry/launch-20260930/iur-fc4a9690e0f61-v01.ipynb",
+        "sha256": "033c5ee1704d304782d4ea527030665132d8627c8fc6aa0981b404265e995e0d",
+        "url": "https://www.kaggle.com/code/iurakova/iur-fc4a9690e0f61-v01?scriptVersionId=354058173",
+        "script_version_id": 354058173,
+        "version_name": "iur-fc4a9690e0f61-v01-20260930",
+        "privacy": "private",
+        "accelerator": "GPU T4 x2",
+        "status_observed": "running",
+        "startup_evidence": "Immutable Viewer showed a private Running GPU T4 x2 version for 145.8 seconds; no terminal result observed."
+      },
+      {
+        "case_id": "f1089ff039ae4:v06",
+        "account": "iurakova",
+        "prepared_notebook": "dist/context-retry/launch-20260930/iur-f1089ff039ae4-v06.ipynb",
+        "sha256": "2764fa0cd542ec4bb967d385eb53abe0f970677feeede88b87a9703802e43643",
+        "url": "https://www.kaggle.com/code/iurakova/iur-f1089ff039ae4-v06?scriptVersionId=354058493",
+        "script_version_id": 354058493,
+        "version_name": "iur-f1089ff039ae4-v06-20260930",
+        "privacy": "private",
+        "accelerator": "GPU T4 x2",
+        "status_observed": "running",
+        "startup_evidence": "Immutable Viewer showed a private Running GPU T4 x2 version and active dependency setup; no collector error or terminal result observed."
+      }
+    ],
+    "dedup": "Excluded the separately Running feab8ba700d51:v01 and did not relaunch f50372155adf2:v01 or f69cbb0786764:v10, whose same configurations already ended at memory_budget."
   }
 }
