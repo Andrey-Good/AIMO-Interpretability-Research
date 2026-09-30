@@ -4681,5 +4681,62 @@
   },
   "outcome_limit": "Generation still Running, no terminal stop or saved H5 proof yet; corpus remains426.",
   "private_receipt": "data/eos-corpus/ingestion-five-20260930/launch-receipt.json"
+},
+  "feaoriginal_terminal_ingestion_20260930_354161273": {
+  "observed_at_utc": "2026-09-30T14:49:35.495865+00:00",
+  "script_version_id": 354161273,
+  "viewer_url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01?scriptVersionId=354161273",
+  "actual_case_id": "fea0f2ecee1da:original",
+  "privacy": "Private",
+  "accelerator": "GPU T4 x2",
+  "terminal_status": "829.8 second run - successful",
+  "collection_seconds": 605.3,
+  "protocol": "eos-or-model-context-v1",
+  "returncodes": [
+    0
+  ],
+  "notrun": [],
+  "generated_tokens": 3948,
+  "stop_reason": "eos",
+  "effective_generation_limit": 131009,
+  "remote_integrity": "manifest/payload SHA and finite numeric datasets passed",
+  "acquisition": "Observed exact attempt/cases/fea0f2ecee1da__original.h5 19.86MB, one direct per-file Download. Stable browser crdownload was complete, closed, readonly fully validated; copied privately and copySHA matched. Browser source preserved.",
+  "local_receipt": [
+    {
+      "case_id": "fea0f2ecee1da:original",
+      "script_version_id": 354161273,
+      "generated_tokens": 3948,
+      "stop_reason": "eos",
+      "sha256": "cc9de61ca87deb9396640137272d13ddcda1c49472e356ef9e766a34c3dedac8",
+      "bytes": 19860416,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    }
+  ],
+  "merge_verification": {
+    "prior_verified_eos": 426,
+    "added_verified_eos": 1,
+    "local_verified_eos": 427,
+    "unique_index_rows": 427,
+    "unique_ready_rows": 427,
+    "families": 72,
+    "all_prior_rows_exactly_preserved": true,
+    "new_case_ids": [
+      "fea0f2ecee1da:original"
+    ],
+    "manifest_payload_sha_finite": "passed for new feaoriginal H5",
+    "missing_archives": [],
+    "ingestion_counts": {
+      "h5_in_zip": 1,
+      "added": 1,
+      "already_local": 0,
+      "other_or_partial": 0,
+      "invalid": 0
+    },
+    "issues": []
+  },
+  "private_receipts": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/ingestion-feaoriginal-20260930/receipt.json and merge-verification.json",
+  "remaining": "Five no complete EOS: f69cbb0786764:v02 time_budget30588; f50372155adf2:v01,f69cbb0786764:v10,f3c933a7b4dc9:v10,f69cbb0786764:v01 memory_budget. No same-config memory retry or newGPU launched.",
+  "monitoring": "Collection heartbeat returned to two hours after bounded terminal audit/ingestion; future launch still requires exactdedup/freshnumericquota/concurrentreserve/duration estimate."
 }
 }
