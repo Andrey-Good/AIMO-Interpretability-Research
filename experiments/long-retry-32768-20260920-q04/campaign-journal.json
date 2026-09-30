@@ -4414,4 +4414,116 @@
   "local_verified_eos_unchanged": 421,
   "launch": "No feaoriginal launch; prior runtime budget gate unchanged."
 }
+,
+  "heartbeat_20260930_historical_ax_json_expansion": {
+  "scope": "Read-only fresh AX expansion of each visible per_case JSON object in three exact private immutable Viewer Output pages; no downloads, H5, GPU, code, labels, split or corpus edits.",
+  "new_route": "Observed fresh AX image child beside per_case array element was clicked once per collapsed record; immediately captured fresh AX showed exact case_id, generated_tokens, stop_reason and effective_generation_limit. Historic AX node IDs were not reused.",
+  "versions": [
+    {
+      "shard": "context-retry-shard-03",
+      "account": "alexanderurakov",
+      "script_version_id": 353280634,
+      "version_banner": "Version6of8",
+      "json_bytes": 507,
+      "returncodes": [
+        0
+      ],
+      "per_case": [
+        {
+          "case_id": "f3c933a7b4dc9:v10",
+          "generated_tokens": 39040,
+          "stop_reason": "memory_budget",
+          "effective_generation_limit": 131026
+        }
+      ],
+      "notrun": [
+        "f69cbb0786764:v02",
+        "fc4a9690e0f61:original",
+        "feab8ba700d51:v04"
+      ]
+    },
+    {
+      "shard": "context-retry-shard-02",
+      "account": "iurakova",
+      "script_version_id": 353280335,
+      "version_banner": "Version7of8",
+      "json_bytes": 769,
+      "returncodes": [
+        0,
+        0
+      ],
+      "per_case": [
+        {
+          "case_id": "f50372155adf2:v06",
+          "generated_tokens": 31950,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131007
+        },
+        {
+          "case_id": "f69cbb0786764:v01",
+          "generated_tokens": 39040,
+          "stop_reason": "memory_budget",
+          "effective_generation_limit": 130998
+        },
+        {
+          "case_id": "feab8ba700d51:v02",
+          "generated_tokens": 15716,
+          "stop_reason": "eos",
+          "effective_generation_limit": 130961
+        }
+      ],
+      "notrun": [
+        "f1089ff039ae4:v07"
+      ]
+    },
+    {
+      "shard": "context-retry-shard-07",
+      "account": "alexanderurakov",
+      "script_version_id": 353379632,
+      "version_banner": "Latest Version8",
+      "json_bytes": 736,
+      "returncodes": [
+        0,
+        0
+      ],
+      "per_case": [
+        {
+          "case_id": "f1089ff039ae4:v02",
+          "generated_tokens": 18009,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131043
+        },
+        {
+          "case_id": "fbb3c34327d7f:original",
+          "generated_tokens": 15429,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131038
+        },
+        {
+          "case_id": "fd5b853a07535:v03",
+          "generated_tokens": 2081,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131046
+        }
+      ],
+      "notrun": []
+    }
+  ],
+  "acceptance": "All three current JSON previews explicitly report manifest/payload SHA and finite numeric datasets passed, and zero returncodes. Exact per_case plus notrun sets agree with immutable shard assignments recorded in the campaign journal. Metadata resolves five remote EOS and two memory_budget records; local H5 audit is still required before increasing local corpus.",
+  "resolved_unknown_saved_records": 7,
+  "remote_eos_pending_local_ingestion": [
+    "f50372155adf2:v06",
+    "feab8ba700d51:v02",
+    "f1089ff039ae4:v02",
+    "fbb3c34327d7f:original",
+    "fd5b853a07535:v03"
+  ],
+  "new_memory_budget_cases": [
+    "f3c933a7b4dc9:v10",
+    "f69cbb0786764:v01"
+  ],
+  "local_verified_eos_unchanged": 421,
+  "dedup": "All five newly classified remote EOS are absent from current private ready.csv, checked in this pass. Do not relaunch them. Do not blind retry either newly confirmed memory_budget configuration.",
+  "previous_probe": "The unsuccessful direct tiny-JSON download remains a separate acquisition failure; successful AX metadata expansion is a distinct proven UI route."
+}
 }
