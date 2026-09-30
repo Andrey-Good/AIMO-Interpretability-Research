@@ -673,7 +673,7 @@
   "finalization_observation_2026_09_21_0725z": {
     "scope": "fresh authenticated private-artifact inspection after Chrome profile recovery; no GPU launch, relaunch, raw download, or method change",
     "profile_inventory": {
-      "fert1k": "Chrome profile \u0420\u0452\u0420\u0405\u0420\u0491\u0421\u0402\u0420\u00b5\u0420\u2116",
+      "fert1k": "Chrome profile РђРЅРґСЂРµР№",
       "urakovandrey": "Edge",
       "alexanderurakov": "Chrome profile 1",
       "iurakova": "Chrome profile 2"
@@ -2404,9 +2404,9 @@
     "timestamp_utc": "2026-09-22T06:35:00Z",
     "scope": "After explicit authorization to continue unresolved cases, fresh profile/UI resource check and immutable final-output inspection only; no new GPU launch because no account supplied a sufficient numerical or conservative long-run reserve.",
     "resources": {
-      "iurakova": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
-      "alexanderurakov": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
-      "urakovandrey": "Authenticated editor: Active Events 0, visible 'You\u0432\u0402\u2122re almost out of quota' notification, no numeric remaining hours exposed.",
+      "iurakova": "Authenticated editor: Active Events 0, visible 'YouвЂ™re almost out of quota' notification, no numeric remaining hours exposed.",
+      "alexanderurakov": "Authenticated editor: Active Events 0, visible 'YouвЂ™re almost out of quota' notification, no numeric remaining hours exposed.",
+      "urakovandrey": "Authenticated editor: Active Events 0, visible 'YouвЂ™re almost out of quota' notification, no numeric remaining hours exposed.",
       "fert1k": "The opened historical Q04B editor rendered Draft Session Error / Not found and No input attached; it is neither a valid reusable private template nor quota evidence."
     },
     "A_cont6": {
@@ -3213,7 +3213,12 @@
         "version_number": 5,
         "script_version_id": 353279867,
         "status_observed": "queued",
-        "case_ids": ["f50372155adf2:v01", "feab8ba700d51:v01", "fea0f2ecee1da:original", "f1089ff039ae4:v06"]
+        "case_ids": [
+          "f50372155adf2:v01",
+          "feab8ba700d51:v01",
+          "fea0f2ecee1da:original",
+          "f1089ff039ae4:v06"
+        ]
       },
       {
         "shard": "context-retry-shard-02",
@@ -3223,7 +3228,12 @@
         "version_number": 7,
         "script_version_id": 353280335,
         "status_observed": "queued",
-        "case_ids": ["f50372155adf2:v06", "feab8ba700d51:v02", "f69cbb0786764:v01", "f1089ff039ae4:v07"]
+        "case_ids": [
+          "f50372155adf2:v06",
+          "feab8ba700d51:v02",
+          "f69cbb0786764:v01",
+          "f1089ff039ae4:v07"
+        ]
       },
       {
         "shard": "context-retry-shard-03",
@@ -3233,7 +3243,12 @@
         "version_number": 6,
         "script_version_id": 353280634,
         "status_observed": "queued",
-        "case_ids": ["f3c933a7b4dc9:v10", "feab8ba700d51:v04", "f69cbb0786764:v02", "fc4a9690e0f61:original"]
+        "case_ids": [
+          "f3c933a7b4dc9:v10",
+          "feab8ba700d51:v04",
+          "f69cbb0786764:v02",
+          "fc4a9690e0f61:original"
+        ]
       },
       {
         "shard": "context-retry-shard-04",
@@ -3243,7 +3258,12 @@
         "version_number": 6,
         "script_version_id": 353281965,
         "status_observed": "starting",
-        "case_ids": ["fd02aac3e1186:v02", "feab8ba700d51:v09", "f69cbb0786764:v10", "fc4a9690e0f61:v01"]
+        "case_ids": [
+          "fd02aac3e1186:v02",
+          "feab8ba700d51:v09",
+          "f69cbb0786764:v10",
+          "fc4a9690e0f61:v01"
+        ]
       },
       {
         "shard": "context-retry-shard-05",
@@ -3253,7 +3273,12 @@
         "version_number": 8,
         "script_version_id": 353281805,
         "status_observed": "starting",
-        "case_ids": ["fd02aac3e1186:v08", "feab8ba700d51:v10", "f1089ff039ae4:original", "fc4a9690e0f61:v02"]
+        "case_ids": [
+          "fd02aac3e1186:v08",
+          "feab8ba700d51:v10",
+          "f1089ff039ae4:original",
+          "fc4a9690e0f61:v02"
+        ]
       },
       {
         "shard": "context-retry-shard-06",
@@ -3263,7 +3288,12 @@
         "version_number": 7,
         "script_version_id": 353283314,
         "status_observed": "running",
-        "case_ids": ["fcaef407cd2da:v10", "fad61580f8f72:v01", "f1089ff039ae4:v01", "fc4a9690e0f61:v09"]
+        "case_ids": [
+          "fcaef407cd2da:v10",
+          "fad61580f8f72:v01",
+          "f1089ff039ae4:v01",
+          "fc4a9690e0f61:v09"
+        ]
       }
     ],
     "launch_followup_observed_at_utc": "2026-09-27T12:05:30Z",
@@ -3305,11 +3335,28 @@
     "observed_at_utc": "2026-09-27T14:14:13Z",
     "source": "One-pass read-only private Kaggle immutable Viewer Logs for all six scriptVersionIds",
     "state": "all_six_running_no_terminal_outputs",
-    "running_versions": [353279867, 353280335, 353280634, 353281965, 353281805, 353283314],
-    "runtime_seconds_observed": [3404.2, 8391.7, 3426.7, 2969.9, 3023.4, 7705.3],
+    "running_versions": [
+      353279867,
+      353280335,
+      353280634,
+      353281965,
+      353281805,
+      353283314
+    ],
+    "runtime_seconds_observed": [
+      3404.2,
+      8391.7,
+      3426.7,
+      2969.9,
+      3023.4,
+      7705.3
+    ],
     "collector_progress_visible_this_pass": false,
     "previous_startup_proof": "shard-02 and shard-06 progress preserved in startup_observation_2026_09_27_1208z; not newly observed here",
-    "remaining_unassigned": ["context-retry-shard-07", "context-retry-shard-08"],
+    "remaining_unassigned": [
+      "context-retry-shard-07",
+      "context-retry-shard-08"
+    ],
     "decision": "Healthy Running jobs left untouched; no free slots for remaining shards; next check on two-hour cadence"
   },
   "status_check_20260927_1616z": {
@@ -3317,9 +3364,26 @@
     "source": "One bounded read-only pass of private immutable Kaggle Viewer Logs in the three proper browser profiles",
     "state": "all_six_running_no_terminal_outputs",
     "collector_progress_seen_for_all_six": true,
-    "runtime_seconds_observed": [10801.5, 15772.7, 10790.7, 10359.1, 10397.9, 15064.2],
-    "visible_current_cases_by_shard": ["f50372155adf2:v01", "f50372155adf2:v06", "f3c933a7b4dc9:v10", "feab8ba700d51:v09", "feab8ba700d51:v10", "fcaef407cd2da:v10"],
-    "errors_explicitly_zero_for": ["context-retry-shard-02", "context-retry-shard-03"],
+    "runtime_seconds_observed": [
+      10801.5,
+      15772.7,
+      10790.7,
+      10359.1,
+      10397.9,
+      15064.2
+    ],
+    "visible_current_cases_by_shard": [
+      "f50372155adf2:v01",
+      "f50372155adf2:v06",
+      "f3c933a7b4dc9:v10",
+      "feab8ba700d51:v09",
+      "feab8ba700d51:v10",
+      "fcaef407cd2da:v10"
+    ],
+    "errors_explicitly_zero_for": [
+      "context-retry-shard-02",
+      "context-retry-shard-03"
+    ],
     "caveat": "Some virtualized log rows lack completed/errors and may be stale; do not infer case completion or terminal outputs from them",
     "decision": "Leave running jobs untouched; no confirmed free slot for shards07-08; next check in two hours"
   },
@@ -3330,14 +3394,37 @@
       "script_version_id": 353283314,
       "output_url": "https://www.kaggle.com/code/alexanderurakov/aimo-long-retry-60000-guarded-pilot/output?scriptVersionId=353283314",
       "protocol": "eos-or-model-context-v1",
-      "returncodes": [0, 0],
+      "returncodes": [
+        0,
+        0
+      ],
       "notrun": [],
       "integrity": "manifest/payload SHA and finite numeric datasets passed",
       "per_case": [
-        {"case_id": "fcaef407cd2da:v10", "generated_tokens": 4708, "stop_reason": "eos", "effective_generation_limit": 131044},
-        {"case_id": "fad61580f8f72:v01", "generated_tokens": 8194, "stop_reason": "eos", "effective_generation_limit": 131042},
-        {"case_id": "f1089ff039ae4:v01", "generated_tokens": 16994, "stop_reason": "eos", "effective_generation_limit": 131046},
-        {"case_id": "fc4a9690e0f61:v09", "generated_tokens": 23928, "stop_reason": "eos", "effective_generation_limit": 131022}
+        {
+          "case_id": "fcaef407cd2da:v10",
+          "generated_tokens": 4708,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131044
+        },
+        {
+          "case_id": "fad61580f8f72:v01",
+          "generated_tokens": 8194,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131042
+        },
+        {
+          "case_id": "f1089ff039ae4:v01",
+          "generated_tokens": 16994,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131046
+        },
+        {
+          "case_id": "fc4a9690e0f61:v09",
+          "generated_tokens": 23928,
+          "stop_reason": "eos",
+          "effective_generation_limit": 131022
+        }
       ],
       "decision": "Accepted as complete valid-EOS coverage for the four exact immutable IDs."
     },
@@ -3353,7 +3440,11 @@
     },
     "dedup": {
       "selected_shard": "context-retry-shard-07",
-      "case_ids": ["fd5b853a07535:v03", "fbb3c34327d7f:original", "f1089ff039ae4:v02"],
+      "case_ids": [
+        "fd5b853a07535:v03",
+        "fbb3c34327d7f:original",
+        "f1089ff039ae4:v02"
+      ],
       "valid_eos_overlap_with_accepted_shard06": [],
       "decision": "All three remain unresolved/no valid-EOS record; shard-07 is disjoint from accepted shard-06."
     },
@@ -3365,13 +3456,19 @@
       "privacy": "private",
       "accelerator": "GPU T4 x2",
       "draft_session": false,
-      "resource_config": {"platform_deadline_unix": 1790576418, "quota_allocation_seconds": 42900, "save_reserve_seconds": 300},
+      "resource_config": {
+        "platform_deadline_unix": 1790576418,
+        "quota_allocation_seconds": 42900,
+        "save_reserve_seconds": 300
+      },
       "method_invariants": "Pinned DeepSeek FP16 greedy prompt/RoPE, context 131072, memory guard, save cadence 300 seconds; unchanged labels, holdout, and split.",
       "status_observed": "Running",
       "startup_evidence": "Active Events showed Version #8 GPU T4 x2 Running. The first cell passed its preceding two-device CUDA assertion, completed transformers installation, and began model configuration loading.",
       "caveat": "Startup is not a terminal collector result."
     },
-    "remaining_unassigned": ["context-retry-shard-08"],
+    "remaining_unassigned": [
+      "context-retry-shard-08"
+    ],
     "decision": "Launched exactly one new shard; did not launch shard-08 or any fert1k work."
   },
   "heartbeat_20260927_2012z": {
@@ -3380,9 +3477,15 @@
       "context-retry-shard-01": {
         "script_version_id": 353279867,
         "status": "terminal_output_present_not_accepted",
-        "returncodes": [0],
+        "returncodes": [
+          0
+        ],
         "per_case_count": 1,
-        "notrun": ["f1089ff039ae4:v06", "fea0f2ecee1da:original", "feab8ba700d51:v01"],
+        "notrun": [
+          "f1089ff039ae4:v06",
+          "fea0f2ecee1da:original",
+          "feab8ba700d51:v01"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The collapsed Viewer per_case record did not expose its exact case ID or stop_reason in this pass; do not infer valid EOS."
       },
@@ -3396,9 +3499,15 @@
       "context-retry-shard-03": {
         "script_version_id": 353280634,
         "status": "terminal_output_present_not_accepted",
-        "returncodes": [0],
+        "returncodes": [
+          0
+        ],
         "per_case_count": 1,
-        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "notrun": [
+          "f69cbb0786764:v02",
+          "fc4a9690e0f61:original",
+          "feab8ba700d51:v04"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The collapsed Viewer per_case record did not expose its exact case ID or stop_reason in this pass; do not infer valid EOS."
       },
@@ -3427,7 +3536,11 @@
       }
     },
     "shard08": {
-      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "case_ids": [
+        "feab8ba700d51:original",
+        "fbb3c34327d7f:v01",
+        "f1089ff039ae4:v03"
+      ],
       "status": "not_launched",
       "decision": "No launch: the only fresh numerical resource receipt was 20h22m available before shard-07; it cannot reserve another 12-hour session while retaining the full reservation for the still-running shard-07. No fresh sufficient quota receipt was obtained for another account."
     },
@@ -3438,33 +3551,75 @@
     "terminal": {
       "context-retry-shard-01": {
         "script_version_id": 353279867,
-        "returncodes": [0],
-        "per_case": [{"case_id": "f50372155adf2:v01", "generated_tokens": 39040, "stop_reason": "memory_budget", "effective_generation_limit": 131016}],
-        "notrun": ["f1089ff039ae4:v06", "fea0f2ecee1da:original", "feab8ba700d51:v01"],
+        "returncodes": [
+          0
+        ],
+        "per_case": [
+          {
+            "case_id": "f50372155adf2:v01",
+            "generated_tokens": 39040,
+            "stop_reason": "memory_budget",
+            "effective_generation_limit": 131016
+          }
+        ],
+        "notrun": [
+          "f1089ff039ae4:v06",
+          "fea0f2ecee1da:original",
+          "feab8ba700d51:v01"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed"
       },
       "context-retry-shard-03": {
         "script_version_id": 353280634,
-        "returncodes": [0],
+        "returncodes": [
+          0
+        ],
         "per_case_count": 1,
-        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "notrun": [
+          "f69cbb0786764:v02",
+          "fc4a9690e0f61:original",
+          "feab8ba700d51:v04"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The immutable Viewer exposed no exact saved case ID or stop_reason; it is not valid-EOS acceptance."
       },
       "context-retry-shard-04": {
         "script_version_id": 353281965,
-        "returncodes": [0, 0],
-        "per_case": [
-          {"case_id": "f69cbb0786764:v10", "generated_tokens": 39040, "stop_reason": "memory_budget", "effective_generation_limit": 130996},
-          {"case_id": "fd02aac3e1186:v02", "generated_tokens": 2409, "stop_reason": "eos", "effective_generation_limit": 131056},
-          {"case_id": "feab8ba700d51:v09", "generated_tokens": 19859, "stop_reason": "eos", "effective_generation_limit": 130957}
+        "returncodes": [
+          0,
+          0
         ],
-        "notrun": ["fc4a9690e0f61:v01"],
+        "per_case": [
+          {
+            "case_id": "f69cbb0786764:v10",
+            "generated_tokens": 39040,
+            "stop_reason": "memory_budget",
+            "effective_generation_limit": 130996
+          },
+          {
+            "case_id": "fd02aac3e1186:v02",
+            "generated_tokens": 2409,
+            "stop_reason": "eos",
+            "effective_generation_limit": 131056
+          },
+          {
+            "case_id": "feab8ba700d51:v09",
+            "generated_tokens": 19859,
+            "stop_reason": "eos",
+            "effective_generation_limit": 130957
+          }
+        ],
+        "notrun": [
+          "fc4a9690e0f61:v01"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed"
       },
       "context-retry-shard-07": {
         "script_version_id": 353379632,
-        "returncodes": [0, 0],
+        "returncodes": [
+          0,
+          0
+        ],
         "per_case_count": 3,
         "notrun": [],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
@@ -3472,8 +3627,18 @@
       }
     },
     "running": {
-      "context-retry-shard-02": {"script_version_id": 353280335, "running_seconds_observed": 37463.6, "accelerator": "GPU T4 x2", "output_bytes": 0},
-      "context-retry-shard-05": {"script_version_id": 353281805, "running_seconds_observed": 32078.6, "accelerator": "GPU T4 x2", "output_present": false}
+      "context-retry-shard-02": {
+        "script_version_id": 353280335,
+        "running_seconds_observed": 37463.6,
+        "accelerator": "GPU T4 x2",
+        "output_bytes": 0
+      },
+      "context-retry-shard-05": {
+        "script_version_id": 353281805,
+        "running_seconds_observed": 32078.6,
+        "accelerator": "GPU T4 x2",
+        "output_present": false
+      }
     },
     "edge_resource_gate": {
       "state_change": "shard-04 became terminal",
@@ -3484,7 +3649,11 @@
       "decision": "The numerical quota and released Edge slot would permit one 12-hour bounded shard-08 session."
     },
     "shard08": {
-      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "case_ids": [
+        "feab8ba700d51:original",
+        "fbb3c34327d7f:v01",
+        "f1089ff039ae4:v03"
+      ],
       "status": "not_launched",
       "blocker": "The Edge notebook draft still contained shard-04 IDs and deadline. A bounded in-editor replacement did not preserve the full virtualized large payload; after undo, the editor still rendered a duplicate stale old-ID fragment, so the draft was not verified and no private version was published."
     },
@@ -3513,7 +3682,11 @@
       "fresh_account_menu": "GPU 16h 58m available of 30h"
     },
     "shard08": {
-      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "case_ids": [
+        "feab8ba700d51:original",
+        "fbb3c34327d7f:v01",
+        "f1089ff039ae4:v03"
+      ],
       "dedup": "No valid-EOS acceptance for any shard-08 exact ID is recorded in the authoritative journal.",
       "decision": "Not launched: 16h58m cannot cover a fresh 12-hour bounded session plus the remaining possible platform allocation for active shard-04 and a reserve buffer."
     },
@@ -3537,7 +3710,11 @@
       "runtime_budget": "12-hour runtime deadline, 42900-second quota allocation, 300-second save reserve"
     },
     "launch": {
-      "case_ids": ["feab8ba700d51:original", "fbb3c34327d7f:v01", "f1089ff039ae4:v03"],
+      "case_ids": [
+        "feab8ba700d51:original",
+        "fbb3c34327d7f:v01",
+        "f1089ff039ae4:v03"
+      ],
       "notebook": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-shard-08?scriptVersionId=353426153",
       "version_label": "context-retry-shard-08-20260928",
       "version_number": 1,
@@ -3554,32 +3731,56 @@
     "terminal": {
       "context-retry-shard-02": {
         "script_version_id": 353280335,
-        "returncodes": [0, 0],
+        "returncodes": [
+          0,
+          0
+        ],
         "per_case_count": 3,
-        "notrun": ["f1089ff039ae4:v07"],
+        "notrun": [
+          "f1089ff039ae4:v07"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The collapsed Viewer did not expose exact per-case IDs or stop reasons in this pass."
       },
       "context-retry-shard-03": {
         "script_version_id": 353280634,
-        "returncodes": [0],
+        "returncodes": [
+          0
+        ],
         "per_case_count": 1,
-        "notrun": ["f69cbb0786764:v02", "fc4a9690e0f61:original", "feab8ba700d51:v04"],
+        "notrun": [
+          "f69cbb0786764:v02",
+          "fc4a9690e0f61:original",
+          "feab8ba700d51:v04"
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The collapsed Viewer did not expose the exact saved case ID or stop reason in this pass."
       },
       "context-retry-shard-05": {
         "script_version_id": 353281805,
-        "returncodes": [0, 0],
+        "returncodes": [
+          0,
+          0
+        ],
         "per_case_count": 4,
         "notrun": [],
-        "visible_per_case": [{"case_id": "f1089ff039ae4:original", "generated_tokens": 34886, "stop_reason": "eos", "effective_generation_limit": 131026}],
+        "visible_per_case": [
+          {
+            "case_id": "f1089ff039ae4:original",
+            "generated_tokens": 34886,
+            "stop_reason": "eos",
+            "effective_generation_limit": 131026
+          }
+        ],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "acceptance_caveat": "The other three collapsed per-case records were not expanded in this bounded pass."
       },
       "context-retry-shard-07": {
         "script_version_id": 353379632,
-        "returncodes": [0, 0],
+        "returncodes": [
+          0,
+          0
+        ],
         "per_case_count": 3,
         "notrun": [],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
@@ -3607,7 +3808,12 @@
   },
   "cpu_private_compact_access_audit_20260928_0020z": {
     "scope": "CPU-only local access audit for the four completed private context-retry versions; no UI, GPU launch, raw activation, H5, or public action.",
-    "versions_requested": [353280335, 353280634, 353281805, 353379632],
+    "versions_requested": [
+      353280335,
+      353280634,
+      353281805,
+      353379632
+    ],
     "local_access_observed": {
       "existing_kaggle_credential_account": "urakovandrey",
       "kaggle_cli": "not installed",
@@ -3635,10 +3841,30 @@
       "session": "stopped after the one completed cell"
     },
     "records": [
-      {"case_id": "f1089ff039ae4:original", "generated_tokens": 34886, "stop_reason": "eos", "max_new_tokens": 131072},
-      {"case_id": "fc4a9690e0f61:v02", "generated_tokens": 31746, "stop_reason": "eos", "max_new_tokens": 131072},
-      {"case_id": "fd02aac3e1186:v08", "generated_tokens": 2586, "stop_reason": "eos", "max_new_tokens": 131072},
-      {"case_id": "feab8ba700d51:v10", "generated_tokens": 12557, "stop_reason": "eos", "max_new_tokens": 131072}
+      {
+        "case_id": "f1089ff039ae4:original",
+        "generated_tokens": 34886,
+        "stop_reason": "eos",
+        "max_new_tokens": 131072
+      },
+      {
+        "case_id": "fc4a9690e0f61:v02",
+        "generated_tokens": 31746,
+        "stop_reason": "eos",
+        "max_new_tokens": 131072
+      },
+      {
+        "case_id": "fd02aac3e1186:v08",
+        "generated_tokens": 2586,
+        "stop_reason": "eos",
+        "max_new_tokens": 131072
+      },
+      {
+        "case_id": "feab8ba700d51:v10",
+        "generated_tokens": 12557,
+        "stop_reason": "eos",
+        "max_new_tokens": 131072
+      }
     ],
     "acceptance": "The cell asserted exact equality with the four shard-05 IDs before writing its compact JSON. This resolves the three previously collapsed stop reasons as EOS; it establishes terminal manifest metadata only, not causal conclusions.",
     "reproducible_pattern": "Attach the exact private notebook output to a new private draft, set Accelerator=None and Internet off, enumerate only .h5 paths, parse h5.attrs['manifest'], assert the requested case-ID set, emit a compact JSON, then stop the CPU session."
@@ -3704,13 +3930,36 @@
     "runtime_seconds": 15446.0,
     "accelerator": "GPU T4 x2",
     "output_files": 26,
-    "returncodes": [0, 0],
+    "returncodes": [
+      0,
+      0
+    ],
     "notrun": [],
-    "collector": {"completed": 1, "skipped": 2, "errors": 0, "total": 3},
+    "collector": {
+      "completed": 1,
+      "skipped": 2,
+      "errors": 0,
+      "total": 3
+    },
     "per_case": [
-      {"case_id": "feab8ba700d51:original", "generated_tokens": 23432, "stop_reason": "eos", "effective_generation_limit": 130916},
-      {"case_id": "fbb3c34327d7f:v01", "generated_tokens": 9169, "stop_reason": "eos", "effective_generation_limit": 131045},
-      {"case_id": "f1089ff039ae4:v03", "generated_tokens": 15514, "stop_reason": "eos", "effective_generation_limit": 131043}
+      {
+        "case_id": "feab8ba700d51:original",
+        "generated_tokens": 23432,
+        "stop_reason": "eos",
+        "effective_generation_limit": 130916
+      },
+      {
+        "case_id": "fbb3c34327d7f:v01",
+        "generated_tokens": 9169,
+        "stop_reason": "eos",
+        "effective_generation_limit": 131045
+      },
+      {
+        "case_id": "f1089ff039ae4:v03",
+        "generated_tokens": 15514,
+        "stop_reason": "eos",
+        "effective_generation_limit": 131043
+      }
     ],
     "integrity": "manifest/payload SHA and finite numeric datasets passed",
     "decision": "Accept all three exact IDs as valid EOS; no repeat."
@@ -3722,7 +3971,16 @@
     "viewer_runtime_seconds": 13423.0,
     "output_bytes": 0,
     "case_id": "f1089ff039ae4:v07",
-    "last_visible_progress": {"generated_tokens": 3583, "collector_seconds": 502.1, "tokens_per_second": 7.136, "completed": 0, "skipped": 0, "errors": 0, "total": 1, "memory_guard": "passing on both GPUs"},
+    "last_visible_progress": {
+      "generated_tokens": 3583,
+      "collector_seconds": 502.1,
+      "tokens_per_second": 7.136,
+      "completed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "total": 1,
+      "memory_guard": "passing on both GPUs"
+    },
     "caveat": "Virtualized log tail is older than Viewer runtime; visible progress is not current token count. No EOS, stop_reason, terminal output or H5 integrity yet.",
     "decision": "Leave healthy job untouched; no duplicate launch."
   },
@@ -3783,14 +4041,37 @@
         "accelerator": "GPU T4 x2",
         "model_fetch": "Fetched 2 pinned model files and loaded 399 weights.",
         "memory_guard": "Passed before generation; device 0 required 1149671936 bytes with 8027551744 available, device 1 required 1185087488 with 6515756032 available.",
-        "collector_progress": {"current": "feab8ba700d51:v04", "generated_tokens": 28, "seconds": 5.0, "tokens_per_second": 5.556, "completed": 0, "skipped": 0, "errors": 0, "total": 1}
+        "collector_progress": {
+          "current": "feab8ba700d51:v04",
+          "generated_tokens": 28,
+          "seconds": 5.0,
+          "tokens_per_second": 5.556,
+          "completed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 1
+        }
       },
       "terminal_viewer_evidence": {
         "runtime_seconds": 7402.7,
         "accelerator": "GPU T4 x2",
-        "returncodes": [0],
-        "collector": {"done": 1, "total": 1, "completed": 1, "skipped": 0, "errors": 0, "seconds": 7188.1},
-        "per_case": {"case_id": "feab8ba700d51:v04", "generated_tokens": 20726, "stop_reason": "eos", "effective_generation_limit": 130964},
+        "returncodes": [
+          0
+        ],
+        "collector": {
+          "done": 1,
+          "total": 1,
+          "completed": 1,
+          "skipped": 0,
+          "errors": 0,
+          "seconds": 7188.1
+        },
+        "per_case": {
+          "case_id": "feab8ba700d51:v04",
+          "generated_tokens": 20726,
+          "stop_reason": "eos",
+          "effective_generation_limit": 130964
+        },
         "notrun": [],
         "integrity": "manifest/payload SHA and finite numeric datasets passed",
         "output_files": 24
@@ -3890,5 +4171,48 @@
       }
     ],
     "dedup": "Excluded the separately Running feab8ba700d51:v01 and did not relaunch f50372155adf2:v01 or f69cbb0786764:v10, whose same configurations already ended at memory_budget."
+  },
+  "edge_second_launch_gate_20260930_0558z": {
+    "scope": "Fresh private Edge quota and exact-ID dedup gate after the running feab8ba700d51:v01 startup; no additional GPU launch.",
+    "dedup": {
+      "candidate": "fea0f2ecee1da:original",
+      "excluded_from_launch": [
+        "feab8ba700d51:v01 (already private Running)",
+        "f50372155adf2:v01 (same configuration memory_budget)",
+        "f69cbb0786764:v10 (same configuration memory_budget)"
+      ],
+      "decision": "fea0f2ecee1da:original remains the only confirmed notrun candidate in this narrowed Edge decision, but is not safe to allocate concurrently."
+    },
+    "fresh_evidence": {
+      "account": "urakovandrey",
+      "account_menu_gpu_available": "9h 12m of 30h",
+      "active_events": "one private T4 x2 job Running: feab8ba700d51:v01 scriptVersionId=354055508",
+      "running_editor_quota_allocation_seconds": 34320,
+      "running_editor_save_reserve_seconds": 300,
+      "running_health": "immutable Viewer collector progress: 5733 generated tokens at 5.928 tokens/s, completed=0, errors=0; memory guard passed."
+    },
+    "decision": "Do not launch a second Edge job. The live existing reservation is 34320 seconds (not the stale 14400-second journal allocation); using the displayed remaining quota as if it excluded that reservation could overcommit. Preserve the healthy job and leave fea0f2ecee1da:original pending a released slot and fresh independent quota receipt."
+  },
+  "cpu_version_specific_metadata_route_20260930_0604z": {
+    "scope": "One private CPU-only version-specific metadata route investigation for historical saved unknown stop reasons; no GPU, model, raw activation/export, label, split, or public action.",
+    "target": {
+      "account": "alexanderurakov",
+      "notebook": "aimo-long-retry-60000-guarded-pilot",
+      "immutable_script_version_id": 353280634,
+      "selection": [
+        "f3c933a7b4dc9:v10",
+        "feab8ba700d51:v04",
+        "f69cbb0786764:v02",
+        "fc4a9690e0f61:original"
+      ]
+    },
+    "observed": {
+      "authenticated_access": "Chrome profile 1 opened immutable private Version 6 of 8, Runtime GPU T4 x2 6h 6m 41s, Output 23 files, successful log; exact old version is readable in its Viewer.",
+      "prepared_cpu_notebook": "dist/context-retry/audit-shard03-v6-manifest-cpu.ipynb",
+      "audit_code_scope": "H5 manifest attributes only; expected exact IDs and exactly one saved H5; no datasets opened.",
+      "input_picker": "The private Notebook Output picker lists the source notebook but exposes no version selector; its Add action mounts the notebook current output (latest Version 8), not immutable scriptVersionId 353280634.",
+      "cleanup": "Removed the current-output attachment. The CPU audit cell was not executed with a non-version-pinned source."
+    },
+    "result": "No version-specific mounted-input path was available in this single new route. Do not infer the historical saved case ID or stop_reason, and do not repeat this picker route without an immutable-version attachment option or compact manifest artifact."
   }
 }
