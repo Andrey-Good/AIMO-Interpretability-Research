@@ -4526,4 +4526,91 @@
   "dedup": "All five newly classified remote EOS are absent from current private ready.csv, checked in this pass. Do not relaunch them. Do not blind retry either newly confirmed memory_budget configuration.",
   "previous_probe": "The unsuccessful direct tiny-JSON download remains a separate acquisition failure; successful AX metadata expansion is a distinct proven UI route."
 }
+,
+  "heartbeat_20260930_historical_five_local_ingestion": {
+  "scope": "Ordinary incremental private H5 ingestion of exactly five EOS classified by immutable AX JSON; no memory_budget H5, GPU, labels, splits or public output.",
+  "route": "Each exact H5 was selected in visible immutable source02v353280335 or source07v353379632 output file tree and its per-file Download was clicked once. Allfive completed under ordinary H5 names in Downloads.",
+  "verified_outputs": [
+    {
+      "case_id": "f50372155adf2:v06",
+      "script_version_id": 353280335,
+      "generated_tokens": 31950,
+      "stop_reason": "eos",
+      "sha256": "b315000da06673c8277eedbc18e80c0dbfdbeb6414a3805f9e64944cb76020bd",
+      "bytes": 86797488,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "feab8ba700d51:v02",
+      "script_version_id": 353280335,
+      "generated_tokens": 15716,
+      "stop_reason": "eos",
+      "sha256": "8cf46f9dabb9974e82385770a3f0240cc9a58e2498277cfe051f9cbfb772d127",
+      "bytes": 47433176,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "f1089ff039ae4:v02",
+      "script_version_id": 353379632,
+      "generated_tokens": 18009,
+      "stop_reason": "eos",
+      "sha256": "43b5b4bf5f63d99e3c266c10f5012dad924ec7aee66704280c86ff5b238002cc",
+      "bytes": 52822116,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "fbb3c34327d7f:original",
+      "script_version_id": 353379632,
+      "generated_tokens": 15429,
+      "stop_reason": "eos",
+      "sha256": "b551b2b97e2e66c6610b46d40af69a32e8bba307824f8142f83eb80b544822f9",
+      "bytes": 46563340,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    {
+      "case_id": "fd5b853a07535:v03",
+      "script_version_id": 353379632,
+      "generated_tokens": 2081,
+      "stop_reason": "eos",
+      "sha256": "407370ad431dceb6460600a16b803ced277199f049030a492e21e15bea898144",
+      "bytes": 14658798,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    }
+  ],
+  "merge_verification": {
+    "prior_verified_eos": 421,
+    "added_verified_eos": 5,
+    "local_verified_eos": 426,
+    "unique_index_rows": 426,
+    "unique_ready_rows": 426,
+    "families": 72,
+    "all_prior_rows_exactly_preserved": true,
+    "new_case_ids": [
+      "f1089ff039ae4:v02",
+      "f50372155adf2:v06",
+      "fbb3c34327d7f:original",
+      "fd5b853a07535:v03",
+      "feab8ba700d51:v02"
+    ],
+    "manifest_payload_sha_finite": "passed for five new H5",
+    "missing_archives": [],
+    "ingestion_counts": {
+      "h5_in_zip": 5,
+      "added": 5,
+      "already_local": 0,
+      "other_or_partial": 0,
+      "invalid": 0
+    },
+    "issues": []
+  },
+  "private_receipts": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/ingestion-five-20260930/receipt.json and merge-verification.json; raw H5/ZIP remain ignored/private.",
+  "checks": "Closed manifest SHA, every payload dataset SHA/schema, finite floats/encoded states, exactID/EOS/token counts, stable source during audit and matching canonicalcopySHA. Existing421rows preserved exactly; index/ready426unique,72families, no missing archives.",
+  "accounting": "426localverifiedEOS/432. No saved-unknown stop reasons remain among the7resolved records; two additional memory_budget outputs classified separately.",
+  "launch": "No new job launched in this ingestion step. A separate fresh Edge resource gate may assess remaining feaoriginal based on comparable family histories."
+}
 }
