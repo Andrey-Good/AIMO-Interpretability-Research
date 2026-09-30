@@ -4738,5 +4738,69 @@
   "private_receipts": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/ingestion-feaoriginal-20260930/receipt.json and merge-verification.json",
   "remaining": "Five no complete EOS: f69cbb0786764:v02 time_budget30588; f50372155adf2:v01,f69cbb0786764:v10,f3c933a7b4dc9:v10,f69cbb0786764:v01 memory_budget. No same-config memory retry or newGPU launched.",
   "monitoring": "Collection heartbeat returned to two hours after bounded terminal audit/ingestion; future launch still requires exactdedup/freshnumericquota/concurrentreserve/duration estimate."
-}
+},
+  "f69v02_long_launch_20260930_354217880": {
+    "observed_at_utc": "2026-09-30T18:23:00Z",
+    "case_ids": ["f69cbb0786764:v02"],
+    "attempt": "context-retry-onecase-f69cbb0786764-v02-20260930-long",
+    "owner": "urakovandrey",
+    "notebook_slug": "aimo-context-retry-onecase-feab8ba700d51-v01",
+    "script_version_id": 354217880,
+    "version_number": 3,
+    "version_label": "f69cbb0786764-v02-long-20260930",
+    "viewer_url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01?scriptVersionId=354217880",
+    "save_mode": "Save & Run All (Commit)",
+    "privacy": "PRIVATE visibly confirmed in immutable viewer",
+    "status": "Running for277.5s visibly confirmed; actual exact-case collector started",
+    "accelerator": "GPU T4 x2",
+    "active_events": 1,
+    "draft_session": "off after Save & Run All",
+    "fresh_resource_gate": {
+      "observed_at_utc_approx": "2026-09-30T18:20:00Z",
+      "edge_gpu_available": "7h47m account menu; editor used22:12/30h",
+      "edge_active_events_before_launch": 0,
+      "alex_gpu_available": "4h36m from freshly opened exact-case editor used25:24/30h; no launch",
+      "alex_active_events": 0,
+      "iur_gpu_available": "3h47m from fresh account menu; no launch",
+      "iur_active_events": 0,
+      "stale_resource_rejected": "Previously open Alex fc4 editor showed used19:07/30h; this stale value was rejected before editing or launching Alex.",
+      "exact_ready_dedup": "Actual local ready.csv has427 rows, zero f69cbb0786764:v02; journal latest d2ec238 has no later EOS or active exactcase assignment."
+    },
+    "budget": {
+      "quota_allocation_seconds": 26100,
+      "platform_deadline_unix": 1790835626,
+      "save_reserve_seconds": 300,
+      "collection_deadline": "min(12h absolute UTC deadline minus current UTC,26100 allocation)-300 save reserve; setup included",
+      "quota_buffer_seconds_lower_bound": 1920,
+      "history": "Prior immutable354057974 saved time_budget30588 after14129.5s. Last30584 status at13914.9generation seconds, cumulative2.198tokens/s; last7token steps about5.5s (~1.27tokens/s).",
+      "decision": "One bounded long retry justified by fresh Edge resources and user finish authorization/root decision. Reaching about39040 at late1.2tokens/s after prior30k point estimates about6h;7h15 allocation provides meaningful continuation. EOS timing unknown and memory_budget near39040 remains possible; no same-config repeat after memory stop."
+    },
+    "method": {
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "max_position_embeddings": 131072,
+      "stop_policy": "EOS or model context; unchanged1GiB memory guard; no arbitrary token cap",
+      "payload": "Existing private notebook first and third cells preserved; whole second CodeMirror cell replaced with exact IDS/new ATTEMPT/budget overrides before selection construction.",
+      "inputs": "Existing embedded baseline EOS-verified payload; no attached input; interneton; T4x2; original environment pinned",
+      "scope": "No4knownmemorycases retried; no prompt/revision/backend/RoPE/quantization changes; all prior attempts preserved."
+    },
+    "startup": {
+      "observed_at_utc": "2026-09-30T18:27:31Z",
+      "weights_loaded": "399/399 visibly confirmed",
+      "memory_guard_config": "device0 local_layers16 bytes_per_token65536; device1 local_layers20 bytes_per_token81920",
+      "actual_current": "f69cbb0786764:v02",
+      "generated_tokens": 591,
+      "generation_seconds": 70.9,
+      "tokens_per_second": 8.336,
+      "completed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "total": 1,
+      "memory_guard_at_tokens": 576,
+      "guard_available_bytes": [8024904192,6471011328],
+      "guard_required_bytes": [1122265088,1117972480]
+    },
+    "private_receipt": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/launch-f69v02-long-20260930/receipt.json; startup-logs.txt and immutable-running.png remain private/ignored",
+    "outcome_limit": "Corpus remains427verifiedEOS/432; launched job is not a terminal EOS result."
+  }
 }
