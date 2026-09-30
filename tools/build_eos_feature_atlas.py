@@ -25,12 +25,12 @@ def arrow(d, css="path"):
 
 
 def make_diagram() -> str:
-    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" role="img" aria-labelledby="title desc">
+    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
 <title id="title">Декодер Qwen3 и реально сохранённые измерения EOS</title>
-<desc id="desc">Сверху показан путь токена через 36 decoder blocks. Ниже один блок раскрыт на Q, K, V, RoPE, masked attention, остаточное сложение и gated MLP. Цветные r, a, u, m, h связаны с сохранёнными полями; серые промежуточные значения не сохранены.</desc>
+<desc id="desc">Сверху показан путь токена через 36 decoder blocks. Ниже один блок раскрыт на Q, K, V, RoPE, masked attention, остаточное сложение и gated MLP: две параллельные линейные ветви, SiLU, покоординатное умножение, down projection и второй residual. Цветные r, a, u, m, h связаны с сохранёнными полями; серые промежуточные значения не сохранены.</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#416177"/></marker></defs>
 <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#183047}.heading{font-size:30px;font-weight:750}.section{font-size:22px;font-weight:700}.boxtitle{font-size:17px;font-weight:700}.sub{font-size:14px}.note{font-size:15px}.plain rect{fill:#f5f9fc;stroke:#718fa4;stroke-width:2}.internal rect{fill:#edf0f3;stroke:#8b949e;stroke-width:2}.saved rect{fill:#dff4e6;stroke:#2b8260;stroke-width:2}.rare rect{fill:#fff0d4;stroke:#b27820;stroke-width:2}.summary rect{fill:#e2eafa;stroke:#4667a3;stroke-width:2}.group{fill:#f9fbfd;stroke:#52718a;stroke-width:2;rx:20}.path{fill:none;stroke:#416177;stroke-width:2.6}.thin{fill:none;stroke:#718fa4;stroke-width:2;stroke-dasharray:6 5}.band{fill:#f0f5fa;stroke:none;rx:16}.tag{font-size:15px;font-weight:700}</style>
-<rect width="1800" height="1240" fill="#fff"/>
+<rect width="1800" height="1320" fill="#fff"/>
 <text x="40" y="49" class="heading">Один проход декодера Qwen3: вычисления и архив EOS</text>
 <text x="40" y="78" class="note">Токены промпта обрабатываются вместе; затем каждый выбранный токен снова поступает на вход для следующего предсказания.</text>
 <rect class="band" x="35" y="102" width="1730" height="143"/>''']
@@ -45,7 +45,7 @@ def make_diagram() -> str:
     for d in ("M275 170 H318","M530 170 H570","M931 170 H973","M1163 170 H1202","M1386 170 H1424"):
         parts.append(arrow(d))
     parts += ['<text x="40" y="286" class="section">Внутри одного блока ℓ: вычислительный путь (повторяется для ℓ = 0…35)</text>',
-              '<rect class="group" x="35" y="307" width="1730" height="759"/>',
+              '<rect class="group" x="35" y="307" width="1730" height="830"/>',
               '<text x="57" y="337" class="tag">1. Causal grouped-query self-attention</text>']
     for args in [
         (54,354,172,82,"r: вход блока","скаляры геометрии","saved"),
@@ -62,12 +62,14 @@ def make_diagram() -> str:
         (1195,543,194,76,"a: вклад внимания","геометрия: 402|raw: 18, выбранные","rare"),
         (942,543,188,76,"⊕: r + a","первый residual","internal"),
         (720,543,174,76,"u: после attention","только геометрия","saved"),
-        (496,676,190,76,"RMSNorm","post_attention_layernorm","internal"),
-        (757,676,235,76,"gate_proj → SiLU","параллельно up_proj","internal"),
-        (1044,676,207,76,"⊙: произведение","gate × up","internal"),
-        (1305,676,207,76,"down_proj → m","геометрия: 402|raw: 18, выбранные","rare"),
-        (1305,835,207,76,"⊕: u + m","второй residual","internal"),
-        (1008,835,229,76,"h: выход блока","геометрия/фазы: 402|векторы: выбранные","saved"),
+        (496,715,190,76,"RMSNorm: z","z = RMSNorm(u) [D=4096]","internal"),
+        (720,650,250,94,"gate_proj: слой W_gate","z [D=4096] → g [F=12288]","internal"),
+        (1005,650,230,94,"SiLU(g) = g·σ(g)","гладкий кран координат","internal"),
+        (720,775,250,94,"up_proj: слой W_up","z [D=4096] → v [F=12288]","internal"),
+        (1260,770,220,98,"⊙: покоординатно","pᵢ = SiLU(gᵢ) · vᵢ|не матрица и не attention","internal"),
+        (1510,770,210,98,"down_proj: W_down","линейный слой: p [F] → m [D]|геометрия: 402; raw: 18","rare"),
+        (1510,925,210,76,"⊕: h = u + m","покоординатно: hᵢ = uᵢ + mᵢ","internal"),
+        (1250,925,220,76,"h: выход блока","геометрия/фазы: 402|векторы: выбранные","saved"),
     ]: parts.append(box(*args))
     for d in (
         "M226 394 H262","M445 394 H500","M445 394 H472 V472 H500","M445 394 H463 V555 H500",
@@ -75,23 +77,24 @@ def make_diagram() -> str:
         "M669 555 H697 V322 H1570 V351",
         "M1128 428 H1176","M1389 428 H1439","M1578 501 V539",
         "M1443 581 H1393","M1195 581 H1134","M942 581 H898",
-        "M135 436 V635 H1036 V622","M807 619 V655 H590 V672",
-        "M686 714 H753","M992 714 H1040","M1251 714 H1301",
-        "M1408 752 V831","M807 619 V801 H1400 V831",
-        "M1305 873 H1241",
+        "M135 436 V635 H1036 V622","M807 619 H590 V711",
+        "M686 753 H700 V697 H716","M686 753 H700 V822 H716",
+        "M970 697 H1001","M1235 697 V819 H1256","M970 822 H1256",
+        "M1480 819 H1506","M1615 868 V921","M894 619 H1740 V905 H1615 V921",
+        "M1510 963 H1474",
     ): parts.append(arrow(d))
     parts += [
-        '<text x="60" y="789" class="tag">2. Позиционный gated MLP (одинаковая операция над каждым токеном)</text>',
-        '<text x="60" y="954" class="note">Наблюдаемые хуки: r = pre input_layernorm; a = out o_proj; u = pre post_attention_layernorm;</text>',
-        '<text x="60" y="979" class="note">m = out down_proj; h = out decoder block. ⊕ — сложение с residual; ⊙ — покоординатное умножение.</text>',
-        '<text x="60" y="1004" class="note">Q/K/V, матрицы внимания, softmax и выходы отдельных голов — вычисления архитектуры, в HDF5 их нет.</text>',
-        '<text x="40" y="1105" class="section">Что реально осталось в архиве</text>',
+        '<text x="60" y="642" class="tag">2. MLP для каждого токена: две параллельные линейные ветви; позиции токенов здесь не смешиваются</text>',
+        '<text x="60" y="1047" class="note">Один токен: z=RMSNorm(u); g=W_gate z; v=W_up z; p=SiLU(g) ⊙ v; m=W_down p; h=u+m.</text>',
+        '<text x="60" y="1072" class="note">W_gate, W_up и W_down — обученные матрицы (линейные слои). Только attention выше смешивает разные позиции токенов.</text>',
+        '<text x="60" y="1097" class="note">Хуки: u = pre post_attention_layernorm; m = out down_proj; h = out decoder block. gate/up, z и p в HDF5 не сохранены.</text>',
+        '<text x="40" y="1178" class="section">Что реально осталось в архиве</text>',
     ]
     for args in [
-        (40,1123,409,77,"Зелёный: все 402 файла","13 скаляров геометрии на токен × блок","saved"),
-        (466,1123,398,77,"Синий: сводки фаз","n, mean, M2 для geometry и h","summary"),
-        (881,1123,414,77,"Янтарный: редкие векторы","h: якоря/sparse; h/a/m: 18 raw файлов","rare"),
-        (1312,1123,449,77,"Серый: не сохранено","Q/K/V, веса/головы, полные потоки векторов","internal"),
+        (40,1196,409,77,"Зелёный: все 402 файла","13 скаляров геометрии на токен × блок","saved"),
+        (466,1196,398,77,"Синий: сводки фаз","n, mean, M2 для geometry и h","summary"),
+        (881,1196,414,77,"Янтарный: редкие векторы","h: якоря/sparse; h/a/m: 18 raw файлов","rare"),
+        (1312,1196,449,77,"Серый: не сохранено","Q/K/V, веса/головы, полные потоки векторов","internal"),
     ]: parts.append(box(*args))
     parts.append('</svg>')
     return "\n".join(parts)

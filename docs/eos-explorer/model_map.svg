@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
 <title id="title">Декодер Qwen3 и реально сохранённые измерения EOS</title>
-<desc id="desc">Сверху показан путь токена через 36 decoder blocks. Ниже один блок раскрыт на Q, K, V, RoPE, masked attention, остаточное сложение и gated MLP. Цветные r, a, u, m, h связаны с сохранёнными полями; серые промежуточные значения не сохранены.</desc>
+<desc id="desc">Сверху показан путь токена через 36 decoder blocks. Ниже один блок раскрыт на Q, K, V, RoPE, masked attention, остаточное сложение и gated MLP: две параллельные линейные ветви, SiLU, покоординатное умножение, down projection и второй residual. Цветные r, a, u, m, h связаны с сохранёнными полями; серые промежуточные значения не сохранены.</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#416177"/></marker></defs>
 <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#183047}.heading{font-size:30px;font-weight:750}.section{font-size:22px;font-weight:700}.boxtitle{font-size:17px;font-weight:700}.sub{font-size:14px}.note{font-size:15px}.plain rect{fill:#f5f9fc;stroke:#718fa4;stroke-width:2}.internal rect{fill:#edf0f3;stroke:#8b949e;stroke-width:2}.saved rect{fill:#dff4e6;stroke:#2b8260;stroke-width:2}.rare rect{fill:#fff0d4;stroke:#b27820;stroke-width:2}.summary rect{fill:#e2eafa;stroke:#4667a3;stroke-width:2}.group{fill:#f9fbfd;stroke:#52718a;stroke-width:2;rx:20}.path{fill:none;stroke:#416177;stroke-width:2.6}.thin{fill:none;stroke:#718fa4;stroke-width:2;stroke-dasharray:6 5}.band{fill:#f0f5fa;stroke:none;rx:16}.tag{font-size:15px;font-weight:700}</style>
-<rect width="1800" height="1240" fill="#fff"/>
+<rect width="1800" height="1320" fill="#fff"/>
 <text x="40" y="49" class="heading">Один проход декодера Qwen3: вычисления и архив EOS</text>
 <text x="40" y="78" class="note">Токены промпта обрабатываются вместе; затем каждый выбранный токен снова поступает на вход для следующего предсказания.</text>
 <rect class="band" x="35" y="102" width="1730" height="143"/>
@@ -19,7 +19,7 @@
 <path class="path" d="M1163 170 H1202" marker-end="url(#arrow)"/>
 <path class="path" d="M1386 170 H1424" marker-end="url(#arrow)"/>
 <text x="40" y="286" class="section">Внутри одного блока ℓ: вычислительный путь (повторяется для ℓ = 0…35)</text>
-<rect class="group" x="35" y="307" width="1730" height="759"/>
+<rect class="group" x="35" y="307" width="1730" height="830"/>
 <text x="57" y="337" class="tag">1. Causal grouped-query self-attention</text>
 <g class="saved"><rect x="54" y="354" width="172" height="82" rx="13"/><text x="69" y="383" class="boxtitle">r: вход блока</text><text x="69" y="405" class="sub">скаляры геометрии</text></g>
 <g class="internal"><rect x="266" y="354" width="179" height="82" rx="13"/><text x="281" y="383" class="boxtitle">RMSNorm</text><text x="281" y="405" class="sub">input_layernorm</text></g>
@@ -35,12 +35,14 @@
 <g class="rare"><rect x="1195" y="543" width="194" height="76" rx="13"/><text x="1210" y="572" class="boxtitle">a: вклад внимания</text><text x="1210" y="594" class="sub">геометрия: 402</text><text x="1210" y="613" class="sub">raw: 18, выбранные</text></g>
 <g class="internal"><rect x="942" y="543" width="188" height="76" rx="13"/><text x="957" y="572" class="boxtitle">⊕: r + a</text><text x="957" y="594" class="sub">первый residual</text></g>
 <g class="saved"><rect x="720" y="543" width="174" height="76" rx="13"/><text x="735" y="572" class="boxtitle">u: после attention</text><text x="735" y="594" class="sub">только геометрия</text></g>
-<g class="internal"><rect x="496" y="676" width="190" height="76" rx="13"/><text x="511" y="705" class="boxtitle">RMSNorm</text><text x="511" y="727" class="sub">post_attention_layernorm</text></g>
-<g class="internal"><rect x="757" y="676" width="235" height="76" rx="13"/><text x="772" y="705" class="boxtitle">gate_proj → SiLU</text><text x="772" y="727" class="sub">параллельно up_proj</text></g>
-<g class="internal"><rect x="1044" y="676" width="207" height="76" rx="13"/><text x="1059" y="705" class="boxtitle">⊙: произведение</text><text x="1059" y="727" class="sub">gate × up</text></g>
-<g class="rare"><rect x="1305" y="676" width="207" height="76" rx="13"/><text x="1320" y="705" class="boxtitle">down_proj → m</text><text x="1320" y="727" class="sub">геометрия: 402</text><text x="1320" y="746" class="sub">raw: 18, выбранные</text></g>
-<g class="internal"><rect x="1305" y="835" width="207" height="76" rx="13"/><text x="1320" y="864" class="boxtitle">⊕: u + m</text><text x="1320" y="886" class="sub">второй residual</text></g>
-<g class="saved"><rect x="1008" y="835" width="229" height="76" rx="13"/><text x="1023" y="864" class="boxtitle">h: выход блока</text><text x="1023" y="886" class="sub">геометрия/фазы: 402</text><text x="1023" y="905" class="sub">векторы: выбранные</text></g>
+<g class="internal"><rect x="496" y="715" width="190" height="76" rx="13"/><text x="511" y="744" class="boxtitle">RMSNorm: z</text><text x="511" y="766" class="sub">z = RMSNorm(u) [D=4096]</text></g>
+<g class="internal"><rect x="720" y="650" width="250" height="94" rx="13"/><text x="735" y="679" class="boxtitle">gate_proj: слой W_gate</text><text x="735" y="701" class="sub">z [D=4096] → g [F=12288]</text></g>
+<g class="internal"><rect x="1005" y="650" width="230" height="94" rx="13"/><text x="1020" y="679" class="boxtitle">SiLU(g) = g·σ(g)</text><text x="1020" y="701" class="sub">гладкий кран координат</text></g>
+<g class="internal"><rect x="720" y="775" width="250" height="94" rx="13"/><text x="735" y="804" class="boxtitle">up_proj: слой W_up</text><text x="735" y="826" class="sub">z [D=4096] → v [F=12288]</text></g>
+<g class="internal"><rect x="1260" y="770" width="220" height="98" rx="13"/><text x="1275" y="799" class="boxtitle">⊙: покоординатно</text><text x="1275" y="821" class="sub">pᵢ = SiLU(gᵢ) · vᵢ</text><text x="1275" y="840" class="sub">не матрица и не attention</text></g>
+<g class="rare"><rect x="1510" y="770" width="210" height="98" rx="13"/><text x="1525" y="799" class="boxtitle">down_proj: W_down</text><text x="1525" y="821" class="sub">линейный слой: p [F] → m [D]</text><text x="1525" y="840" class="sub">геометрия: 402; raw: 18</text></g>
+<g class="internal"><rect x="1510" y="925" width="210" height="76" rx="13"/><text x="1525" y="954" class="boxtitle">⊕: h = u + m</text><text x="1525" y="976" class="sub">покоординатно: hᵢ = uᵢ + mᵢ</text></g>
+<g class="saved"><rect x="1250" y="925" width="220" height="76" rx="13"/><text x="1265" y="954" class="boxtitle">h: выход блока</text><text x="1265" y="976" class="sub">геометрия/фазы: 402</text><text x="1265" y="995" class="sub">векторы: выбранные</text></g>
 <path class="path" d="M226 394 H262" marker-end="url(#arrow)"/>
 <path class="path" d="M445 394 H500" marker-end="url(#arrow)"/>
 <path class="path" d="M445 394 H472 V472 H500" marker-end="url(#arrow)"/>
@@ -57,20 +59,23 @@
 <path class="path" d="M1195 581 H1134" marker-end="url(#arrow)"/>
 <path class="path" d="M942 581 H898" marker-end="url(#arrow)"/>
 <path class="path" d="M135 436 V635 H1036 V622" marker-end="url(#arrow)"/>
-<path class="path" d="M807 619 V655 H590 V672" marker-end="url(#arrow)"/>
-<path class="path" d="M686 714 H753" marker-end="url(#arrow)"/>
-<path class="path" d="M992 714 H1040" marker-end="url(#arrow)"/>
-<path class="path" d="M1251 714 H1301" marker-end="url(#arrow)"/>
-<path class="path" d="M1408 752 V831" marker-end="url(#arrow)"/>
-<path class="path" d="M807 619 V801 H1400 V831" marker-end="url(#arrow)"/>
-<path class="path" d="M1305 873 H1241" marker-end="url(#arrow)"/>
-<text x="60" y="789" class="tag">2. Позиционный gated MLP (одинаковая операция над каждым токеном)</text>
-<text x="60" y="954" class="note">Наблюдаемые хуки: r = pre input_layernorm; a = out o_proj; u = pre post_attention_layernorm;</text>
-<text x="60" y="979" class="note">m = out down_proj; h = out decoder block. ⊕ — сложение с residual; ⊙ — покоординатное умножение.</text>
-<text x="60" y="1004" class="note">Q/K/V, матрицы внимания, softmax и выходы отдельных голов — вычисления архитектуры, в HDF5 их нет.</text>
-<text x="40" y="1105" class="section">Что реально осталось в архиве</text>
-<g class="saved"><rect x="40" y="1123" width="409" height="77" rx="13"/><text x="55" y="1152" class="boxtitle">Зелёный: все 402 файла</text><text x="55" y="1174" class="sub">13 скаляров геометрии на токен × блок</text></g>
-<g class="summary"><rect x="466" y="1123" width="398" height="77" rx="13"/><text x="481" y="1152" class="boxtitle">Синий: сводки фаз</text><text x="481" y="1174" class="sub">n, mean, M2 для geometry и h</text></g>
-<g class="rare"><rect x="881" y="1123" width="414" height="77" rx="13"/><text x="896" y="1152" class="boxtitle">Янтарный: редкие векторы</text><text x="896" y="1174" class="sub">h: якоря/sparse; h/a/m: 18 raw файлов</text></g>
-<g class="internal"><rect x="1312" y="1123" width="449" height="77" rx="13"/><text x="1327" y="1152" class="boxtitle">Серый: не сохранено</text><text x="1327" y="1174" class="sub">Q/K/V, веса/головы, полные потоки векторов</text></g>
+<path class="path" d="M807 619 H590 V711" marker-end="url(#arrow)"/>
+<path class="path" d="M686 753 H700 V697 H716" marker-end="url(#arrow)"/>
+<path class="path" d="M686 753 H700 V822 H716" marker-end="url(#arrow)"/>
+<path class="path" d="M970 697 H1001" marker-end="url(#arrow)"/>
+<path class="path" d="M1235 697 V819 H1256" marker-end="url(#arrow)"/>
+<path class="path" d="M970 822 H1256" marker-end="url(#arrow)"/>
+<path class="path" d="M1480 819 H1506" marker-end="url(#arrow)"/>
+<path class="path" d="M1615 868 V921" marker-end="url(#arrow)"/>
+<path class="path" d="M894 619 H1740 V905 H1615 V921" marker-end="url(#arrow)"/>
+<path class="path" d="M1510 963 H1474" marker-end="url(#arrow)"/>
+<text x="60" y="642" class="tag">2. MLP для каждого токена: две параллельные линейные ветви; позиции токенов здесь не смешиваются</text>
+<text x="60" y="1047" class="note">Один токен: z=RMSNorm(u); g=W_gate z; v=W_up z; p=SiLU(g) ⊙ v; m=W_down p; h=u+m.</text>
+<text x="60" y="1072" class="note">W_gate, W_up и W_down — обученные матрицы (линейные слои). Только attention выше смешивает разные позиции токенов.</text>
+<text x="60" y="1097" class="note">Хуки: u = pre post_attention_layernorm; m = out down_proj; h = out decoder block. gate/up, z и p в HDF5 не сохранены.</text>
+<text x="40" y="1178" class="section">Что реально осталось в архиве</text>
+<g class="saved"><rect x="40" y="1196" width="409" height="77" rx="13"/><text x="55" y="1225" class="boxtitle">Зелёный: все 402 файла</text><text x="55" y="1247" class="sub">13 скаляров геометрии на токен × блок</text></g>
+<g class="summary"><rect x="466" y="1196" width="398" height="77" rx="13"/><text x="481" y="1225" class="boxtitle">Синий: сводки фаз</text><text x="481" y="1247" class="sub">n, mean, M2 для geometry и h</text></g>
+<g class="rare"><rect x="881" y="1196" width="414" height="77" rx="13"/><text x="896" y="1225" class="boxtitle">Янтарный: редкие векторы</text><text x="896" y="1247" class="sub">h: якоря/sparse; h/a/m: 18 raw файлов</text></g>
+<g class="internal"><rect x="1312" y="1196" width="449" height="77" rx="13"/><text x="1327" y="1225" class="boxtitle">Серый: не сохранено</text><text x="1327" y="1247" class="sub">Q/K/V, веса/головы, полные потоки векторов</text></g>
 </svg>
