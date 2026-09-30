@@ -1,0 +1,29 @@
+{
+  "status": "technical_fixes_ready_awaiting_root_launch_gate",
+  "packet_sha256": "8a58528ebacf9f79d14cf85045d5268b4af05611846de8867d7d4f94ce63d877",
+  "snapshot_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "code_hashes": {
+    "research\\geometry_gru_features.py": "bda4ee113b965d20e186439378581e34c57c346c4659400941a8ef35757eee85",
+    "research\\geometry_gru_predictor.py": "169873602b3ec63432e4c8279962af8e8870697d808c8e982e6d771261dace9a",
+    "research\\geometry_gru_experiment.py": "c4d2479d389ca4fe72c6e2d8db3ec065312dcd74f59daf83bbd48f3fa865e1bb",
+    "research\\geometry_gru_support.py": "5de1b40beb37779b5b950ac3ca477b942d1ca1634e3a3a4f9b8439eb5e7f6b12"
+  },
+  "checks": {
+    "failed_attempt_retains_stage_and_history": true,
+    "mutated_snapshot_rejected": true,
+    "cooperative_deadline_enforced": true,
+    "aggregation_deadline_enforced": true,
+    "external_process_deadline_kills": true,
+    "timeout_preserves_partial_result": true,
+    "external_timeout_marks_active_attempt": true
+  },
+  "predictor_training": 0,
+  "predictor_evaluation": 0,
+  "scientific_method_changed": false,
+  "fixes": {
+    "M1": "same Limit covers fit/extraction/selection/bootstrap/matched metrics/report; mandatory external24h child supervisor with atomicpartialOOF and per-armprogress; bootstrap n reported",
+    "M2": "attempt start and failure preserve config/seed/stage/epoch/history; interruptedcheapcandidate metadata+predictions retained; externalkill marks active attempts",
+    "M3": "launchreview guard validates actualinput-freeze SHA against packet; missingfreeze rejected, approvedrunneverrecreatesmembership"
+  },
+  "inner_metric_audit": "Private checkpoint case probabilities/labels/familyfolds persisted; cheapcandidate inner predictions persisted; all selectionmetrics recomputable"
+}
