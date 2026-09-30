@@ -4224,4 +4224,62 @@
       "followup": "The current-output attachment was subsequently tested only in the draft picker, then removed; no second CPU run was made."
     }
   }
+,
+  "heartbeat_20260930_immutable_five_status": {
+    "scope": "One bounded read-only heartbeat across the five authorized immutable private T4 x2 script versions; no launch, GPU reallocation, CPU audit, labels, split, holdout, TPU, public output, raw-data, or historical-shard action.",
+    "source": "Private Kaggle immutable Viewer/log pages opened through their assigned browser profiles.",
+    "observed": [
+      {
+        "case_id": "feab8ba700d51:v01",
+        "account": "urakovandrey",
+        "script_version_id": 354055508,
+        "status": "terminal_success",
+        "accelerator": "GPU T4 x2",
+        "generated_tokens": 17397,
+        "stop_reason": "eos",
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "output_size": "51.99 MB",
+        "local_h5_sha256": "not yet available: private output archive download produced no download event in this one pass; no retry"
+      },
+      {
+        "case_id": "f69cbb0786764:v02",
+        "account": "alexanderurakov",
+        "script_version_id": 354057974,
+        "status": "running_healthy",
+        "accelerator": "GPU T4 x2",
+        "output_size": "0 B"
+      },
+      {
+        "case_id": "fc4a9690e0f61:original",
+        "account": "alexanderurakov",
+        "script_version_id": 354058348,
+        "status": "running_healthy",
+        "accelerator": "GPU T4 x2",
+        "output_size": "0 B"
+      },
+      {
+        "case_id": "fc4a9690e0f61:v01",
+        "account": "iurakova",
+        "script_version_id": 354058173,
+        "status": "running_healthy",
+        "accelerator": "GPU T4 x2",
+        "output_size": "0 B"
+      },
+      {
+        "case_id": "f1089ff039ae4:v06",
+        "account": "iurakova",
+        "script_version_id": 354058493,
+        "status": "terminal_success",
+        "accelerator": "GPU T4 x2",
+        "generated_tokens": 18133,
+        "stop_reason": "eos",
+        "integrity": "manifest/payload SHA and finite numeric datasets passed",
+        "output_size": "53.59 MB",
+        "local_h5_sha256": "not yet available: no output archive was downloaded in this bounded pass"
+      }
+    ],
+    "acceptance": "Both terminal records explicitly identify the requested case, stop_reason=eos, and passed manifest/payload-SHA plus finite-dataset integrity. They are eligible for ordinary private-output ingestion only after a local H5 is acquired and validated; no raw H5 was downloaded, copied, or added to Git here.",
+    "resource_decision": "Preserved all three healthy runs. Did not launch fea0f2ecee1da:original, a second Edge job, or any retry; Edge reservation remains governed by the prior 34320-second gate.",
+    "followup": "A later bounded import may download only these two immutable private output archives, compute local H5 SHA-256, validate manifests and finiteness via the existing ingestion script, then import confirmed EOS without Git raw data. Do not retry the failed download route blindly."
+  }
 }
