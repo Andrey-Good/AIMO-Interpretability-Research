@@ -15,7 +15,29 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = Path('C:/Dev/AIMO-kaggle-collection')
 LONG = Path('C:/Dev/AIMO-long-traces')
 sys.path.insert(0, str(LONG / 'experiments/long-retry-32768-20260920-q04/artifacts/context-retry-payload'))
-from research._activation_store import completed_manifest  # noqa: E402
+from research._activation_store import completed_manifest as _completed_manifest  # noqa: E402
+
+
+def completed_manifest(path):
+    """Verify closed payloads and finite floats, including encoded FP16/BF16."""
+    import h5py
+    import numpy as np
+    manifest = _completed_manifest(path)
+    with h5py.File(path, 'r') as h5:
+        for name, dataset in h5.items():
+            array = dataset[...]
+            if array.dtype.kind in 'fc' and not np.isfinite(array).all():
+                raise ValueError(f'Nonfinite dataset: {name}')
+            if array.dtype.kind == 'u' and array.dtype.itemsize == 2 and name.endswith(('_h_fp16', '_h_bf16')):
+                mask = 0x7F80 if 'bf16' in manifest.get('state_encoding', '').lower() else 0x7C00
+                if np.any((array & mask) == mask):
+                    raise ValueError(f'Nonfinite encoded state: {name}')
+    return manifest
+
+
+def canonical_case_ids():
+    coverage = json.loads((LONG / 'experiments/long-retry-32768-20260920-q04/artifacts/remainingcoverage.json').read_text())
+    return set(coverage['canonical_universe']['ids_in_selection_order'])
 
 
 def main():
@@ -32,7 +54,23 @@ def main():
     b = LONG / 'experiments/long-retry-32768-20260920-q04/artifacts'
     coverage = json.loads((b / 'remainingcoverage.json').read_text())
     accepted = {x['case_id'] for x in coverage['records'] if x['coverage'] == 'valid_eos'}
-    assert len(accepted) == 402
+    canonical = set(coverage['canonical_universe']['ids_in_selection_order'])
+    # Keep prior accepted rows and admit newly closed EOS only after local audit.
+    previous_rows = {}
+    if (out / 'index.csv').exists():
+        with (out / 'index.csv').open(encoding='utf-8-sig', newline='') as f:
+            previous_rows = {row['case_id']: row for row in csv.DictReader(f)}
+            accepted.update(previous_rows)
+    for source in args.source:
+        for path in source.rglob('*.h5'):
+            try:
+                m = completed_manifest(path)
+            except (OSError, ValueError, KeyError):
+                continue
+            if m.get('case_id') in canonical and m.get('stop_reason') == 'eos':
+                accepted.add(m['case_id'])
+    if not accepted <= canonical:
+        raise ValueError('Accepted case outside canonical universe')
     manifest = json.loads((COLLECTION / 'data/balanced72-k5-20260914/selection-manifest.local.json').read_text())
     positives = set(manifest['historic_labels_local_only']['true_family_ids'])
     originals = {x['family_id']: x['original_problem'] for x in
@@ -48,7 +86,10 @@ def main():
                          problem=originals[family] if variant == 'original' else variants[family][variant],
                          historical_robust=family in positives, h5_path='', generated_tokens='',
                          decoded_output='', source_h5='', sha256='')
-    assert len(rows) == 402
+        if cid in previous_rows:
+            for key in ('problem', 'historical_robust', 'family_id', 'variant_id'):
+                rows[cid][key] = previous_rows[cid][key]
+    assert len(rows) == len(accepted)
 
     for source in args.source:
         for path in source.rglob('*.h5'):
@@ -105,7 +146,7 @@ def main():
     (out / 'status.json').write_text(json.dumps(status, indent=2) + '\n', encoding='utf8')
     (out / 'README.md').write_text('''# Корпус завершённых ответов AIMO (приватный)
 
-`index.csv` содержит все 402 случая с текстами и историческими семейными метками.
+`index.csv` содержит принятые EOS с текстами и историческими семейными метками.
 `ready.csv` содержит случаи с локально доступными полным ответом и H5.
 `status.json` показывает число и ID пока не скачанных H5.
 Пустой `h5_path` означает отсутствие локального архива. Непустой путь ведёт
@@ -129,7 +170,7 @@ with h5py.File(root / row['h5_path'], 'r') as h5:
 Все версии одного `family_id` держите в одной части при разделении выборки.
 Сырые H5 и метки нельзя публиковать или добавлять в Git.
 ''', encoding='utf8')
-    print(f"Verified local EOS archives: {status['local_archives']}/402; {len(status['missing_archives'])} pending download")
+    print(f"Verified local EOS archives: {status['local_archives']}/{len(rows)}; {len(status['missing_archives'])} pending download")
 
 
 if __name__ == '__main__':

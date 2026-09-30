@@ -11,7 +11,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from build_local_eos_corpus import LONG, ROOT, completed_manifest
+from build_local_eos_corpus import ROOT, canonical_case_ids, completed_manifest
 
 
 def main() -> None:
@@ -19,13 +19,9 @@ def main() -> None:
     parser.add_argument("zip_path", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "data/eos-corpus")
     args = parser.parse_args()
-    accepted = {
-        row["case_id"]
-        for row in json.loads(
-            (LONG / "experiments/long-retry-32768-20260920-q04/artifacts/remainingcoverage.json").read_text()
-        )["records"]
-        if row["coverage"] == "valid_eos"
-    }
+    # Identity is bounded by the canonical selection; acceptance requires the
+    # locally verified EOS manifest, payload checksums and finite datasets below.
+    accepted = canonical_case_ids()
     out = args.out.resolve()
     cases = out / "cases"
     cases.mkdir(parents=True, exist_ok=True)
