@@ -1,0 +1,63 @@
+{
+  "status": "accepted_with_limits",
+  "acceptance": {
+    "verdict": "ACCEPT_WITH_LIMITS",
+    "review_file": "final-independent-review.md",
+    "review_sha256": "d8d00b5617fce1ec8600f9ff55aa7d9c0a438b1cb6281cc91fc823b9db8e7f9a",
+    "neutral_post_packet_sha256": "903e5e6e85897ff7fc390b379daeea69fcf1dd83c782c7e4e09e9a2aa1233f09",
+    "reviewer_fresh_and_different": true,
+    "remarks_delivered_to_user_before_acceptance": true,
+    "root_acceptance": true,
+    "scope": "Exploratory description of restrictions on length shortcuts;72-family primary vs36-family secondary;no established signal beyond length,combined benefit or normalization benefit"
+  },
+  "source_raw_scientific_result_sha256": "aed5cbe0643e85ac1406fbfc9976fe2b378bdf99fec0aa25b896aacb0167f1c8",
+  "reviewed_result_before_acceptance_sha256": "e5c028e2086a70c1a367e7ecd8a2642c38ff7862732a76fc60fb2d698b539bb6",
+  "accepted_result_sha256": "7ea5823443b02adb1648d15f3b4c8d5d579b143a110c1b115ff5ca4868d91d9c",
+  "numerical_fields_sha256": "e81436c678ab5e2b9e3b9deeaf04ea5985527166574fb520f4b8e7096ffbf6e3",
+  "numerical_fields_unchanged_from_raw_and_reviewed_result": true,
+  "full_metrics_csv_sha256": "732f8af7980b78529be590ecc53d4ad16a18df639cffe2f171994124974d5daf",
+  "report_sha256": "bccbaf3f7096acdeee07b825943be7aca2e4e4b8db13bf3c6023e41d18d81bee",
+  "plan_sha256": "88a05833e9ba7eb9ba64cbfaa81fafa0b3d2b3c1b2896455364a9eefd246846b",
+  "reporting_only_changes": [
+    "statuses and historical artifact roles",
+    "explicit861GPUstarts/1101CPUfits/6GPUreuse/1CPUduplicate history",
+    "length-shortcut restriction wording and denominators",
+    "review acceptance and practical limits",
+    "Markdown table spacing and Russian yes/no display",
+    "CSV carriage-return normalization with exact cell equality"
+  ],
+  "new_fits": false,
+  "new_metric_computation": false,
+  "changed_labels_or_splits": false,
+  "code_changed_after_review": false,
+  "privacy": "Only code,aggregated results,plans,reviews;raw inputs,logs,individual IDs/labels/predictions remain private",
+  "artifacts": [
+    {
+      "file": "result.json",
+      "before_sha256": "e5c028e2086a70c1a367e7ecd8a2642c38ff7862732a76fc60fb2d698b539bb6",
+      "after_sha256": "7ea5823443b02adb1648d15f3b4c8d5d579b143a110c1b115ff5ca4868d91d9c",
+      "numeric_fields_unchanged": true
+    },
+    {
+      "file": "actual-receipt.json",
+      "before_sha256": "353f089876b387631774f7bed157779b291322fdc0b8148aff26037a5357a292",
+      "after_sha256": "b3314f2d30c62448c4c57b5b30f688ae9d3cf006769b02d57811a69d591997da",
+      "numeric_fields_unchanged": true
+    },
+    {
+      "file": "checkpoint.json",
+      "before_sha256": "b3c2eb4de99c626b64e4184d17c655b0dfe9b1aaaf03aa26e5a26bef92bcf44e",
+      "after_sha256": "99cb634e02a2849512efaf3c800f8f05f6183de4158edaa7628c1e0568746871",
+      "numeric_fields_unchanged": true
+    },
+    {
+      "file": "pilot-checkpoint.json",
+      "before_sha256": "6b3359cd40a0f8d03d213c8f485f935f81d817ca0dc345f22c39352a290c02e2",
+      "after_sha256": "723d3c1e85c86c1c69f477a6a05a1eb0f22ebf67c555f325a7c865929308a0d3",
+      "numeric_fields_unchanged": true
+    }
+  ],
+  "reviewed_metrics_csv_sha256": "e05b850d51aa752048938a61c37f1c8098c7608472a21cec03bf32b8b61e83a9",
+  "csv_cell_strings_unchanged": true,
+  "csv_format_change": "Removed redundantCR fromCRCRLF;47nonempty records and all cell strings exactly unchanged;no metric recomputation"
+}

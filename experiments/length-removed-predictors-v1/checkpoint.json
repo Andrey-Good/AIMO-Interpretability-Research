@@ -1,0 +1,260 @@
+{
+  "status": "accepted_with_limits",
+  "protocol": {
+    "question": "Historical robustness prediction under four explicit restrictions on response-length shortcuts",
+    "unit": "Primary: family; arithmetic mean of case probabilities. Row metrics secondary. No token-level statistical independence.",
+    "data": "Frozen426 cases/72 families, unchanged historical labels and10 outer family folds from geometry study v2; old test is exploratory, not pristine.",
+    "geometry": "Generated tokens only; all36blocks x13channels =468. Reuse signed-log source cache; no new raw activations or collection.",
+    "output": "output_metrics[:,0:3]:logZ,entropy,base chosen logp. Policy logp[3] excluded: constant0 under checked greedy source invariant.",
+    "representations": {
+      "fixed": "256 nearest relative positions spanning first..last token, deterministic rounding; GRU8 and geometry learned linear32.",
+      "bins": "16 relative token bins; each mean and population std concatenated, sequential GRU8, learned linear32 when width>32.",
+      "summary": "Per-coordinate mean,std,q10,q50,q90; sequence-free weighted logistic regression.",
+      "matched": "Same summaries; opposite-label family matching, minimum total absolute mean(log1p generated tokens) gap with prespecified caliper.35. Candidate selection uses matched inner evaluation. Secondary matched population; all outer predictions retained as diagnostics."
+    },
+    "evaluation_populations": "Primary all-family methods1-3. Method4 is secondary matched-family procedure. All4 additionally evaluated on the SAME outer-fold matched families. All4 best-method/conditional comparisons use the SAME inner-fold prespecified matched families; each candidate still uses its own declared full/matched selection population. Family IDs/pairs/missing IDs stored explicitly.",
+    "short_sequences": "No masks/padding. Fixed positions may repeat. Empty bins repeat nearest token with std0. Such signatures can encode length; actual short counts disclosed.",
+    "scaling": "Train-only equal-family/equal-case weighted moments, scale floor1e-3, zscore clip20; no per-response normalization.",
+    "search": "Within outer train+historical validation only,3 stratified family folds seed1042. GRU lr{.001,.003},epochs{10,30} checkpoints;hidden8,batch16,Adam,BCE caseweights equal family coefficients,gradclip1. Logistic C{.1,1,10}. Mean inner-family logloss selects; refit full outer train excluding outer test. Seed42 refit.",
+    "combined": "Prespecified secondary arms for all4methods, geometry/output coordinate concatenation before same head; never gated or tuned on outer results. Interpret only after separate groups.",
+    "new_normalization": "Per-response/per-coordinate minmax[-1,1], constantspan<=1e-8 becomes0. Geometry first uses existing signed-log; output uses original3metrics. Then train-only zscale. This erases cross-response amplitude/range; existing train-only zscale is not claimed as new normalization.",
+    "normalization_only": "New per-response minmax on original full variable-length sequences, all tokens retained. Fresh full variable-length comparator without per-response minmax uses same head/splits/lr/epochgrid. Full arms lr=.001,epoch checkpoints{1,3}; no padding,onecase/update,compression32 if width>32.",
+    "conditional_interpretation": "Compute all norm+4methods and combined4 ahead of outer results. Per outer fold choose best method by inner family logloss only. Signal criterion: selected inner OOF family AUROC>=.55 and logloss at least.01 below constant.5. Combined condition requires both groups signal in that outer training set. Norm success: full normalized innerlogloss at least.01 below fresh full comparator and innerAUROC>=.55. Norm+selected method interpretation uses that fold base group winner. These inner gates are selection rules, not significance tests.",
+    "controls": "Constant inputs have length-independent shape/content (synthetic invariant). Length-decode probe: Ridgealpha10 on channelmean/std or summary features, family loglength OOF R2/MAE/Spearman vs training-mean intercept. Fresh case-weighted generated-length-only matched-training baseline on identical matched test families; main full-membership CPU length baseline supplied separately.",
+    "uncertainty": "2000 stratified family bootstrap of fixed OOF predictions: conditional intervals only, no training/search uncertainty, no pristine test or confirmatory significance claim. Paired deltas use shared family membership. All24arms plus matched-length baseline disclosed; no posthoc best-arm significance.",
+    "resources": {
+      "proposed_hours": 8,
+      "estimate_hours": [
+        5,
+        7
+      ],
+      "estimate_measured": false,
+      "gpu_reserve_mib": 2500,
+      "maximum_gpu_trajectories": 860,
+      "maximum_gpu_epochs": 21480,
+      "maximum_tabular_fits": 1100,
+      "maximum_ridge_probe_fits": 150,
+      "pilot": "Separate hash-gated supervised pilot action:4full-sequence inner fits max3epochs plus combined fixed/bin max30epochs and1combined summary logistic. Pick valid inner train containing the longest sequence, maximize training tokens without labels.<=1200s wall timeout. Fits cached/reused in full series, time charged to original8h anchor. Stops and writes measured forecast; full series requires a separate root resource gate matching pilot SHA. No auto-launch.",
+      "full_sequence_forecast": "4fullarms x10outer x(3inner+1refit)=160fits,<=480epochs. Historical worst full epoch45.746s gives6.10h naive bound; tokens in innertrain smaller. This is an unverified cross-architecture heuristic; reviewed runtime pilot after gate required before committing all work.",
+      "gpu": "RTX3060Ti only, sequential; no other process terminated; no downloads or paid compute"
+    },
+    "gates": "No scientific fits/evaluation until new one-shot Sol preflight review, remarks delivered to user, root gate matching packet/code/input hashes. Fresh different Sol postreview required before accepting results."
+  },
+  "supersedes_packet_sha256": "a0afd9aa652a21f0e1bf7f539698bddfb31de9cb17915deea7fb48d18cb2746e",
+  "code_hashes": {
+    "research\\length_removed_features.py": "2835ef737eecc3dc8e3f3ec0ec99925f165183d58397d46f0003c6e996d192df",
+    "research\\length_removed_predictor.py": "550e4bf1bec1d7660302ef6a3cb39cf59bc8cdf38a2b30c7fa602cbb57b744fd",
+    "research\\length_removed_experiment.py": "d4b7f2b57fb057e43d7603156a9dcbc0e1996bba7d37553b7e195b4e31c1b1c0",
+    "research\\length_removed_support.py": "addac1e943a95d1b7049a55a1bbacb79d8e52dc72eff68e5a4a84bb819a09b1b",
+    "research\\geometry_gru_support.py": "2e5f746ad7a49fa16a506e5a792cd77c60ac6cb88b813e4846aba108bb681784"
+  },
+  "input_freeze_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "prepared_sha256": "bf02a5ff1a947f30b1299240409a32b13430b18e85a1aa9b41062523b526e31a",
+  "preparation_receipt_sha256": "187fb8c54b25d10294eb950ae3f28a51d00921e83d74b0802297ad21ac9aebb4",
+  "cache_shapes": {
+    "geometry_fixed": [
+      426,
+      256,
+      468
+    ],
+    "geometry_bins": [
+      426,
+      16,
+      936
+    ],
+    "geometry_summary": [
+      426,
+      2340
+    ],
+    "output_fixed": [
+      426,
+      256,
+      3
+    ],
+    "output_bins": [
+      426,
+      16,
+      6
+    ],
+    "output_summary": [
+      426,
+      15
+    ],
+    "norm_geometry_fixed": [
+      426,
+      256,
+      468
+    ],
+    "norm_geometry_bins": [
+      426,
+      16,
+      936
+    ],
+    "norm_geometry_summary": [
+      426,
+      2340
+    ],
+    "norm_output_fixed": [
+      426,
+      256,
+      3
+    ],
+    "norm_output_bins": [
+      426,
+      16,
+      6
+    ],
+    "norm_output_summary": [
+      426,
+      15
+    ],
+    "geometry_mean": [
+      426,
+      468
+    ],
+    "geometry_second": [
+      426,
+      468
+    ],
+    "norm_geometry_mean": [
+      426,
+      468
+    ],
+    "norm_geometry_second": [
+      426,
+      468
+    ],
+    "output_mean": [
+      426,
+      3
+    ],
+    "output_second": [
+      426,
+      3
+    ],
+    "norm_output_mean": [
+      426,
+      3
+    ],
+    "norm_output_second": [
+      426,
+      3
+    ]
+  },
+  "prepared_bytes": 476740186,
+  "preparation_seconds": 99.42627639998682,
+  "cases": 426,
+  "families": 72,
+  "length_descriptive": {
+    "minimum": 415,
+    "maximum": 36979,
+    "below256": 0,
+    "below16": 0
+  },
+  "technical_checks": {
+    "checks": {
+      "owned_child_normal_timeout_assignment_error_receipts": true,
+      "response_minmax_axes": true,
+      "pilot_train_longest_in_valid_inner_split": true,
+      "same_predefined_matching_population_all_methods": true,
+      "matched_candidate_uses_matched_score_full_candidate_uses_full_score": true,
+      "full_series_separate_resource_gate_blocks": true
+    },
+    "owned_child_observed_receipts": [
+      {
+        "test": "normal_exit",
+        "status": "completed",
+        "started_unix": 1790836477.6974986,
+        "child_pid": 52976,
+        "created_unix": 1790836477.7070677,
+        "owned_job": {
+          "child_assigned_before_resume": true,
+          "kill_on_job_close": true,
+          "child_membership_verified": true,
+          "primary_thread_resume_count": 1
+        },
+        "returncode": 0,
+        "finished_unix": 1790836477.8406854,
+        "owned_job_members_before_close": 1,
+        "owned_job_members_after_cleanup": 0,
+        "own_child_stopped": true,
+        "cleanup_finished_unix": 1790836477.8408263,
+        "observed_elapsed_seconds": 0.14333748817443848
+      },
+      {
+        "test": "hard_timeout",
+        "status": "hard_timeout",
+        "started_unix": 1790836477.8408391,
+        "child_pid": 55300,
+        "created_unix": 1790836477.849365,
+        "owned_job": {
+          "child_assigned_before_resume": true,
+          "kill_on_job_close": true,
+          "child_membership_verified": true,
+          "primary_thread_resume_count": 1
+        },
+        "returncode": 1,
+        "finished_unix": 1790836478.0951822,
+        "owned_job_active_after_kill": 0,
+        "owned_job_members_before_close": 0,
+        "owned_job_members_after_cleanup": 0,
+        "own_child_stopped": true,
+        "cleanup_finished_unix": 1790836478.0952759,
+        "observed_elapsed_seconds": 0.25444650650024414
+      },
+      {
+        "test": "failed_assignment",
+        "status": "failed_launch_or_supervisor",
+        "started_unix": 1790836478.095298,
+        "child_pid": 56612,
+        "created_unix": 1790836478.1031919,
+        "error_type": "RuntimeError",
+        "error": "synthetic assignment failure before child joins Job",
+        "finished_unix": 1790836478.103199,
+        "returncode": 1,
+        "owned_job_members_before_close": 0,
+        "owned_job_members_after_cleanup": 0,
+        "own_child_stopped": true,
+        "cleanup_finished_unix": 1790836478.1040454,
+        "observed_elapsed_seconds": 0.008937358856201172
+      }
+    ],
+    "matching_count": 36,
+    "pilot_training_tokens": 1671437,
+    "pilot_longest_tokens": 36979,
+    "synthetic_prediction_only": true,
+    "scientific_fits": 0,
+    "scientific_evaluations": 0
+  },
+  "technical_checks_sha256": "1143bb8b682eeed708c27b6e5059553aca0545f662320773f14d64dfc766b25b",
+  "checks": {
+    "features": {
+      "relative_endpoints": true,
+      "bin_mean_std_axes": true,
+      "summary_axes": true,
+      "short_sequence_rule": true,
+      "constant_input_independent_of_length": true
+    },
+    "predictor": {
+      "batched_fixed_shape_forward": true,
+      "constant_scaling": true,
+      "deterministic_matching": true,
+      "scientific_fits": 0
+    }
+  },
+  "executed": {
+    "scientific_fits": 0,
+    "scientific_evaluations": 0
+  },
+  "artifact_role": "historical_preflight_summary;zero executed counts describe its creation time,not final coverage",
+  "acceptance": {
+    "verdict": "ACCEPT_WITH_LIMITS",
+    "review_file": "final-independent-review.md",
+    "review_sha256": "d8d00b5617fce1ec8600f9ff55aa7d9c0a438b1cb6281cc91fc823b9db8e7f9a",
+    "neutral_post_packet_sha256": "903e5e6e85897ff7fc390b379daeea69fcf1dd83c782c7e4e09e9a2aa1233f09",
+    "reviewer_fresh_and_different": true,
+    "remarks_delivered_to_user_before_acceptance": true,
+    "root_acceptance": true,
+    "scope": "Exploratory description of restrictions on length shortcuts;72-family primary vs36-family secondary;no established signal beyond length,combined benefit or normalization benefit"
+  }
+}
