@@ -1,0 +1,111 @@
+{
+  "status": "awaiting_independent_prerun_review",
+  "code_hashes": {
+    "research\\geometry_gru_features.py": "bda4ee113b965d20e186439378581e34c57c346c4659400941a8ef35757eee85",
+    "research\\geometry_gru_predictor.py": "169873602b3ec63432e4c8279962af8e8870697d808c8e982e6d771261dace9a",
+    "research\\geometry_gru_experiment.py": "02fd3da40e2eafa9cdcc3aa180ba217c9e18be87c998a77d7c89130133a06432",
+    "research\\geometry_gru_support.py": "8f1448d03b8a92d1b4b6fd5300deeb3dbb4b6a2c6b0119358f4a93ae320597d2"
+  },
+  "data": {
+    "cases": 426,
+    "families": 72,
+    "generated_tokens": 2402552,
+    "snapshot_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+    "historical_outer_membership_verified": true,
+    "additional_cases": 9
+  },
+  "protocol": {
+    "id": "geometry-gru-study-v2",
+    "question": "Stored prompt/generated geometry sequences predict historical family robustness?",
+    "units": "72 independent families;426 observed cases. Case probabilities averaged within family before primary metrics.",
+    "primary_metrics": [
+      "pooled family AUROC",
+      "pooled family logloss"
+    ],
+    "secondary_metrics": [
+      "AP",
+      "Brier",
+      "balanced_accuracy@0.5",
+      "mean-fold family AUROC",
+      "row metrics exploratory"
+    ],
+    "snapshot": "426cases and their actual SHA verified on extraction;72familylabels and existing10outerfolds seed42 unchanged. Corpus growth ignored.",
+    "prior_test_exposure": "This corpus and outer folds have already been repeatedly inspected: all evidence is exploratory, not pristine confirmation.",
+    "split": "Existing innertrain56/57, validation8 and outertest7/8 families unchanged. Grouped inner k=2,3,5 entirely within existing innertrain. Existing8validation only choose trained checkpoint/combination; never outertest.",
+    "sequence": "Generated geometry primary: ALL tokens including whitespace/service/EOS and36blocks. Explicit prompt-only and prompt+generated learned32 arms. No phase/Q/content mask, no truncation, no temporal downsampling, no TBPTT.",
+    "transforms": "Fixed sign(x)*log1p(abs(x)); equal-family/equal-case token mean/cov fit on train. Scale>=1e-3. Raw/learned/L1 zscoresclip[-20,20]. PCA fits unclipped standardized train moments then its outputclips[-20,20]. Clipping logged. L1 supervised on train family means only,C1,max32/64nonzero coordinates. No-feature L1 becomes constant-input control.",
+    "architecture": "Full468->optional jointly learned linear8/16/32/64->oneGRU layer->final hidden->linear1logit. Singles36,pairs72,triples108 without compression. Adam,BCE inverse-case loss coefficients summing equally per family; per-case updates/gradientclip do not guarantee equal optimizer influence. Gradnormclip1.0,batch1fullcase.",
+    "fixed": "hidden8,lr.001,3epochs; all13single channels; all468 raw; learned8/16/32/64; PCA16/32/64; L1max32/64; prompt and prompt+generated learned32; output3GRU and family length/tabular baselines.",
+    "combinations": "All78pairs+286triples screened by cheap family logistic means/SD in3groupfolds within innertrain independently for eachouterfold. Top2each then full3epochGRU oninnertrain;8validation chooses bestpair andbesttriple. Also report all13single fixed OOF, no post-hoc global winner claim.",
+    "tuning": "Generated learned32 successivehalving:9(h8/16/32 x lr.0003/.001/.003). Groupk2 all9max1epoch; k3best2max2epochs checkpoints1/2; k5best1max4epochs checkpoints1/2/4. Select meanfamilylogloss acrossgroupfolds;earlypruning biasesagainstslowlearning andstagesconfoundk/epochbudgets. Final trained on originalinnertrain,checkpointchosenbygroupCV,8validationdiagnostic only.No outertrain+validationrefit.",
+    "stability": "Nested winner refit on same innertrain with initialization/order seeds42,142,242; not reselecting hyperparameters. Fixed arms seed42. Familystratifiedpairedbootstrap up to2000 within remaining24h, actual repeatcount and precision reported; conditional on exploratory frozen corpus/models, not full training uncertainty.",
+    "budget": {
+      "hard_hours": 24,
+      "absolute_deadline_unix": 1790868791.0544856,
+      "deadline_source": "Originalv1supervisor; no extension forv2",
+      "gpu_fits": "sequential; no other GPU processes touched",
+      "maximum_gpu_training_trajectories": 621,
+      "already_completed_v1_runtime_pilots": 2,
+      "runtime_pilot_trajectories": 1,
+      "fixed_arm_trajectories": 260,
+      "combination_trajectories": 40,
+      "nested_search_trajectories": 290,
+      "selected_seed_trajectories": 30,
+      "maximum_fit_epochs": 1521,
+      "main_series_maximum_fit_epochs": 1520,
+      "tabular_combination_fits": 10920,
+      "runtime_pilot": "Reusev1raw468/learned32h8 measurements; new reviewed1epochlearned32h32 firstinnertrain, no outertest. Forecast max measuredfulltrain epoch×1520×1.15+1500s CPU/aggregation allowance; heuristic,notupperbound;mustfitremainingoriginaldeadline.",
+      "ram_cache_mib_per_fit": 256,
+      "gpu_min_free_mib_before_fit": 2500
+    },
+    "baselines": "Length(log1p prompt/gen tokens), simple familytabular(all468signedlogmeans+SD+length) and output3fullGRU freshly fit on identical426membership/folds. Prior417numbers onlyhistoricalcontext; report matched417subset fromnewOOF separately without directoldpairedinference.",
+    "stop": "Leakage,NaN/Inf,OOM or24hcap: stop and preserve attempts. Substantive method changes require new pre-run review.",
+    "privacy": "Activation caches, source membership,case predictions,foldIDs,models,per-family scores remain ignored.runtime. Public report only aggregates/configs/code hashes.",
+    "predictor_synthetic_checks": {
+      "train_transform_immutable_to_test": true,
+      "scaling_arithmetic": true,
+      "full_gradient": true,
+      "family_probability_aggregation": true
+    },
+    "execution_synthetic_checks": {
+      "failed_attempt_retains_stage_and_history": true,
+      "mutated_snapshot_rejected": true,
+      "cooperative_deadline_enforced": true,
+      "aggregation_deadline_enforced": true,
+      "external_process_deadline_kills": true,
+      "timeout_preserves_partial_result": true,
+      "external_timeout_marks_active_attempt": true
+    },
+    "prerun_review_resolution": "M1global+externaldeadline,M2start/failure+cheapcandidateprogress,M3launchsnapshotSHA fixed; privateinnercheckpointpredictions retained; no scientificmethodchange"
+  },
+  "synthetic_checks": {
+    "flatten_axes": true,
+    "full_coordinates": true,
+    "finite_outlier_transform": true,
+    "moment_arithmetic": true
+  },
+  "pilot_extraction": {
+    "cases": 42,
+    "cache_access_seconds": 0.023442700010491535,
+    "initial_extraction_case_seconds": 7.608252199992421,
+    "maximum_raw_absolute": 262713120.0,
+    "maximum_signed_log_absolute": 19.386573791503906
+  },
+  "executed": {
+    "predictor_training": 0,
+    "predictor_evaluation": 0
+  },
+  "progress": {
+    "practical_completed": 100,
+    "practical_total": 1000,
+    "definition": "protocol/code/freezing and42case extraction constitute preparation; no claim of trained study"
+  },
+  "label_blind_extraction_complete": {
+    "cases": 426,
+    "seconds": 97.1490943999961,
+    "maximum_raw_absolute": 296231552.0,
+    "all_eos_sha_verified": true,
+    "predictor_fits": 0,
+    "predictor_evaluations": 0
+  }
+}

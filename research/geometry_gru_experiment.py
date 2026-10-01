@@ -29,10 +29,11 @@ from research import geometry_gru_predictor as predictor
 from research.geometry_gru_support import (CACHE, CHANNELS, CODE, ROOT, STUDY, Limit,
                                          code_hashes, digest, read, require_review,
                                          rows_for, save, verify_snapshot, wait_to_deadline,
-                                         preserve_timeout_partial, mark_interrupted_attempts)
+                                         preserve_timeout_partial, mark_interrupted_attempts,
+                                         require_runtime_job_approval)
 
 PROTOCOL = dict(
-    id="geometry-gru-study-v1",question="Stored prompt/generated geometry sequences predict historical family robustness?",
+    id="geometry-gru-study-v2",question="Stored prompt/generated geometry sequences predict historical family robustness?",
     units="72 independent families;426 observed cases. Case probabilities averaged within family before primary metrics.",
     primary_metrics=["pooled family AUROC","pooled family logloss"],secondary_metrics=["AP","Brier","balanced_accuracy@0.5","mean-fold family AUROC","row metrics exploratory"],
     snapshot="426cases and their actual SHA verified on extraction;72familylabels and existing10outerfolds seed42 unchanged. Corpus growth ignored.",
@@ -43,16 +44,32 @@ PROTOCOL = dict(
     architecture="Full468->optional jointly learned linear8/16/32/64->oneGRU layer->final hidden->linear1logit. Singles36,pairs72,triples108 without compression. Adam,BCE inverse-case loss coefficients summing equally per family; per-case updates/gradientclip do not guarantee equal optimizer influence. Gradnormclip1.0,batch1fullcase.",
     fixed="hidden8,lr.001,3epochs; all13single channels; all468 raw; learned8/16/32/64; PCA16/32/64; L1max32/64; prompt and prompt+generated learned32; output3GRU and family length/tabular baselines.",
     combinations="All78pairs+286triples screened by cheap family logistic means/SD in3groupfolds within innertrain independently for eachouterfold. Top2each then full3epochGRU oninnertrain;8validation chooses bestpair andbesttriple. Also report all13single fixed OOF, no post-hoc global winner claim.",
-    tuning="Generated learned32:9(h8/16/32 x lr.0003/.001/.003) trajectories max7epochs, checkpoints1/3/7. Groupk2 screen9, k3 refine best3, k5 confirm best2, select meanfamilylogloss acrossgroupfolds. Staged search path and every attempt saved. k-stage winner fixed, trained on original innertrain; checkpointselected fromgroupCV,8validationdiagnostic only. No outertrain+validation refit.",
+    tuning="Generated learned32 successivehalving:9(h8/16/32 x lr.0003/.001/.003). Groupk2 all9max1epoch; k3best2max2epochs checkpoints1/2; k5best1max4epochs checkpoints1/2/4. Select meanfamilylogloss acrossgroupfolds;earlypruning biasesagainstslowlearning andstagesconfoundk/epochbudgets. Final trained on originalinnertrain,checkpointchosenbygroupCV,8validationdiagnostic only.No outertrain+validationrefit.",
     stability="Nested winner refit on same innertrain with initialization/order seeds42,142,242; not reselecting hyperparameters. Fixed arms seed42. Familystratifiedpairedbootstrap up to2000 within remaining24h, actual repeatcount and precision reported; conditional on exploratory frozen corpus/models, not full training uncertainty.",
-    budget=dict(hard_hours=24,gpu_fits="sequential; no other GPU processes touched",maximum_gpu_training_trajectories=702,
-                runtime_pilot_trajectories=2,fixed_arm_trajectories=260,combination_trajectories=40,nested_search_trajectories=370,selected_seed_trajectories=30,
-                tabular_combination_fits=10920,runtime_pilot="First outerfold originalinnertrain; one epoch each raw468 and learned32, no outertest scores. Forecast worstcase using measuredtime/token and stage counts; pause if24hcap likely. Pilot attempts retained.",
+    budget=dict(hard_hours=24,absolute_deadline_unix=1790868791.0544856,deadline_source="Originalv1supervisor; no extension forv2",
+                gpu_fits="sequential; no other GPU processes touched",maximum_gpu_training_trajectories=621,already_completed_v1_runtime_pilots=2,
+                runtime_pilot_trajectories=1,fixed_arm_trajectories=260,combination_trajectories=40,nested_search_trajectories=290,selected_seed_trajectories=30,
+                maximum_fit_epochs=1521,main_series_maximum_fit_epochs=1520,
+                tabular_combination_fits=10920,runtime_pilot="Reusev1raw468/learned32h8 measurements; new reviewed1epochlearned32h32 firstinnertrain, no outertest. Forecast max measuredfulltrain epoch×1520×1.15+1500s CPU/aggregation allowance; heuristic,notupperbound;mustfitremainingoriginaldeadline.",
                 ram_cache_mib_per_fit=256,gpu_min_free_mib_before_fit=2500),
     baselines="Length(log1p prompt/gen tokens), simple familytabular(all468signedlogmeans+SD+length) and output3fullGRU freshly fit on identical426membership/folds. Prior417numbers onlyhistoricalcontext; report matched417subset fromnewOOF separately without directoldpairedinference.",
     stop="Leakage,NaN/Inf,OOM or24hcap: stop and preserve attempts. Substantive method changes require new pre-run review.",
     privacy="Activation caches, source membership,case predictions,foldIDs,models,per-family scores remain ignored.runtime. Public report only aggregates/configs/code hashes.",
 )
+
+# Resource-only revision after an unexplained process exit; model selection stays fixed.
+PROTOCOL["stability"]="Nested winner refit with seed42 only. Secondary seeds142/242 removed before resume solely for remaining-budget feasibility; no seed-stability estimate. Other fixed arms seed42; same conditional family bootstrap."
+PROTOCOL["budget"].update(maximum_gpu_training_trajectories=601,selected_seed_trajectories=10,
+    maximum_fit_epochs=1441,main_series_maximum_fit_epochs=1440,
+    runtime_pilot="Reuse all three completed pilots. Token-weighted remaining nested train/prediction workload at worst measured fulltrain epoch rate,2s/fitsetup,+15%,CPU1500s,required1800s margin; heuristic not upper bound. Same original absolute deadline.",
+    resumed_interrupted_fit="Single interrupted trajectory may restart under a new attempt ID; logical trajectory cap601,actual starts at most602 including preserved partial attempt; no bitwise continuation.")
+PROTOCOL["fixed"]="hidden8,lr.001,3epochs; all13single channels; all468raw; learned16/32/64;PCA32/64;L1max32;familylength/tabularbaselines. Six optional preset ablations removed solely for remaining-budget feasibility before resume."
+PROTOCOL["resource_removed_arms"]=["prompt_learned32","prompt_generated_learned32","output3_gru","learned8","pca16","l1max64"]
+PROTOCOL["sequence"]="Generated geometry only: ALL tokens including whitespace/service/EOS and36blocks. No phase/Q/content mask, truncation, temporal downsampling or TBPTT. Optional prompt-only/prompt+generated/output controls are not executed in revised resource scope."
+PROTOCOL["baselines"]="Length(log1p prompt/gen tokens) and familytabular(all468signedlogmeans+SD+length) on identical426membership/folds. Output3GRU optional control not executed. Prior417numbers historical only; matched417subset fromnewOOF separately without directoldpairedinference."
+PROTOCOL["budget"].update(maximum_gpu_training_trajectories=541,fixed_arm_trajectories=200,
+    maximum_fit_epochs=1261,main_series_maximum_fit_epochs=1260,
+    resumed_interrupted_fit="Interrupted single_ra restarts under new attempt ID;541logicaltrajectories,atmost542actualstarts including one preserved partial; no bitwise continuation.")
 
 
 def fixed_arms():
@@ -60,15 +77,12 @@ def fixed_arms():
     for c,name in enumerate(CHANNELS):
         arms.append(dict(name="single_"+name,mode="raw",channels=[c]))
     arms.append(dict(name="all_raw468",mode="raw"))
-    for d in (8,16,32,64):
-        arms.append(dict(name=f"learned{d}",mode="learned",compression=d))
     for d in (16,32,64):
-        arms.append(dict(name=f"pca{d}",mode="pca",compression=d))
+        arms.append(dict(name=f"learned{d}",mode="learned",compression=d))
     for d in (32,64):
+        arms.append(dict(name=f"pca{d}",mode="pca",compression=d))
+    for d in (32,):
         arms.append(dict(name=f"l1max{d}",mode="l1",compression=d,l1_C=1.))
-    arms.extend([dict(name="prompt_learned32",mode="learned",compression=32,stream="prompt"),
-                 dict(name="prompt_generated_learned32",mode="learned",compression=32,stream="prompt_generated"),
-                 dict(name="output3_gru",mode="raw",stream="output")])
     for arm in arms:
         arm.update(hidden=8,lr=.001,epochs=3)
     return arms
@@ -94,6 +108,8 @@ def log_attempt(value):
 @contextmanager
 def attempt_scope(meta,path=None,append=True):
     path=path or CACHE/"attempts"/(meta["attempt_id"]+".json")
+    if path.exists():
+        raise RuntimeError(f"Refuse to overwrite prior attempt: {path}")
     meta.update(status="started",history=meta.get("history",[]))
     save(path,meta)
     if append:
@@ -112,10 +128,58 @@ def attempt_scope(meta,path=None,append=True):
             log_attempt({k:v for k,v in meta.items() if k not in ("transform","clipped_coordinates_by_case")})
 
 
+def fit_receipt(train,val,config,seed,checkpoints):
+    return dict(config=config,seed=seed,train_families=sorted({r["family_id"] for r in train}),
+                validation_families=sorted({r["family_id"] for r in val}),
+                checkpoints=sorted(checkpoints or [config["epochs"]]),
+                input_sha256=digest(CACHE/"input-freeze.json"))
+
+
+def find_fit(attempt_id,receipt):
+    """Reuse only a completed exact-contract trajectory; interrupted starts get new IDs."""
+    paths=[CACHE/"attempts"/(attempt_id+".json")]+sorted((CACHE/"attempts").glob(attempt_id+"-restart*.json"))
+    existing=[(path,read(path)) for path in paths if path.exists()]
+    for path,meta in existing:
+        for key in ("config","seed","train_families","validation_families"):
+            if meta.get(key)!=receipt[key]:
+                raise ValueError("Resume fit contract differs: "+key)
+        if meta.get("fit_receipt") is not None and meta["fit_receipt"]!=receipt:
+            raise ValueError("Resume fit receipt differs")
+        if meta.get("status")=="failed":
+            raise RuntimeError("Failed predictor attempt requires root diagnosis; no automatic retry")
+        if meta.get("status")=="completed":
+            return path,meta,True
+    path=CACHE/"attempts"/(attempt_id+".json") if not existing else CACHE/"attempts"/f"{attempt_id}-restart{len(existing)}.json"
+    if existing:
+        log_attempt(dict(status="restart_after_unknown_process_exit",original_attempt_id=attempt_id,
+                         new_attempt_id=path.stem,prior_attempt_paths=[str(p) for p,_ in existing],
+                         fit_receipt=receipt,code_hashes=code_hashes(),
+                         bitwise_continuation=False,reason="No saved optimizer/RNG for interrupted legacy attempt; restart only this trajectory"))
+    return path,None,False
+
+
 def fit(train,val,config,device,seed,limit,attempt_id,checkpoints=None):
+    receipt=fit_receipt(train,val,config,seed,checkpoints)
+    path,prior,completed=find_fit(attempt_id,receipt)
+    checkpoint=CACHE/"fit-checkpoints"/(path.stem+".pt")
+    if completed:
+        if not checkpoint.exists():
+            raise RuntimeError("Completed legacy fit lacks model checkpoint; reuse its persisted OOF instead")
+        cached=torch.load(checkpoint,map_location="cpu",weights_only=False)
+        if prior.get("checkpoint_sha256")!=digest(checkpoint):
+            raise ValueError("Cached model checkpoint SHA mismatch")
+        if cached["fit_receipt"]!=receipt or cached["attempt_id"]!=path.stem:
+            raise ValueError("Cached model fit identity mismatch")
+        model,_=predictor.init_model(config,cached["state"],device,seed)
+        model.load_state_dict(cached["model"])
+        return model,cached["state"],prior["history"],cached["snapshots"],prior
+    attempt_id=path.stem
+    if len(list((CACHE/"attempts").glob("*.json")))>=542:
+        raise RuntimeError("Reviewed maximum542actualGPUstarts reached; stop")
     started=time.monotonic()
     meta=dict(attempt_id=attempt_id,config=config,seed=seed,train_families=sorted({r["family_id"] for r in train}),
-              validation_families=sorted({r["family_id"] for r in val}),history=[],stage="resource_check",epoch=0)
+              validation_families=sorted({r["family_id"] for r in val}),history=[],stage="resource_check",epoch=0,
+              fit_receipt=receipt,code_hashes=code_hashes())
     history=meta["history"];snapshots={}
     with attempt_scope(meta):
         limit.check()
@@ -153,6 +217,13 @@ def fit(train,val,config,device,seed,limit,attempt_id,checkpoints=None):
         meta.update(stage="finished",seconds=time.monotonic()-started,
                     cuda_peak_allocated_bytes=torch.cuda.max_memory_allocated() if device=="cuda" else None)
         limit.check()
+        checkpoint.parent.mkdir(parents=True,exist_ok=True)
+        temporary=checkpoint.with_suffix(".pt.tmp")
+        torch.save(dict(attempt_id=attempt_id,fit_receipt=receipt,state=state,
+                        model={k:v.detach().cpu().clone() for k,v in model.state_dict().items()},
+                        snapshots=snapshots),temporary)
+        temporary.replace(checkpoint)
+        meta["checkpoint_sha256"]=digest(checkpoint)
     print(json.dumps(dict(attempt=attempt_id,seconds=round(meta["seconds"],2),epochs=config["epochs"])),flush=True)
     return model,state,history,snapshots,meta
 
@@ -177,6 +248,24 @@ def screening(train,limit,fold):
     splits=inner_folds(train,3);scores=[]
     for channels in candidates:
         losses=[];meta=dict(attempt_id=f"outer{fold}-screen-"+"_".join(map(str,channels)),channels=list(channels),stage="candidate_start",history=[])
+        screenpath=CACHE/"screening-attempts"/(meta["attempt_id"]+".json")
+        if screenpath.exists():
+            prior=read(screenpath)
+            if prior.get("channels")!=list(channels):
+                raise ValueError("Screening resume channel mismatch")
+            if prior.get("status")=="completed":
+                losses=[item["family_logloss"] for item in prior["history"]]
+                if len(losses)!=3:
+                    raise ValueError("Completed screening has incomplete inner folds")
+                scores.append(dict(channels=list(channels),mean_logloss=float(np.mean(losses)),fold_logloss=losses))
+                continue
+            if prior.get("status")=="failed":
+                raise RuntimeError("Failed screening requires diagnosis")
+            # Keep the old record; recompute only the interrupted cheap candidate.
+            number=1
+            while (CACHE/"screening-attempts"/f"{meta['attempt_id']}-restart{number}.json").exists():
+                number+=1
+            meta["attempt_id"]+=f"-restart{number}"
         with attempt_scope(meta,CACHE/"screening-attempts"/(meta["attempt_id"]+".json"),append=False):
             for inner,a,b in splits:
                 limit.check();meta.update(stage="tabular_inner_fit",inner_fold=inner,
@@ -194,14 +283,15 @@ def screening(train,limit,fold):
 
 
 def nested_search(train,device,limit,fold):
-    candidates=[dict(name="nested",mode="learned",compression=32,hidden=h,lr=lr,epochs=7) for h in (8,16,32) for lr in (.0003,.001,.003)]
+    candidates=[dict(name="nested",mode="learned",compression=32,hidden=h,lr=lr,epochs=1) for h in (8,16,32) for lr in (.0003,.001,.003)]
     stages=[]
-    for k,keep in ((2,3),(3,2),(5,1)):
+    for k,keep,max_epochs,checkpoints in ((2,2,1,(1,)),(3,1,2,(1,2)),(5,1,4,(1,2,4))):
         ranked=[]
         for ci,config in enumerate(candidates):
+            config={**config,"epochs":max_epochs}
             by_epoch=defaultdict(list)
             for ii,a,b in inner_folds(train,k):
-                model,state,history,_,_=fit(a,b,config,device,42,limit,f"outer{fold}-nested-k{k}-h{config['hidden']}-lr{config['lr']}-inner{ii}",(1,3,7))
+                model,state,history,_,_=fit(a,b,config,device,42,limit,f"outer{fold}-nested-k{k}-h{config['hidden']}-lr{config['lr']}-inner{ii}",checkpoints)
                 for item in history:
                     if "validation_family_logloss" in item:
                         by_epoch[item["epoch"]].append(item["validation_family_logloss"])
@@ -210,9 +300,9 @@ def nested_search(train,device,limit,fold):
             ranked.append(dict(config={**config,"epochs":epoch},mean_logloss=float(np.mean(by_epoch[epoch])),
                                checkpoint_logloss={str(e):dict(mean=float(np.mean(v)),values=v) for e,v in by_epoch.items()}))
         ranked.sort(key=lambda x:(x["mean_logloss"],x["config"]["hidden"],x["config"]["lr"],x["config"]["epochs"]))
-        stages.append(dict(k=k,ranked=ranked))
-        # Every stage retrains candidates to7epochs; earlier winning epoch does not restrict next stage.
-        candidates=[{**x["config"],"epochs":7} for x in ranked[:keep]]
+        stages.append(dict(k=k,max_epochs=max_epochs,checkpoints=list(checkpoints),ranked=ranked))
+        # Each stage starts a fresh trajectory; budgets1/2/4 apply equally to its surviving candidates.
+        candidates=[x["config"] for x in ranked[:keep]]
     selected=stages[-1]["ranked"][0]["config"]
     save(CACHE/f"nested-outer{fold}.json",dict(stages=stages,selected=selected))
     return selected,stages
@@ -263,8 +353,15 @@ def bootstrap_summary(oof,limit):
 
 def save_oof(oof):
     path=CACHE/"oof.jsonl"
+    keys=[(r["model"],r["seed"],r["fold"],r["unit"],r.get("case_id",r["family_id"])) for r in oof]
+    if len(keys)!=len(set(keys)):
+        raise ValueError("Duplicate OOF identity")
+    old=path.read_text(encoding="utf-8") if path.exists() else ""
+    prior=[json.loads(line) for line in old.splitlines()]
+    if oof[:len(prior)]!=prior:
+        raise ValueError("Refuse to overwrite or remove prior OOF")
     temp=path.with_suffix(".jsonl.tmp")
-    temp.write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in oof),encoding="utf-8")
+    temp.write_text(old+"".join(json.dumps(r,allow_nan=False)+"\n" for r in oof[len(prior):]),encoding="utf-8")
     temp.replace(path)
 
 
@@ -277,38 +374,184 @@ def persist_progress(oof,folds,current,started):
           wall_seconds=time.monotonic()-started,private_oof_path=str(CACHE/"oof.jsonl")))
 
 
-def run(device):
+def load_resume(frozen):
+    progress=read(CACHE/"fold-progress.json")
+    oof=[json.loads(line) for line in (CACHE/"oof.jsonl").read_text(encoding="utf-8").splitlines()]
+    folds=progress["completed"];current=progress.get("current")
+    records=folds+([current] if current is not None else [])
+    if [r["fold"] for r in folds]!=list(range(1,len(folds)+1)):
+        raise ValueError("Resume completed outer folds are not a contiguous prefix")
+    if current is not None and current["fold"]!=len(folds)+1:
+        raise ValueError("Resume current fold is not the next fold")
+    expected_keys=set()
+    for record in records:
+        split=next(s for s in frozen["folds"] if s["fold"]==record["fold"])
+        test=rows_for(frozen["rows"],split["test"])
+        for name,metrics in record["arms"].items():
+            seed=42;model=name
+            if name.startswith("nested_learned32_seed"):
+                seed=int(name.removeprefix("nested_learned32_seed"));model="nested_learned32"
+            cases=[r for r in oof if r["fold"]==record["fold"] and r["model"]==model and r["seed"]==seed and r["unit"]=="case"]
+            families=[r for r in oof if r["fold"]==record["fold"] and r["model"]==model and r["seed"]==seed and r["unit"]=="family"]
+            if len(cases)!=len(test) or {r["case_id"] for r in cases}!={r["case_id"] for r in test}:
+                raise ValueError("Resume OOF case coverage mismatch")
+            by_id={r["case_id"]:r for r in cases}
+            for row in test:
+                item=by_id[row["case_id"]]
+                if item["family_id"]!=row["family_id"] or item["label"]!=int(row["historical_robust"]=="True"):
+                    raise ValueError("Resume OOF label/family mismatch")
+            scores=[by_id[r["case_id"]]["probability"] for r in test]
+            ids,y,p=predictor.family_points(test,scores)
+            family_by_id={r["family_id"]:r for r in families}
+            if len(families)!=len(ids) or set(family_by_id)!=set(ids):
+                raise ValueError("Resume OOF family coverage mismatch")
+            for family,label,probability in zip(ids,y,p):
+                item=family_by_id[family]
+                if item["label"]!=int(label) or not np.isclose(item["probability"],probability,rtol=0,atol=1e-12):
+                    raise ValueError("Resume family averaging mismatch")
+            actual=predictor.metrics(y,p)
+            if any(not np.isclose(actual[k],metrics["family"][k],rtol=0,atol=1e-12) for k in actual):
+                raise ValueError("Resume recorded metric mismatch")
+            if name in {c["name"] for c in fixed_arms()}:
+                config=next(c for c in fixed_arms() if c["name"]==name)
+                _,meta,completed=find_fit(f"outer{record['fold']}-{name}",fit_receipt(rows_for(frozen["rows"],split["train"]),rows_for(frozen["rows"],split["validation"]),config,42,None))
+                if not completed or len(meta["history"])!=config["epochs"]:
+                    raise ValueError("Resume arm not backed by completed fit")
+            expected_keys.update((model,seed,record["fold"],"case",r["case_id"]) for r in test)
+            expected_keys.update((model,seed,record["fold"],"family",f) for f in ids)
+    keys=[(r["model"],r["seed"],r["fold"],r["unit"],r.get("case_id",r["family_id"])) for r in oof]
+    if len(keys)!=len(set(keys)) or set(keys)!=expected_keys:
+        raise ValueError("Resume OOF duplicates/orphan entries: stop for recovery")
+    return oof,folds,current
+
+
+def first_fold_review_approved(oof):
+    path=CACHE/"first-fold-review-approval.json"
+    if not path.exists():
+        return False
+    packetpath=CACHE/"first-fold-review-packet.json"
+    approval=read(path);packet=read(packetpath)
+    first=[r for r in oof if r["fold"]==1]
+    identity=__import__("hashlib").sha256(json.dumps(first,sort_keys=True,allow_nan=False).encode()).hexdigest()
+    if packet.get("code_hashes")!=code_hashes():
+        runtime_approval=require_runtime_job_approval()
+        if approval.get("windows_job_runtime_packet_sha256")!=runtime_approval["packet_sha256"]:
+            raise ValueError("First-fold continuation approval lacks current runtime job binding")
+    if (approval.get("packet_sha256")!=digest(packetpath)
+        or packet.get("input_sha256")!=digest(CACHE/"input-freeze.json") or packet.get("first_fold_oof_sha256")!=identity):
+        raise ValueError("First-fold checkpoint review approval identity mismatch")
+    return True
+
+
+def resource_forecast(frozen,folds,current):
+    """Label/score-blind work estimate; retains worst measured pilot and explicit setup costs."""
+    pilot=read(CACHE/"runtime-pilot.json")
+    ref=rows_for(frozen["rows"],frozen["folds"][0]["train"])
+    token_meta={r["case_id"]:read(features.case_path(r["case_id"],"meta.json")) for r in frozen["rows"]}
+    def tokens(rows,stream="generated"):
+        metas=[token_meta[r["case_id"]] for r in rows]
+        key="prompt_tokens" if stream=="prompt" else "generated_tokens"
+        return sum(m[key]+(m["prompt_tokens"] if stream=="prompt_generated" else 0) for m in metas)
+    reference_tokens=tokens(ref)
+    unit_seconds=max(pilot["seconds"])/reference_tokens
+    observed_rates=[]
+    for path in (CACHE/"attempts").glob("*.json"):
+        meta=read(path)
+        if meta.get("status")!="completed":
+            continue
+        train_rows=rows_for(frozen["rows"],meta["train_families"])
+        workload=tokens(train_rows)*meta["config"]["epochs"]
+        observed_rates.append(dict(attempt_id=meta["attempt_id"],seconds_per_training_token=meta["seconds"]/max(workload,1)))
+    # Count all measured fit time, including transforms/checkpoint inference, as training.
+    # Thus new slow fits can only raise the estimate; never silently lower its pilot baseline.
+    unit_seconds=max([unit_seconds]+[r["seconds_per_training_token"] for r in observed_rates])
+    tasks=[]
+    for split in frozen["folds"]:
+        fold=split["fold"]
+        if any(r["fold"]==fold for r in folds):
+            continue
+        done=current["arms"] if current is not None and current["fold"]==fold else {}
+        train,val,test=(rows_for(frozen["rows"],split[key]) for key in ("train","validation","test"))
+        for config in fixed_arms():
+            if config["name"] not in done:
+                stream=config.get("stream","generated")
+                tasks.append(dict(id=f"outer{fold}-{config['name']}",train_tokens=tokens(train,stream),epochs=3,
+                                  prediction_tokens=tokens(val,stream)+tokens(test,stream)))
+        for size in (2,3):
+            if f"selected_{size}channels" not in done:
+                for candidate in range(2):
+                    tasks.append(dict(id=f"outer{fold}-combo{size}-candidate{candidate}",train_tokens=tokens(train),epochs=3,
+                                      prediction_tokens=tokens(val)+tokens(test)/2))
+        if "nested_learned32_seed42" not in done:
+            for k,candidates,epochs,checks in ((2,9,1,1),(3,2,2,2),(5,1,4,3)):
+                for ii,a,b in inner_folds(train,k):
+                    for candidate in range(candidates):
+                        tasks.append(dict(id=f"outer{fold}-nested-k{k}-inner{ii}-candidate{candidate}",train_tokens=tokens(a),epochs=epochs,
+                                          prediction_tokens=tokens(b)*checks))
+            tasks.append(dict(id=f"outer{fold}-nested-seed42",train_tokens=tokens(train),epochs=4,
+                              prediction_tokens=tokens(val)+tokens(test)))
+    # Predictor forward measured separately is not available: charge a full training-token rate.
+    weighted_seconds=sum((t["train_tokens"]*t["epochs"]+t["prediction_tokens"])*unit_seconds for t in tasks)
+    setup_seconds=len(tasks)*2.0
+    forecast=(weighted_seconds+setup_seconds)*1.15+1500
+    return dict(tasks=tasks,reference_fulltrain_tokens=reference_tokens,worst_measured_epoch_seconds=max(pilot["seconds"]),
+                seconds_per_training_token=unit_seconds,actual_fit_rate_receipts=observed_rates,
+                token_weighted_train_and_prediction_seconds=weighted_seconds,per_fit_setup_allowance_seconds=2.,
+                setup_allowance_seconds=setup_seconds,CPU_screening_aggregation_allowance_seconds=1500,
+                safety_multiplier=1.15,forecast_seconds=forecast,required_spare_seconds=1800,
+                heuristic_not_upper_bound=True,seed_panel_removed=[142,242],
+                assumption="Training/prediction cost proportional to full tokens at worst measured pilot rate; extra2s/fitsetup; prediction charged as training; CPU1500s;15%inflation;30minrequiredspare")
+
+
+def run(device,resume=False):
     require_review()
     deadline=os.environ.get("AIMO_GEOMETRY_DEADLINE")
     if deadline is None:
         raise RuntimeError("Use geometry_gru_support --supervise:external24hdeadline is mandatory")
     limit=Limit(24,deadline=float(deadline))
     # Gate already verified an existing freeze:never recreate membership in an approved run.
-    frozen=read(CACHE/"input-freeze.json");oof=[];fold_records=[]
+    frozen=read(CACHE/"input-freeze.json");oof=[];fold_records=[];current=None
+    if resume:
+        oof,fold_records,current=load_resume(frozen)
+        if len(fold_records)>=1 and not first_fold_review_approved(oof):
+            raise RuntimeError("First outerfold completed: fresh independent checkpoint review required before continuation")
     status="running";started=time.monotonic()
-    save(STUDY/"result.json",dict(status=status,protocol=PROTOCOL,code_hashes=code_hashes()))
+    if not resume:
+        save(STUDY/"result.json",dict(status=status,protocol=PROTOCOL,code_hashes=code_hashes()))
     try:
         for i,row in enumerate(frozen["rows"],1):
             limit.check();features.extract(row);limit.check()
             if i%20==0:
                 print(json.dumps(dict(extraction=i,total=426)),flush=True)
         first=frozen["folds"][0];train=rows_for(frozen["rows"],first["train"])
-        pilots=[]
-        for mode,d in (("raw",None),("learned",32)):
-            config=dict(name="runtime_pilot",mode=mode,compression=d,hidden=8,lr=.001,epochs=1)
-            model,state,history,_,meta=fit(train,[],config,device,42,limit,"pilot-"+mode)
-            pilots.append(meta["seconds"]);del model,state;gc.collect()
-        # Conservative forecast:all trajectories at slowest measured epoch, max7epochs.
-        forecast=max(pilots)*7*(len(fixed_arms())*10+40+370+30)
-        save(CACHE/"runtime-pilot.json",dict(seconds=pilots,conservative_remaining_seconds=forecast))
-        if forecast>24*3600-(time.monotonic()-started):
-            raise RuntimeError("Runtime pilot forecasts exceeding24h; root must resolve concrete budget/protocol blocker")
+        previous=read(ROOT/".runtime/geometry-gru-study-v1/runtime-pilot.json")
+        config=dict(name="runtime_pilot_h32",mode="learned",compression=32,hidden=32,lr=.001,epochs=1)
+        if not resume:
+            model,state,history,_,meta=fit(train,[],config,device,42,limit,"pilot-learned32-hidden32")
+            pilots=previous["seconds"]+[meta["seconds"]];del model,state;gc.collect()
+            forecast=max(pilots)*1520*1.15+1500
+            save(CACHE/"runtime-pilot.json",dict(seconds=pilots,reused_v1_pilots=2,new_v2_pilots=1,
+                  conservative_remaining_seconds=forecast,remaining_actual_seconds=limit.remaining(),
+                  heuristic_not_upper_bound=True,safety_multiplier=1.15,CPU_aggregation_allowance_seconds=1500))
+        else:
+            _,pilot_meta,completed=find_fit("pilot-learned32-hidden32",fit_receipt(train,[],config,42,None))
+            if not completed or len(pilot_meta["history"])!=1:
+                raise ValueError("Completed runtime pilot receipt invalid")
+            estimate=resource_forecast(frozen,fold_records,current)
+            save(CACHE/"resume-resource-forecast.json",dict(estimate,remaining_actual_seconds=limit.remaining(),observed_unix=time.time()))
+            forecast=estimate["forecast_seconds"]+estimate["required_spare_seconds"]
+        if forecast>limit.remaining():
+            raise RuntimeError("v2runtimeforecast exceeds remainingoriginal24hdeadline; stop for root decision beforemorefits")
         for split in frozen["folds"]:
             fold=split["fold"]
+            if any(r["fold"]==fold for r in fold_records):
+                continue
             train,val,test=(rows_for(frozen["rows"],split[key]) for key in ("train","validation","test"))
-            record=dict(fold=fold,arms={},selection={})
+            record=current if current is not None and current["fold"]==fold else dict(fold=fold,arms={},selection={})
             # Public baselines use exactlysame rows and immutablefamilyfolds.
             for kind in ("length","geometry"):
+                if "baseline_"+kind in record["arms"]:
+                    continue
                 limit.check();p=predictor.fit_tabular(train,test,kind=kind);limit.check()
                 name="baseline_"+kind
                 for r,score in zip(test,p):
@@ -319,11 +562,15 @@ def run(device):
                 record["arms"][name]=dict(family=predictor.metrics(y,means))
                 limit.check();persist_progress(oof,fold_records,record,started)
             for config in fixed_arms():
+                if config["name"] in record["arms"]:
+                    continue
                 model,state,_,_,_=fit(train,val,config,device,42,limit,f"outer{fold}-"+config["name"])
                 record["arms"][config["name"]]=evaluate_outer(model,state,test,device,limit,config["name"],fold,42,oof)
                 limit.check();persist_progress(oof,fold_records,record,started)
                 del model,state;gc.collect()
             for size,candidates in zip((2,3),screening(train,limit,fold)):
+                if f"selected_{size}channels" in record["arms"]:
+                    continue
                 ranked=[]
                 for candidate in candidates:
                     channels=candidate["channels"]
@@ -338,13 +585,26 @@ def run(device):
                 del ranked,winner,model,state;gc.collect()
             selected,stages=nested_search(train,device,limit,fold)
             record["selection"]["nested_learned32"]=dict(config=selected,stage_k=[2,3,5],stage_logloss=[s["ranked"][0]["mean_logloss"] for s in stages])
-            for seed in (42,142,242):
+            for seed in (42,):
+                if f"nested_learned32_seed{seed}" in record["arms"]:
+                    continue
                 model,state,_,_,_=fit(train,val,selected,device,seed,limit,f"outer{fold}-nested-selected-seed{seed}")
                 record["arms"][f"nested_learned32_seed{seed}"]=evaluate_outer(model,state,test,device,limit,"nested_learned32",fold,seed,oof)
                 limit.check();persist_progress(oof,fold_records,record,started)
                 torch.save(model.state_dict(),CACHE/f"outer{fold}-nested-seed{seed}.pt")
                 del model,state;gc.collect()
             fold_records.append(record);save_oof(oof);save(CACHE/"fold-progress.json",dict(completed=fold_records,current=None));limit.check()
+            current=None
+            if len(fold_records)==1 and not first_fold_review_approved(oof):
+                first=[r for r in oof if r["fold"]==1]
+                save(CACHE/"first-fold-review-packet.json",dict(code_hashes=code_hashes(),input_sha256=digest(CACHE/"input-freeze.json"),
+                    first_fold_oof_sha256=__import__("hashlib").sha256(json.dumps(first,sort_keys=True,allow_nan=False).encode()).hexdigest(),
+                    actual_fold=record,protocol=PROTOCOL,claims="One exploratory outerfold complete; no pooled72family conclusion; secondary seeds not executed"))
+                save(STUDY/"result.json",dict(status="paused_awaiting_first_fold_independent_review",complete=False,
+                    protocol=PROTOCOL,code_hashes=code_hashes(),complete_outer_folds=1,folds=fold_records,
+                    secondary_seed_panel_not_run=[142,242],private_oof_path=str(CACHE/"oof.jsonl")))
+                print(json.dumps(dict(status="paused_awaiting_first_fold_independent_review",complete_outer_folds=1)),flush=True)
+                return
         summary=bootstrap_summary(oof,limit)
         all_bootstraps_complete=all(s["bootstrap_target_complete"] for s in summary.values())
         status="completed_awaiting_independent_postreview" if all_bootstraps_complete else "model_fits_complete_bootstrap_partial_awaiting_postreview"
@@ -414,7 +674,9 @@ def report(folds,summary,status):
                     writer.writerow(dict(outer_fold=fold,channels="+".join(CHANNELS[c] for c in candidate["channels"]),
                                          mean_inner_family_logloss=candidate["mean_logloss"],
                                          **{f"inner_fold{i}":value for i,value in enumerate(candidate["fold_logloss"],1)}))
-    lines.extend(["",f"Покрытие: {len(attempts)}/702 GPU trajectories;10/10внешних folds завершены. Exact bootstrap n указан по модели.",
+    logical_ids={aid.split("-restart")[0] for aid in attempts}
+    lines.extend(["",f"Покрытие: {len(logical_ids)}/541 logical GPU trajectories; {len(attempts)} actual starts including preserved interrupted attempt; {len(folds)}/10 внешних folds завершены. Два прежних runtime pilots сохранены отдельно; original24hdeadline не продлён. Exact bootstrap n указан по модели.",
+                  "Secondary seeds142/242 и prompt-only/prompt+generated/output3GRU/learned8/PCA16/L1max64 controls сняты перед resume только по бюджету. Их результатов и устойчивости по seed этот опыт не оценивает.",
                   "Все фактические GPU попытки — ATTEMPTS_RU.md. Все дешёвые pair/triple screening candidates — SCREENING.csv.",
                   "Пары и тройки выбирались отдельно внутри каждого outer fold; глобальный лучший канал на просмотренных test scores не объявляется подтверждённой находкой."])
     lines.extend(["","## Метод и ограничения","", "Все токены и36блоков сохранены; нет Q/content/service masks, обрезания, временного усреднения или TBPTT.",
@@ -422,7 +684,7 @@ def report(folds,summary,status):
                   "PCA и L1 оцениваются только внутри train каждой проверки. Case-loss коэффициенты обратно числу вариантов семьи суммируются одинаково по семьям; Adam и gradient clipping не гарантируют одинаковое влияние семей на обновления.",
                   "13 каналов содержат алгебраическую избыточность: a_plus_m2=a2+m2+2am; h_minus_r2=h2+r2-2rh. Реальные u/h сохраняют округление модели.",
                   "78пар и286троек сначала проверялись дешёвым tabular-предиктором внутри innertrain; полный GRU проверял только2лучших каждого размера.",
-                  "Nested поиск шёл k=2→3→5 с9→3→2гиперпараметрами; это сравнение стадий поиска, не чистый причинный эффект k.",
+                  "Nested поиск шёл k=2→3→5 с9→2→1гиперпараметрами и эпохами1→2→4; ранний отсев может исключать медленно обучающиеся настройки.Это сравнение стадий поиска, не чистый причинный эффект k.",
                   "Внешний test не использовался для выбора. Более32/64координат сами по себе не гарантируют лучшую обобщающую способность.",
                   "Bootstrap условен на корпусе и обученных моделях, не включает всю неопределённость обучения. Actual repeats каждого arm записаны в result.json;sampling≤2000 ограничен общим дедлайном.72семейства и мало inner validation ограничивают точность.",
                   "Прогноз robust доступен после полной генерации вместе с EOS. L1 без выбранных координат остаётся recurrent control и может отражать длину sequence.",
@@ -492,6 +754,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command",choices=("checkpoint","synthetic-checks","run"))
     parser.add_argument("--device",choices=("cpu","cuda"),default="cuda")
+    parser.add_argument("--resume",action="store_true")
     args=parser.parse_args()
     if args.command=="synthetic-checks":
         print(json.dumps(dict(features=features.synthetic_checks(),predictor=predictor.synthetic_checks(),execution=execution_checks())))
@@ -506,7 +769,7 @@ def main():
         if args.device=="cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA unavailable; no silent CPU fallback")
         torch.set_num_threads(8)
-        run(args.device)
+        run(args.device,args.resume)
 
 
 if __name__=="__main__":
