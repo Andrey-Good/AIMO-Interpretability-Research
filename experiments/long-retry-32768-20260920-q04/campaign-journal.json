@@ -4803,6 +4803,44 @@
     "private_receipt": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/launch-f69v02-long-20260930/receipt.json; startup-logs.txt and immutable-running.png remain private/ignored",
     "outcome_limit": "Corpus remains427verifiedEOS/432; launched job is not a terminal EOS result."
   },
+  "f69v02_terminal_eos_20261001_354217880": {
+    "observed_at_utc": "2026-10-01T00:17:00Z",
+    "script_version_id": 354217880,
+    "viewer_url": "https://www.kaggle.com/code/urakovandrey/aimo-context-retry-onecase-feab8ba700d51-v01/log?scriptVersionId=354217880",
+    "actual_case_id": "f69cbb0786764:v02",
+    "privacy": "PRIVATE",
+    "accelerator": "GPU T4 x2",
+    "status": "Successfully ran in 16638.9s",
+    "completed": 1,
+    "errors": 0,
+    "returncodes": [0],
+    "notrun": [],
+    "generated_tokens": 33476,
+    "stop_reason": "eos",
+    "effective_generation_limit": 131000,
+    "remote_integrity": "manifest/payload SHA and finite numeric datasets passed",
+    "acquisition": "Exact immutable attempt/cases/f69cbb0786764__v02.h5 observed at90.57MB; one per-file Download. Stable complete browser crdownload exclusive readonly open passed; full local manifest/payload SHA and finite audit passed, private copySHA matched, browser source preserved.",
+    "local_receipt": {
+      "sha256": "d4c426a8707ff6b93e9963a7739ac949649e5930b749989fb1321cd12e144289",
+      "bytes": 90569024,
+      "manifest_payload_sha_finite": "passed",
+      "source_stable_during_audit": true
+    },
+    "merge_verification": {
+      "prior_verified_eos": 427,
+      "added_verified_eos": 1,
+      "local_verified_eos": 428,
+      "unique_index_rows": 428,
+      "unique_ready_rows": 428,
+      "families": 72,
+      "all_prior_rows_exactly_preserved": true,
+      "missing_archives": [],
+      "issues": []
+    },
+    "private_receipts": "C:/Dev/AIMO-Interpretability-Challenge-2026/data/eos-corpus/ingestion-f69v02-long-20261001/receipt.json and merge-verification.json",
+    "remaining": "Four no complete EOS: f50372155adf2:v01,f69cbb0786764:v10,f3c933a7b4dc9:v10,f69cbb0786764:v01 memory_budget. No same-config memory retry or newGPU launched.",
+    "monitoring": "Only active collection attempt is terminal and locally ingested. No useful same-config next work; stop collection heartbeat pending root action."
+  },
   "f69v02_bounded_monitor_20260930_2216": {
     "observed_at_utc": "2026-09-30T22:16:00Z",
     "script_version_id": 354217880,
