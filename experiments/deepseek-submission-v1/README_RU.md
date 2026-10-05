@@ -1,5 +1,27 @@
 # Отправка сохранённого raw_h_mlp для DeepSeek
 
+Итог принят с ограничениями (`ACCEPT_WITH_LIMITS`) после свежей независимой
+POST-рецензии и сообщения её замечаний пользователю. Codabench submission
+963021 завершён (`Finished`); отображён общий score 0.57. Это не отдельная
+accuracy DeepSeek и не подтверждение качества или улучшения предиктора.
+
+По ingestion-журналу DeepSeek обработал три случая обученным ансамблем:
+learned=3, fallback=0, все завершены EOS с confirmed phase. Ещё 11 случаев
+других моделей получили фиксированный False: Qwen3.5-4B — 5, Skywork — 3,
+Olmo — 3. Журнал подтверждает путь исполнения, а не правильность предсказаний.
+Всего наблюдалось 14 ingestion-случаев; знаменатель, валидность, агрегация
+официального scorer и независимость семей не установлены. Prediction/scoring
+outputs недоступны. Локальный ingestion с двумя аргументами устарел и не
+доказывает контракт удалённого scorer. Исторический семейный OOF AUROC
+0.696759 несопоставим с этим общим score и десятиголовым ансамблем.
+
+Small Model Track / task 36241 зафиксированы в квитанции отправки. Фактический
+локальный ZIP SHA256: 500a6adf5f0a33ec00a1fc3fb674c8990162f13e3b582f4766655f4bf551950e.
+Независимый POST проверил соответствие ZIP текущему коду; удалённые байты ZIP
+не скачаны. Исходный пакет сохранён в коммите bfd919c; результат и пределы
+приёмки — в result.json, accepted-receipt.json и final-independent-review.md.
+Сырые журналы, снимки экрана и ZIP сохранены приватно вне Git.
+
 Задача — проверить на Codabench 16180 отдельную точность DeepSeek. Используется
 Small Model Track. Пользователь разрешил отправку и допускает фиксированный False
 для остальных моделей. Общий результат нескольких моделей не является оценкой
@@ -36,7 +58,8 @@ revision/tokenizer/config блокирует learned inference и записыв
 причины fallback печатаются без текста задачи/активаций. Формальная boolean
 coverage может быть1.0 даже при нулевом learned coverage.
 
-Скорость/полное EOS-покрытие сервера не измерены. Исходные EOS ответы имеют
+Зафиксировано EOS-покрытие трёх наблюдавшихся случаев DeepSeek; общая скорость
+и надёжность покрытия сервера не установлены. Исходные EOS ответы имеют
 разную длину, включая очень длинные; один час не гарантирует полноценного
 применения модели. reasoning_effort принимается, но исходный prompt/greedy
 режим неизменен, отдельной калибровки effort нет.
@@ -44,7 +67,8 @@ coverage может быть1.0 даже при нулевом learned coverage.
 CPU: веса после NPZ export побитово равны;20 сохранённых OOF probabilities
 воспроизведены с max error5.96e-8. Clean-ZIP import, toy Q/R/A/G/whitespace/
 EOS/marker, missing masks, deterministic ensemble, bool/order/fallback passed.
-Локальный LLM и CUDA не запускались, полноценный Docker/сервер не проверены.
+Локальный LLM и CUDA не запускались; удалённое исполнение подтверждено только
+в пределах описанных выше журналов и отображённого результата.
 Локальный HF snapshot содержит config/tokenizer, базовых safetensors там нет.
 
 ZIP42.24MB собирается строгим allowlist из15 файлов:4 entry/helper/marker,
@@ -54,4 +78,5 @@ ZIP/CPU receipts/PRE — в .runtime/deepseek-submission.
 
 Официальный контракт: https://github.com/aimo-interp/getting-started/blob/main/README.md
 Код в solutions/deepseek-phase-raw-h; CPU экспорт/проверка в scripts/export_deepseek_submission.py
-и scripts/check_deepseek_submission_cpu.py. Отправка только после свежей PRE.
+и scripts/check_deepseek_submission_cpu.py. Свежие PRE и POST сохранены рядом;
+новое обучение, изменение метода и дополнительные оценки не выполнялись.
