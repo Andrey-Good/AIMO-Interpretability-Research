@@ -1,0 +1,54 @@
+{
+  "experiment_id": "phase-summary-study-v1",
+  "status": "accepted_with_limits",
+  "verdict": "ACCEPT_WITH_LIMITS",
+  "branch": "research/phase-summary-study",
+  "root_acceptance": true,
+  "user_remarks_before_acceptance": true,
+  "review_file": "final-independent-review.md",
+  "review_sha256": "62f2136b35274b6f3d5c769bb37e9cb3fe87acf6ff70f05a6959c5ea52aa7a1c",
+  "reviewed_POST_packet_sha256": "64d1db99a8c6a236ab2f3a2152911ada1507ef2c619d2fe9d7385801a64db0bd",
+  "reviewed_result_sha256": "ddac6927ef5e1a8a0961c66efa46e9614c5c6b148c2989bd2eaa323ecc3f376e",
+  "accepted_result_sha256": "b0030f01a2f6709532480a0580a0c2a945f4c18508910079dd9a3f16d5761e90",
+  "accepted_report_sha256": "a085b4008f997ae10bd059a62bbc68629e556fe9644fcef6d199f0f026bdbeb3",
+  "source_hashes": {
+    "research\\phase_summary_features.py": "0d78b065458fc6cf3ae4f84bf977ae094debc7510bbc9b4f0dcac265afa98797",
+    "research\\phase_summary_predictor.py": "8ef6a24a83db0de8bbc146e10b8e3ede7e973ff132b1e0c951ff40d7d7769264",
+    "research\\phase_summary_experiment.py": "352d2203f33e6518e5d316bf0fd2551815a8ea84fe9c6543acb9cf56de82232c",
+    "research\\phase_summary_support.py": "51b74af6a5e416e265481d9d5813598d690be221653b4207c92381cc0da2d692",
+    "research\\geometry_gru_support.py": "2e5f746ad7a49fa16a506e5a792cd77c60ac6cb88b813e4846aba108bb681784",
+    "research\\length_removed_predictor.py": "e379d4b550ed2216c72295e1d8aa36f235830908caa2dc3854d7ec2c890dfa11"
+  },
+  "fixed_training_source_hashes": {
+    "research\\phase_summary_features.py": "0d78b065458fc6cf3ae4f84bf977ae094debc7510bbc9b4f0dcac265afa98797",
+    "research\\phase_summary_predictor.py": "8ef6a24a83db0de8bbc146e10b8e3ede7e973ff132b1e0c951ff40d7d7769264",
+    "research\\phase_summary_experiment.py": "e18f7645456a1d2e8960dcefdda30ea376a742a10e1ea5c6ef0d5f95458fe25c",
+    "research\\phase_summary_support.py": "51b74af6a5e416e265481d9d5813598d690be221653b4207c92381cc0da2d692",
+    "research\\geometry_gru_support.py": "2e5f746ad7a49fa16a506e5a792cd77c60ac6cb88b813e4846aba108bb681784",
+    "research\\length_removed_predictor.py": "e379d4b550ed2216c72295e1d8aa36f235830908caa2dc3854d7ec2c890dfa11"
+  },
+  "fixed_endpoints": 38,
+  "outer_folds": 10,
+  "cases": 426,
+  "families": 72,
+  "actual_attempts": 1678,
+  "completed_attempts": 1677,
+  "preserved_failed_attempts": 1,
+  "adaptive_fits": 0,
+  "reviewed_unexecuted_hypotheses": 10,
+  "primary_result": {
+    "descriptive_point_minimum": "raw_h_mlp",
+    "family_logloss": 0.6139123443624703,
+    "family_AUROC": 0.6967592592592593,
+    "established_gain_beyond_length_counts": false
+  },
+  "limits": [
+    "Fixed38 all10 matched historic family folds; post-hoc point minimum is not a validated model selection winner.",
+    "Pointwise CI conditional on fixed OOF, unadjusted for multiple comparisons and repeated fitting/splits; no established additional gain beyond matched length/count baselines.",
+    "Validation plateau can follow substantial overfitting, not convergence; countsMLP one400epoch cap best394 remains not_converged.",
+    "Ten fresh-reviewed adaptive hypotheses unexecuted for resource budget; zero adaptive fits; exact prediction reuse only synthetic logic tested, not end-to-end executed.",
+    "Predictive association is not causal; historically exploratory cohort is not a pristine final test."
+  ],
+  "private_artifacts_excluded": true,
+  "push_authorized": false
+}

@@ -1,0 +1,5 @@
+phase,cases,nonmissing_n_gt_0,variance_valid_n_gt_1,count_min,count_p25,count_median,count_p75,count_max
+Q,426,426,426,11,23.0,28.0,41.0,153
+R,426,426,426,135,1499.5,2983.0,5905.25,34080
+A,426,426,426,53,182.5,251.0,339.0,729
+G_unsegmented,426,0,0,0,0.0,0.0,0.0,0
