@@ -1,0 +1,809 @@
+{
+  "status": "accepted_with_limits",
+  "checks_passed": 154,
+  "original_result_sha256": "e21e9c4086943c40ac2c255598399cd01f43f8328c15757c867eb168d06d04ea",
+  "original_POST_packet_sha256": "df08fbe10bc9d8f8182d428880eed0f7b8f08cb822506d22c4e4b6616d652156",
+  "actual_attempts": 34,
+  "attempt_statuses": {
+    "completed": 34
+  },
+  "stop_reasons": {
+    "validation_plateau": 30,
+    "refit_inner_derived_epochs": 4
+  },
+  "hypotheses_keep": 4,
+  "hypotheses_discard": 6,
+  "new_refits": 4,
+  "actual_exact_reuses": 6,
+  "fit_seconds": 383.45606231689453,
+  "protected_job_seconds": 623.6123950481415,
+  "inner_epochs_range": [
+    80,
+    165
+  ],
+  "peak_allocated_bytes": 1017469952,
+  "peak_reserved_bytes": 1073741824,
+  "minimum_free_bytes": 6369050624,
+  "budget": {
+    "experiment_id": "phase-summary-adaptive-v1",
+    "budget_seconds": 14400,
+    "anchor": "first approved scientific training launch after preparation/resource checks",
+    "automatic_extension": false,
+    "final_reserve_seconds": 3600,
+    "started_unix": 1791176024.167254,
+    "absolute_deadline_unix": 1791190424.167254
+  },
+  "models": {
+    "saved10_foldlocal_adaptive_algorithm": {
+      "pooled_family": {
+        "AUROC": 0.6219135802469136,
+        "logloss": 0.7688831777843324,
+        "AP": 0.5958811719697108,
+        "Brier": 0.26342604470324843,
+        "balanced_accuracy": 0.5694444444444444
+      },
+      "pooled_row": {
+        "AUROC": 0.6187369117160807,
+        "logloss": 0.8589090149726109,
+        "AP": 0.5697587130656016,
+        "Brier": 0.2768619342822257,
+        "balanced_accuracy": 0.5803262426981153
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6635240123061935,
+            "AP": 0.8166666666666667,
+            "Brier": 0.2524463478040333,
+            "balanced_accuracy": 0.5
+          }
+        },
+        {
+          "fold": 2,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.5625,
+            "logloss": 1.1974247890947733,
+            "AP": 0.5845238095238094,
+            "Brier": 0.3162791314917197,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 3,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.9166666666666666,
+            "logloss": 0.4862272159337464,
+            "AP": 0.9166666666666665,
+            "Brier": 0.1525213083398023,
+            "balanced_accuracy": 0.875
+          }
+        },
+        {
+          "fold": 4,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.5,
+            "logloss": 0.7461075166240381,
+            "AP": 0.6428571428571428,
+            "Brier": 0.27372706837131244,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 5,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.3333333333333333,
+            "logloss": 0.7152368134386092,
+            "AP": 0.41111111111111115,
+            "Brier": 0.2692831278380445,
+            "balanced_accuracy": 0.29166666666666663
+          }
+        },
+        {
+          "fold": 6,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666666,
+            "logloss": 0.8463780357150348,
+            "AP": 0.7,
+            "Brier": 0.30871914472330436,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        },
+        {
+          "fold": 7,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.7500000000000001,
+            "logloss": 0.9062098632414017,
+            "AP": 0.8041666666666667,
+            "Brier": 0.3021151124897666,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 8,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333334,
+            "logloss": 0.5977967579637286,
+            "AP": 0.9166666666666666,
+            "Brier": 0.20498007610263697,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 9,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333334,
+            "logloss": 0.6136698274270831,
+            "AP": 0.9166666666666666,
+            "Brier": 0.21499740902814352,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 10,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.16666666666666669,
+            "logloss": 0.8700880252655289,
+            "AP": 0.4928571428571429,
+            "Brier": 0.33320980800239824,
+            "balanced_accuracy": 0.29166666666666663
+          }
+        }
+      ],
+      "mean_fold": {
+        "AUROC": 0.63125,
+        "logloss": 0.7642662857010138,
+        "AP": 0.7202182539682539,
+        "Brier": 0.2628278534191162,
+        "balanced_accuracy": 0.5708333333333333
+      },
+      "cases": 426,
+      "families": 72
+    },
+    "old_length": {
+      "pooled_family": {
+        "AUROC": 0.6790123456790125,
+        "logloss": 0.6505180232704326,
+        "AP": 0.6273278772743405,
+        "Brier": 0.229111454063478,
+        "balanced_accuracy": 0.6111111111111112
+      },
+      "pooled_row": {
+        "AUROC": 0.6688416179874352,
+        "logloss": 0.6564659915252294,
+        "AP": 0.6145671435481573,
+        "Brier": 0.23156445451918362,
+        "balanced_accuracy": 0.6355229802711342
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6002947832591771,
+            "AP": 0.8166666666666667,
+            "Brier": 0.20528993303172738,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 2,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.5625,
+            "logloss": 0.7284956666905243,
+            "AP": 0.6678571428571428,
+            "Brier": 0.2657685465290965,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 3,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6513562792740666,
+            "AP": 0.6388888888888888,
+            "Brier": 0.22499843173965514,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 4,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6515489276229524,
+            "AP": 0.7555555555555555,
+            "Brier": 0.22955335984208142,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        },
+        {
+          "fold": 5,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.25,
+            "logloss": 0.75686237421054,
+            "AP": 0.38333333333333336,
+            "Brier": 0.2813157423622054,
+            "balanced_accuracy": 0.125
+          }
+        },
+        {
+          "fold": 6,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6260329893934837,
+            "AP": 0.7555555555555555,
+            "Brier": 0.21864840471130745,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        },
+        {
+          "fold": 7,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333334,
+            "logloss": 0.533278088577606,
+            "AP": 0.9166666666666666,
+            "Brier": 0.17461469148731526,
+            "balanced_accuracy": 0.875
+          }
+        },
+        {
+          "fold": 8,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.33333333333333337,
+            "logloss": 0.709687690458521,
+            "AP": 0.5595238095238095,
+            "Brier": 0.2567778249612777,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 9,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333334,
+            "logloss": 0.6084679353745027,
+            "AP": 0.8875,
+            "Brier": 0.20956178405636786,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 10,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666667,
+            "logloss": 0.6351905830702623,
+            "AP": 0.8166666666666667,
+            "Brier": 0.22275216885176485,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        }
+      ],
+      "mean_fold": {
+        "AUROC": 0.6479166666666667,
+        "logloss": 0.6501215317931636,
+        "AP": 0.7198214285714285,
+        "Brier": 0.2289280887572799,
+        "balanced_accuracy": 0.6041666666666667
+      },
+      "cases": 426,
+      "families": 72
+    },
+    "rich_counts": {
+      "pooled_family": {
+        "AUROC": 0.6450617283950617,
+        "logloss": 0.6652079106312869,
+        "AP": 0.599727588337402,
+        "Brier": 0.23579773047341948,
+        "balanced_accuracy": 0.5694444444444444
+      },
+      "pooled_row": {
+        "AUROC": 0.639325471178221,
+        "logloss": 0.6742494302401304,
+        "AP": 0.5840989723432882,
+        "Brier": 0.23923289774047646,
+        "balanced_accuracy": 0.5746169954810978
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.6875,
+            "logloss": 0.6543966322891127,
+            "AP": 0.7928571428571428,
+            "Brier": 0.23433739617238442,
+            "balanced_accuracy": 0.5
+          }
+        },
+        {
+          "fold": 2,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.5625,
+            "logloss": 0.769857915281132,
+            "AP": 0.6678571428571428,
+            "Brier": 0.27367145324266473,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 3,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6399405828588359,
+            "AP": 0.6388888888888888,
+            "Brier": 0.2202290080144444,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 4,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6403793439050209,
+            "AP": 0.7555555555555555,
+            "Brier": 0.22421034916990323,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        },
+        {
+          "fold": 5,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.25,
+            "logloss": 0.8315533129534864,
+            "AP": 0.38333333333333336,
+            "Brier": 0.31828120660588805,
+            "balanced_accuracy": 0.125
+          }
+        },
+        {
+          "fold": 6,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666666,
+            "logloss": 0.6344536414375687,
+            "AP": 0.5888888888888889,
+            "Brier": 0.22484005506286614,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        },
+        {
+          "fold": 7,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.9166666666666667,
+            "logloss": 0.5190280908207655,
+            "AP": 0.95,
+            "Brier": 0.16879859347313175,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 8,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.5,
+            "logloss": 0.73692646819573,
+            "AP": 0.6083333333333333,
+            "Brier": 0.2685971944302011,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 9,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.9166666666666667,
+            "logloss": 0.5965523081749154,
+            "AP": 0.95,
+            "Brier": 0.2040376046400334,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 10,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666667,
+            "logloss": 0.6155852780666328,
+            "AP": 0.8166666666666667,
+            "Brier": 0.21577253128436227,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        }
+      ],
+      "mean_fold": {
+        "AUROC": 0.6666666666666667,
+        "logloss": 0.66386735739832,
+        "AP": 0.7152380952380952,
+        "Brier": 0.2352775392095879,
+        "balanced_accuracy": 0.5625
+      },
+      "cases": 426,
+      "families": 72
+    },
+    "rich_counts_mlp": {
+      "pooled_family": {
+        "AUROC": 0.6705246913580247,
+        "logloss": 0.652626420030191,
+        "AP": 0.6462994898737259,
+        "Brier": 0.2241742863421438,
+        "balanced_accuracy": 0.5694444444444444
+      },
+      "pooled_row": {
+        "AUROC": 0.6666372754326022,
+        "logloss": 0.6708810181683105,
+        "AP": 0.6199770151156136,
+        "Brier": 0.22878007236656447,
+        "balanced_accuracy": 0.6088063485065579
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.5674965110037447,
+            "AP": 0.8166666666666667,
+            "Brier": 0.20153287555342358,
+            "balanced_accuracy": 0.5
+          }
+        },
+        {
+          "fold": 2,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.6875,
+            "logloss": 0.9302588903231517,
+            "AP": 0.6458333333333333,
+            "Brier": 0.26609636294201,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 3,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.9166666666666666,
+            "logloss": 0.5078665342570101,
+            "AP": 0.9166666666666665,
+            "Brier": 0.16181186605411452,
+            "balanced_accuracy": 0.875
+          }
+        },
+        {
+          "fold": 4,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666666,
+            "logloss": 0.6608413267476855,
+            "AP": 0.5888888888888889,
+            "Brier": 0.23428111925613246,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 5,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.3333333333333333,
+            "logloss": 0.7839923569279303,
+            "AP": 0.41111111111111115,
+            "Brier": 0.3012411318022835,
+            "balanced_accuracy": 0.29166666666666663
+          }
+        },
+        {
+          "fold": 6,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333333,
+            "logloss": 0.5865356026406873,
+            "AP": 0.8666666666666667,
+            "Brier": 0.20805928629636225,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 7,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666667,
+            "logloss": 0.6134342544567232,
+            "AP": 0.7708333333333333,
+            "Brier": 0.21896569730230717,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 8,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.5,
+            "logloss": 0.6499627841257657,
+            "AP": 0.7095238095238094,
+            "Brier": 0.23065907729771634,
+            "balanced_accuracy": 0.41666666666666663
+          }
+        },
+        {
+          "fold": 9,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.8333333333333334,
+            "logloss": 0.5495003477863485,
+            "AP": 0.8875,
+            "Brier": 0.18377217881164754,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 10,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.6488752261376464,
+            "AP": 0.8541666666666666,
+            "Brier": 0.23256888727527708,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        }
+      ],
+      "mean_fold": {
+        "AUROC": 0.6937499999999999,
+        "logloss": 0.6498763834406693,
+        "AP": 0.7467857142857144,
+        "Brier": 0.22389884825912745,
+        "balanced_accuracy": 0.5708333333333333
+      },
+      "cases": 426,
+      "families": 72
+    },
+    "raw_h_mlp": {
+      "pooled_family": {
+        "AUROC": 0.6967592592592593,
+        "logloss": 0.6139123443624703,
+        "AP": 0.6169899886055115,
+        "Brier": 0.21272259790913153,
+        "balanced_accuracy": 0.6944444444444444
+      },
+      "pooled_row": {
+        "AUROC": 0.7014879312245123,
+        "logloss": 0.6139550697972324,
+        "AP": 0.6041587306491444,
+        "Brier": 0.21284050619787898,
+        "balanced_accuracy": 0.6888019398214482
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.6875,
+            "logloss": 0.5480974417577362,
+            "AP": 0.7333333333333333,
+            "Brier": 0.1901707890321655,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 2,
+          "families": 8,
+          "metrics": {
+            "AUROC": 0.5,
+            "logloss": 0.6435224855671433,
+            "AP": 0.5249999999999999,
+            "Brier": 0.21262287902226973,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 3,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.557525218917303,
+            "AP": 0.6388888888888888,
+            "Brier": 0.18517092086779727,
+            "balanced_accuracy": 0.875
+          }
+        },
+        {
+          "fold": 4,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666666,
+            "logloss": 0.6757350693559492,
+            "AP": 0.5888888888888889,
+            "Brier": 0.2401207353230232,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 5,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.5,
+            "logloss": 0.6576466235914994,
+            "AP": 0.5,
+            "Brier": 0.23491042749844301,
+            "balanced_accuracy": 0.625
+          }
+        },
+        {
+          "fold": 6,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.75,
+            "logloss": 0.5528727759168698,
+            "AP": 0.7555555555555555,
+            "Brier": 0.18578068532122596,
+            "balanced_accuracy": 0.7083333333333333
+          }
+        },
+        {
+          "fold": 7,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.9166666666666667,
+            "logloss": 0.5556446810644463,
+            "AP": 0.95,
+            "Brier": 0.19056726621868433,
+            "balanced_accuracy": 0.75
+          }
+        },
+        {
+          "fold": 8,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.6666666666666667,
+            "logloss": 0.6125794890378978,
+            "AP": 0.6791666666666667,
+            "Brier": 0.21078473046168536,
+            "balanced_accuracy": 0.8333333333333333
+          }
+        },
+        {
+          "fold": 9,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.7500000000000001,
+            "logloss": 0.6379787794124682,
+            "AP": 0.8041666666666667,
+            "Brier": 0.22699274772735056,
+            "balanced_accuracy": 0.5833333333333333
+          }
+        },
+        {
+          "fold": 10,
+          "families": 7,
+          "metrics": {
+            "AUROC": 0.33333333333333337,
+            "logloss": 0.7026929877748268,
+            "AP": 0.525,
+            "Brier": 0.2533407301563603,
+            "balanced_accuracy": 0.5416666666666666
+          }
+        }
+      ],
+      "mean_fold": {
+        "AUROC": 0.6520833333333333,
+        "logloss": 0.6144295552396141,
+        "AP": 0.6700000000000002,
+        "Brier": 0.21304619116290052,
+        "balanced_accuracy": 0.7041666666666666
+      },
+      "cases": 426,
+      "families": 72,
+      "comparison_role": "descriptive_posthoc_minimum_of_old38"
+    }
+  },
+  "paired_comparisons": [
+    {
+      "model": "saved10_foldlocal_adaptive_algorithm",
+      "baseline": "old_length",
+      "families": 72,
+      "delta_logloss_improvement": -0.11836515451389973,
+      "delta_AUROC": -0.05709876543209891,
+      "logloss_CI95": [
+        -0.27589830787801983,
+        0.025938430904270924
+      ],
+      "AUROC_CI95": [
+        -0.1728395061728395,
+        0.05246913580246915
+      ],
+      "uncertainty": "Pointwise conditional fixed-family OOF bootstrap; unadjusted, no repeated-fit uncertainty"
+    },
+    {
+      "model": "saved10_foldlocal_adaptive_algorithm",
+      "baseline": "rich_counts",
+      "families": 72,
+      "delta_logloss_improvement": -0.10367526715304543,
+      "delta_AUROC": -0.02314814814814814,
+      "logloss_CI95": [
+        -0.25211030074932744,
+        0.032954023591594085
+      ],
+      "AUROC_CI95": [
+        -0.13888888888888884,
+        0.08796296296296291
+      ],
+      "uncertainty": "Pointwise conditional fixed-family OOF bootstrap; unadjusted, no repeated-fit uncertainty"
+    },
+    {
+      "model": "saved10_foldlocal_adaptive_algorithm",
+      "baseline": "rich_counts_mlp",
+      "families": 72,
+      "delta_logloss_improvement": -0.11625675775414135,
+      "delta_AUROC": -0.04861111111111116,
+      "logloss_CI95": [
+        -0.2310416576007324,
+        -0.006597117083142235
+      ],
+      "AUROC_CI95": [
+        -0.1466242283950618,
+        0.049402006172839394
+      ],
+      "uncertainty": "Pointwise conditional fixed-family OOF bootstrap; unadjusted, no repeated-fit uncertainty"
+    },
+    {
+      "model": "saved10_foldlocal_adaptive_algorithm",
+      "baseline": "raw_h_mlp",
+      "families": 72,
+      "delta_logloss_improvement": -0.15497083342186202,
+      "delta_AUROC": -0.07484567901234573,
+      "logloss_CI95": [
+        -0.3071887149584766,
+        -0.020357803010374313
+      ],
+      "AUROC_CI95": [
+        -0.18518518518518523,
+        0.02777777777777779
+      ],
+      "uncertainty": "Descriptive posthoc old38 minimum; pointwise conditional fixed-family OOF bootstrap; unadjusted, no repeated-fit uncertainty"
+    }
+  ],
+  "provenance_wording_note": "algorithm-receipt source continuation_new_refit is a generic label: actual four selected configs are kept saved hypotheses; immutable receipt preserved",
+  "acceptance": {
+    "status": "ACCEPT_WITH_LIMITS",
+    "independent_POST_sha256": "6f003381e4d3b4925e3687d2d38e566e02e969aaa33f37b1c33da04f35819660",
+    "independent_POST_path": "C:\\Dev\\AIMO-phase-summary-adaptive\\experiments\\phase-summary-adaptive-v1\\final-independent-review.md",
+    "remarks_delivered_before_acceptance": true,
+    "root_authorization": "ROOT ACCEPT_WITH_LIMITS; final documentation and one privacy-whitelist local commit only",
+    "scientific_result_original_sha256": "e21e9c4086943c40ac2c255598399cd01f43f8328c15757c867eb168d06d04ea",
+    "scientific_result_original_archive": "C:\\Dev\\AIMO-phase-summary-adaptive\\.runtime\\phase-summary-adaptive-v1\\scientific-result-before-acceptance.json",
+    "new_scientific_fits_after_completion": 0,
+    "limitations": [
+      "Exploratory continuation on previously exposed outer families",
+      "Proposals precede previous workflow global quality closure/reveal, not every earlier sealed inference; no exhaustive forensic access claim",
+      "Conditional pointwise unadjusted family OOF bootstrap, overlapping CV dependencies, multiplicity and repeated-fit uncertainty not covered",
+      "raw_h_mlp descriptive old38 posthoc minimum, not preselected control",
+      "Validation plateau is patience-rule stop, not convergence; best checkpoint restoration verified",
+      "Predictive relation does not establish causality or length-confounding removal"
+    ]
+  }
+}
