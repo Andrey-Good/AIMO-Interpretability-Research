@@ -1,0 +1,43 @@
+{
+  "status": "CPU_verified_package_ready_for_independent_PRE_not_evaluated",
+  "method": "existing_raw_h_mlp_ten_outer_refit_ensemble",
+  "source_commit": "d7833e5",
+  "branch": "research/deepseek-submission",
+  "competition": 16180,
+  "track": "Small Model Track",
+  "learned_model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "source_training_cases": 426,
+  "source_training_families": 72,
+  "new_fits": 0,
+  "full_data_refit": false,
+  "ensemble_members": 10,
+  "threshold": 0.5,
+  "unsupported_model_prediction": false,
+  "non_eos_prediction": false,
+  "cpu_checks": {
+    "exact_exported_model_tensors": true,
+    "saved_oof_parity_rows": 20,
+    "max_probability_absolute_error": 5.960464477539063e-8,
+    "clean_zip_import_and_toy_contract": "passed",
+    "offline_config_and_tokenizer_identity": "passed",
+    "local_llm_runs": 0,
+    "cuda_calls": 0
+  },
+  "internal_budget_seconds": 3450,
+  "worker_total_limit_seconds": 3600,
+  "zip_sha256": "500a6adf5f0a33ec00a1fc3fb674c8990162f13e3b582f4766655f4bf551950e",
+  "zip_bytes": 42244588,
+  "zip_members": 15,
+  "neutral_PRE_sha256": "892bf0e008fe7162e833953785b7bdd9c9f3c5f0e000e5b1de6781777c8e0d9c",
+  "private_outputs": ".runtime/deepseek-submission/",
+  "remote_evaluation": null,
+  "limits": [
+    "No new accuracy measurement and no score claim for ten-fold ensemble.",
+    "Historic 0.696759 is family OOF AUROC, not per-problem accuracy.",
+    "Formal boolean coverage may be 1.0 with zero learned predictions; inspect learned/fallback logs.",
+    "EOS throughput and pinned checkpoint availability on remote worker are unverified.",
+    "Cooperative deadlines cannot preempt a stuck kernel/load; server externally enforces 3600 seconds.",
+    "Local snapshot inspected contains tokenizer/config but no base checkpoint weights.",
+    "Reasoning effort does not change original trained prompt/greedy policy."
+  ]
+}
