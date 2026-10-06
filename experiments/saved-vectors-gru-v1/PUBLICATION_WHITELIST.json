@@ -1,0 +1,130 @@
+{
+  "experiment_id": "saved-vectors-gru-v1",
+  "local_commit_only": true,
+  "push_authorized": false,
+  "private_cache_data_OOF_H5_weights_rawlogs_excluded": true,
+  "result_bytes_unchanged": true,
+  "allowed_files": [
+    {
+      "path": "research/saved_vectors_features.py",
+      "bytes": 8075,
+      "sha256": "7ef252a4d0b95fdddd2c35b4311b6968d59d59a6a813579df2708fcd2886fadd"
+    },
+    {
+      "path": "research/saved_vectors_predictor.py",
+      "bytes": 16831,
+      "sha256": "ff173d5aaa38a3bd8eb03ba49380f671d7acfb1f5b8757b2f631eacef6934181"
+    },
+    {
+      "path": "research/saved_vectors_experiment.py",
+      "bytes": 49003,
+      "sha256": "8f644344624572f8fdb741d3b4c72cfe52ece73b4a8e99b13799e92ad6dc2d24"
+    },
+    {
+      "path": "research/saved_vectors_support.py",
+      "bytes": 45346,
+      "sha256": "86f45f0c82283a7271b1e50e256a860785734e27b53e0be964a85fa12c185e49"
+    },
+    {
+      "path": "tests/test_saved_vectors_core_guards.py",
+      "bytes": 23123,
+      "sha256": "6aef236ce10b2c9b5b7b4b50b2bb5522e3b504737efc9893188abbd904949bb9"
+    },
+    {
+      "path": "tests/test_saved_vectors_runtime_guards.py",
+      "bytes": 14695,
+      "sha256": "61b9594e89000978d875bd4dd030376c7813bae2aab2466d33839b46d780e85e"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/PLAN_RU.md",
+      "bytes": 18122,
+      "sha256": "962397c31b4443fef1e31b2c2d903dede6f68bde0d41494796dbdbdf3d297896"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/REPORT_RU.md",
+      "bytes": 20987,
+      "sha256": "385c54d4cc52e676aebb2cb7c3d0820126cfd1793d0ed93c9804ae30d541f647"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/FULL_METRICS.md",
+      "bytes": 37971,
+      "sha256": "16152836442547909e0596a80260e39926151a4b54380da9c158eab0b1eef0c3"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/result.json",
+      "bytes": 281420,
+      "sha256": "c4b3c0adf912055c4c58941bfe11784c234c28c1a99b4a47bbaaa9961b00f532"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/accepted-receipt.json",
+      "bytes": 4125,
+      "sha256": "caa37b0149064d42e1da8719e961f73bea6833be705e4b8812a44ed263c9d9e6"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/pre-run-review.md",
+      "bytes": 13060,
+      "sha256": "ca171baad10dc55ed4181eecb4f6a19c46c9276a1d74963bdd599880328eb80b"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/resume-pre-run-review.md",
+      "bytes": 7509,
+      "sha256": "ae36986ea2ea021040b199b71f97c6ee8c4b93825a1de3e5ac97889abfe6339d"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/core-resource-pre-run-review.md",
+      "bytes": 11923,
+      "sha256": "9fe6837ef65aaff4f802b5a25a7bfa07965ba93b11f1099e5bf6515b4a56bbb1"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/core-guard-independent-check.md",
+      "bytes": 5584,
+      "sha256": "4b9df613f0a038419f1780e8606c63ebd04c47084e136125b6bd61cbaca85ac6"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/final-independent-review.md",
+      "bytes": 16350,
+      "sha256": "70ec3a73f734b605cfd62c011966d5bdc7a511f2c0638306f351f8c1422fc445"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-metadata_alone.png",
+      "bytes": 160785,
+      "sha256": "e504e10fa1d3a7ed4f501a18befca00d78209c71bb9a3fb3f811bc8eda2eb86c"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-metadata_plus_phase.png",
+      "bytes": 204068,
+      "sha256": "6a5c912537bcae069aad15762ed5fd68260850088f3c0d4d44ac68fdaa18da76"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-anchors_alone.png",
+      "bytes": 178897,
+      "sha256": "c00a9cee55794c591fe3907c556a2b152d67e307cc4d0a619c3bc4891606ffcd"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-anchors_plus_phase.png",
+      "bytes": 174154,
+      "sha256": "bacf805ca5412dd68611b1015c910e4f037b32adc83eb69aaad9b260275a1943"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-sparse_alone.png",
+      "bytes": 166456,
+      "sha256": "3c1cb22ccbed80ac3d833fe36afca6716ae057daec926b454ccaa2eb8ae1d5a7"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-sparse_plus_phase.png",
+      "bytes": 179041,
+      "sha256": "bf7c8626072a8c592d19f0386da3a00a8201bd331e67fd4c862da6d9d9cdbdd6"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/curves/curves-both_alone.png",
+      "bytes": 173924,
+      "sha256": "d5f899dfce08dc59aee645df9cee8d2d08be3c7560277f0d7aa07ee9527eace2"
+    },
+    {
+      "path": "experiments/saved-vectors-gru-v1/.gitattributes",
+      "bytes": 9,
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    }
+  ],
+  "byte_provenance_policy": "Experiment-local -text preserves reviewed result/docs exact bytes; global Git settings unchanged."
+}
