@@ -1,0 +1,16 @@
+{
+  "experiment": "phase-sparse-fragments-v1",
+  "status": "PARTIAL_USER_CHECKPOINT_ACCEPTED_WITH_LIMITS",
+  "accepted_scope": "first same-P32 phase ALL versus individual matched pair only",
+  "completed_fits": 2,
+  "planned_fits": 8,
+  "completed_comparisons": 1,
+  "planned_comparisons": 6,
+  "next_step": "USER continuation decision; no new fit/inference authorized by this acceptance",
+  "private_predictions_checkpoint_curves_and_history_preserved": true,
+  "source_and_budget_unchanged": true,
+  "supervisor_returncode": 1,
+  "cleanup_complete": true,
+  "clean_exit0": false,
+  "plateau_is_not_convergence": true
+}

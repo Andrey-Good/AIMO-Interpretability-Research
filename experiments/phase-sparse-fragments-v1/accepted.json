@@ -1,0 +1,51 @@
+{
+  "experiment": "phase-sparse-fragments-v1",
+  "accepted": true,
+  "verdict": "ACCEPT_WITH_LIMITS",
+  "acceptance_scope": "first completed phase ALL P32 versus individual P32 pair only",
+  "status": "PARTIAL_USER_CHECKPOINT_ACCEPTED_WITH_LIMITS",
+  "fits_completed": 2,
+  "fits_planned": 8,
+  "comparisons_completed": 1,
+  "comparisons_planned": 6,
+  "independently_reviewed_actual_POST_packet_sha256": "8e05bd8904badb811e5b6f8d8f749706fac7e2af19bca9a6db914b6ca940ab03",
+  "independent_POST_report_sha256": "267afbc249e1b3da08b6b4bcc22899b82485c0f1547fd45fa211b5420b8312e7",
+  "independent_POST_receipt_sha256": "ce568a0fc6c7c65e3e0626f5944240894023d6ba08c4d3d9c66d1f859d4ae9b5",
+  "review_model": "GPT-6.1 Sol",
+  "review_reasoning": "high",
+  "review_history": "fork_none",
+  "fresh_different_POST_reviewer": true,
+  "USER_findings_and_returncode1_caveat_delivered_before_ROOT_acceptance": true,
+  "source_code_hashes": {
+    "research\\phase_sparse_features.py": "39ef8142284544de52687b386528f3dedfa2ca958cec8cb0c5abd78ace96825e",
+    "research\\phase_sparse_predictor.py": "4717d5f7c5cccae593adc316d7ac4a222d7ab1f73d191309a84c350d8c137f9c",
+    "research\\phase_sparse_experiment.py": "bb600708a081aa23960fdd83efddc70c342e9aa43331463b54a0a38c66c14be0",
+    "research\\phase_sparse__support.py": "374ca4f1107e313e0709a281561487d91a6161c5cea58a611d459af0fea2046b"
+  },
+  "aggregate_files": {
+    "REPORT_RU.md": "71e16d02e71712a43665cc71c66ebcbe267e2f80c0a64de1611501c7cbb3397b",
+    "FINAL_PLAN_RU.md": "2a584a7127b33e572e222dd392beeb81d104f5d49aa0e7ac8d3ffadf23a74eac",
+    "HISTORY_RU.md": "37463e212cdd5d0dc045ed9db60fee957ab637b874ece23ef8410ed1d673a423",
+    "REVIEW_SUMMARY_RU.md": "63d5b158445842ee761863a3befd98fa7b2d82efa8395e58ec4f6261c88f814d",
+    "result.json": "00a15140c448825b31fc46a370742695aa36c758bc5ac7d895aa7373a86d3a45",
+    "status.json": "e2d309fb24439842e895d7d006ece2f1391ac7cdec8f88e8b8916460bba32e05",
+    "curves.csv": "3c52a49cf3d7ed449745c91684903d0844db8a72683112bab0eb3bc1c7b61610",
+    "curves.json": "ad613e8f178969034ede357c0cc0ede9d80c592d4eefcb80e522595dd104c447",
+    "CURVES_RU.md": "c851f554e3623c23f1b3d7837fbe50deb117690e4c2ba4f04684fe14891b8f92"
+  },
+  "private_raw_evidence_not_in_Git": true,
+  "new_science_authorized": false,
+  "push_or_publication_authorized": false,
+  "primary_correct_families": [
+    12,
+    15
+  ],
+  "validation_families": 22,
+  "ACC_LL_CI_include_zero": true,
+  "plateau_is_not_convergence": true,
+  "supervisor_returncode": 1,
+  "cleanup_complete": true,
+  "worker_log_empty": true,
+  "cause_not_confirmed": true,
+  "clean_exit0": false
+}

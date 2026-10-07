@@ -1,0 +1,231 @@
+{
+  "experiment": "phase-sparse-fragments-v1",
+  "status": "PARTIAL_USER_CHECKPOINT_ACCEPTED_WITH_LIMITS",
+  "accepted": true,
+  "branch": "research/phase-sparse-fragments",
+  "accepted_scope": "first same-P32 phase ALL versus individual matched pair only",
+  "corpus": {
+    "cases": 426,
+    "families": 72,
+    "outer_folds": 10,
+    "inner_folds": 3
+  },
+  "examined_split": {
+    "outer_fold": 1,
+    "inner_fold": 1,
+    "train_cases": 249,
+    "train_families": 42,
+    "validation_cases": 129,
+    "validation_families": 22,
+    "validation_class_families": [
+      11,
+      11
+    ],
+    "outer_unused_cases": 48,
+    "outer_unused_families": 8,
+    "previously_examined": true
+  },
+  "source": {
+    "kind": "saved Q/R/A phase mean and sample-variance block summaries",
+    "width": 8192,
+    "blocks_per_phase": 36,
+    "ALL": {
+      "views": 1,
+      "rows_per_view": 108
+    },
+    "individual": {
+      "views": 3,
+      "rows_per_view": 36
+    },
+    "full_answer_h": false,
+    "token_fragmentation": false
+  },
+  "settings": {
+    "seed": 1143,
+    "grid": "small16",
+    "projection": 32,
+    "GRU_hidden": 16,
+    "AdamW_lr": 0.001,
+    "weight_decay": 0.1,
+    "max_epochs": 48,
+    "patience": 8,
+    "checkpoint": "inner family LL minimum, min_delta1e-6, epoch1 eligible",
+    "threshold": 0.5,
+    "scheduler": {
+      "name": "ReduceLROnPlateau",
+      "metric": "same inner family LL",
+      "factor": 0.5,
+      "patience": 3,
+      "min_lr": 1e-05
+    },
+    "micro_views": 4,
+    "accumulate_complete_cases": 8,
+    "all_saved_positions_each_completed_epoch": true,
+    "scaler": "signed-log then train-only stable float64 central mean/std/coordinate_mass; std floor1e-6; clip20; impute0; final float32"
+  },
+  "planned_new_fits": 8,
+  "completed_new_fits": 2,
+  "planned_comparisons": 6,
+  "completed_comparisons": 1,
+  "primary_correct_families": {
+    "phase_all_p32": 12,
+    "phase_individual_p32": 15,
+    "denominator": 22
+  },
+  "metrics": {
+    "phase_all_p32": {
+      "accuracy": 0.5454545454545454,
+      "balanced_accuracy": 0.5454545454545454,
+      "logloss": 0.6585917506257426,
+      "AUROC": 0.6198347107438016,
+      "Brier": 0.23373636347938345,
+      "families": 22,
+      "threshold": 0.5
+    },
+    "phase_individual_p32": {
+      "accuracy": 0.6818181818181818,
+      "balanced_accuracy": 0.6818181818181819,
+      "logloss": 0.6094391109837691,
+      "AUROC": 0.8347107438016528,
+      "Brier": 0.21047696831007692,
+      "families": 22,
+      "threshold": 0.5
+    }
+  },
+  "paired_metrics_ci": {
+    "metrics": {
+      "accuracy": {
+        "delta": 0.13636363636363635,
+        "ci95": [
+          -0.045454545454545525,
+          0.31818181818181823
+        ]
+      },
+      "balanced_accuracy": {
+        "delta": 0.13636363636363646,
+        "ci95": [
+          -0.045454545454545525,
+          0.31818181818181823
+        ]
+      },
+      "logloss": {
+        "delta": -0.04915263964197314,
+        "ci95": [
+          -0.11926685727873047,
+          0.03309185734765858
+        ]
+      },
+      "AUROC": {
+        "delta": 0.2148760330578512,
+        "ci95": [
+          0.07438016528925628,
+          0.40516528925619544
+        ]
+      },
+      "Brier": {
+        "delta": -0.02325939516930653,
+        "ci95": [
+          -0.054405772141906596,
+          0.011067738009097118
+        ]
+      }
+    },
+    "unit": "family",
+    "seed": 1042,
+    "repeats": 5000,
+    "conditional_fixed_inner_predictions": true,
+    "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+  },
+  "useful_rule": "candidate correct-control correct>=2 and candidate LL<=control LL",
+  "useful_rule_met": true,
+  "epoch_outcomes": {
+    "phase_all_p32": {
+      "completed_epochs": 10,
+      "best_epoch": 2,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "all_views_each_epoch": [
+        249,
+        249,
+        249,
+        249,
+        249,
+        249,
+        249,
+        249,
+        249,
+        249
+      ],
+      "actual_seconds": 209.11110530002043
+    },
+    "phase_individual_p32": {
+      "completed_epochs": 10,
+      "best_epoch": 2,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "all_views_each_epoch": [
+        747,
+        747,
+        747,
+        747,
+        747,
+        747,
+        747,
+        747,
+        747,
+        747
+      ],
+      "actual_seconds": 173.52702829998452
+    }
+  },
+  "budget": {
+    "total_seconds": 61200,
+    "final_reserve_seconds": 3600,
+    "anchor_unix": 1791376709.087612,
+    "scientific_cutoff_unix": 1791434309.087612,
+    "final_end_unix": 1791437909.087612,
+    "SHA256": "caf89edec6a590f8d71d40b6cbd7159f467c0916cb2b64191601b1aaa5f202ac",
+    "reanchored": false,
+    "extended": false
+  },
+  "terminal": {
+    "reason": "prospective useful USER checkpoint; no automatic expansion",
+    "supervisor_returncode": 1,
+    "cleanup_complete": true,
+    "worker_log_bytes": 0,
+    "cause": "not confirmed; own STOP/watchdog Job termination is a compatible hypothesis",
+    "clean_exit0": false,
+    "plateau_is_not_convergence": true
+  },
+  "not_run": [
+    "remaining phase pair/remainder diagnostic",
+    "sparse diagnostic",
+    "P64 diagnostic",
+    "raw18 statistics",
+    "outer evaluation",
+    "refit"
+  ],
+  "not_independent_sample_counts": [
+    "views",
+    "cases within family",
+    "projection width"
+  ],
+  "limitations": [
+    "same examined fixed inner split",
+    "checkpoint and adaptive LR chosen on same validation",
+    "patience and first-useful stopping selection",
+    "conditional fixed-prediction bootstrap without retraining/split/seed/multiplicity correction",
+    "ACC and LL95% CI include zero",
+    "no outer/OOF/generalizable or causal claim",
+    "partial series gives no global negative conclusion"
+  ],
+  "source_code_hashes": {
+    "research\\phase_sparse_features.py": "39ef8142284544de52687b386528f3dedfa2ca958cec8cb0c5abd78ace96825e",
+    "research\\phase_sparse_predictor.py": "4717d5f7c5cccae593adc316d7ac4a222d7ab1f73d191309a84c350d8c137f9c",
+    "research\\phase_sparse_experiment.py": "bb600708a081aa23960fdd83efddc70c342e9aa43331463b54a0a38c66c14be0",
+    "research\\phase_sparse__support.py": "374ca4f1107e313e0709a281561487d91a6161c5cea58a611d459af0fea2046b"
+  },
+  "actual_POST_packet_sha256": "8e05bd8904badb811e5b6f8d8f749706fac7e2af19bca9a6db914b6ca940ab03",
+  "independent_POST_report_sha256": "267afbc249e1b3da08b6b4bcc22899b82485c0f1547fd45fa211b5420b8312e7",
+  "independent_POST_receipt_sha256": "ce568a0fc6c7c65e3e0626f5944240894023d6ba08c4d3d9c66d1f859d4ae9b5",
+  "no_new_science_authorized": true,
+  "no_publication_or_push": true
+}

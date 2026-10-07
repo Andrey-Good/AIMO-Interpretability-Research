@@ -1,0 +1,7 @@
+# Агрегированная независимая POST-приёмка
+
+Вердикт ACCEPT_WITH_LIMITS. Свежий GPT-6.1 Sol/high/fork_none, отличный отPRE, получил нейтральный actualPOST без прежних выводов; children не создавались. ROOT прочитал actual report/receipt и сообщил USER выводы с оговоркойreturncode1 до принятия.
+Независимо восстановлены frozen folds и actual retained case→family probabilities; все5point metrics и5000 stratified pairedfamily CI совпали срасхождением<1e-14. Проверены две CPU-loaded checkpoint: shapes/finite tensors/scalers/embedded receipts; actualepoch histories/LL selection/LR/coverage matched. Нового fit/model inference не было.
+Независимо проверены actualpacket/bundle/source/helper/budget hashes,1323manifest stamps и234oldhistory SHA; старый STOP сохранён в архиве. POST не повторял fullH5/scaler audit, native observation уже завершённогоJob или suppliedCPU tests; forensic protection от restoredtimestamps не заявлена.
+Допустимый вывод: наблюдаемое descriptive улучшение первой same-P32 phase fragmentation пары на уже изученном fixedinner22families и выполненный USER checkpoint. ACC/LL CI включают0; checkpoint/LR/first-useful/split/seed/multiple-selection optimism не исправлен. Нет outer/OOF/generalization/causality или глобального negative вывода.
+Returncode1/cleanuptrue/emptylog сохранён. OwnSTOP watchdog termination совместим ссвидетельствами, но причина не подтверждена; не cleanexit0. Только2/8fits и1/6pairs принятосограничениями; sparse/P64/otherpairs/raw18 не выполнены.
