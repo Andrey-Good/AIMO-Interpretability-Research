@@ -1,0 +1,1465 @@
+{
+  "status": "awaiting_different_fresh_POST_and_user_remarks",
+  "experiment_id": "paraphrase-activation-stability-v1",
+  "neutral_PRE_sha256": "23227293d642d82cd7406cd201cc7d9a530ffbea2dfb2e8223407a4a4f0f5294",
+  "fresh_PRE_gate_sha256": "4e1bb5454afa73539ddc6806cb0fd80b92835d4cbe817d40535405998bd31a11",
+  "cases": 426,
+  "families": 72,
+  "results": [
+    {
+      "name": "primary/R/all/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.007403255560440559,
+      "mean_robust": 0.00556529869435177,
+      "difference_nonrobust_minus_robust": 0.0018379568660887883,
+      "pointwise_CI95": [
+        -0.0001436762208774234,
+        0.004025725990427472
+      ],
+      "permutation_p": 0.08238352329534093,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0018379568660887883,
+      "matched_three_pointwise_CI95": [
+        -0.0001436762208774234,
+        0.004025725990427472
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "primary/R_minus_Q/all/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.028111692768991288,
+      "mean_robust": -0.023735589556896707,
+      "difference_nonrobust_minus_robust": -0.004376103212094584,
+      "pointwise_CI95": [
+        -0.010431577352753978,
+        0.0013398806472114508
+      ],
+      "permutation_p": 0.14657068586282743,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.004376103212094581,
+      "matched_three_pointwise_CI95": [
+        -0.010431577352753976,
+        0.0013398806472114508
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "primary/R/all/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.5380952756930197,
+      "mean_robust": 0.5358428003468702,
+      "difference_nonrobust_minus_robust": 0.002252475346149474,
+      "pointwise_CI95": [
+        -0.04218734302772451,
+        0.045710979147892086
+      ],
+      "permutation_p": 0.9162167566486703,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0017998909256361495,
+      "matched_three_pointwise_CI95": [
+        -0.02131938932696381,
+        0.02463037603842905
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/early/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.032295506413177875,
+      "mean_robust": 0.02547839153074233,
+      "difference_nonrobust_minus_robust": 0.00681711488243552,
+      "pointwise_CI95": [
+        0.0012671665905433312,
+        0.012970017460743387
+      ],
+      "permutation_p": 0.021595680863827234,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.00681711488243553,
+      "matched_three_pointwise_CI95": [
+        0.0012671665905433346,
+        0.01297001746074338
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/early/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.002061180826610327,
+      "mean_robust": 0.0012736585704230567,
+      "difference_nonrobust_minus_robust": 0.0007875222561872714,
+      "pointwise_CI95": [
+        0.00026526905391715915,
+        0.0013471953884892187
+      ],
+      "permutation_p": 0.003199360127974405,
+      "Holm_p_all66": 0.2079584083183363,
+      "matched_three_difference": 0.000787522256187271,
+      "matched_three_pointwise_CI95": [
+        0.00026526905391715936,
+        0.001347195388489219
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/early/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.009834734077511025,
+      "mean_robust": 0.007237202412447806,
+      "difference_nonrobust_minus_robust": 0.0025975316650632112,
+      "pointwise_CI95": [
+        0.0007900802715393113,
+        0.00460012827343604
+      ],
+      "permutation_p": 0.010597880423915218,
+      "Holm_p_all66": 0.6464707058588283,
+      "matched_three_difference": 0.0025975316650632147,
+      "matched_three_pointwise_CI95": [
+        0.0007900802715393113,
+        0.00460012827343604
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/middle/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.03556372711374542,
+      "mean_robust": 0.03220262488754257,
+      "difference_nonrobust_minus_robust": 0.003361102226202839,
+      "pointwise_CI95": [
+        -0.003986877987730445,
+        0.010023937455132382
+      ],
+      "permutation_p": 0.3715256948610278,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.003361102226202839,
+      "matched_three_pointwise_CI95": [
+        -0.003986877987730452,
+        0.010023937455132375
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/middle/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.000496071676086535,
+      "mean_robust": 0.007435461807083666,
+      "difference_nonrobust_minus_robust": -0.006939390130997133,
+      "pointwise_CI95": [
+        -0.02098471316867452,
+        0.00016394914520861226
+      ],
+      "permutation_p": 0.5954809038192361,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.006939390130997133,
+      "matched_three_pointwise_CI95": [
+        -0.02098471316867452,
+        0.0001639491452086122
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/middle/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.05962599909625621,
+      "mean_robust": 0.13537340099515363,
+      "difference_nonrobust_minus_robust": -0.07574740189889743,
+      "pointwise_CI95": [
+        -0.2568897044618438,
+        0.01930377267653375
+      ],
+      "permutation_p": 0.9848030393921215,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.07574740189889742,
+      "matched_three_pointwise_CI95": [
+        -0.2568897044618438,
+        0.01930377267653377
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/late/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.03868561146137226,
+      "mean_robust": 0.030221648335460538,
+      "difference_nonrobust_minus_robust": 0.008463963125911723,
+      "pointwise_CI95": [
+        0.002081344575249296,
+        0.015489788722673975
+      ],
+      "permutation_p": 0.015196960607878424,
+      "Holm_p_all66": 0.896620675864827,
+      "matched_three_difference": 0.008463963125911723,
+      "matched_three_pointwise_CI95": [
+        0.0020813445752493023,
+        0.015489788722673975
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/late/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0035139381472862378,
+      "mean_robust": 0.004860879901298656,
+      "difference_nonrobust_minus_robust": -0.0013469417540124188,
+      "pointwise_CI95": [
+        -0.006165492461580253,
+        0.0016902120546621448
+      ],
+      "permutation_p": 0.7984403119376124,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0013469417540124188,
+      "matched_three_pointwise_CI95": [
+        -0.006165492461580253,
+        0.0016902120546621448
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/late/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 2.320539464653042,
+      "mean_robust": 1.7911166406321415,
+      "difference_nonrobust_minus_robust": 0.5294228240208991,
+      "pointwise_CI95": [
+        0.10727017213131834,
+        0.9773710864240941
+      ],
+      "permutation_p": 0.016996600679864027,
+      "Holm_p_all66": 0.9858028394321136,
+      "matched_three_difference": 0.5294228240208996,
+      "matched_three_pointwise_CI95": [
+        0.10727017213131837,
+        0.9773710864240934
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/early/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.002365144717031647,
+      "mean_robust": 0.0017965901518390648,
+      "difference_nonrobust_minus_robust": 0.000568554565192582,
+      "pointwise_CI95": [
+        -5.232043673715967e-06,
+        0.0012597750680883237
+      ],
+      "permutation_p": 0.08258348330333934,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0005685545651925824,
+      "matched_three_pointwise_CI95": [
+        -5.232043673715967e-06,
+        0.0012597750680883237
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/early/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.00010161820842965762,
+      "mean_robust": 5.656386016742655e-05,
+      "difference_nonrobust_minus_robust": 4.505434826223107e-05,
+      "pointwise_CI95": [
+        3.1742193939100506e-07,
+        0.00010267869826303639
+      ],
+      "permutation_p": 0.07778444311137772,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 4.505434826223106e-05,
+      "matched_three_pointwise_CI95": [
+        3.174219393910047e-07,
+        0.00010267869826303639
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/early/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0006117221375565135,
+      "mean_robust": 0.00045540644778658775,
+      "difference_nonrobust_minus_robust": 0.00015631568976992566,
+      "pointwise_CI95": [
+        -5.707230691872146e-07,
+        0.0003497583325427351
+      ],
+      "permutation_p": 0.07878424315136973,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.00015631568976992566,
+      "matched_three_pointwise_CI95": [
+        -5.707230691872174e-07,
+        0.0003497583325427352
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/middle/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.008395575777888646,
+      "mean_robust": 0.006300827711734933,
+      "difference_nonrobust_minus_robust": 0.0020947480661537123,
+      "pointwise_CI95": [
+        -0.00019873959903635654,
+        0.004620047792079615
+      ],
+      "permutation_p": 0.08698260347930414,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0020947480661537123,
+      "matched_three_pointwise_CI95": [
+        -0.00019873959903635654,
+        0.004620047792079615
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/middle/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0003966488976429555,
+      "mean_robust": 0.00019807227288163576,
+      "difference_nonrobust_minus_robust": 0.00019857662476131978,
+      "pointwise_CI95": [
+        -2.8071912151919737e-05,
+        0.0005266211038282828
+      ],
+      "permutation_p": 0.1819636072785443,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.00019857662476131975,
+      "matched_three_pointwise_CI95": [
+        -2.807191215191979e-05,
+        0.0005266211038282828
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/middle/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.016204804646500575,
+      "mean_robust": 0.011531600309321665,
+      "difference_nonrobust_minus_robust": 0.004673204337178908,
+      "pointwise_CI95": [
+        1.0958839677298106e-05,
+        0.009985340974246108
+      ],
+      "permutation_p": 0.0673865226954609,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.004673204337178907,
+      "matched_three_pointwise_CI95": [
+        1.0958839677299883e-05,
+        0.009985340974246108
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/late/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.011449046186401383,
+      "mean_robust": 0.008598478219481311,
+      "difference_nonrobust_minus_robust": 0.0028505679669200683,
+      "pointwise_CI95": [
+        -0.00047615024251588677,
+        0.006381840755400867
+      ],
+      "permutation_p": 0.10057988402319536,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0028505679669200683,
+      "matched_three_pointwise_CI95": [
+        -0.00047615024251588677,
+        0.006381840755400867
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/late/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0006557879207284152,
+      "mean_robust": 0.0004367980832710738,
+      "difference_nonrobust_minus_robust": 0.0002189898374573416,
+      "pointwise_CI95": [
+        2.2343791268551562e-05,
+        0.00043952122150396904
+      ],
+      "permutation_p": 0.03939212157568486,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.00021898983745734148,
+      "matched_three_pointwise_CI95": [
+        2.234379126855167e-05,
+        0.00043952122150396904
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/late/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.9879586728213704,
+      "mean_robust": 0.7548095694834746,
+      "difference_nonrobust_minus_robust": 0.2331491033378954,
+      "pointwise_CI95": [
+        -0.07141342200440227,
+        0.530120424201131
+      ],
+      "permutation_p": 0.13957208558288342,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.23314910333789562,
+      "matched_three_pointwise_CI95": [
+        -0.07141342200440227,
+        0.530120424201131
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/early/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.00485337044403246,
+      "mean_robust": 0.005425532632769718,
+      "difference_nonrobust_minus_robust": -0.000572162188737256,
+      "pointwise_CI95": [
+        -0.0017419445743431683,
+        0.0005623842530256827
+      ],
+      "permutation_p": 0.33373325334933013,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.000572162188737256,
+      "matched_three_pointwise_CI95": [
+        -0.0017419445743431675,
+        0.0005623842530256827
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/early/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 9.998777021200025e-05,
+      "mean_robust": 0.00012121788970848626,
+      "difference_nonrobust_minus_robust": -2.1230119496486e-05,
+      "pointwise_CI95": [
+        -6.410564740853562e-05,
+        1.7583031427073225e-05
+      ],
+      "permutation_p": 0.31953609278144374,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -2.1230119496486e-05,
+      "matched_three_pointwise_CI95": [
+        -6.410564740853562e-05,
+        1.7583031427073225e-05
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/early/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0013346746932444524,
+      "mean_robust": 0.001466524166349133,
+      "difference_nonrobust_minus_robust": -0.00013184947310467985,
+      "pointwise_CI95": [
+        -0.00044162393480415545,
+        0.00016993972119835112
+      ],
+      "permutation_p": 0.40371925614877024,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0001318494731046803,
+      "matched_three_pointwise_CI95": [
+        -0.0004416239348041553,
+        0.00016993972119835112
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/middle/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.012815523692645677,
+      "mean_robust": 0.013969524640615048,
+      "difference_nonrobust_minus_robust": -0.0011540009479693667,
+      "pointwise_CI95": [
+        -0.004032621393830653,
+        0.0018123276364025336
+      ],
+      "permutation_p": 0.43431313737252547,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0011540009479693667,
+      "matched_three_pointwise_CI95": [
+        -0.004032621393830652,
+        0.001812327636402532
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/middle/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.00018796491076126845,
+      "mean_robust": 0.0002526159717792162,
+      "difference_nonrobust_minus_robust": -6.465106101794782e-05,
+      "pointwise_CI95": [
+        -0.0001645009456212923,
+        2.714676886678365e-05
+      ],
+      "permutation_p": 0.20675864827034593,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -6.465106101794787e-05,
+      "matched_three_pointwise_CI95": [
+        -0.00016450094562129236,
+        2.714676886678365e-05
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/middle/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.023729109455775957,
+      "mean_robust": 0.025327275763545817,
+      "difference_nonrobust_minus_robust": -0.0015981663077698702,
+      "pointwise_CI95": [
+        -0.007047752862303199,
+        0.0038702780203352795
+      ],
+      "permutation_p": 0.5672865426914617,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0015981663077698632,
+      "matched_three_pointwise_CI95": [
+        -0.007047752862303206,
+        0.0038702780203352795
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/late/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.016927172270515392,
+      "mean_robust": 0.016379543155638953,
+      "difference_nonrobust_minus_robust": 0.0005476291148764287,
+      "pointwise_CI95": [
+        -0.002863784992503406,
+        0.003983106485052377
+      ],
+      "permutation_p": 0.750249950009998,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0005476291148764321,
+      "matched_three_pointwise_CI95": [
+        -0.002863784992503406,
+        0.003983106485052377
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/late/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.0009955928474278855,
+      "mean_robust": 0.0013350695173060265,
+      "difference_nonrobust_minus_robust": -0.00033947666987814104,
+      "pointwise_CI95": [
+        -0.0007409568596651158,
+        6.13456836191774e-05
+      ],
+      "permutation_p": 0.11617676464707058,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.00033947666987814104,
+      "matched_three_pointwise_CI95": [
+        -0.0007409568596651158,
+        6.134568361917741e-05
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/late/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 1.2175594039143594,
+      "mean_robust": 1.128603487669002,
+      "difference_nonrobust_minus_robust": 0.08895591624535726,
+      "pointwise_CI95": [
+        -0.1906638988179387,
+        0.3745521220821161
+      ],
+      "permutation_p": 0.5392921415716857,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.08895591624535704,
+      "matched_three_pointwise_CI95": [
+        -0.1906638988179389,
+        0.3745521220821165
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/early/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.02993036169614622,
+      "mean_robust": -0.023681801378903265,
+      "difference_nonrobust_minus_robust": -0.006248560317242961,
+      "pointwise_CI95": [
+        -0.012167268216759116,
+        -0.0006952725826646091
+      ],
+      "permutation_p": 0.03199360127974405,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.006248560317242961,
+      "matched_three_pointwise_CI95": [
+        -0.012167268216759116,
+        -0.0006952725826646124
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/early/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.0019595626181806696,
+      "mean_robust": -0.00121709471025563,
+      "difference_nonrobust_minus_robust": -0.0007424679079250395,
+      "pointwise_CI95": [
+        -0.0013069476390354276,
+        -0.00022148714493218667
+      ],
+      "permutation_p": 0.005198960207958408,
+      "Holm_p_all66": 0.3327334533093381,
+      "matched_three_difference": -0.0007424679079250391,
+      "matched_three_pointwise_CI95": [
+        -0.0013069476390354274,
+        -0.00022148714493218645
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/early/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.00922301193995451,
+      "mean_robust": -0.006781795964661219,
+      "difference_nonrobust_minus_robust": -0.0024412159752932906,
+      "pointwise_CI95": [
+        -0.00438771761900272,
+        -0.0006724220700395008
+      ],
+      "permutation_p": 0.013797240551889621,
+      "Holm_p_all66": 0.8278344331133772,
+      "matched_three_difference": -0.0024412159752932924,
+      "matched_three_pointwise_CI95": [
+        -0.00438771761900272,
+        -0.0006724220700395042
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/middle/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.02716815133585677,
+      "mean_robust": -0.025901797175807637,
+      "difference_nonrobust_minus_robust": -0.0012663541600491449,
+      "pointwise_CI95": [
+        -0.0078784883109451,
+        0.006622231795754436
+      ],
+      "permutation_p": 0.7410517896420716,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.001266354160049138,
+      "matched_three_pointwise_CI95": [
+        -0.00787848831094509,
+        0.006622231795754433
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/middle/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -9.942277844357953e-05,
+      "mean_robust": -0.007237389534202033,
+      "difference_nonrobust_minus_robust": 0.007137966755758453,
+      "pointwise_CI95": [
+        -7.52310131183982e-05,
+        0.021329006756910567
+      ],
+      "permutation_p": 0.1977604479104179,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.007137966755758453,
+      "matched_three_pointwise_CI95": [
+        -7.52310131183982e-05,
+        0.021329006756910567
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/middle/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.04342119444975564,
+      "mean_robust": -0.12384180068583195,
+      "difference_nonrobust_minus_robust": 0.08042060623607633,
+      "pointwise_CI95": [
+        -0.01453933630411738,
+        0.26200746830557914
+      ],
+      "permutation_p": 0.9110177964407119,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.08042060623607633,
+      "matched_three_pointwise_CI95": [
+        -0.014539336304117387,
+        0.26200746830557914
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/late/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.027236565274970884,
+      "mean_robust": -0.021623170115979227,
+      "difference_nonrobust_minus_robust": -0.005613395158991667,
+      "pointwise_CI95": [
+        -0.01225084381026334,
+        0.0010486852208837752
+      ],
+      "permutation_p": 0.10497900419916016,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.005613395158991653,
+      "matched_three_pointwise_CI95": [
+        -0.01225084381026334,
+        0.0010486852208837752
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/late/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.002858150226557823,
+      "mean_robust": -0.004424081818027583,
+      "difference_nonrobust_minus_robust": 0.0015659315914697595,
+      "pointwise_CI95": [
+        -0.0014649968309425475,
+        0.006388290995365913
+      ],
+      "permutation_p": 0.7066586682663467,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.001565931591469759,
+      "matched_three_pointwise_CI95": [
+        -0.0014649968309425473,
+        0.006388290995365913
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R_minus_Q/late/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -1.3325807918316714,
+      "mean_robust": -1.0363070711486673,
+      "difference_nonrobust_minus_robust": -0.29627372068300417,
+      "pointwise_CI95": [
+        -0.7375339037031308,
+        0.15438982855684721
+      ],
+      "permutation_p": 0.19016196760647872,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.29627372068300417,
+      "matched_three_pointwise_CI95": [
+        -0.7375339037031312,
+        0.15438982855684744
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/early/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.027442135969145406,
+      "mean_robust": -0.020052858897972606,
+      "difference_nonrobust_minus_robust": -0.0073892770711727965,
+      "pointwise_CI95": [
+        -0.013239338463704566,
+        -0.0017306237273470029
+      ],
+      "permutation_p": 0.010197960407918417,
+      "Holm_p_all66": 0.6322735452909418,
+      "matched_three_difference": -0.0073892770711728,
+      "matched_three_pointwise_CI95": [
+        -0.013239338463704566,
+        -0.0017306237273470029
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/early/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.001961193056398327,
+      "mean_robust": -0.0011524406807145707,
+      "difference_nonrobust_minus_robust": -0.0008087523756837554,
+      "pointwise_CI95": [
+        -0.001370615297123031,
+        -0.000289199635656158
+      ],
+      "permutation_p": 0.002999400119976005,
+      "Holm_p_all66": 0.19796040791841632,
+      "matched_three_difference": -0.0008087523756837556,
+      "matched_three_pointwise_CI95": [
+        -0.0013706152971230312,
+        -0.0002891996356561578
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/early/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.008500059384266572,
+      "mean_robust": -0.005770678246098673,
+      "difference_nonrobust_minus_robust": -0.002729381138167901,
+      "pointwise_CI95": [
+        -0.004733310318892965,
+        -0.0008665578239408651
+      ],
+      "permutation_p": 0.0057988402319536095,
+      "Holm_p_all66": 0.3653269346130774,
+      "matched_three_difference": -0.002729381138167901,
+      "matched_three_pointwise_CI95": [
+        -0.004733310318892967,
+        -0.0008665578239408633
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/middle/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.022748203421099743,
+      "mean_robust": -0.01823310024692753,
+      "difference_nonrobust_minus_robust": -0.004515103174172211,
+      "pointwise_CI95": [
+        -0.011514063406095412,
+        0.003451098609043054
+      ],
+      "permutation_p": 0.2483503299340132,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.004515103174172218,
+      "matched_three_pointwise_CI95": [
+        -0.011514063406095409,
+        0.0034510986090430574
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/middle/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.0003081067653252666,
+      "mean_robust": -0.007182845835304448,
+      "difference_nonrobust_minus_robust": 0.006874739069979183,
+      "pointwise_CI95": [
+        -0.0002354693999793641,
+        0.02093142334437594
+      ],
+      "permutation_p": 0.823635272945411,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.006874739069979183,
+      "matched_three_pointwise_CI95": [
+        -0.0002354693999793641,
+        0.02093142334437594
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/middle/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.035896889640480246,
+      "mean_robust": -0.11004612523160782,
+      "difference_nonrobust_minus_robust": 0.07414923559112757,
+      "pointwise_CI95": [
+        -0.021266142758884655,
+        0.25612160371385334
+      ],
+      "permutation_p": 0.9938012397520496,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.07414923559112757,
+      "matched_three_pointwise_CI95": [
+        -0.021266142758884672,
+        0.25612160371385334
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/late/cosine_distance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.021758439190856873,
+      "mean_robust": -0.013842105179821589,
+      "difference_nonrobust_minus_robust": -0.007916334011035288,
+      "pointwise_CI95": [
+        -0.014561105112334268,
+        -0.0009499041890029644
+      ],
+      "permutation_p": 0.029394121175764846,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.007916334011035288,
+      "matched_three_pointwise_CI95": [
+        -0.014561105112334265,
+        -0.0009499041890029576
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/late/log_norm_variance",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -0.0025183452998583525,
+      "mean_robust": -0.0035258103839926297,
+      "difference_nonrobust_minus_robust": 0.0010074650841342767,
+      "pointwise_CI95": [
+        -0.0020397543774326008,
+        0.0058107672007635175
+      ],
+      "permutation_p": 0.907618476304739,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.0010074650841342772,
+      "matched_three_pointwise_CI95": [
+        -0.0020397543774326008,
+        0.0058107672007635175
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A_minus_Q/late/trace_per_coordinate",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": -1.1029800607386826,
+      "mean_robust": -0.6625131529631396,
+      "difference_nonrobust_minus_robust": -0.4404669077755434,
+      "pointwise_CI95": [
+        -0.9110530128066672,
+        0.03892716323262524
+      ],
+      "permutation_p": 0.0657868426314737,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.4404669077755434,
+      "matched_three_pointwise_CI95": [
+        -0.9110530128066671,
+        0.0389271632326247
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/early/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.38391383117881567,
+      "mean_robust": 0.3953618422561567,
+      "difference_nonrobust_minus_robust": -0.011448011077341114,
+      "pointwise_CI95": [
+        -0.03820433787727575,
+        0.013160578364353132
+      ],
+      "permutation_p": 0.3935212957408518,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0011984951093971796,
+      "matched_three_pointwise_CI95": [
+        -0.01559221195378598,
+        0.010833031648897417
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/early/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.86634726109723,
+      "mean_robust": 3.7788192836110883,
+      "difference_nonrobust_minus_robust": 0.0875279774861406,
+      "pointwise_CI95": [
+        -0.09562250414251786,
+        0.2901345408864923
+      ],
+      "permutation_p": 0.3899220155968806,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.004205542035658816,
+      "matched_three_pointwise_CI95": [
+        -0.02135222078991178,
+        0.03462186654523468
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/Q/middle/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.37769760291252485,
+      "mean_robust": 0.39533445904475073,
+      "difference_nonrobust_minus_robust": -0.017636856132225986,
+      "pointwise_CI95": [
+        -0.05768159962218208,
+        0.01585317350567517
+      ],
+      "permutation_p": 0.36272745450909816,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.003327179913979461,
+      "matched_three_pointwise_CI95": [
+        -0.013804012439413066,
+        0.01957086438597423
+      ],
+      "count_matched_sign_agrees": false
+    },
+    {
+      "name": "secondary/Q/middle/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.870999239622569,
+      "mean_robust": 3.7822431128061385,
+      "difference_nonrobust_minus_robust": 0.08875612681643252,
+      "pointwise_CI95": [
+        -0.13223665123248357,
+        0.3342553868272402
+      ],
+      "permutation_p": 0.49250149970005996,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0047946716728246574,
+      "matched_three_pointwise_CI95": [
+        -0.039958885074076717,
+        0.03196275021817265
+      ],
+      "count_matched_sign_agrees": false
+    },
+    {
+      "name": "secondary/Q/late/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.4183834307627395,
+      "mean_robust": 0.4404269607911067,
+      "difference_nonrobust_minus_robust": -0.02204353002836723,
+      "pointwise_CI95": [
+        -0.06709784707505213,
+        0.01813130129819526
+      ],
+      "permutation_p": 0.353129374125175,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.009317787704330782,
+      "matched_three_pointwise_CI95": [
+        -0.011921963186251277,
+        0.02949945357633787
+      ],
+      "count_matched_sign_agrees": false
+    },
+    {
+      "name": "secondary/Q/late/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.6074051826304636,
+      "mean_robust": 3.5167607166270796,
+      "difference_nonrobust_minus_robust": 0.0906444660033845,
+      "pointwise_CI95": [
+        -0.17551068431411357,
+        0.37298086470755065
+      ],
+      "permutation_p": 0.5466906618676265,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.01606539865318024,
+      "matched_three_pointwise_CI95": [
+        -0.05969883237305359,
+        0.030510803365401493
+      ],
+      "count_matched_sign_agrees": false
+    },
+    {
+      "name": "secondary/R/early/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.5093292503920327,
+      "mean_robust": 0.4988634197828083,
+      "difference_nonrobust_minus_robust": 0.010465830609224236,
+      "pointwise_CI95": [
+        -0.03748783145891691,
+        0.0629044815196691
+      ],
+      "permutation_p": 0.6864627074585083,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.008738304488228765,
+      "matched_three_pointwise_CI95": [
+        -0.015279113353573784,
+        0.032866283509119174
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/early/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.0083839900565925,
+      "mean_robust": 3.0388418444886196,
+      "difference_nonrobust_minus_robust": -0.030457854432027975,
+      "pointwise_CI95": [
+        -0.3360738514932694,
+        0.2577883962109187
+      ],
+      "permutation_p": 0.8378324335132974,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.02476709024402024,
+      "matched_three_pointwise_CI95": [
+        -0.08098182896564973,
+        0.030584104024861444
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/middle/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.5212887797429475,
+      "mean_robust": 0.5205229242993323,
+      "difference_nonrobust_minus_robust": 0.0007658554436151821,
+      "pointwise_CI95": [
+        -0.0478162227229538,
+        0.04793315687189925
+      ],
+      "permutation_p": 0.9728054389122176,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 7.373963816015294e-05,
+      "matched_three_pointwise_CI95": [
+        -0.02296386775347968,
+        0.022634303255054465
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/middle/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 2.9036888997121264,
+      "mean_robust": 2.867140708046065,
+      "difference_nonrobust_minus_robust": 0.03654819166606016,
+      "pointwise_CI95": [
+        -0.23439403948192244,
+        0.3191476875888738
+      ],
+      "permutation_p": 0.7916416716656669,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.003070541250166592,
+      "matched_three_pointwise_CI95": [
+        -0.05562683054881278,
+        0.05169136628252253
+      ],
+      "count_matched_sign_agrees": false
+    },
+    {
+      "name": "secondary/R/late/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.5836677969440788,
+      "mean_robust": 0.58814205695847,
+      "difference_nonrobust_minus_robust": -0.004474260014391218,
+      "pointwise_CI95": [
+        -0.06282008166140791,
+        0.053261826215679084
+      ],
+      "permutation_p": 0.8754249150169966,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.0034123713494801367,
+      "matched_three_pointwise_CI95": [
+        -0.0349100163200807,
+        0.028748021968020242
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/R/late/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 2.587698005292134,
+      "mean_robust": 2.50684577344107,
+      "difference_nonrobust_minus_robust": 0.08085223185106383,
+      "pointwise_CI95": [
+        -0.23612858908700746,
+        0.40403289492724376
+      ],
+      "permutation_p": 0.6182763447310538,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.005444099827198068,
+      "matched_three_pointwise_CI95": [
+        -0.07057127254312628,
+        0.08008563948301928
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/early/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.4780580626573042,
+      "mean_robust": 0.5122034833731242,
+      "difference_nonrobust_minus_robust": -0.03414542071581983,
+      "pointwise_CI95": [
+        -0.08240941141229362,
+        0.013657803548552758
+      ],
+      "permutation_p": 0.16856628674265148,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.017911310263016178,
+      "matched_three_pointwise_CI95": [
+        -0.04149026733450255,
+        0.005172488960703469
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/early/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.1872887441570064,
+      "mean_robust": 2.9601672893198656,
+      "difference_nonrobust_minus_robust": 0.2271214548371403,
+      "pointwise_CI95": [
+        -0.06516371106123767,
+        0.5350375950303263
+      ],
+      "permutation_p": 0.14857028594281144,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.03742984198160859,
+      "matched_three_pointwise_CI95": [
+        -0.015460215538095378,
+        0.09092359096567715
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/middle/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.4660481364790923,
+      "mean_robust": 0.5093257227488944,
+      "difference_nonrobust_minus_robust": -0.043277586269802104,
+      "pointwise_CI95": [
+        -0.09198309091248578,
+        0.007226550779541576
+      ],
+      "permutation_p": 0.09458108378324336,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.020856766799150606,
+      "matched_three_pointwise_CI95": [
+        -0.04391950151767639,
+        0.003563657856824873
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/middle/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 3.2447911219224257,
+      "mean_robust": 2.962187671930819,
+      "difference_nonrobust_minus_robust": 0.28260344999160614,
+      "pointwise_CI95": [
+        -0.03631478098684295,
+        0.5763763083018749
+      ],
+      "permutation_p": 0.07538492301539693,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.04414511866776816,
+      "matched_three_pointwise_CI95": [
+        -0.011284911159508965,
+        0.09646199509006567
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/late/axis_concentration",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 0.5260223297800053,
+      "mean_robust": 0.5534603347854606,
+      "difference_nonrobust_minus_robust": -0.027438005005455568,
+      "pointwise_CI95": [
+        -0.08225256061136582,
+        0.026608732315814062
+      ],
+      "permutation_p": 0.3395320935812837,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": -0.015083427308959951,
+      "matched_three_pointwise_CI95": [
+        -0.041857825860657644,
+        0.011276919177134595
+      ],
+      "count_matched_sign_agrees": true
+    },
+    {
+      "name": "secondary/A/late/effective_rank",
+      "independent_families": 72,
+      "inference_eligible": true,
+      "missing_families": 0,
+      "mean_nonrobust": 2.9031765342515623,
+      "mean_robust": 2.7084650072382974,
+      "difference_nonrobust_minus_robust": 0.19471152701326488,
+      "pointwise_CI95": [
+        -0.11639481204543205,
+        0.513327971082978
+      ],
+      "permutation_p": 0.23715256948610278,
+      "Holm_p_all66": 1.0,
+      "matched_three_difference": 0.032132011900145585,
+      "matched_three_pointwise_CI95": [
+        -0.02903817095756862,
+        0.09463669037541145
+      ],
+      "count_matched_sign_agrees": true
+    }
+  ],
+  "primary_names": [
+    "primary/R/all/cosine_distance",
+    "primary/R_minus_Q/all/cosine_distance",
+    "primary/R/all/axis_concentration"
+  ],
+  "possible_signal_primary_names": [],
+  "controls": {
+    "names": [
+      "view_count",
+      "mean_log1p_prompt_length",
+      "mean_log1p_generated_length",
+      "mean_log1p_Q_count",
+      "mean_log1p_R_count",
+      "mean_log1p_A_count",
+      "var_log1p_prompt_length",
+      "var_log1p_generated_length",
+      "var_log1p_Q_count",
+      "var_log1p_R_count",
+      "var_log1p_A_count"
+    ],
+    "mean_nonrobust": [
+      5.972222222222222,
+      3.436909005989826,
+      8.103805247632142,
+      3.3280067394541057,
+      7.893851690818803,
+      5.4661576716800235,
+      0.0148925381004067,
+      0.09499281665136174,
+      0.017973824616330413,
+      0.13931970714092345,
+      0.08260623655071056
+    ],
+    "mean_robust": [
+      5.861111111111111,
+      3.6821082317065805,
+      8.385202573960399,
+      3.5977501535844163,
+      8.224015223957652,
+      5.544390021822193,
+      0.01667734193109676,
+      0.09255636250582225,
+      0.019603902662930498,
+      0.10825732601138652,
+      0.0884233610783915
+    ],
+    "conditional_adjustment": false
+  },
+  "resource": {
+    "seconds": 0.10948329998063855,
+    "peak_observed_process_bytes": 57622528,
+    "maximum_process_bytes": 2147483648,
+    "wall_allowance_seconds": 3594.7930247999902
+  },
+  "total_CPU_seconds": 5.316458499990404,
+  "private_family_features_SHA256": "b939eaf9b3978997bf521fc28634dc62decfd09774ebf87575ca3c76617b2252",
+  "predictor_fits": 0,
+  "GPU_calls": 0,
+  "LLM_calls": 0,
+  "next_action": "Stop for user decision; no automated feature search, predictor integration, extra tests or retries.",
+  "limitations": [
+    "Historical label assignment/grading conditions and overlap with current responses unknown.",
+    "Historical cohort already explored; repeated model/feature studies make this exploratory, not a pristine final test.",
+    "Lower representation dispersion is not necessary for answer robustness; changes may be useful alternative reasoning paths.",
+    "Phase means hide token trajectories; no same-token-index alignment claim.",
+    "Grouped features require multiple paraphrase runs and cannot directly serve a one-input challenge predictor.",
+    "No correctness or answer-string agreement used as activation features; potential shared measurement must be checked before prediction claims.",
+    "New209/836 text catalog has no collected variant activations under its current original-only large-activation contract."
+  ]
+}
