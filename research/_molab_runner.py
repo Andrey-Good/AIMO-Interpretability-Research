@@ -169,6 +169,182 @@ def verified_eos(uploader, identity, deadline):
     return True
 
 
+def _main_protocol(spec, cache_dir, case, settings, tokenizer):
+    """Expected capture metadata from pinned config and native tokenizer, without weights."""
+    from types import SimpleNamespace
+    from transformers import AutoConfig
+    import torch
+    import transformers
+    config = AutoConfig.from_pretrained(spec['model_id'], revision=spec['revision'],
+        cache_dir=str(cache_dir), trust_remote_code=False)
+    if getattr(config, '_commit_hash', None) != spec['revision']:
+        raise ValueError('Protocol config revision differs from pinned revision')
+    text_config = getattr(config, 'text_config', None) or config
+    context, context_source = collector._context_cap(SimpleNamespace(config=config),
+        SimpleNamespace(config=text_config), settings)
+    ids = collector._template_input_ids(tokenizer, case, case['chat_template']).reshape(-1).tolist()
+    messages = case.get('messages') or [{'role': 'user', 'content': case['original_text']}]
+    versions = {'collector': collector.COLLECTOR_VERSION, 'torch': torch.__version__,
+        'transformers': transformers.__version__, 'collector_sha256': sha256_file(Path(collector.__file__)),
+        **case['code_versions']}
+    common = {'collector_version': collector.COLLECTOR_VERSION,
+        'case_identity': collector._case_identity(case, None, tokenizer),
+        'model_class': spec['architecture'], 'model_config_type': config.model_type,
+        'model_parameter_dtypes': ['bfloat16'], 'code_versions': versions,
+        'caller_settings': asdict(settings), 'effective_generation_settings': asdict(settings),
+        'original_text': case['original_text'], 'messages': messages,
+        'chat_template': case['chat_template'], 'chat_template_name': case['chat_template_name'],
+        'chat_template_sha256': hashlib.sha256(case['chat_template'].encode()).hexdigest(),
+        'prompt_token_count': len(ids), 'prompt_answer_boundary_position': len(ids),
+        'rendered_prompt': tokenizer.apply_chat_template(messages, tokenize=False,
+            add_generation_prompt=True, chat_template=case['chat_template']),
+        'backend': 'eager', 'seed': settings.seed, 'selection': 'none',
+        'position_policy': 'absolute token indices; native model prepare_inputs_for_generation and native causal masks',
+        'stored_vectors': 'input embedding and actual branch additions, never residual sums',
+        'resume_policy': 'restart incomplete case with a new attempt_id; no KV state restoration',
+        'top20_alignment': 'logit row at token position p predicts p+1; final collected row has no observed next token',
+        'roles': 'token_origin: 0=prompt, 1=generated; special tokens are marked separately'}
+    return {'schema': common, 'final': {**common, 'prompt_token_ids': ids,
+        'model_context_cap': context, 'model_context_cap_source': context_source},
+        'layers': int(text_config.num_hidden_layers), 'hidden': int(text_config.hidden_size)}
+
+
+def _verified_receipt_bytes(uploader, receipt, deadline, *, json_bytes=True):
+    if time.monotonic() >= deadline:
+        raise TimeoutError('Terminal artifact verification deadline')
+    if receipt.get('status') != 'remote_verified' or int(receipt.get('size', -1)) < 1:
+        raise ValueError('Unverified terminal artifact receipt')
+    remote = uploader.service.files().get(fileId=receipt['remote_id'],
+        fields='id,size,sha256Checksum,md5Checksum', supportsAllDrives=True).execute()
+    checksum = remote.get('sha256Checksum') or remote.get('md5Checksum')
+    if (int(remote.get('size', -1)) != receipt['size'] or not checksum
+            or checksum != receipt['remote_checksum']
+            or (remote.get('sha256Checksum') and checksum != receipt['sha256'])):
+        raise ValueError('Terminal artifact remote checksum/size mismatch')
+    if not json_bytes:
+        return None
+    data = _remote_bytes(uploader.service, receipt['remote_id'], deadline)
+    if len(data) != receipt['size'] or hashlib.sha256(data).hexdigest() != receipt['sha256']:
+        raise ValueError('Terminal JSON content checksum/size mismatch')
+    return json.loads(data)
+
+
+def _verify_main_final(uploader, receipt, identity, case, settings, input_sha256, deadline, *, protocol):
+    record = _verified_receipt_bytes(uploader, receipt, deadline)
+    status = record.get('status')
+    if any(record.get(key) != value for key, value in protocol['final'].items()):
+        raise ValueError('Terminal final capture protocol differs from current pinned input')
+    if (record.get('stage') != 'main' or status not in ('EOS', 'MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP')
+            or record.get('identity_hash') != identity or record.get('case') != case
+            or record.get('settings') != settings or settings.get('max_new_tokens') != 100_000
+            or record.get('input_manifest_sha256') != input_sha256
+            or record.get('attempt_complete') is not True or record.get('technical_attempt_complete') is not True
+            or record.get('error') is not None
+            or record.get('unconsumed_pending_token_id') is not None):
+        raise ValueError('Final record is not the exact complete MAIN attempt')
+    unhashed_case = dict(case); unhashed_case.pop('case_id', None)
+    if digest({'case': unhashed_case, 'settings': settings, 'source': case['code_versions'],
+               'input_manifest_sha256': input_sha256}) != identity:
+        raise ValueError('Terminal identity does not recompute')
+    if (COLLECTION_MODELS.get(case['model_id']) != case['model_revision']
+            or case['backend'] != 'eager' or case['dtype'] != 'bfloat16'):
+        raise ValueError('Terminal model/backend differs from approved collection')
+    prompt = int(record['prompt_token_count']); generated = int(record['generated_tokens_sampled'])
+    total = int(record['tokens_written'])
+    if prompt < 1 or generated < 0 or total != prompt + generated or total != record['tokens_consumed_and_captured']:
+        raise ValueError('Terminal token totals differ')
+    if status == 'EOS' and not (record.get('eos_complete') and record.get('main_eligible_completion')):
+        raise ValueError('EOS scientific eligibility differs')
+    if status == 'MAX_GENERATION_CAP' and generated != 100_000:
+        raise ValueError('MAIN generation cap was not reached')
+    if status == 'MODEL_CONTEXT_CAP' and (record.get('terminal_detail') == 'prompt_exceeds_model_context_cap'
+            or int(record.get('model_context_cap') or 0) != total):
+        raise ValueError('MAIN context boundary was not completely captured')
+    if status != 'EOS' and (record.get('eos_complete') or record.get('main_eligible_completion')):
+        raise ValueError('Capped MAIN attempt was represented as EOS')
+    if settings.get('verify_reconstruction') and (not record.get('reconstruction_verification', {}).get('enabled')
+            or not record.get('reference_checks')
+            or any(v.get('bit_mismatches') != 0 for v in record['reference_checks'].values())):
+        raise ValueError('Terminal first-original reconstruction gate differs')
+    commits = record['commits']; position = 0; remote_ids = set()
+    if not commits or len(commits) != record['chunks_written']:
+        raise ValueError('Terminal chunk count differs')
+    for index, commit in enumerate(commits):
+        if commit.get('status') != 'committed':
+            raise ValueError('Incomplete terminal shard commit')
+        for artifact in (commit['shard'], commit['manifest']):
+            if artifact['remote_id'] in remote_ids:
+                raise ValueError('Duplicate terminal artifact')
+            remote_ids.add(artifact['remote_id'])
+        _verified_receipt_bytes(uploader, commit['shard'], deadline, json_bytes=False)
+        manifest = _verified_receipt_bytes(uploader, commit['manifest'], deadline)
+        if (manifest.get('identity_hash') != identity or manifest.get('attempt_id') != record['attempt_id']
+                or manifest.get('stage') != 'main' or manifest.get('case') != case
+                or manifest.get('settings') != settings or manifest.get('input_manifest_sha256') != input_sha256
+                or manifest.get('shard') != commit['shard']):
+            raise ValueError('Terminal manifest identity/receipt differs')
+        schema = manifest['schema']
+        if (schema.get('attempt_id') != record['attempt_id']
+                or any(schema.get(key) != value for key, value in protocol['schema'].items())):
+            raise ValueError('Terminal manifest capture protocol differs from current pinned input')
+        count = int(schema['token_count'])
+        if (count < 1 or schema['chunk_index'] != index or schema['global_start_position'] != position
+                or schema['global_end_position'] != position + count - 1):
+            raise ValueError('Terminal coverage is not contiguous')
+        shapes = schema['array_shapes']
+        required = {'input_embedding_bits', 'attention_addition_bits', 'mlp_addition_bits',
+                    'top20_logit_bits', 'top20_token_ids', 'positions', 'token_ids',
+                    'special_token_mask', 'token_origin'}
+        if (set(shapes) != required or count > settings['chunk_tokens']
+                or schema.get('activation_dtype') != 'bfloat16' or schema.get('logit_dtype') != 'bfloat16'
+                or schema.get('backend') != 'eager' or schema.get('model_parameter_dtypes') != ['bfloat16']
+                or shapes['top20_logit_bits'] != [count, 20] or shapes['top20_token_ids'] != [count, 20]
+                or len(shapes['input_embedding_bits']) != 2 or len(shapes['attention_addition_bits']) != 3
+                or shapes['attention_addition_bits'] != shapes['mlp_addition_bits']
+                or shapes['attention_addition_bits'][1] != protocol['layers']
+                or shapes['input_embedding_bits'][1] != protocol['hidden']
+                or shapes['attention_addition_bits'][2] != shapes['input_embedding_bits'][1]
+                or schema.get('array_dtypes') != {
+                    'input_embedding_bits':'uint16','attention_addition_bits':'uint16',
+                    'mlp_addition_bits':'uint16','top20_logit_bits':'uint16',
+                    'top20_token_ids':'int64','positions':'int64','token_ids':'int64',
+                    'special_token_mask':'uint8','token_origin':'uint8'}
+                or shapes['special_token_mask'] != [count] or shapes['token_origin'] != [count]):
+            raise ValueError('Terminal native capture schema differs')
+        if (shapes.get('positions') != [count] or shapes.get('token_ids') != [count]
+                or any(not shape or shape[0] != count for shape in shapes.values())):
+            raise ValueError('Terminal array token coverage differs')
+        position += count
+    if position != total:
+        raise ValueError('Terminal manifest coverage differs from captured total')
+    return status, record
+
+
+def verified_main_terminal(uploader, identity, deadline, *, case, settings, input_sha256, protocol):
+    """Reuse only exact fully verified MAIN terminal attempts; capped status is not EOS."""
+    if uploader._lookup(hashlib.sha256(f'{identity}/invalidated.json'.encode()).hexdigest()):
+        raise ValueError('Invalidated MAIN identity cannot be reused')
+    found = uploader._lookup(hashlib.sha256(f'{identity}/main-terminal.json'.encode()).hexdigest())
+    if not found:
+        return False
+    if len(found) != 1:
+        raise ValueError('Ambiguous MAIN terminal identity')
+    remote = found[0]
+    data = _remote_bytes(uploader.service, remote['id'], deadline)
+    checksum = hashlib.sha256(data).hexdigest() if remote.get('sha256Checksum') else hashlib.md5(data).hexdigest()
+    if len(data) != int(remote.get('size', -1)) or checksum != (remote.get('sha256Checksum') or remote.get('md5Checksum')):
+        raise ValueError('MAIN terminal pointer checksum/size mismatch')
+    pointer = json.loads(data)
+    if (pointer.get('identity_hash') != identity or pointer.get('stage') != 'main'
+            or pointer.get('technical_attempt_complete') is not True):
+        raise ValueError('Invalid MAIN terminal pointer')
+    status, record = _verify_main_final(uploader, pointer['final_receipt'], identity, case,
+                                      settings, input_sha256, deadline, protocol=protocol)
+    if pointer.get('attempt_id') != record['attempt_id'] or pointer.get('status') != status:
+        raise ValueError('MAIN terminal pointer/final attempt differs')
+    return status
+
+
 def tokenizer_backend_fingerprint(backend):
     """Hash the native encoding/decoding pipeline, including the complete vocabulary."""
     value = json.loads(backend.to_str())
@@ -295,10 +471,32 @@ def _activation_bound(model, chunk_tokens):
     return 8 * chunk_tokens * ((1 + 2 * layers) * hidden * 2 + 512) + 32 * 1024**2
 
 
+def _prepared_case(config, spec, original, ordinal, stage, source_hashes, tokenizer, runtime):
+    settings = collector.CollectorSettings(seed=config.get('base_seed', 0),
+        max_new_tokens=config[f'{stage}_max_new_tokens'], chunk_tokens=config['chunk_tokens'],
+        prefill_chunk_tokens=config['chunk_tokens'], verify_reconstruction=stage == 'pilot' or ordinal < 2)
+    template, template_name = collector._choose_chat_template(tokenizer, original)
+    case = dict(original, model_id=spec['model_id'], model_revision=spec['revision'],
+        tokenizer_id=spec['model_id'], tokenizer_revision=spec['revision'],
+        backend='eager', dtype='bfloat16', is_original=True, original_index=ordinal,
+        original_verification_ordinal=ordinal, code_versions=source_hashes,
+        chat_template=template, chat_template_name=template_name,
+        label_protocol_status='UNVERIFIED')
+    case['runtime_backends'] = runtime
+    case['settings_hash'] = collector.settings_hash(settings, chat_template=template,
+                                                  chat_template_name=template_name)
+    identity = digest({'case': case, 'settings': asdict(settings), 'source': source_hashes,
+                       'input_manifest_sha256': config.get('input_sha256')})
+    case['case_id'] = identity
+    return case, settings, identity
+
+
 def run_session(config, service, folder_id, root, stage, deadline_monotonic,
                 stop_requested=None, *, loader=load_model, collect=collector.collect_case,
                 uploader_factory=DriveUploader, eos_checker=verified_eos,
-                unload=unload_model, memory_estimator=_activation_bound):
+                unload=unload_model, memory_estimator=_activation_bound,
+                tokenizer_loader=load_native_tokenizer, terminal_checker=verified_main_terminal,
+                protocol_loader=_main_protocol):
     """Run one explicit stage. Failures stop the queue; capped traces remain diagnostic."""
     validate_config(config)
     root = Path(root)
@@ -313,7 +511,9 @@ def run_session(config, service, folder_id, root, stage, deadline_monotonic,
     soft_deadline = deadline_monotonic - 900
     status = {'phase': 'preparing', 'stage': stage, 'collected_cases': 0,
               'uploaded_cases': 0, 'eos_cases': 0, 'skipped_verified_eos': 0,
-              'buffer_limit_bytes': BUFFER_LIMIT, 'history': [], 'started_generation': False}
+              'buffer_limit_bytes': BUFFER_LIMIT, 'history': [], 'started_generation': False,
+              'technical_main_cases': 0, 'skipped_verified_main_terminal': 0,
+              'verified_main_terminal_counts': {'EOS': 0, 'MAX_GENERATION_CAP': 0, 'MODEL_CONTEXT_CAP': 0}}
     total_tokens = 0
     model = tokenizer = loaded_id = None
     current_dir = current_case = None
@@ -351,6 +551,22 @@ def run_session(config, service, folder_id, root, stage, deadline_monotonic,
             if stopped():
                 update('stopped_deadline_or_request')
                 return status
+            if stage == 'main':
+                pre_tokenizer = tokenizer if loaded_id == spec['model_id'] else tokenizer_loader(spec, cache_dir)
+                pre_case, pre_settings, prepared_identity = _prepared_case(config, spec, original, ordinal,
+                    stage, source_hashes, pre_tokenizer, {'tokenizer': pre_tokenizer._molab_native})
+                pre_protocol = protocol_loader(spec, cache_dir, pre_case, pre_settings, pre_tokenizer)
+                terminal = terminal_checker(uploader, prepared_identity, deadline_monotonic,
+                    case=pre_case, settings=asdict(pre_settings), input_sha256=config.get('input_sha256'),
+                    protocol=pre_protocol)
+                if terminal:
+                    status['skipped_verified_main_terminal'] += 1
+                    status['technical_main_cases'] += 1
+                    status['verified_main_terminal_counts'][terminal] += 1
+                    if terminal == 'EOS':
+                        status['skipped_verified_eos'] += 1
+                    update('skipped_verified_main_terminal')
+                    continue
             if loaded_id != spec['model_id']:
                 if model is not None:
                     old_model, old_tokenizer = model, tokenizer
@@ -363,23 +579,11 @@ def run_session(config, service, folder_id, root, stage, deadline_monotonic,
             if stopped():
                 update('stopped_deadline_or_request')
                 return status
-            settings = collector.CollectorSettings(seed=config.get('base_seed', 0),
-                max_new_tokens=config[f'{stage}_max_new_tokens'], chunk_tokens=config['chunk_tokens'],
-                prefill_chunk_tokens=config['chunk_tokens'], verify_reconstruction=stage == 'pilot' or ordinal < 2)
-            template, template_name = collector._choose_chat_template(tokenizer, original)
-            case = dict(original, model_id=spec['model_id'], model_revision=spec['revision'],
-                tokenizer_id=spec['model_id'], tokenizer_revision=spec['revision'],
-                backend='eager', dtype='bfloat16', is_original=True, original_index=ordinal,
-                original_verification_ordinal=ordinal, code_versions=source_hashes,
-                chat_template=template, chat_template_name=template_name,
-                label_protocol_status='UNVERIFIED')
-            case['runtime_backends'] = getattr(model, '_molab_runtime', {})
-            case['settings_hash'] = collector.settings_hash(settings, chat_template=template,
-                                                          chat_template_name=template_name)
-            identity = digest({'case': case, 'settings': asdict(settings), 'source': source_hashes,
-                               'input_manifest_sha256': config.get('input_sha256')})
-            case['case_id'] = identity
-            if eos_checker(uploader, identity, deadline_monotonic):
+            case, settings, identity = _prepared_case(config, spec, original, ordinal, stage,
+                source_hashes, tokenizer, getattr(model, '_molab_runtime', {}))
+            if stage == 'main' and identity != prepared_identity:
+                raise ValueError('Tokenizer preflight identity differs from loaded model identity')
+            if stage == 'pilot' and eos_checker(uploader, identity, deadline_monotonic):
                 status['skipped_verified_eos'] += 1
                 update('skipped_verified_eos')
                 continue
@@ -459,7 +663,10 @@ def run_session(config, service, folder_id, root, stage, deadline_monotonic,
                 'eos_complete': result.status == 'EOS' and bool(result.metadata.get('attempt_complete')),
                 'main_eligible_completion': stage == 'main' and result.status == 'EOS'
                     and bool(result.metadata.get('attempt_complete')),
-                'capped_diagnostic': result.status in ('MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP')}
+                'capped_diagnostic': result.status in ('MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP'),
+                'technical_attempt_complete': stage == 'main'
+                    and result.status in ('EOS', 'MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP')
+                    and bool(result.metadata.get('attempt_complete'))}
             usage.json(current_dir / 'case-final.json', final_record)
             status['collected_cases'] += 1
             final_receipt = final_upload(current_dir / 'case-final.json', case_key)
@@ -471,6 +678,16 @@ def run_session(config, service, folder_id, root, stage, deadline_monotonic,
                 usage.json(pointer_path, pointer)
                 final_upload(pointer_path, identity)
                 status['eos_cases'] += 1
+            if stage == 'main' and result.status in ('EOS', 'MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP'):
+                terminal, checked_record = _verify_main_final(uploader, final_receipt, identity,
+                    case, asdict(settings), config.get('input_sha256'), deadline_monotonic, protocol=pre_protocol)
+                pointer = {'identity_hash': identity, 'attempt_id': attempt, 'stage': 'main',
+                    'status': terminal, 'technical_attempt_complete': True, 'final_receipt': final_receipt}
+                pointer_path = current_dir / 'main-terminal.json'
+                usage.json(pointer_path, pointer)
+                final_upload(pointer_path, identity)
+                status['technical_main_cases'] += 1
+                status['verified_main_terminal_counts'][terminal] += 1
             update('case_uploaded')
             if result.status not in ('EOS', 'MAX_GENERATION_CAP', 'MODEL_CONTEXT_CAP'):
                 status['terminal_status'] = result.status

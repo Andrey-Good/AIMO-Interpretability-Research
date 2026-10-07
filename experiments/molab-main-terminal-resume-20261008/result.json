@@ -1,0 +1,71 @@
+{
+  "experiment_id": "molab-main-terminal-resume-20261008",
+  "kind": "collection_bookkeeping_validation",
+  "status": "independent_delta_review_accepted",
+  "source_sha256": {
+    "_molab_runner.py": "0b67fa66f036b8b2a29ab9c1b582de2b4b0f1ea819eecbcdb1306262a8e20326",
+    "_molab_collector.py": "bb9a0ec6a08b123005d1a617c53963f02ea68350c3731d7e90c86b7e05042d22",
+    "_molab_io.py": "6aaf2762e520ceaf4095efe334d72ce46f0db5cf5fa0f9f49e5b19a993add7cf"
+  },
+  "protocol_unchanged": true,
+  "scope": {
+    "originals": 209,
+    "models": 3,
+    "planned_original_model_cases": 627,
+    "qwen_new_gpu_excluded": true
+  },
+  "settings": {
+    "seed": 0,
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 0.95,
+    "attention_backend": "eager",
+    "dtype": "bfloat16",
+    "chunk_tokens": 64,
+    "main_max_new_tokens": 100000,
+    "buffer_bytes": 2147483648,
+    "per_sandbox_max_seconds": 43200,
+    "completion_reserve_seconds": 900
+  },
+  "resume_categories": {
+    "EOS": "verified complete MAIN attempt; EOS scientific eligibility remains separate",
+    "MAX_GENERATION_CAP": "technical completion only after100000generatedtokens/fullcapture/receipts",
+    "MODEL_CONTEXT_CAP": "technical completion only at pinnedmodelcontext/fullcapture/receipts",
+    "pilot_cap256": "excluded from MAIN resume",
+    "STOP_REQUESTED_or_partial": "incomplete, preserved separately, never KV resumed",
+    "invalidated": "excluded, failclosed"
+  },
+  "cpu_validation": {
+    "fake_Drive_positive_statuses": 3,
+    "negative_cases_rejected": 23,
+    "two_session_skip_and_advance": true,
+    "final_marker_publish_then_resume": true,
+    "saved_case_preflight_without_weight_loading": true,
+    "actual_pilot_final_protocols_checked": 6,
+    "actual_pilot_manifest_protocols_checked": 38,
+    "GPU_generation": false
+  },
+  "independent_review": {
+    "reviewer": "GPT-6 Sol",
+    "accepted_exact_source_and_test_hashes": true,
+    "capture_tokenizer_generation_method_unchanged": true,
+    "GPU_repilot_required": false
+  },
+  "preserved_controlled_stop": {
+    "captured_tokens": 1408,
+    "prompt_tokens": 90,
+    "generated_tokens": 1318,
+    "chunks": 22,
+    "status": "STOP_REQUESTED",
+    "remote_final_verified": true,
+    "attempt_complete": false,
+    "EOS": false,
+    "source_runner_sha256": "b273a1d1317d924a6ac1b8c0ef104f5f60416f300ff83db2d9d3861139aec877"
+  },
+  "limitations": [
+    "Technical bookkeeping validation does not establish mathematical correctness/predictor quality.",
+    "Large native activation payloads are checked by server checksum and size, not downloaded for resume.",
+    "Receipt verification timeout fails closed and never counts as success.",
+    "No old-source identity migration; interrupted prior attempt is preserved separately."
+  ]
+}
