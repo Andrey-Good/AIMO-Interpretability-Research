@@ -1,0 +1,290 @@
+{
+  "experiment_id": "feature-fragments-gru-v1",
+  "status": "accepted_preliminary_diagnostic_checkpoint",
+  "scientific_post_review_accepted": true,
+  "accepted_scope": "Useful fixedsingleinner anchors checkpoint only; no outer or stablegain claim",
+  "raw_pending_receipts_preserved": true,
+  "separate_acceptance_is_authoritative": true,
+  "input_freeze_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "base_commit": "9966182bac2fc238b8d69dc9cb55cb3bb58820f9",
+  "source_code_hashes": {
+    "research\\feature_fragments_features.py": "c22ad4a110f984ffde7b8504613b6fbc96b85f72cc8cc38e2791fd606704566d",
+    "research\\feature_fragments_predictor.py": "454f8f1168ce9c4d5830405e897de021c4d1ae1967ce698057b789a9931197df",
+    "research\\feature_fragments_experiment.py": "19258f2fa85a8f10ee55118b8ab3731efafa5ef8aadaddd0731ae9726462b1c7",
+    "research\\feature_fragments__support.py": "238f1c94f5cc65a483df5176c124321311fafb847b1dbc3bb1da0955bc3ac4f4"
+  },
+  "population": {
+    "EOS_cases": 426,
+    "families": 72,
+    "train_cases": 249,
+    "train_families": 42,
+    "validation_cases": 129,
+    "validation_families": 22,
+    "outer_unused_cases": 48,
+    "outer_unused_families": 8
+  },
+  "fixed_settings": {
+    "grid": "small16",
+    "hidden": 16,
+    "lr": 0.001,
+    "weight_decay": 0.1,
+    "seed": 1143,
+    "split": "first frozen outer/first inner, family-grouped",
+    "max_epochs": 48,
+    "patience": 8,
+    "min_delta_LL": 1e-06,
+    "checkpoint": "own inner familyLL",
+    "LR": "ReduceLROnPlateau(factor.5,patience3,min_lr1e-5)",
+    "threshold": 0.5,
+    "primary_metric": "family ACC",
+    "hyperparameter_selection": false,
+    "outer_evaluation": false,
+    "refit": false
+  },
+  "results": [
+    {
+      "endpoint": "output_whole",
+      "config": {
+        "name": "output_whole",
+        "source": "output",
+        "projection": 0,
+        "mode": "whole",
+        "k": null,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1
+      },
+      "seed": 1143,
+      "metrics": {
+        "accuracy": 0.6363636363636364,
+        "balanced_accuracy": 0.6363636363636364,
+        "logloss": 0.6470938939485146,
+        "AUROC": 0.7851239669421488,
+        "Brier": 0.22736535110387843,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "correct_families": 14,
+      "epochs_run": 39,
+      "best_epoch": 31,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "train_views_per_completed_epoch": 249,
+      "seconds": 1946.7022753000201,
+      "minimum_observed_liveCUDA_free_bytes": 7354712064,
+      "peak_allocated_bytes": 50942976,
+      "peak_reserved_bytes": 88080384
+    },
+    {
+      "endpoint": "output_interleaved128",
+      "config": {
+        "name": "output_interleaved128",
+        "source": "output",
+        "projection": 0,
+        "mode": "interleaved",
+        "k": 128,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1
+      },
+      "seed": 1143,
+      "metrics": {
+        "accuracy": 0.6818181818181818,
+        "balanced_accuracy": 0.6818181818181818,
+        "logloss": 0.6683292710208425,
+        "AUROC": 0.6611570247933884,
+        "Brier": 0.2375494810706691,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "correct_families": 15,
+      "epochs_run": 48,
+      "best_epoch": 47,
+      "stop_reason": "explicit_max48",
+      "train_views_per_completed_epoch": 13182,
+      "seconds": 1872.9359773999895,
+      "minimum_observed_liveCUDA_free_bytes": 7354712064,
+      "peak_allocated_bytes": 25844224,
+      "peak_reserved_bytes": 88080384
+    },
+    {
+      "endpoint": "anchors_all",
+      "config": {
+        "name": "anchors_all",
+        "source": "anchors",
+        "projection": 32,
+        "partitions": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1
+      },
+      "seed": 1143,
+      "metrics": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "logloss": 0.6686422170002906,
+        "AUROC": 0.8842975206611569,
+        "Brier": 0.23830714052419075,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "correct_families": 11,
+      "epochs_run": 9,
+      "best_epoch": 1,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "train_views_per_completed_epoch": 249,
+      "seconds": 114.81265589999384,
+      "minimum_observed_liveCUDA_free_bytes": 7260340224,
+      "peak_allocated_bytes": 127385088,
+      "peak_reserved_bytes": 182452224
+    },
+    {
+      "endpoint": "anchors_individual_views",
+      "config": {
+        "name": "anchors_individual_views",
+        "source": "anchors",
+        "projection": 32,
+        "partitions": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1
+      },
+      "seed": 1143,
+      "metrics": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5680626242147,
+        "AUROC": 0.8181818181818181,
+        "Brier": 0.1903226019741301,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "correct_families": 16,
+      "epochs_run": 25,
+      "best_epoch": 17,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "train_views_per_completed_epoch": 747,
+      "seconds": 293.5115315000003,
+      "minimum_observed_liveCUDA_free_bytes": 7220494336,
+      "peak_allocated_bytes": 150980608,
+      "peak_reserved_bytes": 222298112
+    }
+  ],
+  "matched_pairs": [
+    {
+      "control": "output_whole",
+      "fragment": "output_interleaved128",
+      "net_additional_correct_families": 1,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 2,
+      "delta_family_ACC": 0.045454545454545414,
+      "conditional_fixed_prediction_stratified_family_CI95": [
+        -0.13636363636363646,
+        0.2272727272727273
+      ],
+      "family_LL_delta": 0.02123537707232792,
+      "predefined_checkpoint_signal": false,
+      "scaler_parameter_arrays_identical": true,
+      "CI_repeats": 5000,
+      "CI_seed": 1042,
+      "CI_limit": "Same-inner validation used for checkpoint+report; conditional CI excludes selection/retraining/CV/multiplicity, no significance or outergain claim"
+    },
+    {
+      "control": "anchors_all",
+      "fragment": "anchors_individual_views",
+      "net_additional_correct_families": 5,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 3,
+      "delta_family_ACC": 0.2272727272727273,
+      "conditional_fixed_prediction_stratified_family_CI95": [
+        0.045454545454545414,
+        0.40909090909090906
+      ],
+      "family_LL_delta": -0.10057959278559059,
+      "predefined_checkpoint_signal": true,
+      "scaler_parameter_arrays_identical": true,
+      "CI_repeats": 5000,
+      "CI_seed": 1042,
+      "CI_limit": "Same-inner validation used for checkpoint+report; conditional CI excludes selection/retraining/CV/multiplicity, no significance or outergain claim"
+    }
+  ],
+  "useful_signal_rule": "completed_pair: fragment_correct_families-control_correct_families>=2 and fragment_LL<=control_LL",
+  "completed_source_groups": [
+    "output",
+    "anchors"
+  ],
+  "unrun_source_groups": [
+    "phase",
+    "sparse",
+    "geometry"
+  ],
+  "optional_output_contiguous_unrun": true,
+  "stop_reason": "useful_single_inner_signal_user_checkpoint",
+  "global_negative_allowed": false,
+  "uncertainty": "22family units; sameinner validation selects checkpoint/LR/stop and reports metrics; conditionalpairedACC CI only, no othermetricCIs; split/seed/retraining/multiplicity/pair-selection omitted",
+  "review": {
+    "verdict": "ACCEPT_WITH_LIMITS",
+    "method": "fresh separate input-only static CLI review of supplied material",
+    "requested_model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "reviewer_independent_execution_or_hashing": false,
+    "full_review_sha256": "33f3d80ae12a5da11a93cf0490a0bb3b2b7e20f7f33854e0b4fcac219edceeac",
+    "execution_attestation_sha256": "0bb72f573f43a82302e6a0983c7bb9c30312364bfdb0597d67990c711c7eef3c",
+    "root_acceptance": true,
+    "user_findings_delivered": true
+  },
+  "resource": {
+    "budget_seconds": 43200,
+    "final_reserve_seconds": 3600,
+    "original_anchor_preserved": true,
+    "new_anchor": false,
+    "stage_seconds": 4302.456541776657,
+    "fit_seconds": 4227.962440100004,
+    "combined_verification_startup_finalprediction_overhead_seconds": 74.49410167665337,
+    "reserve_MiB": 2500,
+    "forecast_is_heuristic": true,
+    "full11_forecast_hours": 15.470532457861571,
+    "executed_diagnostic_fits": 4,
+    "preclaim_preflight_failures": 1,
+    "scientific_retries": 0,
+    "timing_successes": 7,
+    "original_timer_failed_fit_receipts": 1
+  },
+  "limits": [
+    "Historical robustness label definition not re-audited",
+    "Full inputfreeze not supplied to staticreviewer",
+    "Binary bestweight provenance not independently matched to earlier epoch state",
+    "Scaler checks supplied by executor; no independent recalculation from train arrays by reviewer",
+    "Collectoridentity directly observed for one manifest; prior payload/cache audit reused",
+    "Float64 scaler cannot recover precision already lost in FP16/float32 source",
+    "Anchorsall has allnegative threshold predictions but AUROC.884; no proven absenceof signal",
+    "LL/Brier changes do not alone establish calibration improvement",
+    "Anchor processing changes GRU reset, supervision and pooling; no causal effect solelyof fragment length",
+    "Old75% outer72family result is not directly comparable",
+    "scores zip length risk closed for these saved cases by executor CPUchecks, future assertion change deferred",
+    "Helper hash then separate import read has disclosed TOCTOU; no full forensic or continuousVRAM guarantee"
+  ],
+  "new_scientific_work_allowed": false,
+  "STOP_active": true,
+  "gates_closed": true,
+  "USER_decision_required": true
+}
