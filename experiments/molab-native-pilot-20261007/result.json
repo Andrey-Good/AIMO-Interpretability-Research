@@ -1,0 +1,88 @@
+{
+  "experiment_id": "molab-native-pilot-20261007",
+  "kind": "mechanical_collection_diagnostic",
+  "unit": "2 original task groups x 4 pinned models; one attempt per task/model",
+  "acceptance": {
+    "status": "mechanical_only",
+    "independent_post_review": "accepted; no critical blocker",
+    "verified": "Source hashes, 8 finals, 50 manifests, contiguous positions, all layers, top20 alignment, BF16 uint16 schema, receipt SHA256 and size, recorded residual reconstruction assertions."
+  },
+  "metrics": {
+    "original_groups": 2,
+    "models": 4,
+    "cases": 8,
+    "captured_tokens": 2943,
+    "generated_tokens": 2048,
+    "chunks": 50,
+    "MAX_GENERATION_CAP": 8,
+    "eos_cases": 0,
+    "uploaded_cases": 8,
+    "residual_bit_mismatches": 0
+  },
+  "models": [
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+      "architecture": "Qwen3ForCausalLM"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "architecture": "Qwen3_5ForConditionalGeneration"
+    },
+    {
+      "model_id": "Skywork/Skywork-OR1-Math-7B",
+      "revision": "fcef970f1d10682f13c182b280146a194ed57d1e",
+      "architecture": "Qwen2ForCausalLM"
+    },
+    {
+      "model_id": "allenai/Olmo-3-7B-Think",
+      "revision": "d97e442d7cc678210054dbcc9b440894d62c89a4",
+      "architecture": "Olmo3ForCausalLM"
+    }
+  ],
+  "settings": {
+    "chunk_tokens": 64,
+    "max_new_tokens": 256,
+    "model_context_cap": null,
+    "prefill_chunk_tokens": 64,
+    "seed": 0,
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 0.95,
+    "verify_reconstruction": true
+  },
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.14.1",
+    "activation_dtype": "bfloat16",
+    "logit_dtype": "bfloat16",
+    "attention_backend": "eager",
+    "qwen35_linear_attention_backend": "torch_fallback",
+    "buffer_limit_bytes": 2147483648,
+    "stop_reserve_seconds": 900
+  },
+  "source_sha256": {
+    "_molab_collector.py": "bb9a0ec6a08b123005d1a617c53963f02ea68350c3731d7e90c86b7e05042d22",
+    "_molab_io.py": "6aaf2762e520ceaf4095efe334d72ce46f0db5cf5fa0f9f49e5b19a993add7cf",
+    "_molab_runner.py": "9ef5602d988c06c9a79eea464ef288e818348ba8cd166c14af7c13c9596bc40d"
+  },
+  "checks": {
+    "cpu_linux_gpu_pilot": "passed before POST review",
+    "source_hashes_match": true,
+    "full_contiguous_coverage_all_cases": true,
+    "final_receipts_remote_verified": 8,
+    "prior_pre_generation_failure": {
+      "count": 1,
+      "cause": "missing accelerate",
+      "private_record_preserved": true
+    }
+  },
+  "limitations": [
+    "All eight diagnostic cases reached the 256-token generation cap; EOS count is zero.",
+    "Mechanical collection acceptance does not establish mathematical correctness, EOS quality, robustness, or 100000-token long-context behavior.",
+    "Large array payloads and remote objects were not downloaded by the POST reviewer; verification used schemas, receipts, and recorded runtime assertions.",
+    "Variants and predictor behavior are unverified."
+  ],
+  "private_evidence_policy": "Raw tasks, task IDs, Drive IDs, keys, activation payloads and raw logs remain private and are excluded from Git."
+}
