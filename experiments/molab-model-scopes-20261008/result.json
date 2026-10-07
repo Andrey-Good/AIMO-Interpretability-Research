@@ -1,0 +1,62 @@
+{
+  "experiment_id": "molab-model-scopes-20261008",
+  "acceptance": "independent technical delta ACCEPT; no scientific quality claim",
+  "source_sha256": {
+    "research/_molab_runner.py": "e505d95d116ab5e1856e845616662d25c453f9f7310b28d016b000d619405f7f",
+    "research/_molab_collector.py": "bb9a0ec6a08b123005d1a617c53963f02ea68350c3731d7e90c86b7e05042d22",
+    "research/_molab_io.py": "6aaf2762e520ceaf4095efe334d72ce46f0db5cf5fa0f9f49e5b19a993add7cf"
+  },
+  "test_sha256": "35eac0a5201bf322f772ddff928ea55df41cd0aa499cd5040638e4a753324a65",
+  "change": "validate_config allows nonempty unique subsets of the exact three approved model revisions; generation/tokenizer/capture/protocol/identity code unchanged",
+  "scope": {
+    "originals": 209,
+    "models": 3,
+    "original_model_cases": 627,
+    "Qwen_excluded": true,
+    "planned_disjoint_queues": [
+      209,
+      418
+    ]
+  },
+  "validation": {
+    "approved_scope_checks": 6,
+    "rejected_scopes": 6,
+    "actual_original_model_identities_compared": 627,
+    "disjoint_partition_checks": 2,
+    "coverage_union": 627,
+    "scoped_resume_checks": 6,
+    "models": 3,
+    "originals_per_model_markers": 2,
+    "real_generation": false,
+    "weights_loaded": false
+  },
+  "AST_outside_validate_config_unchanged": true,
+  "sampling": {
+    "attention_backend": "eager",
+    "base_seed": 0,
+    "chunk_tokens": 64,
+    "temperature": 1.0,
+    "top_k": 40,
+    "top_p": 0.95,
+    "main_max_new_tokens": 100000,
+    "pilot_max_new_tokens": 256,
+    "buffer_limit_bytes": 2147483648,
+    "stop_reserve_seconds": 900,
+    "session_budget_policy": "per_sandbox_12h"
+  },
+  "prior_attempt": {
+    "status": "STOP_REQUESTED",
+    "captured_tokens": 8384,
+    "chunks": 131,
+    "remote_verified": true,
+    "EOS": false,
+    "attempt_complete": false
+  },
+  "prior_attempt_resume": "no migration; incomplete STOP_REQUESTED retained privately; new source starts cases from beginning",
+  "terminal_accounting": "verified EOS/CAP/CONTEXT are technical completed MAIN attempts; scientific main eligibility remains EOS-only",
+  "limitations": [
+    "CPU queue bookkeeping evidence uses fake Drive and fake model outputs; actual GPU pilot previously accepted for unchanged generation/capture.",
+    "Two simultaneous distinct GPU allocations observed; third capacity unverified.",
+    "No mathematical correctness or long-context validity conclusion."
+  ]
+}

@@ -35,8 +35,10 @@ def digest(value):
 
 def validate_config(config):
     models = config['models']
-    if len(models) != 3 or {m['model_id']: m['revision'] for m in models} != COLLECTION_MODELS:
-        raise ValueError('Exactly the three approved collection revisions are required; Qwen is excluded')
+    model_ids = [m['model_id'] for m in models]
+    if (not 1 <= len(models) <= 3 or len(set(model_ids)) != len(model_ids)
+            or any(COLLECTION_MODELS.get(m['model_id']) != m['revision'] for m in models)):
+        raise ValueError('A nonempty unique subset of the three approved revisions is required; Qwen is excluded')
     if config.get('variants_enabled') is not False:
         raise ValueError('Variants are outside this session')
     fixed = {'buffer_limit_bytes': BUFFER_LIMIT, 'attention_backend': 'eager',
