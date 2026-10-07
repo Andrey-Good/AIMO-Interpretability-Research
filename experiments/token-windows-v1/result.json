@@ -1,0 +1,203 @@
+{
+  "status": "completed_awaiting_new_independent_POST",
+  "cases": 426,
+  "families": 72,
+  "input_freeze_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "code_hashes": {
+    "research\\token_windows_features.py": "a13731611eb7aefabc302dd49bae8dfa5599bf5d1c8b24b5cce5ed236e656dbc",
+    "research\\token_windows_predictor.py": "134f90f962b06be64de6342e5cde8f77f299c47c86c04f93550a7daa3b5480df",
+    "research\\token_windows_experiment.py": "cd68897735e4c7dc53eb2e52d06d17bc2c8f1b165bb845eba3d0ebaed19f4b24",
+    "research\\token_windows__support.py": "9d206d5635c4c579b9f086125a1b18148f228f4b97eb1e25d50b449f803b5cea"
+  },
+  "metrics": {
+    "length_metadata": {
+      "accuracy": 0.5833333333333334,
+      "balanced_accuracy": 0.5833333333333333,
+      "logloss": 0.6855849334468965,
+      "AUROC": 0.5848765432098765,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.4722222222222222,
+        0.6944444444444444
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.4722222222222222,
+        0.6944444444444444
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6191048716879329,
+        0.7554344715950483
+      ]
+    },
+    "output_windows_32": {
+      "accuracy": 0.5833333333333334,
+      "balanced_accuracy": 0.5833333333333333,
+      "logloss": 0.6940260075507421,
+      "AUROC": 0.5540123456790124,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.4722222222222222,
+        0.6944444444444444
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.4722222222222222,
+        0.6944444444444444
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6723649106906825,
+        0.7175254811179943
+      ]
+    },
+    "inner_selected": {
+      "accuracy": 0.6111111111111112,
+      "balanced_accuracy": 0.6111111111111112,
+      "logloss": 0.6775212318841516,
+      "AUROC": 0.6095679012345678,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6127797015590196,
+        0.7445528683361873
+      ]
+    },
+    "output_windows_8": {
+      "accuracy": 0.6111111111111112,
+      "balanced_accuracy": 0.6111111111111112,
+      "logloss": 0.6937816350020749,
+      "AUROC": 0.558641975308642,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6767743688008674,
+        0.7130963587189311
+      ]
+    },
+    "output_windows_128": {
+      "accuracy": 0.6527777777777778,
+      "balanced_accuracy": 0.6527777777777777,
+      "logloss": 0.6844322283067505,
+      "AUROC": 0.613425925925926,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.5416666666666666,
+        0.75
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.5416666666666666,
+        0.75
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6661222703928029,
+        0.7043737876291367
+      ]
+    }
+  },
+  "paired_vs_window32": {
+    "length_metadata": {
+      "reference": "output_windows_32",
+      "accuracy_gain": 0.0,
+      "logloss_reduction": 0.008441074103845644,
+      "fixed_OOF_accuracy_gain_CI95": [
+        -0.16666666666666666,
+        0.16666666666666666
+      ],
+      "fixed_OOF_logloss_reduction_CI95": [
+        -0.07050752209094518,
+        0.07715722905015902
+      ]
+    },
+    "output_windows_32": {
+      "reference": "output_windows_32",
+      "accuracy_gain": 0.0,
+      "logloss_reduction": 0.0,
+      "fixed_OOF_accuracy_gain_CI95": [
+        0.0,
+        0.0
+      ],
+      "fixed_OOF_logloss_reduction_CI95": [
+        0.0,
+        0.0
+      ]
+    },
+    "inner_selected": {
+      "reference": "output_windows_32",
+      "accuracy_gain": 0.027777777777777776,
+      "logloss_reduction": 0.0165047756665905,
+      "fixed_OOF_accuracy_gain_CI95": [
+        -0.125,
+        0.16666666666666666
+      ],
+      "fixed_OOF_logloss_reduction_CI95": [
+        -0.05112583114847341,
+        0.07706517468137275
+      ]
+    },
+    "output_windows_8": {
+      "reference": "output_windows_32",
+      "accuracy_gain": 0.027777777777777776,
+      "logloss_reduction": 0.0002443725486672016,
+      "fixed_OOF_accuracy_gain_CI95": [
+        -0.05555555555555555,
+        0.1111111111111111
+      ],
+      "fixed_OOF_logloss_reduction_CI95": [
+        -0.011751231382616694,
+        0.011447029705213657
+      ]
+    },
+    "output_windows_128": {
+      "reference": "output_windows_32",
+      "accuracy_gain": 0.06944444444444445,
+      "logloss_reduction": 0.009593779243991515,
+      "fixed_OOF_accuracy_gain_CI95": [
+        -0.041666666666666664,
+        0.16666666666666666
+      ],
+      "fixed_OOF_logloss_reduction_CI95": [
+        -0.0037099539341858057,
+        0.022704796057356254
+      ]
+    }
+  },
+  "budget": {
+    "started_unix": 1791313683.5123684,
+    "absolute_deadline_unix": 1791356883.5123684,
+    "budget_seconds": 43200,
+    "final_reserve_seconds": 3600,
+    "packet_sha256": "67240a615ef7f4851f7903371ccc4d49a5ba898b425342b1603edba638f243d2",
+    "anchor": "first protected scientific pilot",
+    "automatic_extension": false
+  },
+  "scientific_fits": 163,
+  "private_oof_sha256": "a3f2c3223fa78b70528fa3a536e8d9c226faea2882de40a3f836a888a04d44d3",
+  "excluded_whole_before_quality": true,
+  "no_matched_whole_response_comparison": true,
+  "completed_optional_endpoints": [
+    "output_windows_8",
+    "output_windows_128"
+  ],
+  "skipped_optional_endpoints": [],
+  "inner_selected_uniform_candidates": [
+    "length_metadata",
+    "output_windows_32"
+  ],
+  "limitations": [
+    "Exploratory previously examined cohort",
+    "Fixed OOF CI excludes retraining/CV uncertainty/multiplicity",
+    "No new whole endpoint; cannot infer benefit versus whole or augmentation causality"
+  ]
+}

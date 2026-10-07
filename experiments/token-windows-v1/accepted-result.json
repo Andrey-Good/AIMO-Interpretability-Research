@@ -1,0 +1,44 @@
+{
+  "experiment_id": "token-windows-v1",
+  "status": "accepted_with_limits",
+  "root_acceptance": true,
+  "root_authorization": "ROOT accepted initial result after fresh POST and user remarks; authorized one local privacy-whitelist commit",
+  "user_received_POST_findings_before_root_acceptance": true,
+  "recorded_unix": 1791331411.255734,
+  "unchanged_result_sha256": "b6a3b28a460238d9fd4f6d4c282148cde32bfc72ae6db920632ce2533b4df1b0",
+  "unchanged_source_code_hashes": {
+    "research\\token_windows_features.py": "a13731611eb7aefabc302dd49bae8dfa5599bf5d1c8b24b5cce5ed236e656dbc",
+    "research\\token_windows_predictor.py": "134f90f962b06be64de6342e5cde8f77f299c47c86c04f93550a7daa3b5480df",
+    "research\\token_windows_experiment.py": "cd68897735e4c7dc53eb2e52d06d17bc2c8f1b165bb845eba3d0ebaed19f4b24",
+    "research\\token_windows__support.py": "9d206d5635c4c579b9f086125a1b18148f228f4b97eb1e25d50b449f803b5cea"
+  },
+  "independent_POST_report": "final-independent-review.md",
+  "independent_POST_report_sha256": "89987e3c224131f55149486423eef131db283a05a12479685375c086dc762179",
+  "private_independent_POST_receipt_sha256": "810adabfb45cf6e447c5fd58d450b4ae409a877ff30647e4cd789968741f5b7d",
+  "actual_POST_packet_sha256": "f111fa8d5700fe1d0968eb3be17f28c1958bf0892ce446563a159de682ef23d0",
+  "result_json_historical_status_preserved": true,
+  "actual_study_fits": 160,
+  "actual_pilot_fits": 3,
+  "endpoint_coverage": "Four completed endpoints and uniform core inner-selected variant;426 cases/72families/all10folds each",
+  "stop_reasons": {
+    "validation_plateau": 116,
+    "refit_inner_derived_epochs": 40,
+    "not_converged_epoch_budget": 4
+  },
+  "limitations": [
+    "Exploratory previously examined 72-family cohort; no pristine holdout",
+    "Fixed OOF class-stratified family CIs exclude training/CV/seed uncertainty, shared training dependence and multiplicity",
+    "All paired gains against window32 and length-control include zero",
+    "Window width also changes sampled token budget; no isolated width or augmentation causal effect",
+    "No matched whole endpoint; pilot predictions discarded",
+    "Validation plateau is not proof of convergence; four maxepoch caps honest",
+    "Checkpoint inference not replayed; actual code restoration and exact receipts checked; unused geometry not recalculated"
+  ],
+  "no_new_training_inference_or_metric_recalculation": true,
+  "no_confirmed_window_benefit_claim": true,
+  "no_matched_whole_comparison": true,
+  "private_curves_rows": 7369,
+  "private_predictions_and_fold_ids_retained": true,
+  "local_commit_only": true,
+  "no_publication_authorized": true
+}
