@@ -1,0 +1,48 @@
+{
+  "experiment_id": "token-windows-adaptive-v1",
+  "status": "ACCEPTED_WITH_LIMITS",
+  "accepted_by": "ROOT after user received fresh POST findings and limitations",
+  "user_findings_delivered_before_acceptance": true,
+  "result_sha256": "ca64a045225d0d5ca171113211eb2fb4ab82c1d86e914d018e4e9e0daff7c786",
+  "result_status_preserved_as_historical": "completed_awaiting_new_independent_POST",
+  "fresh_POST_packet_sha256": "84e75fdbb893f7f7480f05a238bb9f974345c570dcf8f3d4b2b074a3e1cb7adc",
+  "fresh_POST_receipt_sha256": "7aba2de6ae3820eca5fb41b0239c00d42d4e964e7faf9ded99316a688cab56d2",
+  "fresh_POST_report_sha256": "e1bbd6d3afaf0dd270b658d0faf98d81fdac1e01399027282f7d257ec0c4a832",
+  "code_hashes": {
+    "research\\token_windows_adaptive_features.py": "ecae64203403b2cb5b6ac1bee6bcb5055871e5ce30398f254b4f0394754552d0",
+    "research\\token_windows_adaptive_predictor.py": "ff06e20c600cca61b1d6ea351aedacea28ded57f7916b71e2f1b527cec7acdf9",
+    "research\\token_windows_adaptive_experiment.py": "36c0c423d2ce76c31d3db0168b33681df474a24e9d7297bfa2bea0458ae494b0",
+    "research\\token_windows_adaptive__support.py": "23ed68900f6d4ba5ffbae74071584bd9cbfcba30802d0c5fc3223c73a2550811",
+    "research\\token_windows_candidate_config.py": "02e9071a09882dbc55b552a516c7a896f8aaead35cc27c81ab1b0ce3aef25dd3"
+  },
+  "input_freeze_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "original_initial_result_sha256": "b6a3b28a460238d9fd4f6d4c282148cde32bfc72ae6db920632ce2533b4df1b0",
+  "original_budget_sha256": "25a8b24a534cc540d429c96ae94cdb57a35d957e2ca9b130574dd140b70bc57b",
+  "original_anchor_unix": 1791313683.5123684,
+  "original_scientific_end_unix": 1791353283.5123684,
+  "original_absolute_end_unix": 1791356883.5123684,
+  "final_reserve_seconds": 3600,
+  "scope": {
+    "new_inner_fits": 3,
+    "new_refits": 0,
+    "final_existing_keeps": 10
+  },
+  "conclusion": "Candidate hidden8 rejected by prespecified inner criterion; selected policy unchanged; no observed gain in this single frozen round",
+  "limitations": [
+    "Previously examined cohort",
+    "Root/preparer already exposed to initial outer outcomes; isolated proposers do not erase history",
+    "Exploratory adaptive continuation; conditional fixedOOF CI, no retraining/CV/seed/multiplicity certainty",
+    "One changedfold provides limited evidence; no new matched whole endpoint or causal/window-augmentation claim"
+  ],
+  "archive_scope": "Private history/actual-ca64a045 manifest preserved but not independently reviewed; original actual artifact seals were independently checked",
+  "local_commit_only": true,
+  "no_publication_authorization": true,
+  "reviewer_execution_ROOT_attestation": {
+    "authority": "ROOT trusted explicit spawn declaration",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "fork_turns": "none",
+    "original_review_receipt_not_rewritten": true
+  },
+  "setup_privacy_exception": "Two unchanged local implementation location constants INITIAL_ROOT and JOB_SOURCE permitted by ROOT for local-only commit; no data paths or publishing authorization."
+}

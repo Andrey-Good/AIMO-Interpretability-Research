@@ -1,0 +1,54 @@
+{
+  "experiment_id": "token-windows-adaptive-v1",
+  "scope": "one frozen round; strongest of four own-inner baseline candidates in every fold",
+  "proposals": {
+    "existing_keep": 9,
+    "new_configurations": 1
+  },
+  "new_configuration": {
+    "width": 32,
+    "hidden_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01
+  },
+  "new_configuration_result": "rejected_by_strict_pooled_inner_family_LL",
+  "baseline_inner_LL": 0.6537648948264408,
+  "new_inner_LL": 0.6850208299844317,
+  "strict_improvement_threshold": 0.0001,
+  "final_winners": {
+    "existing_configurations_kept": 10,
+    "new_configuration_selected": 0
+  },
+  "new_training": {
+    "inner_fits": 3,
+    "refits": 0,
+    "epochs": [
+      160,
+      92,
+      25
+    ],
+    "best_epochs": [
+      145,
+      77,
+      10
+    ],
+    "stop_reasons": [
+      "validation_plateau",
+      "validation_plateau",
+      "validation_plateau"
+    ]
+  },
+  "refit_not_run_reason": "New candidate failed selection; no budget omission",
+  "defaults": {
+    "seed": 42,
+    "batch_cases": 8,
+    "max_epochs": 160,
+    "plateau_patience": 15,
+    "clip_norm": 1.0,
+    "scheduler_factor": 0.5,
+    "scheduler_patience": 5,
+    "scheduler_min_lr": 1e-05
+  },
+  "all10_winners_frozen_before_any_outer_reuse": true,
+  "old_neural_inference_or_baseline_refit": false
+}

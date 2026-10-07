@@ -1,0 +1,85 @@
+{
+  "experiment_id": "token-windows-adaptive-v1",
+  "status": "completed_awaiting_new_independent_POST",
+  "cases": 426,
+  "families": 72,
+  "new_fits": 3,
+  "new_inner_fits": 3,
+  "new_refits": 0,
+  "metrics": {
+    "four_base_inner_selected": {
+      "accuracy": 0.6111111111111112,
+      "balanced_accuracy": 0.6111111111111112,
+      "logloss": 0.6775212318841516,
+      "AUROC": 0.6095679012345678,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6127797015590196,
+        0.7445528683361873
+      ]
+    },
+    "adaptive_inner_selected": {
+      "accuracy": 0.6111111111111112,
+      "balanced_accuracy": 0.6111111111111112,
+      "logloss": 0.6775212318841516,
+      "AUROC": 0.6095679012345678,
+      "families": 72,
+      "fixed_OOF_family_accuracy_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_BA_CI95": [
+        0.5,
+        0.7222222222222222
+      ],
+      "fixed_OOF_family_logloss_CI95": [
+        0.6127797015590196,
+        0.7445528683361873
+      ]
+    }
+  },
+  "paired_vs_frozen_four_base_policy": {
+    "accuracy_gain": 0.0,
+    "logloss_reduction": 0.0,
+    "fixed_OOF_accuracy_gain_CI95": [
+      0.0,
+      0.0
+    ],
+    "fixed_OOF_logloss_reduction_CI95": [
+      0.0,
+      0.0
+    ]
+  },
+  "stop_reasons": {
+    "validation_plateau": 3
+  },
+  "code_hashes": {
+    "research\\token_windows_adaptive_features.py": "ecae64203403b2cb5b6ac1bee6bcb5055871e5ce30398f254b4f0394754552d0",
+    "research\\token_windows_adaptive_predictor.py": "ff06e20c600cca61b1d6ea351aedacea28ded57f7916b71e2f1b527cec7acdf9",
+    "research\\token_windows_adaptive_experiment.py": "36c0c423d2ce76c31d3db0168b33681df474a24e9d7297bfa2bea0458ae494b0",
+    "research\\token_windows_adaptive__support.py": "23ed68900f6d4ba5ffbae74071584bd9cbfcba30802d0c5fc3223c73a2550811",
+    "research\\token_windows_candidate_config.py": "02e9071a09882dbc55b552a516c7a896f8aaead35cc27c81ab1b0ce3aef25dd3"
+  },
+  "input_freeze_sha256": "ed4210a78f6ca455dea1807b7eb828bf3dee4306db5646538a08f6907e4c7475",
+  "original_budget_sha256": "25a8b24a534cc540d429c96ae94cdb57a35d957e2ca9b130574dd140b70bc57b",
+  "original_deadline_unix": 1791356883.5123684,
+  "final_reserve_seconds": 3600,
+  "frozen_winners_sha256": "7ffd3d82de6d18c449ed118534b2742486aa7395712bba66986b7841f9fa69a2",
+  "private_oof_sha256": "3112b57d077815bb6654c0683d02c408244e1566f5e25099f31fa02be32b3175",
+  "original_initial_result_unchanged": true,
+  "old_baselines_not_refit_or_inferenced": true,
+  "limitations": [
+    "Previously examined cohort",
+    "Root/preparer already exposed to initial outer outcomes; isolated proposers do not erase history",
+    "Exploratory adaptive continuation; conditional fixedOOF CI, no retraining/CV/seed/multiplicity certainty",
+    "One changedfold provides limited evidence; no new matched whole endpoint or causal/window-augmentation claim"
+  ]
+}
