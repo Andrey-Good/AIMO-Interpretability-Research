@@ -1,0 +1,145 @@
+{
+  "status": "ACCEPTED_WITH_LIMITS_RAW18_DESCRIPTIVE_ONLY",
+  "cases": 18,
+  "families": 6,
+  "robust_families": 4,
+  "nonrobust_families": 2,
+  "permutations": 15,
+  "seconds": 20.341626167297363,
+  "scalars": [
+    {
+      "scalar": "log1p_RMS/h/Q",
+      "raw_delta": 0.005546177399835761,
+      "standardized_delta": 0.34266578950820303,
+      "exact_p": 0.8,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/h/G",
+      "raw_delta": -0.00045856381590358986,
+      "standardized_delta": -0.03655950423109289,
+      "exact_p": 0.9333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/h/Q_minus_G",
+      "raw_delta": 0.006004741215739351,
+      "standardized_delta": 0.4281501272691477,
+      "exact_p": 0.7333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/a/Q",
+      "raw_delta": 0.011726685356783118,
+      "standardized_delta": 0.37669713795354376,
+      "exact_p": 0.7333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/a/G",
+      "raw_delta": -0.00625702157874658,
+      "standardized_delta": -0.4750785758420939,
+      "exact_p": 0.6666666666666666,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/a/Q_minus_G",
+      "raw_delta": 0.017983706935529677,
+      "standardized_delta": 0.7424852555391799,
+      "exact_p": 0.6,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/m/Q",
+      "raw_delta": 0.008181452193748773,
+      "standardized_delta": 0.8383168008240744,
+      "exact_p": 0.3333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/m/G",
+      "raw_delta": 0.00486275242979517,
+      "standardized_delta": 0.42250849937064316,
+      "exact_p": 0.6,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_RMS/m/Q_minus_G",
+      "raw_delta": 0.003318699763953943,
+      "standardized_delta": 0.39877292139004084,
+      "exact_p": 0.7333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/h/Q",
+      "raw_delta": 0.0011882995939842544,
+      "standardized_delta": 0.07403567788553289,
+      "exact_p": 0.9333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/h/G",
+      "raw_delta": 0.0217004558273024,
+      "standardized_delta": 0.5966264191453448,
+      "exact_p": 0.6,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/h/Q_minus_G",
+      "raw_delta": -0.02051215623331832,
+      "standardized_delta": -0.8714444480854497,
+      "exact_p": 0.3333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/a/Q",
+      "raw_delta": 0.01294550850106771,
+      "standardized_delta": 0.28214926445597754,
+      "exact_p": 0.8666666666666667,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/a/G",
+      "raw_delta": -0.009999249056996562,
+      "standardized_delta": -0.3623806532776346,
+      "exact_p": 0.7333333333333333,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/a/Q_minus_G",
+      "raw_delta": 0.022944757558064285,
+      "standardized_delta": 0.8382040014929961,
+      "exact_p": 0.4,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/m/Q",
+      "raw_delta": 0.009934925389588067,
+      "standardized_delta": 0.38258824918531786,
+      "exact_p": 0.8,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/m/G",
+      "raw_delta": 0.010897782350642315,
+      "standardized_delta": 0.2966802211743733,
+      "exact_p": 0.8,
+      "max_stat_p": 1.0
+    },
+    {
+      "scalar": "log1p_population_position_variance/m/Q_minus_G",
+      "raw_delta": -0.000962856961054582,
+      "standardized_delta": -0.05462579709290269,
+      "exact_p": 0.8,
+      "max_stat_p": 1.0
+    }
+  ],
+  "returncode": 0,
+  "cleanup_complete": true,
+  "raw_source_sha256": "6796a216ea9951c6becb4b88418e9d5917a2b959a3e02e1280df2df0a97364f8",
+  "audit_sha256": "ce1166ef2ecaaeb7f5b97a3d0d9e75dacaf81d4831a5bc94094db9e4432f1fe1",
+  "current_budget_sha256": "caf89edec6a590f8d71d40b6cbd7159f467c0916cb2b64191601b1aaa5f202ac",
+  "scientific_post_review_accepted": true,
+  "new_different_POST_required": false,
+  "ROOT_acceptance_sha256": "794db27e98300b47e5e0a18fb6d09749dfcc70140426e0676898e06c6507cd70"
+}

@@ -1,0 +1,580 @@
+{
+  "status": "ACTUAL_RECOVERY_TERMINAL_FRESH_POST_PENDING",
+  "recovery_returncode": 0,
+  "cleanup_complete": true,
+  "cleanup_errors": [],
+  "recovery_fits_planned": 5,
+  "recovery_fits_attempted": 5,
+  "recovery_fits_complete": 5,
+  "recovery_fits_interrupted": 0,
+  "recovery_fits_unrun": [],
+  "remaining_comparisons_planned": 5,
+  "new_comparisons_complete": 5,
+  "all_five_remaining_comparisons_complete": true,
+  "completed_new_unique_endpoints": 6,
+  "new_unique_endpoints_planned": 6,
+  "total_new_fit_attempts_including_initial_interrupted_K1": 7,
+  "K1_attempts": 2,
+  "prior_K1_partial_epochs": 5,
+  "prior_K1_partial_predictions_checkpoint_absent": true,
+  "partial_attempt_not_used_as_endpoint": true,
+  "prior_plan03_exit_code": null,
+  "prior_plan03_cleanup": null,
+  "prior_plan03_cause_unknown": true,
+  "prior_external_launcher_termination_hypothesis_only": true,
+  "original_bounded_endpoints": 17,
+  "full17_fulfilled": false,
+  "prior_accepted_completed_phase_comparisons": 1,
+  "results": [
+    {
+      "endpoint": "phase_all_p32",
+      "config": {
+        "name": "phase_all_p32",
+        "source": "phase",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "partitions": [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.5454545454545454,
+        "balanced_accuracy": 0.5454545454545454,
+        "logloss": 0.6585917506257426,
+        "AUROC": 0.6198347107438016,
+        "Brier": 0.23373636347938345,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 209.11110530002043,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": true
+    },
+    {
+      "endpoint": "phase_individual_p32",
+      "config": {
+        "name": "phase_individual_p32",
+        "source": "phase",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "partitions": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.6818181818181818,
+        "balanced_accuracy": 0.6818181818181819,
+        "logloss": 0.6094391109837691,
+        "AUROC": 0.8347107438016528,
+        "Brier": 0.21047696831007692,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 173.52702829998452,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": true
+    },
+    {
+      "endpoint": "sparse_all_p32",
+      "config": {
+        "name": "sparse_all_p32",
+        "source": "sparse",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "mode": "whole",
+        "k": null
+      },
+      "metrics": {
+        "accuracy": 0.5909090909090909,
+        "balanced_accuracy": 0.5909090909090909,
+        "logloss": 0.6860801933757925,
+        "AUROC": 0.578512396694215,
+        "Brier": 0.2463137743523862,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 14,
+      "best_epoch": 6,
+      "fit_seconds": 390.3895282000012,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": true
+    },
+    {
+      "endpoint": "sparse_k1_p32",
+      "config": {
+        "name": "sparse_k1_p32",
+        "source": "sparse",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "mode": "interleaved",
+        "k": 1
+      },
+      "metrics": {
+        "accuracy": 0.6818181818181818,
+        "balanced_accuracy": 0.6818181818181818,
+        "logloss": 0.6368425581441438,
+        "AUROC": 0.743801652892562,
+        "Brier": 0.22239053041541912,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 447.93271079999977,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": false
+    },
+    {
+      "endpoint": "sparse_k2_p32",
+      "config": {
+        "name": "sparse_k2_p32",
+        "source": "sparse",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "mode": "interleaved",
+        "k": 2
+      },
+      "metrics": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.6260939273781415,
+        "AUROC": 0.7603305785123967,
+        "Brier": 0.21741206829330564,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 351.23552800001926,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": false
+    },
+    {
+      "endpoint": "sparse_k4_p32",
+      "config": {
+        "name": "sparse_k4_p32",
+        "source": "sparse",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "mode": "interleaved",
+        "k": 4
+      },
+      "metrics": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.6085881463772902,
+        "AUROC": 0.8429752066115703,
+        "Brier": 0.20889751163354833,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 337.4756568999728,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": false
+    },
+    {
+      "endpoint": "phase_pair01_remainder_p32",
+      "config": {
+        "name": "phase_pair01_remainder_p32",
+        "source": "phase",
+        "projection": 32,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "partitions": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.7727272727272727,
+        "balanced_accuracy": 0.7727272727272727,
+        "logloss": 0.5917173941986124,
+        "AUROC": 0.8016528925619835,
+        "Brier": 0.20095873823252433,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 217.81688369999756,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": false
+    },
+    {
+      "endpoint": "phase_individual_p64",
+      "config": {
+        "name": "phase_individual_p64",
+        "source": "phase",
+        "projection": 64,
+        "grid": "small16",
+        "hidden": 16,
+        "lr": 0.001,
+        "wd": 0.1,
+        "partitions": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.6259523706686269,
+        "AUROC": 0.7024793388429752,
+        "Brier": 0.21794972567308957,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 10,
+      "best_epoch": 2,
+      "fit_seconds": 187.6644700000179,
+      "stop_reason": "fixed_inner_family_LL_plateau",
+      "reused_no_new_inference_or_rescore": false
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": {
+        "control": "sparse_all_p32",
+        "candidate": "sparse_k1_p32",
+        "pending_new_fits": [
+          "sparse_all_p32",
+          "sparse_k1_p32"
+        ],
+        "contrast": "fragmentation_same_projection"
+      },
+      "useful_signal": true,
+      "paired_metrics_ci": {
+        "metrics": {
+          "accuracy": {
+            "delta": 0.09090909090909083,
+            "ci95": [
+              -0.13636363636363635,
+              0.2727272727272728
+            ]
+          },
+          "balanced_accuracy": {
+            "delta": 0.09090909090909083,
+            "ci95": [
+              -0.13636363636363635,
+              0.2727272727272728
+            ]
+          },
+          "logloss": {
+            "delta": -0.04923763523164881,
+            "ci95": [
+              -0.09334902142112035,
+              -0.0072774321311068636
+            ]
+          },
+          "AUROC": {
+            "delta": 0.1652892561983471,
+            "ci95": [
+              -0.00020661157024786273,
+              0.3636363636363636
+            ]
+          },
+          "Brier": {
+            "delta": -0.02392324393696707,
+            "ci95": [
+              -0.045676961877980427,
+              -0.0031665796133283496
+            ]
+          }
+        },
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "conditional_fixed_inner_predictions": true,
+        "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+      }
+    },
+    {
+      "comparison": {
+        "control": "sparse_all_p32",
+        "candidate": "sparse_k2_p32",
+        "pending_new_fits": [
+          "sparse_k2_p32"
+        ],
+        "contrast": "fragmentation_same_projection"
+      },
+      "useful_signal": true,
+      "paired_metrics_ci": {
+        "metrics": {
+          "accuracy": {
+            "delta": 0.13636363636363635,
+            "ci95": [
+              -0.045454545454545525,
+              0.31818181818181823
+            ]
+          },
+          "balanced_accuracy": {
+            "delta": 0.13636363636363635,
+            "ci95": [
+              -0.045454545454545525,
+              0.31818181818181823
+            ]
+          },
+          "logloss": {
+            "delta": -0.05998626599765111,
+            "ci95": [
+              -0.11480223931704586,
+              -0.006483273348803606
+            ]
+          },
+          "AUROC": {
+            "delta": 0.18181818181818188,
+            "ci95": [
+              0.016322314049586797,
+              0.371900826446281
+            ]
+          },
+          "Brier": {
+            "delta": -0.028901706059080545,
+            "ci95": [
+              -0.05547321916080834,
+              -0.0032066225508687258
+            ]
+          }
+        },
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "conditional_fixed_inner_predictions": true,
+        "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+      }
+    },
+    {
+      "comparison": {
+        "control": "sparse_all_p32",
+        "candidate": "sparse_k4_p32",
+        "pending_new_fits": [
+          "sparse_k4_p32"
+        ],
+        "contrast": "fragmentation_same_projection"
+      },
+      "useful_signal": true,
+      "paired_metrics_ci": {
+        "metrics": {
+          "accuracy": {
+            "delta": 0.13636363636363635,
+            "ci95": [
+              -0.09090909090909083,
+              0.31818181818181823
+            ]
+          },
+          "balanced_accuracy": {
+            "delta": 0.13636363636363635,
+            "ci95": [
+              -0.09090909090909083,
+              0.31818181818181823
+            ]
+          },
+          "logloss": {
+            "delta": -0.07749204699850243,
+            "ci95": [
+              -0.12675311835099437,
+              -0.03216770048919416
+            ]
+          },
+          "AUROC": {
+            "delta": 0.2644628099173554,
+            "ci95": [
+              0.09917355371900827,
+              0.4628099173553719
+            ]
+          },
+          "Brier": {
+            "delta": -0.037416262718837856,
+            "ci95": [
+              -0.061410970619747825,
+              -0.01522367757717862
+            ]
+          }
+        },
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "conditional_fixed_inner_predictions": true,
+        "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+      }
+    },
+    {
+      "comparison": {
+        "control": "phase_all_p32",
+        "candidate": "phase_pair01_remainder_p32",
+        "pending_new_fits": [
+          "phase_pair01_remainder_p32"
+        ],
+        "contrast": "fragmentation_same_projection"
+      },
+      "useful_signal": true,
+      "paired_metrics_ci": {
+        "metrics": {
+          "accuracy": {
+            "delta": 0.2272727272727273,
+            "ci95": [
+              0.045454545454545414,
+              0.4090909090909091
+            ]
+          },
+          "balanced_accuracy": {
+            "delta": 0.2272727272727273,
+            "ci95": [
+              0.045454545454545414,
+              0.40909090909090917
+            ]
+          },
+          "logloss": {
+            "delta": -0.06687435642713013,
+            "ci95": [
+              -0.13681171855847107,
+              0.020146772855195814
+            ]
+          },
+          "AUROC": {
+            "delta": 0.18181818181818177,
+            "ci95": [
+              0.024793388429752095,
+              0.3801652892561983
+            ]
+          },
+          "Brier": {
+            "delta": -0.03277762524685912,
+            "ci95": [
+              -0.06493670111255122,
+              0.00761078553176927
+            ]
+          }
+        },
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "conditional_fixed_inner_predictions": true,
+        "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+      }
+    },
+    {
+      "comparison": {
+        "control": "phase_individual_p32",
+        "candidate": "phase_individual_p64",
+        "pending_new_fits": [
+          "phase_individual_p64"
+        ],
+        "contrast": "compression_only_same_individual_views"
+      },
+      "useful_signal": false,
+      "paired_metrics_ci": {
+        "metrics": {
+          "accuracy": {
+            "delta": 0.045454545454545525,
+            "ci95": [
+              -0.09090909090909094,
+              0.18181818181818188
+            ]
+          },
+          "balanced_accuracy": {
+            "delta": 0.045454545454545414,
+            "ci95": [
+              -0.09090909090909094,
+              0.18181818181818177
+            ]
+          },
+          "logloss": {
+            "delta": 0.016513259684857506,
+            "ci95": [
+              -0.03863954201495994,
+              0.06820815794448302
+            ]
+          },
+          "AUROC": {
+            "delta": -0.1322314049586777,
+            "ci95": [
+              -0.2975206611570248,
+              0.0
+            ]
+          },
+          "Brier": {
+            "delta": 0.007472757363012644,
+            "ci95": [
+              -0.018397793930947728,
+              0.031008036187529262
+            ]
+          }
+        },
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "conditional_fixed_inner_predictions": true,
+        "limitations": "same examined inner split; checkpoint/LR/stop and first useful-comparison selection optimism; no split/seed/retraining/multiplicity correction; no outer claim"
+      }
+    }
+  ],
+  "no_outer_predictions": true,
+  "no_labels_splits_source_math_changes": true,
+  "useful_pause": false,
+  "scientific_post_review_accepted": false,
+  "fresh_DIFFERENT_POST_required": true,
+  "source_code_hashes": {
+    "research\\phase_sparse_features.py": "39ef8142284544de52687b386528f3dedfa2ca958cec8cb0c5abd78ace96825e",
+    "research\\phase_sparse_predictor.py": "4717d5f7c5cccae593adc316d7ac4a222d7ab1f73d191309a84c350d8c137f9c",
+    "research\\phase_sparse_experiment.py": "b3930c67e584e1e93101017bf00ab326c2ec2279e9bf85fe733e949f3ea78bf0",
+    "research\\phase_sparse__support.py": "e222d2f14526c122c54a7cbb1d88ec13276d8a5b222531c6fa71ef17c630e8e4"
+  },
+  "adapter_sha256": "25002c2e6d28527664858dab9512bdb823d9f34e6469482db35109b4712936cf",
+  "current_budget_sha256": "caf89edec6a590f8d71d40b6cbd7159f467c0916cb2b64191601b1aaa5f202ac",
+  "original_anchor_unix": 1791376709.087612,
+  "scientific_end_unix": 1791434309.087612,
+  "final_end_unix": 1791437909.087612,
+  "raw18_actual_completed": true,
+  "raw18_review_acceptance_separate": true
+}

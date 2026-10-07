@@ -1,0 +1,69 @@
+{
+  "status": "ACCEPTED_WITH_LIMITS",
+  "experiment": "phase-sparse-continuation-v1",
+  "accepted_base_commit": "df7bb372cab23770e619e74cd21646e86af16363",
+  "branch": "research/phase-sparse-continuation",
+  "predictor_acceptance": {
+    "verdict": "APPROVE_WITH_LIMITS",
+    "cases": 129,
+    "families": 22,
+    "scope": "fixed examined inner diagnostic only",
+    "fresh_POST_packet_sha256": "0a0d6d11ede21b3346a7dfdda58033d873e126a7efd471f5ecc39e8117065a32",
+    "fresh_POST_report_sha256": "06dfa27fdf9681e648069d8a635f69b1eda07b2e368f41ad193756250dbe6b04",
+    "fresh_POST_receipt_sha256": "bafb6ca24334512d900f77239372ba0914494008a501613a970c9fa8a9aec994"
+  },
+  "raw18_acceptance": {
+    "verdict": "ACCEPT_WITH_LIMITS",
+    "cases": 18,
+    "families": 6,
+    "scope": "descriptive only; independent units not combined with predictor",
+    "ROOT_private_acceptance_sha256": "794db27e98300b47e5e0a18fb6d09749dfcc70140426e0676898e06c6507cd70"
+  },
+  "numerical_result_sha256": "f26ac415edfab711eeb1dd655b7025a18d1e9b318d506ec7a4f9dbcd5b6bf967",
+  "curves_json_sha256": "65f5f909adef628dc5f069de80e9238da4ca220fbb417d9063ccdabd54c6c43c",
+  "curves_csv_sha256": "5e6f290e7ad68661de93548247c5b34875c555a84a8be5d67a1cb8501d1efc66",
+  "reviewed_report_original_sha256": "14fe56cf47d4d6ebf93ca4b4bc68706933f0e12ade922c070bb3ca003d54797d",
+  "accepted_report_sha256": "b15832f4880090f5dbccf4d97e63c91b59a528ebc65155020d6fa5e0e9c07504",
+  "ROOT_private_acceptance_sha256": "0322cc4540fb8025a06179c9b780cc78916f6a6b44d4984fd24501db2095c2ec",
+  "source_code_hashes": {
+    "research\\phase_sparse_features.py": "39ef8142284544de52687b386528f3dedfa2ca958cec8cb0c5abd78ace96825e",
+    "research\\phase_sparse_predictor.py": "4717d5f7c5cccae593adc316d7ac4a222d7ab1f73d191309a84c350d8c137f9c",
+    "research\\phase_sparse_experiment.py": "b3930c67e584e1e93101017bf00ab326c2ec2279e9bf85fe733e949f3ea78bf0",
+    "research\\phase_sparse__support.py": "e222d2f14526c122c54a7cbb1d88ec13276d8a5b222531c6fa71ef17c630e8e4"
+  },
+  "adapter_execution_sha256": "25002c2e6d28527664858dab9512bdb823d9f34e6469482db35109b4712936cf",
+  "execution_source_snapshots": [
+    {
+      "path": "experiments\\phase-sparse-continuation-v1\\execution-source\\recovery04_adapter.py",
+      "executed_source_sha256": "25002c2e6d28527664858dab9512bdb823d9f34e6469482db35109b4712936cf",
+      "snapshot_sha256": "25002c2e6d28527664858dab9512bdb823d9f34e6469482db35109b4712936cf",
+      "exact_bytes": true,
+      "role": "Execution evidence snapshot; original private runtime layout, not a relocated standalone command"
+    },
+    {
+      "path": "experiments\\phase-sparse-continuation-v1\\execution-source\\raw18_cpu_supervisor.py",
+      "executed_source_sha256": "462d271e483e358b8a3651ecb434cf1dfa5a03556b203706e9b3659f1a1e5c32",
+      "snapshot_sha256": "462d271e483e358b8a3651ecb434cf1dfa5a03556b203706e9b3659f1a1e5c32",
+      "exact_bytes": true,
+      "role": "Execution evidence snapshot; original private runtime layout, not a relocated standalone command"
+    }
+  ],
+  "current_budget_sha256": "caf89edec6a590f8d71d40b6cbd7159f467c0916cb2b64191601b1aaa5f202ac",
+  "original_anchor_unix": 1791376709.087612,
+  "science_end_unix": 1791434309.087612,
+  "final_end_unix": 1791437909.087612,
+  "remaining_comparisons_complete": 5,
+  "new_unique_endpoints_complete": 6,
+  "new_fit_attempts": 7,
+  "K1_old_partial_epochs": 5,
+  "K1_RNG_resume": false,
+  "prior_plan03_cause_exit_cleanup_unknown": true,
+  "recovery_returncode": 0,
+  "recovery_cleanup_complete": true,
+  "full17_fulfilled": false,
+  "P64_projection_and_capacity_change_not_isolated_compression_proof": true,
+  "no_outer_generalization_causality_global_negative_claim": true,
+  "single_local_commit": true,
+  "no_push": true,
+  "numerical_results_not_recomputed": true
+}

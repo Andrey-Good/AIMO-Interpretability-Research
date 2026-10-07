@@ -7,7 +7,8 @@ import argparse,time
 import numpy as np
 from research.phase_sparse__support import (
     CACHE,STUDY,ANCESTOR_CACHE,science_end,PILOT_SECONDS,read,save,
-    snapshot,rows_for,require_worker,supervised,record_stop,worker_owned,diagnostic_plan_active,stage_dir,attempt_id)
+    snapshot,rows_for,require_worker,supervised,record_stop,worker_owned,diagnostic_plan_active,stage_dir,attempt_id,
+    continuation_active,RESOURCE_CACHE,ACCEPTED_PLAN,ACCEPTED_ROOT,digest,file_snapshot)
 from research.feature_fragments_experiment import inner_splits
 from research.phase_sparse_features import views,index_views
 from research.phase_sparse_predictor import fit,predict,scores,paired_ci
@@ -55,21 +56,67 @@ def diagnostic_comparisons():
     pairs=[('phase_all_p32','phase_individual_p32'),('sparse_all_p32','sparse_k1_p32'),
         ('sparse_all_p32','sparse_k2_p32'),('sparse_all_p32','sparse_k4_p32'),
         ('phase_all_p32','phase_pair01_remainder_p32'),('phase_individual_p32','phase_individual_p64')]
-    seen=set();result=[]
+    if continuation_active():pairs=pairs[1:]
+    seen={'phase_all_p32','phase_individual_p32'} if continuation_active() else set();result=[]
     for i,(a,b) in enumerate(pairs):
         pending=[n for n in (a,b) if n not in seen];seen.update((a,b))
         result.append(dict(control=a,candidate=b,pending_new_fits=pending,
-            contrast='compression_only_same_individual_views' if i==5 else 'fragmentation_same_projection'))
+            contrast='compression_only_same_individual_views' if b=='phase_individual_p64' else 'fragmentation_same_projection'))
     return result
 
 def diagnostic_scope():
     value=scope();pairs=diagnostic_comparisons()
     names=list(dict.fromkeys(n for pair in pairs for n in (pair['control'],pair['candidate'])))
+    if continuation_active():names=[n for n in names if n not in ('phase_all_p32','phase_individual_p32')]
     value.update(attempt_id=attempt_id() if diagnostic_plan_active() else 'plan01',endpoint_names=names,configs=[config(n) for n in names],comparisons=pairs,
         historical_baseline_reuse=False,current_run_control_reuse='same exact fitted endpoint within this plan only',
         fit_name_prefix='diagnostic-'+(attempt_id() if diagnostic_plan_active() else 'plan01')+'-',compression_contrast='P64 versus P32; same individual phase views',
         exclusions='all other endpoints; outer predictions; raw18 statistics',no_reanchor=True)
+    if continuation_active():value.update(historical_baseline_reuse=True,reused_endpoints=['phase_all_p32','phase_individual_p32'],
+        current_run_control_reuse='exact accepted original trained-source bound retained predictions; no retrain/inference/rescore',
+        useful_signal_pause=False,authority='Direct USER continue and finish agreed comparisons',comparison_count=5,
+        new_fit_count=6,budget_anchor='existing first pilot; never reanchor')
     return value
+
+def verify_baseline_reuse(binding):
+    """Exact saved input/config/checkpoint/probability lineage; no scientific recomputation."""
+    import torch
+    tr,va=populations();names=['phase_all_p32','phase_individual_p32']
+    if binding.get('endpoints')!=names or binding.get('inference_or_rescoring') is not False:
+        raise RuntimeError('Exact two retained baselines only')
+    if set(binding['trained_source_hashes'])!={str(p.relative_to(ACCEPTED_ROOT)) for p in (ACCEPTED_ROOT/'research').glob('phase_sparse_*.py')}:
+        raise RuntimeError('Original trained-source binding required')
+    for entry in binding['accepted_lineage_files']:
+        if digest(entry['path'])!=entry['sha256']:raise RuntimeError('Accepted retained lineage mutation')
+    for relative,sha in binding['trained_source_hashes'].items():
+        if digest(ACCEPTED_ROOT/relative)!=sha:raise RuntimeError('Original baseline source mutation')
+    results={}
+    for name in names:
+        item=binding['records'][name]
+        for entry in item['files']:
+            if digest(entry['path'])!=entry['sha256']:raise RuntimeError('Retained baseline byte mutation')
+        fitreceipt=read(item['fit_path']);saved=read(item['prediction_path']);row=saved['family_result']
+        if (fitreceipt['config']!=config(name) or row['config']!=config(name) or fitreceipt['seed']!=1143
+            or fitreceipt['status']!='complete' or fitreceipt['max_epochs']!=48 or fitreceipt['patience']!=8
+            or fitreceipt['train_case_ids']!=[r['case_id'] for r in tr]
+            or fitreceipt['validation_case_ids']!=[r['case_id'] for r in va]
+            or saved['case_ids']!=fitreceipt['validation_case_ids'] or saved['outer_fold']!=1 or saved['inner_fold']!=1
+            or row['receipt']!=fitreceipt or fitreceipt['history']!=item['epoch_LR_history']):
+            raise RuntimeError('Baseline method/population/checkpoint history mismatch')
+        checkpoint=torch.load(item['checkpoint_path'],map_location='cpu',weights_only=False)
+        if checkpoint['receipt']!=fitreceipt or checkpoint['fitted_families']!=sorted({r['family_id'] for r in tr}):
+            raise RuntimeError('Baseline checkpoint/training-family binding mismatch')
+        for key in ('mean','std','coordinate_mass','cmean','cstd'):
+            array=np.asarray(checkpoint[key])
+            if not np.isfinite(array).all() or array.dtype!=np.float64:
+                raise RuntimeError('Baseline finite float64 train-only scaler required')
+        if set(row['family_ids'])!={r['family_id'] for r in va}:raise RuntimeError('Baseline family units mismatch')
+        labels={r['family_id']:int(r['historical_robust']=='True') for r in va}
+        if row['labels']!=[labels[f] for f in row['family_ids']]:raise RuntimeError('Baseline frozen-label alignment mismatch')
+        results[name]=row
+    if results[names[0]]['family_ids']!=results[names[1]]['family_ids'] or results[names[0]]['labels']!=results[names[1]]['labels']:
+        raise RuntimeError('Exact reused paired family alignment required')
+    return results
 
 def scope():
     return dict(experiment='phase-sparse-fragments-v1',outer_fold=1,inner_fold=1,seed=1143,
@@ -119,7 +166,7 @@ def admission_forecast(names,resource=None):
         factor=1.5*split*compression
         rate=r['seconds']/2/len(tr)
         train=rate*len(tr)*48*factor;validation=rate*len(va)*49*factor
-        profile=read(CACHE/'CPU-profile.json')
+        profile=read(RESOURCE_CACHE/'CPU-profile.json')
         numeric=profile['endpoint_forecasts'][name]['additive_CPU_seconds']
         details.append(dict(endpoint=name,reference=name if exact else reference,
             timing_exact_current_config=exact,old_profile_predates_float64_fix=not exact,
@@ -135,6 +182,14 @@ def admission_forecast(names,resource=None):
         validation_measured=False,final_reserve_excluded_from_available_science=True)
 
 def diagnostic_forecast(names,resource):
+    if continuation_active():
+        frozen=read(stage_dir('diagnostic')/'resource-forecast.json')
+        if len(names)!=len(set(names)) or any(n not in frozen['endpoint_seconds'] for n in names):
+            raise RuntimeError('Only frozen pending continuation endpoints')
+        return dict(projected_seconds=sum(frozen['endpoint_seconds'][n] for n in names)+frozen['completion_tail_seconds'],
+            endpoint_seconds={n:frozen['endpoint_seconds'][n] for n in names},
+            stage_and_completion_tail_seconds=frozen['completion_tail_seconds'],forecast_is_proved_bound=False,
+            max_epochs=48,validation_passes=49,final_reserve_excluded_from_available_science=True)
     forecast=admission_forecast(names,resource)
     lifecycle=read(stage_dir('diagnostic')/'resource-lifecycle-evidence.json')
     if lifecycle['extra_unmeasured_lifecycle_seconds']!=300 or lifecycle['wall_is_proved_bound'] is not False:
@@ -152,7 +207,7 @@ def fit_admission(c,train_cases,epochs,guard,name):
     pending=getattr(guard,'pending_endpoints',None)
     valid=[pair['pending_new_fits'][i:] for pair in comparisons() for i in range(len(pair['pending_new_fits']))]
     if pending not in valid or pending[0]!=c['name']:raise RuntimeError('Exact unfinished comparison required')
-    resource=read(CACHE/'pilot/neutral-resource-packet.json')
+    resource=read(RESOURCE_CACHE/'pilot/neutral-resource-packet.json')
     forecast=diagnostic_forecast(pending,resource) if diagnostic_plan_active() else admission_forecast(pending,resource)
     remaining=guard.deadline-time.time();admitted=remaining>=forecast['projected_seconds']
     save(stage_dir('diagnostic')/('fit-admission-'+c['name']+'.json'),dict(admitted=admitted,pending_endpoints=pending,
@@ -202,6 +257,7 @@ def pilot(device):
 def diagnostic(device):
     guard=require_worker('diagnostic');tr,va=populations();results={};paired=[];reason='predeclared schedule complete'
     directory=stage_dir('diagnostic');prefix='diagnostic-'+attempt_id()+'-' if diagnostic_plan_active() else 'diagnostic-'
+    if continuation_active():results=verify_baseline_reuse(read(directory/'baseline-reuse.json'))
     try:
         for pair in comparisons()[:guard.approved_comparison_count]:
             pending=[n for n in (pair['control'],pair['candidate']) if n not in results]
@@ -221,7 +277,7 @@ def diagnostic(device):
                 paired_metrics_ci=paired_metrics_ci(a['labels'],b['probabilities'],a['probabilities'])))
             save(directory/'progress.json',dict(results=list(results.values()),comparisons=paired,
                 scientific_post_review_accepted=False,fresh_POST_required=True,global_negative_allowed=False))
-            if signal:
+            if signal and not continuation_active():
                 reason=('compression-only useful USER checkpoint; no causal claim' if pair.get('contrast')=='compression_only_same_individual_views'
                     else 'prospective useful USER checkpoint; no automatic expansion');break
     except ResourceStop:reason='resource STOP; incomplete comparisons are not interpreted'

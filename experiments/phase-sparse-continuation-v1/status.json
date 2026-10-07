@@ -1,0 +1,15 @@
+{
+  "status": "ACCEPTED_WITH_LIMITS_FINALIZED",
+  "predictor_cases": 129,
+  "predictor_families": 22,
+  "raw_cases": 18,
+  "raw_families": 6,
+  "new_unique_endpoints_complete": 6,
+  "new_comparisons_complete": 5,
+  "new_fit_attempts": 7,
+  "recovery_returncode": 0,
+  "cleanup_complete": true,
+  "scientific_post_review_accepted": true,
+  "raw18_separately_accepted": true,
+  "acceptance_sha256": "ec46c9e0fe3cb17c9947d744ebbabde5a6c603f638ac46914e06e520bc26eff4"
+}

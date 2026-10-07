@@ -9,14 +9,19 @@ from research.feature_fragments__support import (
 
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'.runtime/phase-sparse-fragments-v1'
-STUDY=ROOT/'experiments/phase-sparse-fragments-v1'
+STUDY=ROOT/'experiments/phase-sparse-continuation-v1'
 PLAN=STUDY/'PLAN_RU.md'
 ANCESTOR_ROOT=Path('C:/Users/urako/.codex/worktrees/feature-fragments-gru/AIMO-Interpretability-Challenge-2026')
 ANCESTOR_CACHE=ANCESTOR_ROOT/'.runtime/feature-fragments-gru-v1'
 BUDGET_PATH=ANCESTOR_CACHE/'budget.json'
 NEW_BUDGET_SECONDS=61200
-NEW_BUDGET_PATH=CACHE/'budget.json'
-PROPOSAL_PATH=CACHE/'budget-proposal.json'
+ACCEPTED_ROOT=Path('C:/Users/urako/.codex/worktrees/phase-sparse-fragments/AIMO-Interpretability-Challenge-2026')
+ACCEPTED_CACHE=ACCEPTED_ROOT/'.runtime/phase-sparse-fragments-v1'
+ACCEPTED_PLAN=ACCEPTED_CACHE/'diagnostic/plan02'
+RESOURCE_CACHE=ACCEPTED_CACHE
+NEW_BUDGET_PATH=ACCEPTED_CACHE/'budget.json'
+PROPOSAL_PATH=ACCEPTED_CACHE/'budget-proposal.json'
+CONTINUATION_BUDGET_SHA='caf89edec6a590f8d71d40b6cbd7159f467c0916cb2b64191601b1aaa5f202ac'
 PILOT_SECONDS=1800
 CODE=[ROOT/'research'/('phase_sparse_'+n+'.py') for n in ('features','predictor','experiment','_support')]
 DEPENDENCIES=[ROOT/'research'/('feature_fragments_'+n+'.py') for n in ('features','predictor','experiment','_support')]
@@ -47,12 +52,13 @@ def stage_dir(stage):
     return CACHE/stage
 
 def attempt_id():
-    value=os.environ.get('PHASE_SPARSE_ATTEMPT','initial')
-    if value not in ('initial','recovery01','plan01','plan02'):raise RuntimeError('Unknown owned attempt')
+    value=os.environ.get('PHASE_SPARSE_ATTEMPT','plan03')
+    if value not in ('initial','recovery01','plan01','plan02','plan03'):raise RuntimeError('Unknown owned attempt')
     return value
 
 def recovery_active():return attempt_id()=='recovery01'
-def diagnostic_plan_active():return attempt_id() in ('plan01','plan02')
+def diagnostic_plan_active():return attempt_id() in ('plan01','plan02','plan03')
+def continuation_active():return attempt_id()=='plan03'
 def record_stop(reason):
     CACHE.mkdir(parents=True,exist_ok=True)
     try:
@@ -96,6 +102,7 @@ def np_finite(value):
 def science_end():return stage_budget()[0]['scientific_end_unix']
 
 def anchor_budget(started,packet):
+    if continuation_active():raise RuntimeError('Continuation cannot reanchor the original budget')
     if NEW_BUDGET_PATH.exists():raise RuntimeError('No budget reanchor or replay')
     proposal,pe=file_snapshot(PROPOSAL_PATH)
     if proposal!=budget_proposal():raise RuntimeError('Unreviewed new budget proposal')
@@ -109,6 +116,8 @@ def anchor_budget(started,packet):
     return b
 
 def require_gate(stage,allow_STOP=False):
+    if continuation_active():return require_continuation_gate(stage,allow_STOP)
+    raise RuntimeError('Accepted earlier attempts are read-only; continuation plan03 only')
     if diagnostic_plan_active():return require_diagnostic_gate(stage,allow_STOP)
     if recovery_active():return require_recovery_gate(stage,allow_STOP)
     packet,pe=file_snapshot(CACHE/'neutral-pre-packet.json')
@@ -161,6 +170,65 @@ def require_gate(stage,allow_STOP=False):
         if not archive.exists() or digest(archive)!=gate.get('prior_STOP_sha256'):raise RuntimeError('Owned STOP archive required')
     return dict(packet,_scope=scope,_manifest=manifest,_boundary_entries=boundaries,
         _fixed_entries=fixed,_packet_sha=pe['sha256'],_helper_bytes=helper,_gate=gate)
+
+def require_continuation_gate(stage,allow_STOP=False):
+    """Fresh exact continuation PRE; prior checkpoint acceptance is lineage only."""
+    if stage!='diagnostic':raise RuntimeError('Continuation permits diagnostic only')
+    directory=stage_dir(stage);packet,pe=file_snapshot(directory/'neutral-method-PRE-packet.json')
+    b,be=stage_budget()
+    scope,se=file_snapshot(directory/'scope.json',packet['scope_sha256'])
+    manifest,me=file_snapshot(directory/'stage-manifest.json',packet['stage_manifest_sha256'])
+    checks,ce=file_snapshot(directory/'CPU-checks.json',packet['CPU_checks_sha256'])
+    resource,rse=file_snapshot(directory/'resource-forecast.json',packet['resource_forecast_sha256'])
+    baselines,bse=file_snapshot(directory/'baseline-reuse.json',packet['baseline_reuse_sha256'])
+    helper,he=file_snapshot(JOB_SOURCE,packet['job_source_sha256'],False)
+    original,oe=file_snapshot(ACCEPTED_CACHE/'neutral-pre-packet.json',packet['original_packet_sha256'])
+    review,re=file_snapshot(directory/'fresh-method-PRE-review.json')
+    gate,ge=file_snapshot(directory/'root-run-gate.json')
+    admission,ae=file_snapshot(directory/'root-resource-gate.json')
+    from research.phase_sparse_experiment import diagnostic_scope,diagnostic_forecast,verify_baseline_reuse
+    if (scope!=diagnostic_scope() or packet.get('attempt_id')!='plan03' or packet.get('allowed_stages')!=['diagnostic']
+        or packet.get('code_hashes')!=code_hashes() or packet.get('current_budget_sha256')!=be['sha256']
+        or be['sha256']!=CONTINUATION_BUDGET_SHA or b['packet_sha256']!=oe['sha256']
+        or digest(FREEZE)!=FREEZE_SHA or packet.get('input_freeze_sha256')!=FREEZE_SHA
+        or [digest(p) for p in DEPENDENCIES]!=EXPECTED_DEPENDENCIES
+        or checks.get('source_code_hashes')!=code_hashes() or checks.get('errors') or checks.get('failures')
+        or packet.get('no_reanchor') is not True or packet.get('automatic_extension') is not False
+        or resource.get('forecast_is_proved_bound') is not False):
+        raise RuntimeError('Exact continuation source/input/budget/CPU/resource lineage required')
+    # This verification hashes retained probabilities/checkpoints; it never infers or rescores baselines.
+    verify_baseline_reuse(baselines)
+    if not (review.get('packet_sha256')==pe['sha256'] and review.get('model')=='GPT-6.1 Sol'
+        and review.get('history')=='fork_none' and review.get('verdict') in ('APPROVE_WITH_LIMITS','APPROVE')
+        and review.get('allowed_stages')==['diagnostic'] and review.get('source_code_hashes')==code_hashes()
+        and gate.get('approved') is True and gate.get('stage')=='diagnostic' and gate.get('attempt_id')=='plan03'
+        and gate.get('packet_sha256')==pe['sha256'] and gate.get('fresh_review_sha256')==re['sha256']
+        and gate.get('remarks_delivered_to_user') is True and gate.get('current_budget_sha256')==be['sha256']
+        and gate.get('no_reanchor') is True and gate.get('automatic_extension') is False
+        and gate.get('comparison_count')==len(scope['comparisons']) and gate.get('endpoint_names')==scope['endpoint_names']
+        and gate.get('useful_signal_pause') is False):
+        raise RuntimeError('New exact continuation PRE and positive ROOT gate required')
+    if not (admission.get('approved') is True and admission.get('packet_sha256')==pe['sha256']
+        and admission.get('scope_sha256')==se['sha256'] and admission.get('current_budget_sha256')==be['sha256']
+        and admission.get('resource_forecast_sha256')==rse['sha256'] and admission.get('baseline_reuse_sha256')==bse['sha256']
+        and admission.get('endpoint_names')==scope['endpoint_names'] and admission.get('comparison_count')==len(scope['comparisons'])
+        and admission.get('final_reserve_seconds')==3600):
+        raise RuntimeError('Separate exact positive continuation resource gate required')
+    remaining=b['scientific_end_unix']-time.time()
+    if remaining<=0:raise TimeoutError('Original anchored scientific cutoff exhausted')
+    if allow_STOP:
+        if (directory/'launch-claim.json').exists() or list((CACHE/'fits').glob('diagnostic-plan03-*')):
+            raise RuntimeError('No continuation replay')
+        if remaining<diagnostic_forecast(scope['endpoint_names'],None)['projected_seconds']:
+            raise TimeoutError('Frozen continuation ceiling no longer resource admitted')
+    stop=CACHE/'STOP';archive=directory/'prior-STOP'
+    if stop.exists():
+        if not allow_STOP or digest(stop)!=gate.get('prior_STOP_sha256'):raise RuntimeError('Active continuation STOP')
+    elif not archive.exists() or digest(archive)!=gate.get('prior_STOP_sha256'):
+        raise RuntimeError('Owned continuation STOP archive required')
+    return dict(packet,_scope=scope,_manifest=manifest,_boundary_entries=[pe,be,oe,se,re,ge,ae],
+        _fixed_entries=[me,ce,rse,bse,he],_packet_sha=pe['sha256'],_helper_bytes=helper,_gate=gate,
+        _original_started_unix=b['started_unix'])
 
 def require_diagnostic_gate(stage,allow_STOP=False):
     """New fixed proposal and fresh METHOD PRE; pilot approvals confer no authority."""
@@ -491,7 +559,7 @@ def supervised(stage,device):
         deadline=min(science_end(),p['_stage_started']+PILOT_SECONDS) if stage=='pilot' else science_end()
         if stage=='diagnostic':
             from research.phase_sparse_experiment import admission_forecast,diagnostic_forecast
-            resource=read(CACHE/'pilot'/'neutral-resource-packet.json')
+            resource=read(RESOURCE_CACHE/'pilot'/'neutral-resource-packet.json')
             forecast=(diagnostic_forecast if diagnostic_plan_active() else admission_forecast)(p['_scope']['comparisons'][0]['pending_new_fits'],resource)
             if deadline-time.time()<forecast['projected_seconds']:raise TimeoutError('First complete comparison and tail not admitted')
         free=int(subprocess.check_output(['nvidia-smi','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).splitlines()[0])
