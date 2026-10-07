@@ -77,7 +77,7 @@ def config():
             'source_provenance': [{'source_id': 'fake', 'split': 'train'}],
             'published_label_records': [{'is_robust': True}], 'label_protocol_status': 'unverified'})
     return {'models': [{'model_id': model, 'revision': rev, 'architecture': 'Fake'}
-                       for model, rev in runner.PINNED_MODELS.items()], 'cases': cases,
+                       for model, rev in runner.COLLECTION_MODELS.items()], 'cases': cases,
         'pilot_task_ids': ['0', '1'], 'variants_enabled': False, 'buffer_limit_bytes': runner.BUFFER_LIMIT,
         'attention_backend': 'eager', 'temperature': 1., 'top_k': 40, 'top_p': .95,
         'pilot_max_new_tokens': 256, 'main_max_new_tokens': 100_000, 'chunk_tokens': 64,
@@ -130,7 +130,7 @@ def exercise(root, cfg, statuses=None, skip=None, estimator=lambda *_: 1000, met
 
 
 def check_process_lifecycle():
-    assert runner.stage_deadline('pilot', 100_000, 1000) == 8200
+    assert runner.stage_deadline('pilot', 100_000, 1000) == 6200
     assert runner.stage_deadline('pilot', 6000, 1000) == 6000
     assert runner.stage_deadline('main', 100_000, 1000) == 100_000
     if not Path('/proc/self/stat').exists():
@@ -257,6 +257,10 @@ def check_remote_eos(uploader):
         deadline = time.monotonic() + 60
         assert runner.verified_eos(actual, pointer_key, deadline)
         assert not runner.verified_eos(actual, 'different-identity', deadline)
+        invalidated_key = hashlib.sha256(f'{pointer_key}/invalidated.json'.encode()).hexdigest()
+        invalidated = SimpleNamespace(service=remote,
+            _lookup=lambda key: [{'id': 'private-invalidation'}] if key == invalidated_key else actual._lookup(key))
+        assert not runner.verified_eos(invalidated, pointer_key, deadline)
         final = json.loads(records[pointer['final_receipt']['remote_id']][0])
         first_shard_id = final['commits'][0]['shard']['remote_id']
         data, receipt = records[first_shard_id]
@@ -275,15 +279,15 @@ def main():
     cfg = config()
     runner.validate_config(cfg)
     q = runner.queue(cfg, 'main')
-    assert [c['task_id'] for _, c, _ in q[:4]] == ['0'] * 4
-    assert [m['model_id'] for m, _, _ in q[:4]] == list(runner.PINNED_MODELS)
+    assert [c['task_id'] for _, c, _ in q[:3]] == ['0'] * 3
+    assert [m['model_id'] for m, _, _ in q[:3]] == list(runner.COLLECTION_MODELS)
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
         result, calls, attempts = exercise(root / 'normal', cfg)
-        assert len(calls) == 8 and len(set(attempts)) == 8
+        assert len(calls) == 6 and len(set(attempts)) == 6
         assert result['phase'] == 'pilot_finished_requires_review'
-        assert result['collected_cases'] == result['uploaded_cases'] == 8 and result['eos_cases'] == 0
-        assert result['started_generation'] and len(result['history']) > 16
+        assert result['collected_cases'] == result['uploaded_cases'] == 6 and result['eos_cases'] == 0
+        assert result['started_generation'] and len(result['history']) > 12
         assert all(row['buffer_bytes'] < runner.BUFFER_LIMIT for row in result['history'])
         actual_bytes = runner.buffer_bytes(root / 'normal/buffer')
         assert result['history'][-1]['buffer_bytes'] == actual_bytes
@@ -307,15 +311,15 @@ def main():
         _, _, new_attempts = exercise(root / 'normal', cfg)
         assert not set(attempts) & set(new_attempts), 'Restart must use new attempts'
         result, calls, _ = exercise(root / 'skip', cfg, skip=lambda *_: True)
-        assert not calls and result['skipped_verified_eos'] == 8
-        result, _, _ = exercise(root / 'eos', cfg, statuses=['EOS'] * 8)
-        assert result['eos_cases'] == 8
+        assert not calls and result['skipped_verified_eos'] == 6
+        result, _, _ = exercise(root / 'eos', cfg, statuses=['EOS'] * 6)
+        assert result['eos_cases'] == 6
         check_remote_eos(FakeUploader.instances[-1])
         for bad_metadata in ({'chunks_written': 3}, {'tokens_written': 129},
                              {'tokens_consumed_and_captured': 127}, {'generated_tokens_sampled': 65}):
             try:
                 exercise(root / ('bad-eos-' + next(iter(bad_metadata))), cfg,
-                    statuses=['EOS'] * 8, metadata_override=bad_metadata)
+                    statuses=['EOS'] * 6, metadata_override=bad_metadata)
             except ValueError:
                 assert not any(name == 'eos-complete.json'
                     for _, name, _, _ in FakeUploader.instances[-1].records)

@@ -84,5 +84,19 @@
     "Large array payloads and remote objects were not downloaded by the POST reviewer; verification used schemas, receipts, and recorded runtime assertions.",
     "Variants and predictor behavior are unverified."
   ],
-  "private_evidence_policy": "Raw tasks, task IDs, Drive IDs, keys, activation payloads and raw logs remain private and are excluded from Git."
+  "private_evidence_policy": "Raw tasks, task IDs, Drive IDs, keys, activation payloads and raw logs remain private and are excluded from Git.",
+  "subsequent_validation": {
+    "status": "DeepSeek prompt encoding invalidated; other models checked separately",
+    "discovered": "2026-10-07",
+    "affected_models": [
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+    ],
+    "affected_pilot_cases": 2,
+    "reason": "Transformers 5.14.1 AutoTokenizer rebuilt the pinned ByteLevel tokenizer as Llama Metaspace, altering all 209 wrapped original prompt token sequences. Mechanical residual checks did not validate prompt encoding.",
+    "other_models_prompt_token_mismatches": 0,
+    "other_models_checked_prompts_each": 209,
+    "private_invalidation_annotations_remote_verified": 3,
+    "invalidated_records_excluded_from_training_and_eos_resume": true,
+    "raw_records_preserved": true
+  }
 }

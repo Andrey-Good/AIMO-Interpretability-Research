@@ -1,0 +1,318 @@
+{
+  "experiment_id": "molab-native-tokenizer-repair-20261007",
+  "status": "mechanical_pilot_accepted_main_authorized",
+  "kind": "native_tokenizer_compatibility_and_three_model_collection_diagnostic",
+  "source_sha256": {
+    "_molab_collector.py": "bb9a0ec6a08b123005d1a617c53963f02ea68350c3731d7e90c86b7e05042d22",
+    "_molab_io.py": "6aaf2762e520ceaf4095efe334d72ce46f0db5cf5fa0f9f49e5b19a993add7cf",
+    "_molab_runner.py": "b273a1d1317d924a6ac1b8c0ef104f5f60416f300ff83db2d9d3861139aec877"
+  },
+  "cpu_validation": {
+    "generation_run": false,
+    "models": [
+      {
+        "auto_class": "LlamaTokenizer",
+        "auto_component_mismatch": [
+          "model",
+          "normalizer",
+          "pre_tokenizer",
+          "decoder"
+        ],
+        "auto_prompt_token_mismatches": 209,
+        "auto_rendered_prompt_mismatches": 0,
+        "auto_sample_token_mismatches": 6,
+        "backend_drift_rejected": true,
+        "chat_template_sha256": [
+          "53671bac29bcb3e1f95f51b8c77d85a6011b66dc38bd23dce64eef04384a976b"
+        ],
+        "checked_prompts": 209,
+        "checked_standalone_originals": 209,
+        "checked_synthetics": 6,
+        "eos_token_id": 151645,
+        "fixed_native_id_and_decode_mismatches": 0,
+        "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+        "native_normalized_originals": 0,
+        "pad_token_id": 151645,
+        "proof": {
+          "backend_fingerprint": {
+            "added_tokens": "abacbc2ac62f34b4f7a45dd26c8b707cfca6a2bb836c127858b4ba58d0b3b768",
+            "decoder": "4942970eeb62af80cf8c4eb5d864699b914996b14b6a5e083528e3eed7dfc44d",
+            "model": "19f1c196940e3774164637c8133178ccc284d1a6b6a5c761fd2b700c8fc5b07a",
+            "normalizer": "5628358406a1a2864e0f9e853618fc4d47d359acf10253558d0c18886de3f06e",
+            "post_processor": "4942970eeb62af80cf8c4eb5d864699b914996b14b6a5e083528e3eed7dfc44d",
+            "pre_tokenizer": "78d576476d401e55be4850cbdeeb3183809b5bb60da2d2e20872c6d43a2db99e",
+            "vocabulary": "f7c1e3608d612847103a2581f5c3d4e0ef7a0e0ee05fa0c5f139b12ad1f19bfe"
+          },
+          "declared_added_token_overlay": [],
+          "loader": "pinned-json-generic-fast-v1",
+          "native_backend_verified": true,
+          "tokenizer_config_sha256": "78872f2c1f0a5fb79d5872dbacb4c83991ef416315a25f34659e6a7c34108027",
+          "tokenizer_json_sha256": "47d3a3ffb1ff38eb6a22f8a2d207306bfa3ea2499ff70df4baeaa559bf7453c7"
+        },
+        "revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa"
+      },
+      {
+        "auto_class": "Qwen2Tokenizer",
+        "auto_component_mismatch": [
+          "pre_tokenizer",
+          "decoder"
+        ],
+        "auto_prompt_token_mismatches": 0,
+        "auto_rendered_prompt_mismatches": 0,
+        "auto_sample_token_mismatches": 0,
+        "backend_drift_rejected": true,
+        "chat_template_sha256": [
+          "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+        ],
+        "checked_prompts": 209,
+        "checked_standalone_originals": 209,
+        "checked_synthetics": 6,
+        "eos_token_id": 248046,
+        "fixed_native_id_and_decode_mismatches": 0,
+        "model_id": "Qwen/Qwen3.5-4B",
+        "native_normalized_originals": 0,
+        "pad_token_id": 248044,
+        "proof": {
+          "backend_fingerprint": {
+            "added_tokens": "b9a3adcc43f7f0d345f3fc2a59353df0a1fb4c228ca845a2b094ebe13ff52d3f",
+            "decoder": "4942970eeb62af80cf8c4eb5d864699b914996b14b6a5e083528e3eed7dfc44d",
+            "model": "028a8aa14a411ea601bbc7c9a88b232f3eeab0d4f6b0702a746b10e5cc45c365",
+            "normalizer": "5628358406a1a2864e0f9e853618fc4d47d359acf10253558d0c18886de3f06e",
+            "post_processor": "4942970eeb62af80cf8c4eb5d864699b914996b14b6a5e083528e3eed7dfc44d",
+            "pre_tokenizer": "b36f1669c1fd93eaec200835899e8c42217d172fcb9dd3f4fe725920aec5a8b3",
+            "vocabulary": "467543819daf0b32f85b6b8e9097aa1ac1675affa59836c26acbc4a22eb83f0f"
+          },
+          "declared_added_token_overlay": [
+            {
+              "content": "<|audio_start|>",
+              "id": 248070,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<|audio_end|>",
+              "id": 248071,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<tts_pad>",
+              "id": 248072,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<tts_text_bos>",
+              "id": 248073,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<tts_text_eod>",
+              "id": 248074,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<tts_text_bos_single>",
+              "id": 248075,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            },
+            {
+              "content": "<|audio_pad|>",
+              "id": 248076,
+              "lstrip": false,
+              "normalized": false,
+              "rstrip": false,
+              "single_word": false,
+              "special": true
+            }
+          ],
+          "loader": "pinned-json-generic-fast-v1",
+          "native_backend_verified": true,
+          "tokenizer_config_sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+          "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+        },
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+      },
+      {
+        "auto_class": "Qwen2Tokenizer",
+        "auto_component_mismatch": [
+          "pre_tokenizer",
+          "decoder"
+        ],
+        "auto_prompt_token_mismatches": 0,
+        "auto_rendered_prompt_mismatches": 0,
+        "auto_sample_token_mismatches": 0,
+        "backend_drift_rejected": true,
+        "chat_template_sha256": [
+          "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f"
+        ],
+        "checked_prompts": 209,
+        "checked_standalone_originals": 209,
+        "checked_synthetics": 6,
+        "eos_token_id": 151643,
+        "fixed_native_id_and_decode_mismatches": 0,
+        "model_id": "Skywork/Skywork-OR1-Math-7B",
+        "native_normalized_originals": 0,
+        "pad_token_id": 151643,
+        "proof": {
+          "backend_fingerprint": {
+            "added_tokens": "3a3ac272236264f59256e6f25ca15a305aacc6d028929b229666aff367012674",
+            "decoder": "4942970eeb62af80cf8c4eb5d864699b914996b14b6a5e083528e3eed7dfc44d",
+            "model": "19f1c196940e3774164637c8133178ccc284d1a6b6a5c761fd2b700c8fc5b07a",
+            "normalizer": "5628358406a1a2864e0f9e853618fc4d47d359acf10253558d0c18886de3f06e",
+            "post_processor": "496a2cd2a98ad8e8d2ebef5d11a73a80c936d20f282bf50d2424ffe333611dd1",
+            "pre_tokenizer": "78d576476d401e55be4850cbdeeb3183809b5bb60da2d2e20872c6d43a2db99e",
+            "vocabulary": "e7801c2a28b7cd98e5afda9304858d92d46558165e7a2aacb9b607d95a4b544a"
+          },
+          "declared_added_token_overlay": [],
+          "loader": "pinned-json-generic-fast-v1",
+          "native_backend_verified": true,
+          "tokenizer_config_sha256": "8c32f3b0afaf748b128843f4301cc267e9384a83e7a2b40054fb77b1d2cfba5b",
+          "tokenizer_json_sha256": "e20ddafc659ba90242154b55275402edeca0715e5dbb30f56815a4ce081f4893"
+        },
+        "revision": "fcef970f1d10682f13c182b280146a194ed57d1e"
+      },
+      {
+        "auto_class": "TokenizersBackend",
+        "auto_component_mismatch": [
+          "post_processor"
+        ],
+        "auto_prompt_token_mismatches": 0,
+        "auto_rendered_prompt_mismatches": 0,
+        "auto_sample_token_mismatches": 0,
+        "backend_drift_rejected": true,
+        "chat_template_sha256": [
+          "6d549883b5ed12879e191845c256a30c7dfd4eced0a4f160060a3ea0199d9e3a"
+        ],
+        "checked_prompts": 209,
+        "checked_standalone_originals": 209,
+        "checked_synthetics": 6,
+        "eos_token_id": 100257,
+        "fixed_native_id_and_decode_mismatches": 0,
+        "model_id": "allenai/Olmo-3-7B-Think",
+        "native_normalized_originals": 0,
+        "pad_token_id": 100277,
+        "proof": {
+          "backend_fingerprint": {
+            "added_tokens": "ac16ca9e35c01e6da874d2b519e9c4ca5d0d78888e1422bc80a62f09e1b941e8",
+            "decoder": "1d64d97add535d9ad91561aabea254849cf7f2ea4b924cc61c17152f1dd6e672",
+            "model": "3b196d4b604d419944f6241e0835746175a66d1d43c981121092047e42f7728c",
+            "normalizer": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "post_processor": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pre_tokenizer": "6064585864296eaac6a506aec2e9ecfacf82674ac7d97aad878a1acaa18bcb26",
+            "vocabulary": "97727c8b82665b294582c351b25d1bfed8f95feef692209e133e3b7c84655128"
+          },
+          "declared_added_token_overlay": [],
+          "loader": "pinned-json-generic-fast-v1",
+          "native_backend_verified": true,
+          "tokenizer_config_sha256": "e7ea56bef75ad5257b13dc09bfe3033e8cd742eb42233e9b57726d53be9f7ead",
+          "tokenizer_json_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+        },
+        "revision": "d97e442d7cc678210054dbcc9b440894d62c89a4"
+      }
+    ],
+    "status": "passed",
+    "unit": "prompt encoding and native tokenizer backend on CPU",
+    "weights_loaded": false
+  },
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.14.1",
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "accelerate": "1.13.0"
+  },
+  "budget_checks": {
+    "policy": "per_sandbox_12h",
+    "stop_reserve_seconds": 900,
+    "pilot_stage_max_seconds": 7200,
+    "successive_sessions_authorized": true,
+    "global_wall_expiry": null,
+    "targeted_stdlib_check": "PASS"
+  },
+  "limitations": [
+    "Capped mechanical diagnostics; no EOS, mathematical correctness, predictor quality or robustness claim.",
+    "Pilot cap256 does not establish100k/context-bound behavior.",
+    "Large remote activation payloads not redownloaded; final/manifest hashes and sizes verified, one64-token range checked.",
+    "Prior DeepSeek attempts invalidated privately for nonnative tokenizer pipeline; raw traces preserved.",
+    "Historical CPU audit covered4pinnedmodels; new GPU collection excludes Qwen and covers3models."
+  ],
+  "gpu_pilot": {
+    "cases": 6,
+    "originals": 2,
+    "models": 3,
+    "model_ids": [
+      "Skywork/Skywork-OR1-Math-7B",
+      "allenai/Olmo-3-7B-Think",
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+    ],
+    "qwen_new_gpu_excluded": true,
+    "captured_tokens": 2214,
+    "prompt_tokens": 678,
+    "generated_tokens": 1536,
+    "chunks": 38,
+    "uploaded_finals": 6,
+    "verified_final_manifest_receipts": 44,
+    "stop_counts": {
+      "MAX_GENERATION_CAP": 6,
+      "EOS": 0
+    },
+    "reference_comparisons": 203050,
+    "residual_bit_mismatches": 0,
+    "full_contiguous_coverage": true,
+    "all_cap256": true,
+    "native_actual_prompt_ids_verified": 6,
+    "small_remote_token_range_sanity": {
+      "bytes": 16384,
+      "tokens": 64,
+      "exact_prompt_prefix_ids": true
+    },
+    "config_sha256": "083980c3b8c271e8159016e00cf9acd21e073aaf4d56d69715b09093e0a6e989",
+    "input_source_sha256": "3eecd9c59f64cbef078e371bab540ccc832469e30e070d7ff49d4d0781bc64da",
+    "settings": {
+      "seed": 0,
+      "temperature": 1.0,
+      "top_k": 40,
+      "top_p": 0.95,
+      "attention_backend": "eager",
+      "dtype": "bfloat16",
+      "chunk_tokens": 64,
+      "max_new_tokens": 256,
+      "buffer_limit_bytes": 2147483648
+    },
+    "independent_POST": {
+      "acceptance": "mechanical_only",
+      "reviewer": "fresh GPT-6 Sol without prior chat history",
+      "verified": "Exact source/config hashes,6finalrecords,38manifests,44receiptSHA+sizes,coverage/nativeinput/reference totals",
+      "limitation": "Reviewer did not independently read large NPZ arrays; no correctness/EOS/long-context evidence."
+    },
+    "runtime": {
+      "elapsed_seconds": 419.0819881670013,
+      "peak_buffer_bytes": 186799498,
+      "max_pending_upload_bytes": 38289364,
+      "final_buffer_bytes": 27728,
+      "final_pending_upload_bytes": 0
+    }
+  }
+}

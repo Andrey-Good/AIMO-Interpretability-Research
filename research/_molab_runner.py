@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import datetime
 import argparse
 import gc
 import hashlib
@@ -23,6 +24,8 @@ PINNED_MODELS = {
     'Skywork/Skywork-OR1-Math-7B': 'fcef970f1d10682f13c182b280146a194ed57d1e',
     'allenai/Olmo-3-7B-Think': 'd97e442d7cc678210054dbcc9b440894d62c89a4',
 }
+COLLECTION_MODELS = {key: revision for key, revision in PINNED_MODELS.items()
+                     if key != 'Qwen/Qwen3.5-4B'}
 
 
 def digest(value):
@@ -32,8 +35,8 @@ def digest(value):
 
 def validate_config(config):
     models = config['models']
-    if len(models) != 4 or {m['model_id']: m['revision'] for m in models} != PINNED_MODELS:
-        raise ValueError('Exactly the four approved pinned revisions are required')
+    if len(models) != 3 or {m['model_id']: m['revision'] for m in models} != COLLECTION_MODELS:
+        raise ValueError('Exactly the three approved collection revisions are required; Qwen is excluded')
     if config.get('variants_enabled') is not False:
         raise ValueError('Variants are outside this session')
     fixed = {'buffer_limit_bytes': BUFFER_LIMIT, 'attention_backend': 'eager',
@@ -130,6 +133,9 @@ def _remote_bytes(service, file_id, deadline):
 
 def verified_eos(uploader, identity, deadline):
     """Skip only an EOS pointer whose final record and all covering artifacts still verify."""
+    invalidated_key = hashlib.sha256(f'{identity}/invalidated.json'.encode()).hexdigest()
+    if uploader._lookup(invalidated_key):
+        return False  # private invalidation annotation excludes this identity from reuse
     object_key = hashlib.sha256(f'{identity}/eos-complete.json'.encode()).hexdigest()
     found = uploader._lookup(object_key)
     if not found:
@@ -163,7 +169,80 @@ def verified_eos(uploader, identity, deadline):
     return True
 
 
+def tokenizer_backend_fingerprint(backend):
+    """Hash the native encoding/decoding pipeline, including the complete vocabulary."""
+    value = json.loads(backend.to_str())
+    result = {key: digest(value.get(key)) for key in
+              ('model', 'normalizer', 'pre_tokenizer', 'post_processor', 'decoder', 'added_tokens')}
+    result['vocabulary'] = digest(backend.get_vocab())
+    return result
+
+
+def load_native_tokenizer(spec, cache_dir):
+    """Load the pinned serialized backend without AutoTokenizer class reconstruction."""
+    from tokenizers import Tokenizer
+    from transformers import PreTrainedTokenizerFast
+    from transformers.utils.hub import cached_file
+
+    common = dict(revision=spec['revision'], cache_dir=str(cache_dir))
+    paths = {name: Path(cached_file(spec['model_id'], name, **common)) for name in
+             ('tokenizer.json', 'tokenizer_config.json')}
+    for path in paths.values():
+        revision = next((p.name for p in path.parents if p.parent.name == 'snapshots'), None)
+        if revision != spec['revision']:
+            raise ValueError('Tokenizer artifact differs from pinned revision')
+    native = Tokenizer.from_file(str(paths['tokenizer.json']))
+    config = json.loads(paths['tokenizer_config.json'].read_text())
+    # The official config may declare additional serialized AddedTokens (Qwen
+    # declares seven audio/tts tokens). Apply only these exact records and IDs.
+    from tokenizers import AddedToken
+    added_overlay = []
+    existing = {item['id']: item for item in json.loads(native.to_str())['added_tokens']}
+    for token_id, record in sorted(config.get('added_tokens_decoder', {}).items(), key=lambda pair: int(pair[0])):
+        token_id = int(token_id)
+        expected_record = {'id': token_id, **record}
+        if token_id in existing:
+            if existing[token_id] != expected_record:
+                raise ValueError('Native tokenizer/config AddedToken properties conflict')
+            continue
+        if native.token_to_id(record['content']) is not None:
+            raise ValueError('Configured AddedToken collides with native vocabulary')
+        native.add_tokens([AddedToken(**record)])
+        if native.token_to_id(record['content']) != token_id:
+            raise ValueError('Configured AddedToken ID differs from declared native ID')
+        added_overlay.append(expected_record)
+    # This generic public loader retains tokenizer configuration, special tokens,
+    # and external chat_template.jinja files while loading tokenizer.json directly.
+    tokenizer = PreTrainedTokenizerFast.from_pretrained(
+        spec['model_id'], trust_remote_code=False, **common)
+    # The generic constructor can inject an empty postprocessor when the native
+    # file has none. Restore that exact native component through tokenizers' API.
+    tokenizer.backend_tokenizer.post_processor = native.post_processor
+    expected = tokenizer_backend_fingerprint(native)
+    actual = tokenizer_backend_fingerprint(tokenizer.backend_tokenizer)
+    if actual != expected:
+        raise ValueError('Loaded tokenizer encoding/decoding backend differs from pinned tokenizer.json')
+    for key in ('bos_token', 'eos_token', 'pad_token', 'unk_token', 'sep_token', 'cls_token', 'mask_token'):
+        value = config.get(key)
+        if isinstance(value, dict):
+            value = value['content']
+        if value is not None and str(getattr(tokenizer, key, None)) != value:
+            raise ValueError(f'Loaded tokenizer changed configured {key}')
+    collector._choose_chat_template(tokenizer, {})  # fail closed if no exact template exists
+    tokenizer._molab_native = {
+        'loader': 'pinned-json-generic-fast-v1',
+        'tokenizer_json_sha256': sha256_file(paths['tokenizer.json']),
+        'tokenizer_config_sha256': sha256_file(paths['tokenizer_config.json']),
+        'backend_fingerprint': actual,
+        'declared_added_token_overlay': added_overlay,
+        'native_backend_verified': True,
+    }
+    return tokenizer
+
+
 def load_model(spec, cache_dir):
+    if COLLECTION_MODELS.get(spec['model_id']) != spec['revision']:
+        raise ValueError('Model is outside the approved collection allowlist')
     import torch
     import transformers
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
@@ -172,7 +251,7 @@ def load_model(spec, cache_dir):
         raise RuntimeError('Native BF16 GPU required')
     cls = getattr(transformers, spec['architecture'])
     common = dict(revision=spec['revision'], trust_remote_code=False, cache_dir=str(cache_dir))
-    tokenizer = transformers.AutoTokenizer.from_pretrained(spec['model_id'], **common)
+    tokenizer = load_native_tokenizer(spec, cache_dir)
     model = cls.from_pretrained(spec['model_id'], **common, dtype='auto',
                                attn_implementation='eager', device_map={'': 0})
     if getattr(model.config, '_commit_hash', None) != spec['revision']:
@@ -191,7 +270,7 @@ def load_model(spec, cache_dir):
     if dtypes != {torch.bfloat16} or getattr(model, 'is_quantized', False):
         raise TypeError(f'Expected native BF16 parameters, observed {dtypes}')
     model.eval()
-    model._molab_runtime = {}
+    model._molab_runtime = {'tokenizer': tokenizer._molab_native}
     if spec['model_id'] == 'Qwen/Qwen3.5-4B':
         import importlib
         module = importlib.import_module(type(model).__module__)
@@ -437,6 +516,17 @@ def stage_deadline(stage, container_deadline, now=None):
     return min(container_deadline, now + 7200) if stage == 'pilot' else container_deadline
 
 
+def bounded_session_deadline(requested, policy, container_deadline, now=None):
+    """Bound each sandbox independently; successive sessions have no global expiry."""
+    if policy != 'per_sandbox_12h':
+        raise ValueError('Explicit per-sandbox lifecycle policy required')
+    now = time.monotonic() if now is None else now
+    deadline = min(requested, container_deadline)
+    if deadline <= now:
+        raise ValueError('Sandbox lifecycle budget has expired')
+    return deadline
+
+
 def process_info(pid):
     """Linux PID identity; zombies have finished even while their parent has not reaped."""
     try:
@@ -566,6 +656,7 @@ def _watchdog(args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config')
+    parser.add_argument('--config-sha256')
     parser.add_argument('--folder-id')
     parser.add_argument('--root', required=True)
     parser.add_argument('--stage', choices=('pilot', 'main'))
@@ -575,6 +666,14 @@ def main():
     parser.add_argument('--start-ticks', type=int)
     parser.add_argument('--launch-id')
     args = parser.parse_args()
+    if not args.config or not args.config_sha256:
+        parser.error('Worker and watchdog require an exact reviewed config SHA256')
+    payload = Path(args.config).read_bytes()
+    if hashlib.sha256(payload).hexdigest() != args.config_sha256:
+        raise ValueError('Private config differs from the exact reviewed artifact')
+    config = json.loads(payload)
+    args.deadline = bounded_session_deadline(args.deadline, config['session_budget_policy'],
+                                            earliest_session_deadline())
     if args.watchdog:
         if args.pid is None or args.start_ticks is None or not args.launch_id:
             parser.error('Watchdog requires PID, start-ticks and launch-id')
@@ -582,8 +681,14 @@ def main():
         return
     if not args.config or not args.folder_id or not args.stage:
         parser.error('Worker requires config, folder-id and explicit stage')
-    if args.deadline > earliest_session_deadline() + 1:
-        raise ValueError('Requested deadline exceeds container twelve-hour limit')
+    if config.get('input_sha256'):
+        source = Path(config['input_source_path']).read_bytes()
+        if hashlib.sha256(source).hexdigest() != config['input_sha256']:
+            raise ValueError('Private input source differs from the reviewed manifest SHA256')
+        tasks = json.loads(source)['tasks']
+        if [(t['task_id'], t['original_text']) for t in tasks] != [
+                (c['task_id'], c['original_text']) for c in config['cases']]:
+            raise ValueError('Configured original tasks differ from the reviewed input source')
     root = Path(args.root)
     root.mkdir(parents=True, exist_ok=True)
     import fcntl
@@ -597,7 +702,6 @@ def main():
     from gdrive_fsspec import GoogleDriveFileSystem
     fs = GoogleDriveFileSystem(token='cache', use_listings_cache=False, skip_instance_cache=True,
                               auth_kwargs={'use_local_webserver': False})
-    config = json.loads(Path(args.config).read_text())
     run_session(config, fs.service, args.folder_id, root, args.stage, args.deadline,
                 stop_requested=lambda: (root / 'STOP').exists())
 
