@@ -1,0 +1,1261 @@
+{
+  "experiment_id": "second-gru-comparison-v1",
+  "status": "ACCEPTED_LIMITED_EXPLORATORY_FIXED_PROTOCOL_MEASUREMENT",
+  "settings_file": "settings.json",
+  "acceptance": {
+    "findings_shared_before_ROOT_acceptance": true,
+    "independent_POST_verdict": "PASS_EXPLORATORY_PROTOCOL_RESULTS_WITH_LIMITS",
+    "original_PRE_plus_same_focused_verification": true,
+    "different_fresh_actual_POST": true,
+    "PRE_review_sha256": "885574e049f8a950057db5b165bb2d2ea16004c68007db9cd7af1593e892ecec",
+    "PRE_receipt_sha256": "554de49f90f6074f5b08c1d05ced63e2e807af2739abcf86bb58c2aba2ca4ecb",
+    "focused_PRE_review_sha256": "ce6a05c015091ca94f9ec64dea717913fa0a97e9745d5f3f5e529d5a8d879bae",
+    "focused_PRE_receipt_sha256": "2745c953c0eb25f4cb19ad8b50bd1150e6164393b7f1407d24a4decacef0765c",
+    "actual_POST_review_sha256": "fd443ed0b76281bd10979a8e69d6084ba44d7493d36febb3638b0939c6ec95ec",
+    "actual_POST_receipt_sha256": "03e83c9aaf13f5a62f0e5ccbde642937108ef6e672c9b32cfe05f8015db82653",
+    "actual_POST_packet_sha256": "9f1662bcf8e0945a6c6825afc8992093789366a398c24cda9fdbb28a9e68d27f"
+  },
+  "population": {
+    "train_cases": 249,
+    "train_families": 42,
+    "train_positive_families": 21,
+    "train_negative_families": 21,
+    "validation_cases": 129,
+    "validation_families": 22,
+    "validation_positive_families": 11,
+    "validation_negative_families": 11,
+    "excluded_outer_families": 8,
+    "disjoint_train_validation_outer": true,
+    "validation_previously_examined": true
+  },
+  "results": [
+    {
+      "method": "weighted_mean",
+      "seed": 7143,
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "logloss": 0.4041495188677282,
+        "AUROC": 1.0,
+        "Brier": 0.11216447539668821,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.6085881452975532,
+        "AUROC": 0.8429752066115703,
+        "Brier": 0.20889751112244878,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "validation_conditional_paired_CI_vs_mean": {
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "logloss",
+          "AUROC",
+          "Brier"
+        ],
+        "delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ci95": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+      },
+      "training": {
+        "epochs": 0,
+        "best_epoch": 0,
+        "seconds": 0.0,
+        "history": []
+      }
+    },
+    {
+      "method": "pooled_logistic",
+      "seed": 7143,
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "logloss": 0.1783995004715436,
+        "AUROC": 1.0,
+        "Brier": 0.03301961864628219,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5472968876804447,
+        "AUROC": 0.8677685950413223,
+        "Brier": 0.18604658182898468,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "validation_conditional_paired_CI_vs_mean": {
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "logloss",
+          "AUROC",
+          "Brier"
+        ],
+        "delta": [
+          0.0,
+          0.0,
+          -0.06129125761710852,
+          0.024793388429751984,
+          -0.022850929293464106
+        ],
+        "ci95": [
+          [
+            0.0,
+            0.0,
+            -0.13186281298765562,
+            -0.06611570247933884,
+            -0.053272621011639765
+          ],
+          [
+            0.0,
+            0.0,
+            0.010337494727894622,
+            0.12396694214876047,
+            0.008334777170570302
+          ]
+        ],
+        "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+      },
+      "training": {
+        "epochs": 0,
+        "best_epoch": 0,
+        "seconds": 0.021182600000429375,
+        "history": []
+      }
+    },
+    {
+      "method": "gru4",
+      "seed": 7143,
+      "train": {
+        "accuracy": 0.0,
+        "balanced_accuracy": 0.0,
+        "logloss": 0.7056481612260282,
+        "AUROC": 0.0,
+        "Brier": 0.25625002184127244,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.13636363636363635,
+        "balanced_accuracy": 0.13636363636363635,
+        "logloss": 0.6976232195426142,
+        "AUROC": 0.11570247933884295,
+        "Brier": 0.25223794993200593,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "validation_conditional_paired_CI_vs_mean": {
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "logloss",
+          "AUROC",
+          "Brier"
+        ],
+        "delta": [
+          -0.5909090909090909,
+          -0.5909090909090909,
+          0.08903507424506096,
+          -0.7272727272727274,
+          0.04334043880955715
+        ],
+        "ci95": [
+          [
+            -0.8181818181818182,
+            -0.8181818181818182,
+            0.030291362367184143,
+            -0.9669421487603305,
+            0.014837211223932667
+          ],
+          [
+            -0.36363636363636365,
+            -0.36363636363636365,
+            0.14758936897608632,
+            -0.3801652892561984,
+            0.07176907844389935
+          ]
+        ],
+        "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+      },
+      "training": {
+        "epochs": 48,
+        "best_epoch": 48,
+        "seconds": 6.226937100000214,
+        "history": [
+          {
+            "epoch": 1,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7191826701164246,
+            "inner_family_LL": 0.7032916828035122
+          },
+          {
+            "epoch": 2,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7188045382499695,
+            "inner_family_LL": 0.7030887787764226
+          },
+          {
+            "epoch": 3,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.718431830406189,
+            "inner_family_LL": 0.7028910244611817
+          },
+          {
+            "epoch": 4,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7180646061897278,
+            "inner_family_LL": 0.7026983846658078
+          },
+          {
+            "epoch": 5,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7177029848098755,
+            "inner_family_LL": 0.7025108153075031
+          },
+          {
+            "epoch": 6,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.717346727848053,
+            "inner_family_LL": 0.7023282868155643
+          },
+          {
+            "epoch": 7,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7169961333274841,
+            "inner_family_LL": 0.7021507411948719
+          },
+          {
+            "epoch": 8,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7166509032249451,
+            "inner_family_LL": 0.7019781563595279
+          },
+          {
+            "epoch": 9,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7163111567497253,
+            "inner_family_LL": 0.7018104774067642
+          },
+          {
+            "epoch": 10,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7159768342971802,
+            "inner_family_LL": 0.701647649350751
+          },
+          {
+            "epoch": 11,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7156478762626648,
+            "inner_family_LL": 0.7014896153042641
+          },
+          {
+            "epoch": 12,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7153241634368896,
+            "inner_family_LL": 0.7013362761661105
+          },
+          {
+            "epoch": 13,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7150055766105652,
+            "inner_family_LL": 0.7011875325204152
+          },
+          {
+            "epoch": 14,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7146919965744019,
+            "inner_family_LL": 0.7010432787410344
+          },
+          {
+            "epoch": 15,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7143833041191101,
+            "inner_family_LL": 0.7009033761721226
+          },
+          {
+            "epoch": 16,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7140794992446899,
+            "inner_family_LL": 0.7007676866393241
+          },
+          {
+            "epoch": 17,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7137802243232727,
+            "inner_family_LL": 0.7006360129632158
+          },
+          {
+            "epoch": 18,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7134853601455688,
+            "inner_family_LL": 0.7005081964509124
+          },
+          {
+            "epoch": 19,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7131946682929993,
+            "inner_family_LL": 0.7003840444522716
+          },
+          {
+            "epoch": 20,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7129079103469849,
+            "inner_family_LL": 0.7002633429591271
+          },
+          {
+            "epoch": 21,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7126250267028809,
+            "inner_family_LL": 0.7001458827136224
+          },
+          {
+            "epoch": 22,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7123457193374634,
+            "inner_family_LL": 0.7000314694978266
+          },
+          {
+            "epoch": 23,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7120698690414429,
+            "inner_family_LL": 0.6999198809739503
+          },
+          {
+            "epoch": 24,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7117971181869507,
+            "inner_family_LL": 0.6998109034297914
+          },
+          {
+            "epoch": 25,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.711527407169342,
+            "inner_family_LL": 0.699704347227666
+          },
+          {
+            "epoch": 26,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7112605571746826,
+            "inner_family_LL": 0.69960002681178
+          },
+          {
+            "epoch": 27,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7109962701797485,
+            "inner_family_LL": 0.6994977662917147
+          },
+          {
+            "epoch": 28,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7107346057891846,
+            "inner_family_LL": 0.6993973969737423
+          },
+          {
+            "epoch": 29,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7104753255844116,
+            "inner_family_LL": 0.6992987549279497
+          },
+          {
+            "epoch": 30,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7102183699607849,
+            "inner_family_LL": 0.6992017179725754
+          },
+          {
+            "epoch": 31,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7099634408950806,
+            "inner_family_LL": 0.6991061439833209
+          },
+          {
+            "epoch": 32,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7097106575965881,
+            "inner_family_LL": 0.6990119170612732
+          },
+          {
+            "epoch": 33,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7094597816467285,
+            "inner_family_LL": 0.6989189366943924
+          },
+          {
+            "epoch": 34,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7092107534408569,
+            "inner_family_LL": 0.6988270979061311
+          },
+          {
+            "epoch": 35,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7089633941650391,
+            "inner_family_LL": 0.6987363018140438
+          },
+          {
+            "epoch": 36,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7087178230285645,
+            "inner_family_LL": 0.6986464778567976
+          },
+          {
+            "epoch": 37,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7084739208221436,
+            "inner_family_LL": 0.6985575668125903
+          },
+          {
+            "epoch": 38,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7082314491271973,
+            "inner_family_LL": 0.6984694633856786
+          },
+          {
+            "epoch": 39,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7079905271530151,
+            "inner_family_LL": 0.6983821318248743
+          },
+          {
+            "epoch": 40,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7077509760856628,
+            "inner_family_LL": 0.6982955200438955
+          },
+          {
+            "epoch": 41,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7075128555297852,
+            "inner_family_LL": 0.6982095773439851
+          },
+          {
+            "epoch": 42,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7072759866714478,
+            "inner_family_LL": 0.6981242454802099
+          },
+          {
+            "epoch": 43,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7070404887199402,
+            "inner_family_LL": 0.6980394866934059
+          },
+          {
+            "epoch": 44,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7068061232566833,
+            "inner_family_LL": 0.6979552774941443
+          },
+          {
+            "epoch": 45,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7065730094909668,
+            "inner_family_LL": 0.6978715769685632
+          },
+          {
+            "epoch": 46,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7063409686088562,
+            "inner_family_LL": 0.6977883390349825
+          },
+          {
+            "epoch": 47,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7061100006103516,
+            "inner_family_LL": 0.6977055636640733
+          },
+          {
+            "epoch": 48,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7058801651000977,
+            "inner_family_LL": 0.6976232195426142
+          }
+        ]
+      }
+    },
+    {
+      "method": "gru4",
+      "seed": 8143,
+      "train": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "logloss": 0.7607431385312177,
+        "AUROC": 0.0,
+        "Brier": 0.2816967811524775,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "logloss": 0.7506593207496124,
+        "AUROC": 0.11570247933884295,
+        "Brier": 0.2771745514054499,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "validation_conditional_paired_CI_vs_mean": {
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "logloss",
+          "AUROC",
+          "Brier"
+        ],
+        "delta": [
+          -0.2272727272727273,
+          -0.2272727272727273,
+          0.14207117545205916,
+          -0.7272727272727274,
+          0.0682770402830011
+        ],
+        "ci95": [
+          [
+            -0.36363636363636365,
+            -0.36363636363636365,
+            0.08296702814669261,
+            -0.9586776859504132,
+            0.039646502266804697
+          ],
+          [
+            -0.09090909090909094,
+            -0.09090909090909094,
+            0.20141861180018011,
+            -0.3884297520661157,
+            0.09687925045492779
+          ]
+        ],
+        "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+      },
+      "training": {
+        "epochs": 48,
+        "best_epoch": 48,
+        "seconds": 5.815753800000493,
+        "history": [
+          {
+            "epoch": 1,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.797701358795166,
+            "inner_family_LL": 0.780404185178408
+          },
+          {
+            "epoch": 2,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7967367768287659,
+            "inner_family_LL": 0.7794829586385049
+          },
+          {
+            "epoch": 3,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7957817316055298,
+            "inner_family_LL": 0.7785763211007855
+          },
+          {
+            "epoch": 4,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7948364615440369,
+            "inner_family_LL": 0.7776888418463465
+          },
+          {
+            "epoch": 5,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.793900728225708,
+            "inner_family_LL": 0.7768261420237295
+          },
+          {
+            "epoch": 6,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7929742932319641,
+            "inner_family_LL": 0.7759915142735501
+          },
+          {
+            "epoch": 7,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7920569777488708,
+            "inner_family_LL": 0.7751838706948034
+          },
+          {
+            "epoch": 8,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.79114830493927,
+            "inner_family_LL": 0.7743995951747014
+          },
+          {
+            "epoch": 9,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7902482748031616,
+            "inner_family_LL": 0.7736348879305666
+          },
+          {
+            "epoch": 10,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.789356529712677,
+            "inner_family_LL": 0.7728865365404803
+          },
+          {
+            "epoch": 11,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7884732484817505,
+            "inner_family_LL": 0.7721522741965472
+          },
+          {
+            "epoch": 12,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7875983119010925,
+            "inner_family_LL": 0.7714303798045627
+          },
+          {
+            "epoch": 13,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7867317199707031,
+            "inner_family_LL": 0.770719698148267
+          },
+          {
+            "epoch": 14,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.785873532295227,
+            "inner_family_LL": 0.7700193819437137
+          },
+          {
+            "epoch": 15,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7850235104560852,
+            "inner_family_LL": 0.7693287939043665
+          },
+          {
+            "epoch": 16,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7841817736625671,
+            "inner_family_LL": 0.7686474562909722
+          },
+          {
+            "epoch": 17,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7833485007286072,
+            "inner_family_LL": 0.7679750292369437
+          },
+          {
+            "epoch": 18,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7825233936309814,
+            "inner_family_LL": 0.7673111572455901
+          },
+          {
+            "epoch": 19,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7817065119743347,
+            "inner_family_LL": 0.766655649996056
+          },
+          {
+            "epoch": 20,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7808979153633118,
+            "inner_family_LL": 0.7660082632359085
+          },
+          {
+            "epoch": 21,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7800973653793335,
+            "inner_family_LL": 0.7653688266650335
+          },
+          {
+            "epoch": 22,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.779305100440979,
+            "inner_family_LL": 0.7647371736360369
+          },
+          {
+            "epoch": 23,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7785208225250244,
+            "inner_family_LL": 0.7641131348318008
+          },
+          {
+            "epoch": 24,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7777445912361145,
+            "inner_family_LL": 0.763496626312029
+          },
+          {
+            "epoch": 25,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7769763469696045,
+            "inner_family_LL": 0.7628874579288127
+          },
+          {
+            "epoch": 26,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7762160301208496,
+            "inner_family_LL": 0.7622855495232131
+          },
+          {
+            "epoch": 27,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7754635810852051,
+            "inner_family_LL": 0.7616907437565694
+          },
+          {
+            "epoch": 28,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7747189998626709,
+            "inner_family_LL": 0.7611029531095674
+          },
+          {
+            "epoch": 29,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.773982048034668,
+            "inner_family_LL": 0.7605220571981707
+          },
+          {
+            "epoch": 30,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7732528448104858,
+            "inner_family_LL": 0.7599479490877499
+          },
+          {
+            "epoch": 31,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.772531270980835,
+            "inner_family_LL": 0.7593805210915306
+          },
+          {
+            "epoch": 32,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.771817147731781,
+            "inner_family_LL": 0.7588196537234893
+          },
+          {
+            "epoch": 33,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7711105346679688,
+            "inner_family_LL": 0.7582652738021008
+          },
+          {
+            "epoch": 34,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7704113721847534,
+            "inner_family_LL": 0.7577172518255654
+          },
+          {
+            "epoch": 35,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7697194218635559,
+            "inner_family_LL": 0.7571754920487291
+          },
+          {
+            "epoch": 36,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7690346837043762,
+            "inner_family_LL": 0.7566399248276906
+          },
+          {
+            "epoch": 37,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7683570981025696,
+            "inner_family_LL": 0.7561104033756133
+          },
+          {
+            "epoch": 38,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7676866054534912,
+            "inner_family_LL": 0.7555868480528374
+          },
+          {
+            "epoch": 39,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7670229077339172,
+            "inner_family_LL": 0.7550691811416782
+          },
+          {
+            "epoch": 40,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7663663029670715,
+            "inner_family_LL": 0.7545572920642557
+          },
+          {
+            "epoch": 41,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7657164335250854,
+            "inner_family_LL": 0.7540510993860848
+          },
+          {
+            "epoch": 42,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.765073299407959,
+            "inner_family_LL": 0.7535504856728987
+          },
+          {
+            "epoch": 43,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7644367218017578,
+            "inner_family_LL": 0.753055386128645
+          },
+          {
+            "epoch": 44,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7638067603111267,
+            "inner_family_LL": 0.7525656918645187
+          },
+          {
+            "epoch": 45,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7631832957267761,
+            "inner_family_LL": 0.7520813282131432
+          },
+          {
+            "epoch": 46,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.762566089630127,
+            "inner_family_LL": 0.751602194566799
+          },
+          {
+            "epoch": 47,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7619552612304688,
+            "inner_family_LL": 0.7511282294392593
+          },
+          {
+            "epoch": 48,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.761350691318512,
+            "inner_family_LL": 0.7506593207496124
+          }
+        ]
+      }
+    },
+    {
+      "method": "gru4",
+      "seed": 9143,
+      "train": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "logloss": 0.7056195837906937,
+        "AUROC": 1.0,
+        "Brier": 0.2562535816219573,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "logloss": 0.7152423238638194,
+        "AUROC": 0.8925619834710743,
+        "Brier": 0.2608198984598682,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "validation_conditional_paired_CI_vs_mean": {
+        "unit": "family",
+        "seed": 1042,
+        "repeats": 5000,
+        "metrics": [
+          "accuracy",
+          "balanced_accuracy",
+          "logloss",
+          "AUROC",
+          "Brier"
+        ],
+        "delta": [
+          -0.2272727272727273,
+          -0.2272727272727273,
+          0.10665417856626613,
+          0.04958677685950397,
+          0.05192238733741941
+        ],
+        "ci95": [
+          [
+            -0.36363636363636365,
+            -0.36363636363636365,
+            0.05242927389891505,
+            -0.016528925619834656,
+            0.025458854398344895
+          ],
+          [
+            -0.09090909090909094,
+            -0.09090909090909094,
+            0.1606167629407683,
+            0.14876033057851246,
+            0.07817582374192057
+          ]
+        ],
+        "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+      },
+      "training": {
+        "epochs": 48,
+        "best_epoch": 48,
+        "seconds": 5.685307799999464,
+        "history": [
+          {
+            "epoch": 1,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7250283360481262,
+            "inner_family_LL": 0.7306329426160229
+          },
+          {
+            "epoch": 2,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7246020436286926,
+            "inner_family_LL": 0.7302881083439643
+          },
+          {
+            "epoch": 3,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7241767048835754,
+            "inner_family_LL": 0.7299441947566726
+          },
+          {
+            "epoch": 4,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7237524390220642,
+            "inner_family_LL": 0.7296011802336003
+          },
+          {
+            "epoch": 5,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7233291864395142,
+            "inner_family_LL": 0.7292590578211082
+          },
+          {
+            "epoch": 6,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7229068279266357,
+            "inner_family_LL": 0.7289179006649092
+          },
+          {
+            "epoch": 7,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7224856615066528,
+            "inner_family_LL": 0.7285777113493128
+          },
+          {
+            "epoch": 8,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7220654487609863,
+            "inner_family_LL": 0.7282384635247272
+          },
+          {
+            "epoch": 9,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7216463088989258,
+            "inner_family_LL": 0.727900193560313
+          },
+          {
+            "epoch": 10,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7212281823158264,
+            "inner_family_LL": 0.7275628623093866
+          },
+          {
+            "epoch": 11,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7208110690116882,
+            "inner_family_LL": 0.7272264994583506
+          },
+          {
+            "epoch": 12,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7203952074050903,
+            "inner_family_LL": 0.7268910521915027
+          },
+          {
+            "epoch": 13,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7199802398681641,
+            "inner_family_LL": 0.7265565138183256
+          },
+          {
+            "epoch": 14,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7195664644241333,
+            "inner_family_LL": 0.7262228797041552
+          },
+          {
+            "epoch": 15,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.719153642654419,
+            "inner_family_LL": 0.7258901172357207
+          },
+          {
+            "epoch": 16,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7187419533729553,
+            "inner_family_LL": 0.7255581955317595
+          },
+          {
+            "epoch": 17,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7183312177658081,
+            "inner_family_LL": 0.7252270886558272
+          },
+          {
+            "epoch": 18,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7179216146469116,
+            "inner_family_LL": 0.7248967998471318
+          },
+          {
+            "epoch": 19,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7175129652023315,
+            "inner_family_LL": 0.7245672600949201
+          },
+          {
+            "epoch": 20,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7171053886413574,
+            "inner_family_LL": 0.7242384756830443
+          },
+          {
+            "epoch": 21,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7166987061500549,
+            "inner_family_LL": 0.7239103967517863
+          },
+          {
+            "epoch": 22,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7162931561470032,
+            "inner_family_LL": 0.7235829983688948
+          },
+          {
+            "epoch": 23,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7158884406089783,
+            "inner_family_LL": 0.7232562484594227
+          },
+          {
+            "epoch": 24,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7154847383499146,
+            "inner_family_LL": 0.7229301333723379
+          },
+          {
+            "epoch": 25,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7150819301605225,
+            "inner_family_LL": 0.722604603558726
+          },
+          {
+            "epoch": 26,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7146800756454468,
+            "inner_family_LL": 0.7222796493180738
+          },
+          {
+            "epoch": 27,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7142791152000427,
+            "inner_family_LL": 0.7219552346242064
+          },
+          {
+            "epoch": 28,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7138789296150208,
+            "inner_family_LL": 0.7216313436666271
+          },
+          {
+            "epoch": 29,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7134795784950256,
+            "inner_family_LL": 0.7213079602981775
+          },
+          {
+            "epoch": 30,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7130811214447021,
+            "inner_family_LL": 0.7209850575115749
+          },
+          {
+            "epoch": 31,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7126834988594055,
+            "inner_family_LL": 0.7206626022791577
+          },
+          {
+            "epoch": 32,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7122864723205566,
+            "inner_family_LL": 0.720340595066154
+          },
+          {
+            "epoch": 33,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7118902802467346,
+            "inner_family_LL": 0.7200190321150545
+          },
+          {
+            "epoch": 34,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7114948630332947,
+            "inner_family_LL": 0.7196978697608035
+          },
+          {
+            "epoch": 35,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7111000418663025,
+            "inner_family_LL": 0.719377105971771
+          },
+          {
+            "epoch": 36,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7107058763504028,
+            "inner_family_LL": 0.7190567564196614
+          },
+          {
+            "epoch": 37,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7103124260902405,
+            "inner_family_LL": 0.7187367783647186
+          },
+          {
+            "epoch": 38,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7099194526672363,
+            "inner_family_LL": 0.7184171830602287
+          },
+          {
+            "epoch": 39,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7095270752906799,
+            "inner_family_LL": 0.718097959639993
+          },
+          {
+            "epoch": 40,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7091352343559265,
+            "inner_family_LL": 0.7177791272148166
+          },
+          {
+            "epoch": 41,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7087438106536865,
+            "inner_family_LL": 0.7174606609687953
+          },
+          {
+            "epoch": 42,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7083530426025391,
+            "inner_family_LL": 0.7171425702913731
+          },
+          {
+            "epoch": 43,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7079625129699707,
+            "inner_family_LL": 0.7168248659262914
+          },
+          {
+            "epoch": 44,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7075725197792053,
+            "inner_family_LL": 0.7165075497462069
+          },
+          {
+            "epoch": 45,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7071828842163086,
+            "inner_family_LL": 0.7161906369067864
+          },
+          {
+            "epoch": 46,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7067936062812805,
+            "inner_family_LL": 0.7158741172181279
+          },
+          {
+            "epoch": 47,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7064045667648315,
+            "inner_family_LL": 0.7155580124935222
+          },
+          {
+            "epoch": 48,
+            "lr": 0.001,
+            "train_family_case_BCE": 0.7060158252716064,
+            "inner_family_LL": 0.7152423238638194
+          }
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "independent_metric_recomputation": true,
+    "maximum_metric_discrepancy": 1.1102230246251565e-16,
+    "independent_paired_CI_recomputation": true,
+    "maximum_CI_discrepancy": 1.1102230246251565e-16,
+    "first_pool_reproduction_max_absolute_difference": 1.862645149230957e-08,
+    "no_blocking_implementation_error": true
+  },
+  "execution": {
+    "recorded_failed01_cache_attempts": 1,
+    "failed01_reason": "host commit512MiB guard; failing numeric value/count not logged; no completed cache or model metrics",
+    "user_authorized_post_reboot_attempts": 1,
+    "completed_stages": [
+      "cache",
+      "primary",
+      "seed8143",
+      "seed9143"
+    ],
+    "controller_birth_to_completion_seconds": 206.08384227752686,
+    "all_owned_jobs_empty_before_close": true,
+    "owned_cleanup_complete": true,
+    "cleanup_errors": [],
+    "native_birth_and_parent_distinct_from_bootstrap_persisted": true,
+    "private_failed_artifacts_preserved": true,
+    "memory_peaks_not_logged": true,
+    "budget_not_extended": true
+  },
+  "limitations": [
+    "Previously examined22 validation reused for first/second checkpoint selection; exploratory only",
+    "First-head train inputs in-sample; train metrics descriptive only",
+    "All GRUs received48 full-batch optimizer steps; losses still improving at cap, convergence unestablished",
+    "Conditional fixed-prediction bootstrap excludes split/checkpoint/seed/retraining/selection/multiplicity uncertainty",
+    "No claim that GRU architecture is incapable/inferior after adequate optimization",
+    "No claim that view-sequence information lacks predictive value or causes outcome",
+    "No independent outer/generalization/causal claim"
+  ],
+  "conclusion": "This frozen GRU4 protocol did not improve validation family logloss or threshold accuracy for any of the three fixed seeds. Mean and pooled logistic tied at validation ACC/BA72.73%; logistic LL point improvement is exploratory and its conditional95% interval spans zero.",
+  "further_work_authorized": false,
+  "optional_crossfit_run": false,
+  "new_fit_or_inference_after_series": false,
+  "next_question": "If a convergence experiment is desired, USER must specifically authorize a changed optimization method/budget before concrete PRE and execution."
+}

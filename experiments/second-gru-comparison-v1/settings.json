@@ -1,0 +1,189 @@
+{
+  "experiment_id": "second-gru-comparison-v1",
+  "code_parent": "2ee5d09cbbd8de6560d66776ffa075603b1afa53",
+  "population": {
+    "train_cases": 249,
+    "train_families": 42,
+    "train_positive_families": 21,
+    "train_negative_families": 21,
+    "validation_cases": 129,
+    "validation_families": 22,
+    "validation_positive_families": 11,
+    "validation_negative_families": 11,
+    "excluded_outer_families": 8,
+    "disjoint_train_validation_outer": true,
+    "validation_previously_examined": true
+  },
+  "first_head": {
+    "name": "sparse_k4_p32",
+    "seed": 1143,
+    "selected_checkpoint_epoch": 2,
+    "checkpoint_reused": true,
+    "first_retrain": false,
+    "source": "sparse",
+    "selected_positions_per_case": [
+      30,
+      31,
+      32
+    ],
+    "saved_layers": 12,
+    "hidden_width_per_layer": 4096,
+    "flattened_width": 49152,
+    "decode": "uint16 FP16 bits -> float32; signed log1p",
+    "scaler": "saved train-only mean/std; finite coordinates; clip[-20,20]",
+    "partition": "interleaved complete selected positions; maximum4 per view",
+    "projection": 32,
+    "projection_activation": "GELU",
+    "GRU_hidden": 16,
+    "packed_without_padding": true,
+    "covariates": "eight sparse covariates zero; saved covariate scaler; concatenate to first hidden",
+    "readout": "Linear(24,1) then sigmoid",
+    "views_per_case": 8,
+    "frozen_eval_no_grad": true,
+    "checkpoint_sha256": "49686947d79ffec3f39782a32a254c8a6631604c2b2e27d96d788cc929c3910c",
+    "scaler_identity_sha256": "824b9f340c8860ce44e93389c130d8a432af36f9168637e282c91e799a0455e7"
+  },
+  "cache": {
+    "shared_once_for_all_methods_and_seeds": true,
+    "train_views": 1992,
+    "validation_views": 1032,
+    "validation_reproduction_rtol": 0,
+    "validation_reproduction_atol": 1e-06,
+    "actual_maximum_absolute_case_difference": 1.862645149230957e-08,
+    "first_inference_device": "cuda",
+    "private_source_data_required": true
+  },
+  "second_heads": {
+    "weighted_mean": "sum view probability * view length / selected-position count",
+    "pooled_logistic": {
+      "features": [
+        "mean",
+        "std",
+        "min",
+        "max",
+        "first",
+        "last"
+      ],
+      "features_unweighted_view_statistics": true,
+      "std_ddof": 0,
+      "preprocessing": "none",
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 1000,
+      "sample_weight": "equal-family/equal-case mass * train_case_count249",
+      "seed": 7143
+    },
+    "gru4": {
+      "input": "ordered eight whole-view probabilities, scalar1D per view",
+      "view_order": "earliest original generated position; complete selected rank coverage",
+      "hidden": 4,
+      "readout": "Linear(4,1) then sigmoid",
+      "parameters": 89,
+      "device": "cpu",
+      "seeds": [
+        7143,
+        8143,
+        9143
+      ],
+      "all_fixed_seeds_reported": true,
+      "max_epochs": 48,
+      "full_batch_optimizer_steps": 48,
+      "patience": 8,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.1,
+      "clip_gradient_norm": 1.0,
+      "loss": "BCEWithLogits per case weighted by equal-family/equal-case mass; sum of weights1",
+      "scheduler": {
+        "name": "ReduceLROnPlateau",
+        "factor": 0.5,
+        "patience": 3,
+        "min_lr": 1e-05
+      },
+      "selection": "own validation family logloss; best post-step state",
+      "input_probabilities_detached": true,
+      "finite_gradient_guard": true,
+      "cpu_threads": 4
+    }
+  },
+  "evaluation": {
+    "unit": "family",
+    "aggregation": "arithmetic mean case probability within family, equal family weighting",
+    "threshold": 0.5,
+    "metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "logloss",
+      "AUROC",
+      "Brier"
+    ],
+    "train_report": "in-sample descriptive",
+    "validation_report": "exploratory previously examined22; first+second checkpoint reuse",
+    "conditional_CI": {
+      "class_stratified_paired_family_bootstrap": true,
+      "seed": 1042,
+      "repeats": 5000,
+      "level": 0.95,
+      "omits": [
+        "split",
+        "checkpoint",
+        "seed",
+        "retraining",
+        "selection",
+        "multiplicity"
+      ]
+    }
+  },
+  "scope": {
+    "first_retrain": false,
+    "crossfit": false,
+    "outer_evaluation": false,
+    "hyperparameter_search": false,
+    "best_seed_selection": false,
+    "prediction_inversion": false
+  },
+  "resources": {
+    "original_budget_seconds": 39600,
+    "final_reserve_seconds": 3600,
+    "anchor_utc": "2026-10-08T17:48:01Z",
+    "science_cutoff_utc": "2026-10-09T03:48:01Z",
+    "hard_cutoff_utc": "2026-10-09T04:48:01Z",
+    "budget_extended": false,
+    "startup_host_free_commit_GiB": 3,
+    "runtime_host_commit_floor_MiB": 512,
+    "CUDA_reserve_after_estimated_allocation_MiB": 2500,
+    "private_native_job_sequential": true
+  },
+  "environment": {
+    "torch": "2.12.1+cu130",
+    "python_optimization": 0
+  },
+  "source_provenance": {
+    "actual_adapter_sha256": "7527df6e9640a13f01dadb2754e0fd1d7066bd98730808e5965ad8d0d067c620",
+    "actual_corrected_worker_sha256": "81cef64d367db33775bc5618c042eaeef4971587af6ec9fc9cf120e99a83c043",
+    "immutable_failed01_worker_sha256": "692cd747750792e1b4d362ddaa22423d57b6e1e1307009cfa2e416588bc96aff",
+    "actual_original_trained_Head_source_sha256": "4717d5f7c5cccae593adc316d7ac4a222d7ab1f73d191309a84c350d8c137f9c",
+    "actual_feature_source_sha256": "7a676783a623b17820b1abab3b8734788582982204b354ca78e3bf6f8da32ae1",
+    "actual_predictor_source_sha256": "28910ea422d8b4962004e11fa51400feedecade4b190042be9fbeade28d2ac13",
+    "public_method_snapshot": [
+      {
+        "path": "research\\second_gru_comparison_features.py",
+        "sha256": "b4727d5e4fc6eaaf24900884a3a97a0661b679a081fb1c676c2c22b8c081e72c"
+      },
+      {
+        "path": "research\\second_gru_comparison_predictor.py",
+        "sha256": "027573b434f9458031d7700a4ef9b3d22f77f54b53f3fdc93c095675ed307c25"
+      },
+      {
+        "path": "research\\second_gru_comparison_experiment.py",
+        "sha256": "661062092b3bfed5108fcded8504a77c3b2cad3c72b9fb2971b8bed8e9095d12"
+      },
+      {
+        "path": "research\\second_gru_comparison__support.py",
+        "sha256": "33bdcbcdfe7383db85db464d5e09f2a5457f6376d0a50a7badc69e63dc35cea2"
+      }
+    ],
+    "portability": "Four flat method modules, explicit private inputs/corpus/output and caller-provided approved guard; no machine-specific runtime paths; no automatic launch",
+    "numerical_function_AST_equal_to_actual_sources": true
+  }
+}
