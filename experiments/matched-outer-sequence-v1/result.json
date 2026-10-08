@@ -1,0 +1,307 @@
+{
+  "series": "matched-outer-sequence-v1",
+  "status": "accepted_limited_observed_partial_prefix_CPU_aggregate_training_stopped",
+  "branch": "research/matched-outer-sequence",
+  "cohort": "previously_examined_exploratory",
+  "post_review_accepted": true,
+  "validation": {
+    "fresh_actual_CPU_aggregate_POST": "PASS_LIMITED_ACTUAL_CPU_AGGREGATION_NO_SCIENTIFIC_ACCEPTANCE",
+    "POST_findings_delivered_to_USER": true,
+    "USER_delivery_reported_by_ROOT": true,
+    "ROOT_final_acceptance": true,
+    "acceptance_scope": "limited observed exploratory partial prefix,220cases37families,fixed predictions",
+    "independent_max_abs_metric_CI_discrepancy": 1.1102230246251565e-16,
+    "POST_review_sha256": "efa894bf6d78df30c132835570bc213c9df3abb5271c86107cb19c22d91c77af",
+    "POST_receipt_sha256": "77bd15490749c8feeb53be2bda0a98c152b146b6951bbd960dde1156f618506d",
+    "further_training_stopped": true,
+    "full72family_or_causal_acceptance": false
+  },
+  "completed_outer_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "interrupted_outer_fold": 6,
+  "unrun_outer_folds": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "cases": 220,
+  "families": 37,
+  "family_labels": {
+    "negative": 20,
+    "positive": 17
+  },
+  "complete72familyOOF": false,
+  "coverage": "incomplete_fixed_numeric_outer_prefix",
+  "matched_completed_folds": {
+    "old": {
+      "accuracy": 0.7567567567567568,
+      "balanced_accuracy": 0.7617647058823529,
+      "logloss": 0.6099939048390408,
+      "AUROC": 0.6764705882352942,
+      "Brier": 0.20392703143767177,
+      "families": 37,
+      "threshold": 0.5
+    },
+    "phase_pair01_p32": {
+      "accuracy": 0.6486486486486487,
+      "balanced_accuracy": 0.6529411764705882,
+      "logloss": 0.6322698303385598,
+      "AUROC": 0.6794117647058824,
+      "Brier": 0.22146478553100013,
+      "families": 37,
+      "threshold": 0.5
+    },
+    "paired_family_CI": {
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "metrics": [
+        "accuracy",
+        "balanced_accuracy",
+        "logloss",
+        "AUROC",
+        "Brier"
+      ],
+      "delta": [
+        -0.10810810810810811,
+        -0.10882352941176465,
+        0.022275925499518956,
+        0.002941176470588225,
+        0.01753775409332836
+      ],
+      "ci95": [
+        [
+          -0.21621621621621623,
+          -0.21764705882352953,
+          -0.06866397131845621,
+          -0.10294117647058809,
+          -0.015062599176793102
+        ],
+        [
+          -0.027027027027026973,
+          -0.02500000000000002,
+          0.10936265885879856,
+          0.09705882352941186,
+          0.05191298351791555
+        ]
+      ],
+      "limitation": "Fixed predictions on previously examined cohort; excludes checkpoint/split/seed/retraining and multiplicity uncertainty"
+    }
+  },
+  "historical_full_reference": {
+    "families": 72,
+    "correct": 54,
+    "accuracy": 0.75,
+    "role": "separate stored full-family reference, not matched prefix denominator; not rescored"
+  },
+  "method": {
+    "primary": "phase_pair01_p32",
+    "phase_positions": {
+      "saved_decoder_block_summary_rows": 108,
+      "rows_per_phase": 36,
+      "width": 8192,
+      "pair_view_lengths": [
+        72,
+        36
+      ],
+      "not_raw_tokens": true
+    },
+    "sparse_positions": {
+      "selected_generated_positions_min": 30,
+      "selected_generated_positions_max": 32,
+      "shape_per_position": [
+        12,
+        4096
+      ],
+      "not_full_token_stream": true
+    },
+    "projection": 32,
+    "hidden": 16,
+    "max_inner_epochs": 48,
+    "patience": 8,
+    "micro_views": 4,
+    "accumulate_complete_cases": 8,
+    "threshold": 0.5,
+    "case_to_family_aggregation": "equal mean case probabilities; equal family metric weight",
+    "outer_refit_schedule": "own three inner best epoch median and LR trace median",
+    "paired_bootstrap": {
+      "unit": "family",
+      "paired": true,
+      "stratified": true,
+      "repeats": 5000,
+      "seed": 1042,
+      "conditional_fixed_predictions": true
+    }
+  },
+  "first_fit_counts": {
+    "scientific_complete_receipts_total": 21,
+    "original_complete": 14,
+    "recovery01_new_complete": 0,
+    "recovery02_new_complete": 7,
+    "serving_completed_outer_folds1to5": 20,
+    "complete_inner_fit_within_unfinished_outer6": 1,
+    "failed_original_partial_attempts": 1,
+    "recovery01_started_partial_attempts": 1,
+    "recovery02_started_partial_attempts": 1,
+    "timing_only_pilots_excluded": 2
+  },
+  "attempts": [
+    {
+      "attempt": "original",
+      "completed_outer_folds": [
+        1,
+        2,
+        3
+      ],
+      "cases": 136,
+      "families": 23,
+      "terminal": "allocation_failure",
+      "new_complete_fits": 14,
+      "partial": {
+        "outer_fold": 4,
+        "inner_fold": 3,
+        "recorded_epochs": 4,
+        "status": "failed",
+        "reusable": false
+      }
+    },
+    {
+      "attempt": "recovery01",
+      "completed_outer_folds": [
+        1,
+        2,
+        3
+      ],
+      "terminal": "host_commit_guard_below512MiB",
+      "new_complete_fits": 0,
+      "partial": {
+        "outer_fold": 4,
+        "inner_fold": 3,
+        "recorded_epochs": 3,
+        "status": "started_partial",
+        "reusable": false
+      }
+    },
+    {
+      "attempt": "recovery02",
+      "completed_outer_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "terminal": "host_commit_guard_below512MiB",
+      "new_complete_fits": 7,
+      "partial": {
+        "outer_fold": 6,
+        "inner_fold": 2,
+        "recorded_epochs": 6,
+        "status": "started_partial",
+        "reusable": false
+      }
+    },
+    {
+      "attempt": "separate_CPU_saved_prefix_aggregation",
+      "completed_outer_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "terminal": "complete_outputs_verified_independent_POST_limited_ROOT_accepted",
+      "new_complete_fits": 0,
+      "fit_inference_GPU": false,
+      "elapsed_seconds": 28.977507829666138
+    }
+  ],
+  "secondary": {
+    "weighted_mean": {
+      "status": "not_run",
+      "reason": "primary_all10_required_not_reached"
+    },
+    "pooled_logistic": {
+      "status": "not_run",
+      "reason": "primary_all10_required_not_reached"
+    },
+    "gru2": {
+      "status": "not_run",
+      "reason": "primary_all10_required_not_reached"
+    },
+    "gru4": {
+      "status": "not_run",
+      "reason": "primary_all10_required_not_reached"
+    }
+  },
+  "position_audit": {
+    "status": "not_run",
+    "reason": "primary_all10_required_not_reached"
+  },
+  "resource_omissions": [
+    {
+      "stage": "remaining_outer6",
+      "status": "interrupted_partial_unit",
+      "reason": "host_commit_guard_below512MiB"
+    },
+    {
+      "stage": "outer7to10",
+      "status": "not_launched",
+      "reason": "controller_terminated_after_earlier_guard_failure"
+    },
+    {
+      "stage": "conditional_meta_and_positions",
+      "status": "not_launched",
+      "reason": "primary_all10_required_not_reached"
+    }
+  ],
+  "execution": {
+    "CPU_only_aggregate": true,
+    "created_bootstrap_returncode": 0,
+    "actual_worker_exitcode_separately_measured": false,
+    "owned_cleanup_complete": true,
+    "actual_worker_python_optimize": 0,
+    "host_commit_guard_bytes": 536870912,
+    "CPU_reservation_seconds": 1080,
+    "observed_minimum_host_free_commit_bytes": 3507716096,
+    "source_STOP_budget_bindings_unchanged": true,
+    "sampled_peak_owned_worker_private_bytes": 599650304,
+    "resource_reserve_continuous_proof": false,
+    "resource_sample_count": 26
+  },
+  "budget": {
+    "started_unix": 1791436614.0910075,
+    "work_cutoff_unix": 1791473394.0910075,
+    "scientific_end_unix": 1791476214.0910075,
+    "absolute_deadline_unix": 1791479814.0910075,
+    "total_seconds": 43200,
+    "final_reserve_seconds": 3600,
+    "reset_or_extension": false
+  },
+  "code_hashes": {
+    "research\\matched_sequence_features.py": "7a676783a623b17820b1abab3b8734788582982204b354ca78e3bf6f8da32ae1",
+    "research\\matched_sequence_predictor.py": "28910ea422d8b4962004e11fa51400feedecade4b190042be9fbeade28d2ac13",
+    "research\\matched_sequence_experiment.py": "ede0dbb172ba00cbe533ee4c0788ce2a751a48c9fe52250fe9709b0d31a03972",
+    "research\\matched_sequence__support.py": "ddff9ce131af9ce91827c26cd0392fb6fb06dbf294e77c2c5598f8a460fe0021"
+  },
+  "limitations": [
+    "Fixed predictions on an already examined cohort and stopped outer prefix",
+    "Family is the analysis unit;220cases are not220independent observations",
+    "Conditional CI excludes retraining/seed/split/checkpoint/coverage selection/multiplicity uncertainty",
+    "Bundled method differences do not establish causal grouping effect",
+    "All10/72family endpoint and conditional meta/position stages not completed"
+  ],
+  "privacy": {
+    "aggregate_documents_only": true,
+    "private_predictions_and_IDs_excluded": true,
+    "unchanged_source_contains_local_machine_paths": true,
+    "local_commit_only": true,
+    "published": false
+  }
+}
