@@ -1,0 +1,112 @@
+{
+  "representations": {
+    "scalar1": {
+      "input_width": 1,
+      "parameters": 89
+    },
+    "fc24": {
+      "input_width": 24,
+      "parameters": 365
+    },
+    "fc24_linear4": {
+      "input_width": 24,
+      "projection": "trainable Linear24→4, no activation",
+      "parameters": 225
+    }
+  },
+  "all_seeds": [
+    7143,
+    8143,
+    9143
+  ],
+  "primary_seed": 7143,
+  "best_seed_selection": false,
+  "standardization": "none",
+  "hidden": 4,
+  "readout": "Linear4→1 then sigmoid",
+  "train_cases": 249,
+  "train_families": 42,
+  "validation_cases": 129,
+  "validation_families": 22,
+  "batch_size": 8,
+  "shuffling": "numpy default_rng(seed), sequential permutations; all cases exactly once/epoch",
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.1,
+  "gradient_clip_norm": 1.0,
+  "updates_per_epoch": 32,
+  "objective": "sum_i w_i BCE_i; w_i=1/(42*n_family); minibatch mean(249*w_i*BCE_i); no local renormalization",
+  "epoch_objective": "full end-of-epoch train-case family-balanced BCE",
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "patience": 8,
+    "factor": 0.5,
+    "min_lr": 1e-05,
+    "threshold_mode": "abs",
+    "threshold": 0.0001
+  },
+  "early_stop": {
+    "patience": 30,
+    "min_delta": 0.0001,
+    "max_epochs": null,
+    "at_least_two_lr_reductions": true
+  },
+  "checkpoint": "lowest validation family LL; significant improvement clock separate1e-4",
+  "evaluation": "arithmetic mean case probability within family, equal-family metrics, threshold0.5",
+  "caveats": [
+    "train inputs first-head in-sample; train metrics descriptive",
+    "examined22 validation exploratory and used for model selection",
+    "validation plateau does not establish train optimization convergence; report remaining train-loss trend",
+    "nine heads all reported, no best seed/representation selection; multiplicity uncertainty",
+    "no independent outer generalization or causal claim"
+  ],
+  "extraction": {
+    "new_pass_per_case": 1,
+    "device": "cuda",
+    "fc_input_width": 24,
+    "hidden16_plus_covariates8": true,
+    "constant_covariate_channels_preserved": true,
+    "final_FC_reconstruction_atol": 1e-07,
+    "old_logits_atol": 1e-05,
+    "old_view_probability_atol": 1e-06,
+    "old_case_pool_atol": 1e-06,
+    "rtol": 0,
+    "frozen_eval_no_grad": true
+  },
+  "resources": {
+    "emergency_seconds": 82800,
+    "anchor": "exclusive immutable budget at supervisor launch before first scientific imports",
+    "ordinary_stop": "validation_loss_plateau",
+    "emergency_cap_is_not_success": true,
+    "startup_host_commit_GiB": 3,
+    "host_runtime_commit_MiB": 512,
+    "cuda_after_estimated_allocation_reserve_MiB": 2500,
+    "cpu_threads": 4,
+    "fresh_native_private_job_each_stage": true
+  },
+  "forbidden": [
+    "first-head training",
+    "new models/downloads",
+    "labels/splits changes",
+    "outer evaluation",
+    "hyperparameter search",
+    "foreign process kill",
+    "OS/pagefile changes",
+    "paid compute",
+    "push/submission",
+    "public private vectors/predictions"
+  ],
+  "experiment_id": "second-gru-convergence-v1",
+  "status": "accepted_limited_exploratory",
+  "code_parent": "ff3d24a9ae4ccb020a97aafd03d1a94f3d751b99",
+  "device_second_heads": "cpu",
+  "first_head": {
+    "name": "sparse_k4_p32",
+    "seed": 1143,
+    "checkpoint_reused": true,
+    "checkpoint_sha256": "49686947d79ffec3f39782a32a254c8a6631604c2b2e27d96d788cc929c3910c",
+    "scaler_identity_sha256": "824b9f340c8860ce44e93389c130d8a432af36f9168637e282c91e799a0455e7",
+    "final_FC_input": "16 GRU hidden channels plus8 constant-zero covariate channels",
+    "new_first_fit": false
+  }
+}
