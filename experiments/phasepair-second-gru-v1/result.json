@@ -1,0 +1,843 @@
+{
+  "experiment_id": "phasepair-second-gru-v1",
+  "status": "accepted_limited_exploratory",
+  "accepted": true,
+  "settings_file": "settings.json",
+  "code_parent": "fd6920a7b4b0ff4ef3aa36d1602009bbea4c30bf",
+  "branch": "research/matched-outer-sequence",
+  "code": [
+    {
+      "file": "research/phasepair_second_gru_features.py",
+      "sha256": "4a37bab3bd108fc9578b4f4dcc14274d1f70fef1df064bb92d28e04dbfa30ae8"
+    },
+    {
+      "file": "research/phasepair_second_gru_predictor.py",
+      "sha256": "4a9149c2c740fecbadde4221e79c167b65e3890f7eccb0f4e3425e8976ef6b9e"
+    },
+    {
+      "file": "research/phasepair_second_gru_experiment.py",
+      "sha256": "6835f319559ebc630ef6bc0a98c67168d368d85a1a0f179c925bd96a9584350f"
+    },
+    {
+      "file": "research/phasepair_second_gru__support.py",
+      "sha256": "5cc6686122c4a9da18b175d34934b2487f4b972be9198c20bbe71b4ca635bcfb"
+    }
+  ],
+  "population": {
+    "train_cases": 249,
+    "train_families": 42,
+    "train_positive_families": 21,
+    "train_negative_families": 21,
+    "validation_cases": 129,
+    "validation_families": 22,
+    "validation_positive_families": 11,
+    "validation_negative_families": 11,
+    "outer_cases_excluded": 48,
+    "outer_families_excluded": 8,
+    "validation_previously_examined": true,
+    "first_train_inputs_in_sample": true
+  },
+  "first_model": {
+    "endpoint": "phase_pair01_remainder_p32",
+    "source": "phase",
+    "projection": 32,
+    "hidden": 16,
+    "FC_input_width": 24,
+    "FC_hidden_channels": 16,
+    "FC_scaled_covariate_channels": 8,
+    "partitions": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "views": "1 or2, absent phases skipped",
+    "original_seed": 1143,
+    "original_best_epoch": 2,
+    "original_training_epochs": 10,
+    "retrained": false,
+    "checkpoint_sha256": "30246f836e36fb6e820649c2d66c2ec4a2c021f2c74e0cd07faab5862005b3ea",
+    "scaler_sha256": "f63d49f911a0d07d7937dea79f7f3a87d8882852e8750a711c56cd94f9113d18",
+    "max_FC_reconstruction_difference": 0.0,
+    "max_original_validation_case_pool_difference": 2.220446049250313e-16,
+    "original_per_view_predictions_available": false,
+    "original_train_predictions_available": false,
+    "actual_views_per_case": 2,
+    "actual_unique_scaled_covariate_patterns": 1,
+    "actual_covariates_constant": true
+  },
+  "results": [
+    {
+      "method": "original_phasepair_pooling",
+      "seed": 1143,
+      "train": {
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9285714285714286,
+        "logloss": 0.35945604082308674,
+        "AUROC": 1.0,
+        "Brier": 0.09614167318519648,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7727272727272727,
+        "balanced_accuracy": 0.7727272727272727,
+        "logloss": 0.5917173941986124,
+        "AUROC": 0.8016528925619835,
+        "Brier": 0.20095873823252433,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "train_source": "new frozen in-sample extraction, descriptive",
+      "validation_source": "exact original saved predictions, no refit",
+      "new_epochs": 0,
+      "new_updates": 0,
+      "original_best_epoch": 2
+    },
+    {
+      "stage": "fc24-seed7143",
+      "representation": "fc24",
+      "seed": 7143,
+      "train": {
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9285714285714286,
+        "logloss": 0.3168671367589486,
+        "AUROC": 1.0,
+        "Brier": 0.077746306468147,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5745518991996875,
+        "AUROC": 0.7603305785123967,
+        "Brier": 0.19386068260800426,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 38,
+      "updates": 1216,
+      "best_epoch": 8,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 4.830417999997735,
+      "plateau_train_objective_drop": 0.09796949529878168,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.6602264917681677,
+        0.3181000449579792,
+        0.06147991425189738
+      ],
+      "final_epoch_validation_family_LL": 0.813747606912522
+    },
+    {
+      "stage": "fc24-seed8143",
+      "representation": "fc24",
+      "seed": 8143,
+      "train": {
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9285714285714286,
+        "logloss": 0.3023855599725569,
+        "AUROC": 1.0,
+        "Brier": 0.07397449506763952,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5723724030089129,
+        "AUROC": 0.7520661157024793,
+        "Brier": 0.19412888173400858,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 38,
+      "updates": 1216,
+      "best_epoch": 8,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 4.627636500001245,
+      "plateau_train_objective_drop": 0.09615522335146366,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.7029700943480994,
+        0.30446928707601056,
+        0.051993870162289985
+      ],
+      "final_epoch_validation_family_LL": 0.8658723675270099
+    },
+    {
+      "stage": "fc24-seed9143",
+      "representation": "fc24",
+      "seed": 9143,
+      "train": {
+        "accuracy": 0.9523809523809523,
+        "balanced_accuracy": 0.9523809523809523,
+        "logloss": 0.303723492330787,
+        "AUROC": 1.0,
+        "Brier": 0.0736150127605427,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5625001235509707,
+        "AUROC": 0.768595041322314,
+        "Brier": 0.18890466565721198,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 40,
+      "updates": 1280,
+      "best_epoch": 11,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 4.70949919999839,
+      "plateau_train_objective_drop": 0.10814180192630282,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.6391556092329262,
+        0.30536794272466034,
+        0.05503934804542991
+      ],
+      "final_epoch_validation_family_LL": 0.8721491445278801
+    },
+    {
+      "stage": "fc24_linear4-seed7143",
+      "representation": "fc24_linear4",
+      "seed": 7143,
+      "train": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "logloss": 0.30472970851188286,
+        "AUROC": 1.0,
+        "Brier": 0.07181514869895939,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5840361188765697,
+        "AUROC": 0.768595041322314,
+        "Brier": 0.19887101318535746,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 38,
+      "updates": 1216,
+      "best_epoch": 8,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 5.571614699998463,
+      "plateau_train_objective_drop": 0.09974634617747387,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.6664319973568915,
+        0.3055162248062164,
+        0.048518713921108486
+      ],
+      "final_epoch_validation_family_LL": 0.8963550654469892
+    },
+    {
+      "stage": "fc24_linear4-seed8143",
+      "representation": "fc24_linear4",
+      "seed": 8143,
+      "train": {
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9285714285714286,
+        "logloss": 0.2996444107358886,
+        "AUROC": 1.0,
+        "Brier": 0.07245883026710674,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5649562429958063,
+        "AUROC": 0.7851239669421488,
+        "Brier": 0.1899936861897199,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 37,
+      "updates": 1184,
+      "best_epoch": 7,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 5.281411999996635,
+      "plateau_train_objective_drop": 0.081468296695617,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.653743744945236,
+        0.3012114649370727,
+        0.03859226647067156
+      ],
+      "final_epoch_validation_family_LL": 0.9361313044845836
+    },
+    {
+      "stage": "fc24_linear4-seed9143",
+      "representation": "fc24_linear4",
+      "seed": 9143,
+      "train": {
+        "accuracy": 0.9523809523809523,
+        "balanced_accuracy": 0.9523809523809523,
+        "logloss": 0.2699060841392179,
+        "AUROC": 1.0,
+        "Brier": 0.061198595993710185,
+        "families": 42,
+        "threshold": 0.5
+      },
+      "validation": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7272727272727273,
+        "logloss": 0.5628489733763707,
+        "AUROC": 0.7933884297520661,
+        "Brier": 0.190213413128211,
+        "families": 22,
+        "threshold": 0.5
+      },
+      "epochs": 36,
+      "updates": 1152,
+      "best_epoch": 7,
+      "stop_reason": "validation_loss_plateau",
+      "lr_reductions": 3,
+      "final_lr": 0.000125,
+      "seconds": 5.54201180000382,
+      "plateau_train_objective_drop": 0.10020951430068249,
+      "train_still_falling": true,
+      "train_case_BCE_first_best_final": [
+        0.6636681942211975,
+        0.27115587178936285,
+        0.04250614255350081
+      ],
+      "final_epoch_validation_family_LL": 0.878799266511392
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "candidate": "fc24-seed7143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.017165494998924835,
+          "ci95": [
+            -0.06794049876101757,
+            0.03994399500353905
+          ]
+        },
+        "AUROC": {
+          "delta": -0.04132231404958675,
+          "ci95": [
+            -0.1652892561983471,
+            0.04132231404958675
+          ]
+        },
+        "Brier": {
+          "delta": -0.0070980556245200666,
+          "ci95": [
+            -0.030445177116354,
+            0.019356928895097266
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24-seed8143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.019344991189699456,
+          "ci95": [
+            -0.08190371826294666,
+            0.04963028145740202
+          ]
+        },
+        "AUROC": {
+          "delta": -0.04958677685950408,
+          "ci95": [
+            -0.1652892561983471,
+            0.03305785123966942
+          ]
+        },
+        "Brier": {
+          "delta": -0.006829856498515752,
+          "ci95": [
+            -0.03505246611956076,
+            0.024378024742019718
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24-seed9143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.02921727064764168,
+          "ci95": [
+            -0.0877614781446038,
+            0.03844487449884735
+          ]
+        },
+        "AUROC": {
+          "delta": -0.03305785123966942,
+          "ci95": [
+            -0.1239669421487603,
+            0.04958677685950419
+          ]
+        },
+        "Brier": {
+          "delta": -0.012054072575312352,
+          "ci95": [
+            -0.03893654676081044,
+            0.018413183597684273
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed7143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.007681275322042658,
+          "ci95": [
+            -0.07082821439965108,
+            0.06282237719702723
+          ]
+        },
+        "AUROC": {
+          "delta": -0.03305785123966942,
+          "ci95": [
+            -0.15702479338842967,
+            0.06611570247933884
+          ]
+        },
+        "Brier": {
+          "delta": -0.0020877250471668662,
+          "ci95": [
+            -0.03140761731820478,
+            0.03139345297340821
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed8143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.02676115120280609,
+          "ci95": [
+            -0.08873176080999332,
+            0.04250985177156378
+          ]
+        },
+        "AUROC": {
+          "delta": -0.016528925619834656,
+          "ci95": [
+            -0.09917355371900827,
+            0.06611570247933884
+          ]
+        },
+        "Brier": {
+          "delta": -0.01096505204280443,
+          "ci95": [
+            -0.03881252869026149,
+            0.019549775213437117
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed9143",
+      "control": "original_phasepair_pooling",
+      "metrics": {
+        "accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": -0.045454545454545414,
+          "ci95": [
+            -0.18181818181818188,
+            0.09090909090909094
+          ]
+        },
+        "logloss": {
+          "delta": -0.028868420822241614,
+          "ci95": [
+            -0.09683020343333934,
+            0.049026289692545515
+          ]
+        },
+        "AUROC": {
+          "delta": -0.008264462809917328,
+          "ci95": [
+            -0.09090909090909094,
+            0.06611570247933884
+          ]
+        },
+        "Brier": {
+          "delta": -0.010745325104313336,
+          "ci95": [
+            -0.04149139896490202,
+            0.02451464860409837
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed7143",
+      "control": "fc24-seed7143",
+      "metrics": {
+        "accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "logloss": {
+          "delta": 0.009484219676882177,
+          "ci95": [
+            -0.014432976675211633,
+            0.0356667388042741
+          ]
+        },
+        "AUROC": {
+          "delta": 0.008264462809917328,
+          "ci95": [
+            0.0,
+            0.04958677685950408
+          ]
+        },
+        "Brier": {
+          "delta": 0.0050103305773532,
+          "ci95": [
+            -0.005248611751460214,
+            0.016328432622132353
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed8143",
+      "control": "fc24-seed8143",
+      "metrics": {
+        "accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "logloss": {
+          "delta": -0.007416160013106632,
+          "ci95": [
+            -0.04368230746031178,
+            0.026745969856572533
+          ]
+        },
+        "AUROC": {
+          "delta": 0.03305785123966942,
+          "ci95": [
+            -0.03305785123966942,
+            0.12396694214876036
+          ]
+        },
+        "Brier": {
+          "delta": -0.004135195544288678,
+          "ci95": [
+            -0.02090935578539771,
+            0.012012547815768182
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    },
+    {
+      "candidate": "fc24_linear4-seed9143",
+      "control": "fc24-seed9143",
+      "metrics": {
+        "accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "balanced_accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "logloss": {
+          "delta": 0.00034884982540006604,
+          "ci95": [
+            -0.017883852024749694,
+            0.021695066255900897
+          ]
+        },
+        "AUROC": {
+          "delta": 0.024793388429752095,
+          "ci95": [
+            -0.03305785123966942,
+            0.09090909090909094
+          ]
+        },
+        "Brier": {
+          "delta": 0.0013087474709990166,
+          "ci95": [
+            -0.006600757269792777,
+            0.010765212256195329
+          ]
+        }
+      },
+      "unit": "family",
+      "seed": 1042,
+      "repeats": 5000,
+      "class_stratified": [
+        11,
+        11
+      ],
+      "shared_resampling_indices": true,
+      "conditional_fixed_predictions": true,
+      "limitations": "same examined22 and validation checkpoint selection; no checkpoint/seed/split/retraining/multiplicity correction; no outer claim"
+    }
+  ],
+  "total_second_head_epochs": 227,
+  "total_second_head_updates": 7264,
+  "training_curves_file": "training-curves.csv",
+  "all_seeds_reported": true,
+  "best_seed_selection": false,
+  "ordinary_stop": "validation_loss_plateau",
+  "optimization_convergence_established": false,
+  "lifecycle": {
+    "actual_series_seconds": 92.50705432891846,
+    "actual_run_started_unix": 1791538478.815428,
+    "prep_seconds": 300.1302170753479,
+    "prep_scope": "since first new preparation script execution; initial read-only source inspection not timed",
+    "absolute_deadline_unix": 1791614833.59542,
+    "deadline_extended": false,
+    "owned_stages": 7,
+    "owned_cleanup_complete": true,
+    "startup_host_free_commit_bytes": 7533993984,
+    "guard_memory_minima_recorded": false,
+    "resource_omissions": [
+      "runtime host512MiB and extraction CUDA2500MiB floors enforced by guards, numeric successful observations/minima not persisted",
+      "job objects closed; no retrospective live native Job query",
+      "per-epoch train outputs/checkpoints not saved, only objective curve and best train predictions"
+    ],
+    "final_record_unix": 1791539389.545004,
+    "elapsed_from_measured_prep_start_to_record_seconds": 1604.6638214588165,
+    "elapsed_scope": "includes reviews/coordination since first measured new-file preparation; excludes initial untimed read-only inspection"
+  },
+  "evidence": {
+    "PRE_packet_sha256": "a91ae8b5fbce14dbbdc30040b78c156d4ca3a1a873f7742b9bbfbd613b83cf8f",
+    "ACTUAL_POST_packet_sha256": "6ed6815d93c7b2d0d73bd3cc82c001812010eab0825d50b12fcf52aa965f7c85",
+    "first_checkpoint_schema_and_source_identity": true,
+    "actual_no_new_first_model_fit": true,
+    "foreign_untracked_preserved": true,
+    "source_settings_unchanged": true,
+    "fresh_POST_ROOT_acceptance_pending": false,
+    "independent_POST_report_sha256": "93a46f12be773b1b60ffc4db6a4c0053f9164e1e5aca0ba377a2943cef62d61a",
+    "independent_POST_receipt_sha256": "5900d422e6daac2bb053376cd9186eed373cc49d585d433de207dc61ff389183",
+    "independent_POST_bound_file_checks": 327,
+    "independent_POST_epoch_metrics_checks": 227,
+    "independent_POST_all7metric_rows": true,
+    "independent_POST_all9paired_CI_verified": true,
+    "independent_POST_no_forward": true,
+    "owned_processes_gone_current_OS_check": true
+  },
+  "limitations": [
+    "examined22 validation, same-validation checkpoint/LR/stop selection; exploratory only",
+    "train metrics in-sample descriptive",
+    "validation-selected plateau while train objective still falling; no full optimization convergence",
+    "conditional family bootstrap excludes checkpoint/seed/split/retraining/multiplicity uncertainty",
+    "capacity/representation/recurrence contributions not isolated; actual covariates constant, variable missingness absent; no causal claim",
+    "no outer evaluation/crossfit",
+    "no new checkpoint forward during actual POST preparation; no all-epoch train predictions"
+  ]
+}

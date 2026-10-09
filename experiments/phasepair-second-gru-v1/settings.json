@@ -1,0 +1,154 @@
+{
+  "representations": {
+    "fc24": {
+      "input_width": 24,
+      "parameters": 365
+    },
+    "fc24_linear4": {
+      "input_width": 24,
+      "projection": "trainable Linear24\u21924, no activation",
+      "parameters": 225
+    }
+  },
+  "all_seeds": [
+    7143,
+    8143,
+    9143
+  ],
+  "primary_seed": 7143,
+  "best_seed_selection": false,
+  "standardization": "none",
+  "hidden": 4,
+  "readout": "Linear4\u21921 then sigmoid",
+  "train_cases": 249,
+  "train_families": 42,
+  "validation_cases": 129,
+  "validation_families": 22,
+  "batch_size": 8,
+  "shuffling": "numpy default_rng(seed), sequential permutations; all cases exactly once/epoch",
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.1,
+  "gradient_clip_norm": 1.0,
+  "updates_per_epoch": 32,
+  "objective": "sum_i w_i BCE_i; w_i=1/(42*n_family); minibatch mean(249*w_i*BCE_i); no local renormalization",
+  "epoch_objective": "full end-of-epoch train-case family-balanced BCE",
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "patience": 8,
+    "factor": 0.5,
+    "min_lr": 1e-05,
+    "threshold_mode": "abs",
+    "threshold": 0.0001
+  },
+  "early_stop": {
+    "patience": 30,
+    "min_delta": 0.0001,
+    "max_epochs": null,
+    "at_least_two_lr_reductions": true
+  },
+  "checkpoint": "lowest validation family LL; significant improvement clock separate1e-4",
+  "evaluation": "arithmetic mean case probability within family, equal-family metrics, threshold0.5",
+  "caveats": [
+    "first head exact frozen phase_pair01_remainder_p32, not sparse K4",
+    "train inputs first-head in-sample; train metrics descriptive",
+    "examined22 validation exploratory, reused for checkpoint selection; no outer or crossfit",
+    "validation plateau does not establish optimization convergence; report train objective trend and updates",
+    "all two representations and three seeds reported; no best-seed quality choice",
+    "24 channels are16hidden+8exact original scaled covariates; actual378cases each2views and one unique constant8covariate pattern per freshPOST factual check",
+    "old per-view logits/probabilities and train predictions absent; equality only reconstructs current frozen forward and saved validation pooling"
+  ],
+  "extraction": {
+    "first_endpoint": "phase_pair01_remainder_p32",
+    "first_seed": 1143,
+    "best_epoch": 2,
+    "original_config": {
+      "name": "phase_pair01_remainder_p32",
+      "source": "phase",
+      "projection": 32,
+      "grid": "small16",
+      "hidden": 16,
+      "lr": 0.001,
+      "wd": 0.1,
+      "partitions": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "source": "Q/R/A saved block summaries, phase36block x8192 mean+sample variance",
+    "partitions": [
+      [
+        0,
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "view_count": "1 or2, absent phases skipped",
+    "original_block_order": true,
+    "original_masks_and_scaler": true,
+    "new_pass_per_case": 1,
+    "device": "cuda",
+    "fc_input_width": 24,
+    "hidden16_plus_covariates8": true,
+    "standardization": "none",
+    "frozen_eval_no_grad": true,
+    "first_refit": false,
+    "FC_logit_reconstruction_atol": 1e-06,
+    "view_sigmoid_reconstruction_atol": 1e-06,
+    "old_validation_case_pool_atol": 1e-06,
+    "old_per_view_equality_check_available": false,
+    "baseline": "saved original validation weighted length mean, no refit/rescore"
+  },
+  "resources": {
+    "absolute_deadline_unix": 1791614833.59542,
+    "absolute_deadline_utc": "2026-10-10T06:47:13.595420+00:00",
+    "original_budget": {
+      "file": ".runtime/second-gru-convergence-v1/budget.json",
+      "sha256": "932470b4bc063c31d3a7383907753dc119b2868dc470d2a52f2bb40bc7653f69"
+    },
+    "deadline_extended": false,
+    "startup_host_free_commit_GiB": 3,
+    "runtime_host_free_commit_MiB": 512,
+    "extraction_CUDA_reserve_MiB": 2500,
+    "device_order": "one CUDA extraction then6 CPU secondheads sequential",
+    "emergency_deadline_is_incomplete_not_convergence": true,
+    "controller_watchdog_before_scientific_worker_imports": true,
+    "owned_private_Job_before_resume": true,
+    "no_foreign_process_termination": true
+  },
+  "forbidden": [
+    "first-head training",
+    "new models/downloads",
+    "labels/splits changes",
+    "outer evaluation",
+    "hyperparameter search",
+    "foreign process kill",
+    "OS/pagefile changes",
+    "paid compute",
+    "push/submission",
+    "public private vectors/predictions"
+  ],
+  "first_checkpoint": {
+    "endpoint": "phase_pair01_remainder_p32",
+    "first_seed": 1143,
+    "best_epoch": 2,
+    "sha256": "30246f836e36fb6e820649c2d66c2ec4a2c021f2c74e0cd07faab5862005b3ea",
+    "scaler_sha256": "f63d49f911a0d07d7937dea79f7f3a87d8882852e8750a711c56cd94f9113d18"
+  },
+  "actual_frozen_cache": {
+    "cases": 378,
+    "views_per_case": 2,
+    "total_views": 756,
+    "unique_scaled_covariate_patterns": 1,
+    "covariates_constant": true,
+    "missingness_variation_not_present": true,
+    "evidence_basis": "Fresh independent actual POST checked378case cache/source masks/scaler; accepted byROOT"
+  }
+}
