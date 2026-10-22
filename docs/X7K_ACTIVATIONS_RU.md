@@ -22,7 +22,7 @@
 | [x7k-p06](https://www.kaggle.com/datasets/urakovandrey/x7k-p06) | 31 | 31 |
 | `x7k-p07` … `x7k-p30` | 0 | 147 |
 
-Ссылки на остальные части такие же: `https://www.kaggle.com/datasets/urakovandrey/x7k-pNN`. На 21.10.2026 часть неразмеченных ещё догружается; готовность части проверяется командой `kaggle datasets status urakovandrey/x7k-pNN` (`ready`).
+Ссылки на остальные части такие же: `https://www.kaggle.com/datasets/urakovandrey/x7k-pNN`. Все 30 частей загружены и сверены с планом 21.10.2026 (209 задач, 2,33 ТБ). Готовность части: `kaggle datasets status urakovandrey/x7k-pNN` → `ready`.
 
 ## Как скачать
 
