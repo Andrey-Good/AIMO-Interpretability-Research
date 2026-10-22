@@ -22,8 +22,9 @@
 
 ## Код и данные
 
-- `code/extract.py` — достаёт `top20_token_ids`, `top20_logits`, `input_ids`, `token_roles` и метаданные задачи из шардов на Drive (частичное чтение). Результат — `tNNN.npz` на задачу. Лежат в `A:/Datasets/AIMO/x7k-logits-top20/` (41 МБ, есть только 62 размеченные), путь задаётся переменной `X7K_LOGITS`.
-  - Неразмеченные задачи с локального G: не читаются (DriveFS видит не все файлы) — их доставать через Colab.
+- `code/extract.py` — достаёт `top20_token_ids`, `top20_logits`, `input_ids`, `token_roles` и метаданные задачи из шардов на Drive (частичное чтение). Результат — `tNNN.npz` на задачу. Лежат в `A:/Datasets/AIMO/x7k-logits-top20/` — **все 209 задач**, 202 МБ. Путь задаётся переменной `X7K_LOGITS`.
+  - Локальный G: видит только 115 задач (DriveFS видит не все файлы). Остальные 94 извлечены в Colab скриптом `code/extract_logits_api_colab.py`: Drive API, чтение только нужных байтов, около 5 минут.
+  - Не через Drive FUSE: тот скачивает каждый 300-МБ шард целиком, по оценке около 8 часов.
 - `code/toktypes.py` — тип токена по словарю: 6 классов (digit, letter, space, punct, latex, other) и 3 класса (digit / word / other). Таблица — `types6.npy` в той же папке.
 - `code/feats.py` — признаки по позициям. `code/evalcv.py` — общий протокол проверки.
 - Запуск: из папки `logits`, Python из `.venv` основного репозитория (torch с CUDA, sklearn, tokenizers): `python code/agg.py` и т.п.
