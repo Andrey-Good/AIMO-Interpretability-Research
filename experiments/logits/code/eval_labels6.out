@@ -1,0 +1,30 @@
+n=115 robust=90 band=15 nonrobust=10; p_nonrobust mean 0.283
+
+# univariate (Spearman with p_nonrobust / max_drop; AUC nonrobust vs robust)
+However_taken            rho_soft +0.233 rho_drop +0.145 AUC_hard 0.563
+ent_digit                rho_soft +0.216 rho_drop +0.181 AUC_hard 0.631
+Wait_mass                rho_soft +0.216 rho_drop +0.194 AUC_hard 0.643
+Wait_consider            rho_soft +0.215 rho_drop +0.194 AUC_hard 0.662
+mean_margin_digit        rho_soft -0.197 rho_drop -0.185 AUC_hard 0.397
+box_min_margin           rho_soft -0.193 rho_drop -0.136 AUC_hard 0.424
+surprise_digit           rho_soft +0.190 rho_drop +0.153 AUC_hard 0.612
+Wait_taken               rho_soft +0.178 rho_drop +0.126 AUC_hard 0.584
+ent_mean                 rho_soft +0.175 rho_drop +0.227 AUC_hard 0.666
+logprompt                rho_soft +0.169 rho_drop +0.178 AUC_hard 0.629
+However_consider         rho_soft +0.166 rho_drop +0.173 AUC_hard 0.594
+loglen                   rho_soft +0.164 rho_drop +0.219 AUC_hard 0.692
+(|rho| > ~0.18 is p<0.05 for n=115 uncorrected; 54 features tested)
+
+# CV soft-label logistic, 5-fold x20 (constant soft LL 0.596)
+len            rho +0.135  AUC hard 0.661  AUC hard+band 0.666  softLL 0.593
+prompt len     rho +0.153  AUC hard 0.601  AUC hard+band 0.678  softLL 0.595
+both lens      rho +0.138  AUC hard 0.636  AUC hard+band 0.670  softLL 0.594
+len+digit3     rho +0.111  AUC hard 0.641  AUC hard+band 0.658  softLL 0.595
+digit3         rho +0.126  AUC hard 0.592  AUC hard+band 0.658  softLL 0.597
+len+ent        rho +0.157  AUC hard 0.657  AUC hard+band 0.681  softLL 0.593
+len+surprise   rho +0.144  AUC hard 0.649  AUC hard+band 0.674  softLL 0.593
+len+box        rho +0.124  AUC hard 0.636  AUC hard+band 0.656  softLL 0.596
+all            rho +0.026  AUC hard 0.546  AUC hard+band 0.620  softLL 0.619
+nested len+best1 rho 0.117 AUC hard 0.630 AUC hard+band 0.676 softLL 0.596
+
+# official vs new on 62 tasks: Spearman(official robust, p_nonrobust) = -0.052

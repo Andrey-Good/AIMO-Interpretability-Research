@@ -1,18 +1,22 @@
-"""GRU over per-position top-20 inputs. Usage: gru.py VARIANT MODE [reps]  (VARIANT A|B|C|D6|D3, MODE digit|full)"""
+"""GRU over per-position top-20 inputs. Usage: gru.py VARIANT MODE [reps] [labels6.json]  (VARIANT A|B|C|D6|D3, MODE digit|full).
+With labels6.json: all tasks with logits, soft target p_nonrobust (positive = NONROBUST), metrics rho/AUC vs own labels."""
 import sys, time, json
 import numpy as np, torch, torch.nn as nn
 import feats, evalcv
 
 V, MODE = sys.argv[1], sys.argv[2]; REPS = int(sys.argv[3]) if len(sys.argv) > 3 else 5
+LAB = sys.argv[4] if len(sys.argv) > 4 else None
+L6 = {r['task_id']: r for r in json.load(open(LAB, encoding='utf-8'))['rows']} if LAB else None
 H, EPOCHS, LR, WD, DROP = 16, 60, 3e-3, 1e-2, 0.2
 dev = 'cuda'
-tasks = feats.load()
+tasks = feats.load(labelled=L6 is None)
+if L6: tasks = [t for t in tasks if t['meta']['task_id'] in L6]
 seqs, y = [], []
 for t in tasks:
     f = feats.position_feats(t)
     keep = (f['top1d'] | (f['dmass'] > 0.05)) if MODE == 'digit' else np.ones(len(f['fork']), bool)
     seqs.append(torch.tensor(feats.seq_inputs(f, V)[keep], dtype=torch.float32))
-    y.append(t['y'])
+    y.append(L6[t['meta']['task_id']]['p_nonrobust'] if L6 else t['y'])
 y = np.array(y); D = seqs[0].shape[1]
 lens = torch.tensor([len(s) for s in seqs])
 Xpad = nn.utils.rnn.pad_sequence(seqs, batch_first=True).to(dev)
@@ -40,8 +44,17 @@ for r, tr, te in evalcv.splits(y, REPS):
     net.eval()
     with torch.no_grad():
         oof[r, te] = torch.sigmoid(net(Xpad[torch.tensor(te)], lens[te])).cpu().numpy()
-a, sa, l, sl = evalcv.score(y, oof)
-res = dict(variant=V, mode=MODE, reps=REPS, auc=a, auc_sd=sa, ll=l, ll_sd=sl, sec=time.time() - t0)
+if L6:
+    from scipy.stats import spearmanr
+    from sklearn.metrics import roc_auc_score
+    hard = np.array([{'robust': 0, 'band': -1, 'nonrobust': 1}[L6[t['meta']['task_id']]['hard_label']] for t in tasks]); m = hard >= 0
+    ll = lambda o: -np.mean(y * np.log(np.clip(o, 1e-4, 1)) + (1 - y) * np.log(np.clip(1 - o, 1e-4, 1)))
+    res = dict(variant=V, mode=MODE, reps=REPS, labels='labels6', n=len(y), rho=float(np.mean([spearmanr(o, y).statistic for o in oof])),
+               auc_hard=float(np.mean([roc_auc_score(hard[m], o[m]) for o in oof])), auc_hard_band=float(np.mean([roc_auc_score(hard != 0, o) for o in oof])),
+               soft_ll=float(np.mean([ll(o) for o in oof])), sec=time.time() - t0)
+else:
+    a, sa, l, sl = evalcv.score(y, oof)
+    res = dict(variant=V, mode=MODE, reps=REPS, auc=a, auc_sd=sa, ll=l, ll_sd=sl, sec=time.time() - t0)
 print(json.dumps(res), flush=True)
-open('gru_results.jsonl', 'a').write(json.dumps(res) + '\n')
-np.save(f'oof_gru_{V}_{MODE}.npy', oof)
+open('gru_results_labels6.jsonl' if L6 else 'gru_results.jsonl', 'a').write(json.dumps(res) + '\n')
+np.save(f'oof_gru_{V}_{MODE}{"_labels6" if L6 else ""}.npy', oof)
