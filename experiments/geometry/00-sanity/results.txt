@@ -1,0 +1,162 @@
+### synth_hull.py 1000
+d= 2: vertices    8/1000 (1%), facets       8, 0.01s
+d= 3: vertices   34/1000 (3%), facets      64, 0.00s
+d= 4: vertices   88/1000 (9%), facets     454, 0.00s
+d= 5: vertices  150/1000 (15%), facets    2326, 0.01s
+d= 8: vertex share ~46% (LP on 200 random points), 1.5s
+d=12: vertex share ~89% (LP on 200 random points), 1.9s
+d=20: vertex share ~100% (LP on 200 random points), 2.7s
+
+### synth_paths.py
+
+=== (b) mean cos between consecutive displacements at lag s (d=4096) ===
+model                          s=1     s=4     s=16    s=64    s=256  
+jitter (iid around a point)    -0.50   -0.50   -0.50   -0.50   -0.50  
+random walk                    -0.00   +0.00   +0.00   -0.00   -0.01  
+smooth directed curve          +1.00   +1.00   +1.00   +0.99   +0.88  
+curve + jitter (tube)          -0.43   +0.15   +0.88   +0.99   +0.90  
+
+=== (c) MSD exponent alpha = dlog MSD / dlog s ===
+model                          1->4      16->64    256->1024
+jitter (iid around a point)    -0.00     +0.00     -0.00    
+random walk                    +1.00     +1.00     +0.99    
+smooth directed curve          +2.00     +2.00     +1.92    
+curve + jitter (tube)          +0.39     +1.95     +1.83    
+
+=== (d) straightness S = |end-start| / path length vs number of steps K ===
+random walk            K=1000: 0.0315  K=6000: 0.0131  K=20000: 0.0070
+jitter around point    K=1000: 0.0010  K=6000: 0.0002  K=20000: 0.0001
+curve + jitter         K=1000: 0.2050  K=6000: 0.1396  K=20000: 0.1925
+
+=== (e) effective dimension of the SAME process vs number of points T ===
+T=  128: d_0.95 =   108   participation ratio =   39.0
+T=  512: d_0.95 =   385   participation ratio =   48.0
+T= 2048: d_0.95 =  1101   participation ratio =   45.7
+T= 4096: d_0.95 =  1580   participation ratio =   47.2
+
+### real_layers_tokens.py (w0-15)
+task src_f53e722ea2a21f151f3b4646: 6180 tokens (6147 generated), read 4s, max rel error sum-of-updates vs reference_final = 5.33e-02
+
+--- vertical path (one token through 36 layers), medians over generated tokens ---
+layer:                 0     1     2     5    10    18    27    33    34    35
+|update|/|resid|:   5.79  0.53  0.33  0.46  0.32  0.34  0.33  0.36  0.65  0.52
+cos(update,resid): +0.23 +0.64 +0.45 +0.60 -0.10 +0.23 +0.23 +0.41 +0.63 +0.10
+cos(upd_l,upd_l-1): +0.65 +0.43 +0.57 -0.16 -0.00 +0.11 +0.25 +0.45 +0.14
+cos(token, mean direction) after layer: L1:0.89 L5:0.88 L10:0.80 L18:0.78 L27:0.72 L35:0.88 L36:0.86
+vertical straightness of RMS-normalised path: q10 0.102  median 0.112  q90 0.126
+
+--- horizontal path (token after token), generated tokens only ---
+
+residual after layer 0: median |x| 0.010; top dims by max|x|: d971=1, d1838=1, d1330=1; token-norm q50 2, max 2 at gen pos 218
+   mean cos of random token pairs: raw +0.17, z-scored +0.01
+   z-scored  cos@lag[1, 4, 16, 64, 256, 1024]: -0.49 -0.47 -0.46 -0.46 -0.46 -0.48 | MSD alpha: -0.01 -0.01 +0.00 +0.01 +0.00 | MSD/MSD(1024): 1.00 0.99 0.98 0.98 0.99 1.00
+   shuffled  cos@lag[1, 4, 16, 64, 256, 1024]: -0.47 -0.46 -0.47 -0.47 -0.47 -0.47 | MSD alpha: -0.00 +0.00 -0.00 +0.00 -0.00 | MSD/MSD(1024): 1.00 1.00 1.00 1.00 1.00 1.00
+   participation ratio: whole trace 89.3; 512-token windows median 63.1 (min 30.0, max 79.2)
+
+residual after layer 9: median |x| 0.220; top dims by max|x|: d1838=46, d822=14, d2209=12; token-norm q50 48, max 67 at gen pos 84
+   mean cos of random token pairs: raw +0.63, z-scored +0.00
+   z-scored  cos@lag[1, 4, 16, 64, 256, 1024]: -0.38 -0.48 -0.48 -0.48 -0.49 -0.48 | MSD alpha: +0.20 +0.02 +0.01 +0.01 -0.01 | MSD/MSD(1024): 0.71 0.94 0.97 0.99 1.01 1.00
+   shuffled  cos@lag[1, 4, 16, 64, 256, 1024]: -0.49 -0.49 -0.49 -0.49 -0.49 -0.49 | MSD alpha: +0.00 -0.00 +0.00 -0.00 -0.00 | MSD/MSD(1024): 1.01 1.01 1.00 1.01 1.00 1.00
+   participation ratio: whole trace 250.2; 512-token windows median 122.8 (min 79.6, max 142.4)
+
+residual after layer 18: median |x| 0.383; top dims by max|x|: d2276=13104, d676=1050, d233=266; token-norm q50 78, max 13177 at gen pos 190
+   mean cos of random token pairs: raw +0.59, z-scored +0.00
+   z-scored  cos@lag[1, 4, 16, 64, 256, 1024]: -0.40 -0.47 -0.48 -0.48 -0.49 -0.49 | MSD alpha: +0.15 +0.05 +0.03 +0.00 -0.01 | MSD/MSD(1024): 0.74 0.92 0.98 1.02 1.02 1.00
+   shuffled  cos@lag[1, 4, 16, 64, 256, 1024]: -0.49 -0.49 -0.49 -0.49 -0.49 -0.49 | MSD alpha: +0.00 +0.00 -0.00 +0.00 -0.01 | MSD/MSD(1024): 1.01 1.01 1.02 1.01 1.02 1.00
+   participation ratio: whole trace 78.0; 512-token windows median 91.9 (min 6.1, max 104.0)
+
+residual after layer 27: median |x| 2.035; top dims by max|x|: d2276=13080, d676=1033, d233=264; token-norm q50 306, max 13151 at gen pos 190
+   mean cos of random token pairs: raw +0.49, z-scored +0.00
+   z-scored  cos@lag[1, 4, 16, 64, 256, 1024]: -0.37 -0.48 -0.48 -0.49 -0.50 -0.49 | MSD alpha: +0.22 +0.04 +0.03 +0.02 -0.00 | MSD/MSD(1024): 0.65 0.89 0.94 0.98 1.00 1.00
+   shuffled  cos@lag[1, 4, 16, 64, 256, 1024]: -0.50 -0.50 -0.50 -0.50 -0.50 -0.50 | MSD alpha: -0.00 +0.00 +0.00 +0.00 -0.00 | MSD/MSD(1024): 1.00 1.00 1.00 1.00 1.00 1.00
+   participation ratio: whole trace 191.3; 512-token windows median 91.5 (min 79.3, max 105.7)
+
+residual after layer 36: median |x| 7.375; top dims by max|x|: d2276=2338, d1838=2164, d2109=624; token-norm q50 1457, max 3408 at gen pos 4048
+   mean cos of random token pairs: raw +0.70, z-scored +0.00
+   z-scored  cos@lag[1, 4, 16, 64, 256, 1024]: -0.42 -0.48 -0.48 -0.49 -0.49 -0.50 | MSD alpha: +0.14 +0.02 +0.02 +0.02 +0.01 | MSD/MSD(1024): 0.75 0.92 0.94 0.97 0.99 1.00
+   shuffled  cos@lag[1, 4, 16, 64, 256, 1024]: -0.50 -0.50 -0.50 -0.49 -0.50 -0.50 | MSD alpha: -0.00 -0.00 -0.00 +0.00 +0.00 | MSD/MSD(1024): 1.00 1.00 1.00 1.00 1.00 1.00
+   participation ratio: whole trace 112.5; 512-token windows median 69.5 (min 59.9, max 81.8)
+
+### real_slow_component.py (w0-15, w0-10)
+
+######## task src_f53e722ea2a21f151f3b4646: 6147 generated tokens, loaded in 2s
+
+== layer 18: 2 'massive' tokens (norm >10x median); largest-norm tokens: '^'@190, 'Ġ'@5168, '.'@13, 'Ġand'@1758, '0'@239
+   slow-variance ratio R_w = w*var(block means)/var(tokens)  (=1 if no temporal structure)
+     w=   4: real   1.78   shuffled  1.00
+     w=  16: real   3.37   shuffled  1.01
+     w=  64: real   6.79   shuffled  1.00
+     w= 256: real  12.45   shuffled  1.02
+   block means w=16 (384 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.37 -0.43 -0.46 -0.46 -0.49   shuffled -0.50 -0.50 -0.50 -0.50 -0.50
+     MSD/MSD(max) 0.61 0.76 0.86 0.93 1.00
+   block means w=64 (96 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.38 -0.41 -0.47 -0.48 -0.50   shuffled -0.49 -0.50 -0.49 -0.50 -0.50
+     MSD/MSD(max) 0.68 0.85 0.99 0.99 1.00
+   steps split at blank lines: 201 steps, median 25 tokens; lags in steps (1, 2, 4, 8, 16, 32):
+     cos real     -0.41 -0.44 -0.46 -0.47 -0.49 -0.47   shuffled -0.50 -0.48 -0.49 -0.49 -0.48 -0.49
+     MSD/MSD(32)  0.76 0.87 0.94 0.98 1.01 1.00   shuffled 0.99 0.97 0.99 0.99 0.99 1.00
+
+== layer 36: 0 'massive' tokens (norm >10x median); largest-norm tokens: 'frac'@4048, 'frac'@4085, 'sqrt'@4590, 'sqrt'@6072, 'sqrt'@4027
+   slow-variance ratio R_w = w*var(block means)/var(tokens)  (=1 if no temporal structure)
+     w=   4: real   1.56   shuffled  1.00
+     w=  16: real   2.66   shuffled  1.00
+     w=  64: real   5.34   shuffled  1.00
+     w= 256: real  10.49   shuffled  0.99
+   block means w=16 (384 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.38 -0.44 -0.46 -0.45 -0.49   shuffled -0.50 -0.50 -0.50 -0.50 -0.49
+     MSD/MSD(max) 0.63 0.78 0.86 0.92 1.00
+   block means w=64 (96 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.40 -0.39 -0.47 -0.47 -0.52   shuffled -0.49 -0.50 -0.50 -0.50 -0.49
+     MSD/MSD(max) 0.66 0.79 0.96 0.98 1.00
+   steps split at blank lines: 201 steps, median 25 tokens; lags in steps (1, 2, 4, 8, 16, 32):
+     cos real     -0.42 -0.45 -0.46 -0.47 -0.48 -0.47   shuffled -0.49 -0.48 -0.48 -0.49 -0.48 -0.49
+     MSD/MSD(32)  0.76 0.86 0.92 0.97 1.00 1.00   shuffled 0.99 0.98 0.99 1.00 0.99 1.00
+
+######## task src_9cd9f46d034cd8cacb4632c7: 15979 generated tokens, loaded in 11s
+
+== layer 18: 4 'massive' tokens (norm >10x median); largest-norm tokens: 'Ġ'@100, 'Ġ'@6144, 'Ġ'@11153, '-'@583, 'Ġsingle'@161
+   slow-variance ratio R_w = w*var(block means)/var(tokens)  (=1 if no temporal structure)
+     w=   4: real   1.91   shuffled  1.00
+     w=  16: real   3.78   shuffled  1.00
+     w=  64: real   7.70   shuffled  1.00
+     w= 256: real  16.24   shuffled  0.99
+   block means w=16 (998 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.39 -0.44 -0.46 -0.46 -0.48   shuffled -0.50 -0.50 -0.50 -0.50 -0.50
+     MSD/MSD(max) 0.65 0.79 0.88 0.94 1.00
+   block means w=64 (249 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.36 -0.42 -0.46 -0.45 -0.46   shuffled -0.50 -0.50 -0.50 -0.50 -0.50
+     MSD/MSD(max) 0.61 0.78 0.89 0.95 1.00
+   steps split at blank lines: 659 steps, median 19 tokens; lags in steps (1, 2, 4, 8, 16, 32):
+     cos real     -0.42 -0.45 -0.46 -0.48 -0.46 -0.48   shuffled -0.49 -0.49 -0.49 -0.49 -0.49 -0.49
+     MSD/MSD(32)  0.72 0.81 0.88 0.93 0.94 1.00   shuffled 1.00 1.00 1.00 1.01 1.01 1.00
+
+== layer 36: 0 'massive' tokens (norm >10x median); largest-norm tokens: '1'@15006, '1'@15037, '2'@12005, '1'@15070, '1'@15054
+   slow-variance ratio R_w = w*var(block means)/var(tokens)  (=1 if no temporal structure)
+     w=   4: real   1.71   shuffled  1.00
+     w=  16: real   3.13   shuffled  1.00
+     w=  64: real   6.55   shuffled  1.00
+     w= 256: real  15.15   shuffled  1.00
+   block means w=16 (998 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.41 -0.44 -0.45 -0.46 -0.48   shuffled -0.50 -0.50 -0.50 -0.50 -0.50
+     MSD/MSD(max) 0.67 0.79 0.87 0.93 1.00
+   block means w=64 (249 blocks), lags in blocks (1, 2, 4, 8, 16):
+     cos real     -0.36 -0.41 -0.45 -0.45 -0.45   shuffled -0.50 -0.50 -0.50 -0.50 -0.50
+     MSD/MSD(max) 0.57 0.73 0.85 0.93 1.00
+   steps split at blank lines: 659 steps, median 19 tokens; lags in steps (1, 2, 4, 8, 16, 32):
+     cos real     -0.42 -0.44 -0.46 -0.48 -0.45 -0.48   shuffled -0.49 -0.48 -0.49 -0.49 -0.49 -0.49
+     MSD/MSD(32)  0.71 0.80 0.87 0.91 0.93 1.00   shuffled 0.99 0.99 1.00 1.00 1.00 1.00
+
+### real_long_lags.py (w0-15, w0-10, w0-0)
+
+#### src_f53e722ea2a21f151f3b4646: 6147 generated tokens
+  layer 18, w=64 (96 blocks): MSD/(2 var) at lag 64tok=0.65, 128tok=0.80, 256tok=0.93, 512tok=0.94, 1024tok=0.94, 2048tok=0.92
+  layer 36, w=64 (96 blocks): MSD/(2 var) at lag 64tok=0.64, 128tok=0.75, 256tok=0.92, 512tok=0.93, 1024tok=0.96, 2048tok=0.90
+
+#### src_9cd9f46d034cd8cacb4632c7: 15979 generated tokens
+  layer 18, w=64 (249 blocks): MSD/(2 var) at lag 64tok=0.54, 128tok=0.69, 256tok=0.79, 512tok=0.85, 1024tok=0.89, 2048tok=0.94, 4096tok=1.02
+  layer 36, w=64 (249 blocks): MSD/(2 var) at lag 64tok=0.49, 128tok=0.62, 256tok=0.73, 512tok=0.80, 1024tok=0.86, 2048tok=0.92, 4096tok=1.02
+
+#### src_15b1fb62313b5a35f805190e: 26641 generated tokens
+  layer 18, w=64 (416 blocks): MSD/(2 var) at lag 64tok=0.59, 128tok=0.75, 256tok=0.85, 512tok=0.92, 1024tok=0.95, 2048tok=0.97, 4096tok=0.98, 8192tok=1.00
+  layer 36, w=64 (416 blocks): MSD/(2 var) at lag 64tok=0.49, 128tok=0.63, 256tok=0.72, 512tok=0.81, 1024tok=0.86, 2048tok=0.92, 4096tok=0.94, 8192tok=0.98
