@@ -1,0 +1,1 @@
+for T in cond p; do for V in B A D6 D3 C; do TARGET=$T "C:/Dev/AIMO-Interpretability-Challenge-2026/.venv/Scripts/python.exe" gru.py $V digit 3 "C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"; done; done

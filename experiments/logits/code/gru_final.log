@@ -1,0 +1,13 @@
+B digit in 83 len max 30208 median 1604
+{"variant": "B", "mode": "digit", "reps": 3, "labels": "labels_final.json", "target": "cond", "n": 209, "rho_drop": -0.017404892253079948, "rho": -0.026980148345894628, "auc_hard": 0.42696629213483145, "auc_hard_band": 0.5030808263863719, "soft_ll": 0.24869556886629599, "sec": 1151.414157152176}
+A digit in 143 len max 30208 median 1604
+{"variant": "A", "mode": "digit", "reps": 3, "labels": "labels_final.json", "target": "cond", "n": 209, "rho_drop": 0.051191871311598504, "rho": 0.00936001248446174, "auc_hard": 0.4986623863028357, "auc_hard_band": 0.5459103539929927, "soft_ll": 0.248296487020366, "sec": 2664.498692750931}
+D6 digit in 140 len max 30208 median 1604
+D6 digit in 140 len max 30208 median 1604
+D6 digit in 140 len max 30208 median 1604
+D3 digit in 80 len max 30208 median 1604
+{"variant": "D3", "mode": "digit", "reps": 3, "labels": "labels_final.json", "target": "cond", "n": 209, "rho_drop": -0.0022537265777342794, "rho": -0.05095269155662526, "auc_hard": 0.415195291599786, "auc_hard_band": 0.48761628609399543, "soft_ll": 0.24966525226204625, "sec": 1196.957619190216}
+C digit in 3 len max 30208 median 1604
+{"variant": "C", "mode": "digit", "reps": 3, "labels": "labels_final.json", "target": "cond", "n": 209, "rho_drop": -0.01544441959152757, "rho": -0.02395698701020636, "auc_hard": 0.4206795077581594, "auc_hard_band": 0.5046514437598164, "soft_ll": 0.24966597876235044, "sec": 1088.457367658615}
+B digit in 83 len max 30208 median 1604
+{"variant": "B", "mode": "digit", "reps": 3, "labels": "labels_final.json", "target": "p", "n": 209, "rho_drop": -0.07521145967015014, "rho": -0.13554831751157786, "auc_hard": 0.3524612092027823, "auc_hard_band": 0.41422012806572434, "soft_ll": 0.21968257045255346, "sec": 1151.3648393154144}

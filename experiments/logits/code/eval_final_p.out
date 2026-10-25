@@ -1,0 +1,30 @@
+target=p n=209 robust=178 band=17 nonrobust=14; p_nonrobust mean 0.056
+
+# univariate (Spearman with p_nonrobust / max_drop; AUC nonrobust vs robust)
+wrong_taken              rho_soft +0.247 rho_drop +0.230 AUC_hard 0.622
+wrong_mass               rho_soft +0.230 rho_drop +0.199 AUC_hard 0.665
+logprompt                rho_soft +0.186 rho_drop +0.253 AUC_hard 0.666
+ent_digit                rho_soft +0.180 rho_drop +0.204 AUC_hard 0.544
+mean_margin_digit        rho_soft -0.164 rho_drop -0.238 AUC_hard 0.424
+loglen                   rho_soft +0.156 rho_drop +0.285 AUC_hard 0.667
+dmass_nondigit_top       rho_soft +0.151 rho_drop +0.067 AUC_hard 0.600
+verify_taken             rho_soft -0.138 rho_drop -0.123 AUC_hard 0.368
+Therefore_taken          rho_soft -0.134 rho_drop +0.008 AUC_hard 0.429
+Therefore_consider       rho_soft -0.117 rho_drop -0.005 AUC_hard 0.393
+Therefore_mass           rho_soft -0.116 rho_drop -0.059 AUC_hard 0.352
+mistake_taken            rho_soft +0.114 rho_drop +0.059 AUC_hard 0.589
+(|rho| > 0.14 is p<0.05 for n=209 uncorrected; 54 features tested)
+
+# CV soft-label logistic, 5-fold x20 (constant soft LL 0.217)
+len            rho +0.144  AUC hard 0.645  AUC hard+band 0.693  softLL 0.212  rho_drop +0.271
+prompt len     rho +0.180  AUC hard 0.651  AUC hard+band 0.688  softLL 0.213  rho_drop +0.242
+both lens      rho +0.164  AUC hard 0.649  AUC hard+band 0.696  softLL 0.212  rho_drop +0.262
+len+digit3     rho +0.128  AUC hard 0.665  AUC hard+band 0.691  softLL 0.212  rho_drop +0.261
+digit3         rho +0.105  AUC hard 0.637  AUC hard+band 0.668  softLL 0.216  rho_drop +0.237
+len+ent        rho +0.142  AUC hard 0.642  AUC hard+band 0.704  softLL 0.212  rho_drop +0.289
+len+surprise   rho +0.139  AUC hard 0.640  AUC hard+band 0.699  softLL 0.212  rho_drop +0.286
+len+box        rho +0.140  AUC hard 0.627  AUC hard+band 0.688  softLL 0.214  rho_drop +0.256
+all            rho +0.169  AUC hard 0.587  AUC hard+band 0.668  softLL 0.229  rho_drop +0.181
+nested len+best1 rho 0.201 AUC hard 0.673 AUC hard+band 0.710 softLL 0.210 rho_drop 0.277
+
+# official vs new on 62 tasks: Spearman(official robust, target) = +0.067

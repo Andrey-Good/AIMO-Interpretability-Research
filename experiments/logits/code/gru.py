@@ -1,6 +1,7 @@
 """GRU over per-position top-20 inputs. Usage: gru.py VARIANT MODE [reps] [labels6.json]  (VARIANT A|B|C|D6|D3, MODE digit|full).
-With labels6.json: all tasks with logits, soft target p_nonrobust (positive = NONROBUST), metrics rho/AUC vs own labels."""
-import sys, time, json
+With labels6.json: all tasks with logits, soft target p_nonrobust (positive = NONROBUST), metrics rho/AUC vs own labels.
+TARGET=cond (env, labels_final.json): target 1 - robust_score, loss weight 1 - p_band."""
+import sys, time, json, os
 import numpy as np, torch, torch.nn as nn
 import feats, evalcv
 
@@ -11,13 +12,15 @@ H, EPOCHS, LR, WD, DROP = 16, 60, 3e-3, 1e-2, 0.2
 dev = 'cuda'
 tasks = feats.load(labelled=L6 is None)
 if L6: tasks = [t for t in tasks if t['meta']['task_id'] in L6]
-seqs, y = [], []
+TGT = os.environ.get('TARGET', 'p'); seqs, y, w = [], [], []
 for t in tasks:
     f = feats.position_feats(t)
     keep = (f['top1d'] | (f['dmass'] > 0.05)) if MODE == 'digit' else np.ones(len(f['fork']), bool)
     seqs.append(torch.tensor(feats.seq_inputs(f, V)[keep], dtype=torch.float32))
-    y.append(L6[t['meta']['task_id']]['p_nonrobust'] if L6 else t['y'])
-y = np.array(y); D = seqs[0].shape[1]
+    r6 = L6[t['meta']['task_id']] if L6 else None
+    y.append((1 - r6['robust_score'] if TGT == 'cond' else r6['p_nonrobust']) if L6 else t['y'])
+    w.append(1 - r6['p_band'] if L6 and TGT == 'cond' else 1.0)
+y = np.array(y); w = np.array(w); D = seqs[0].shape[1]
 lens = torch.tensor([len(s) for s in seqs])
 Xpad = nn.utils.rnn.pad_sequence(seqs, batch_first=True).to(dev)
 print(V, MODE, 'in', D, 'len max', int(lens.max()), 'median', int(lens.median()), flush=True)
@@ -36,10 +39,10 @@ oof = np.zeros((REPS, len(y))); t0 = time.time()
 for r, tr, te in evalcv.splits(y, REPS):
     torch.manual_seed(1000 * r + int(te[0]))
     net = Net().to(dev); opt = torch.optim.AdamW(net.parameters(), LR, weight_decay=WD)
-    tri = torch.tensor(tr); yt = torch.tensor(y[tr], dtype=torch.float32, device=dev)
+    tri = torch.tensor(tr); yt = torch.tensor(y[tr], dtype=torch.float32, device=dev); wt = torch.tensor(w[tr], dtype=torch.float32, device=dev)
     for ep in range(EPOCHS):
         net.train(); opt.zero_grad()
-        loss = nn.functional.binary_cross_entropy_with_logits(net(Xpad[tri], lens[tri]), yt)
+        loss = nn.functional.binary_cross_entropy_with_logits(net(Xpad[tri], lens[tri]), yt, weight=wt)
         loss.backward(); opt.step()
     net.eval()
     with torch.no_grad():
@@ -48,8 +51,9 @@ if L6:
     from scipy.stats import spearmanr
     from sklearn.metrics import roc_auc_score
     hard = np.array([{'robust': 0, 'band': -1, 'nonrobust': 1}[L6[t['meta']['task_id']]['hard_label']] for t in tasks]); m = hard >= 0
-    ll = lambda o: -np.mean(y * np.log(np.clip(o, 1e-4, 1)) + (1 - y) * np.log(np.clip(1 - o, 1e-4, 1)))
-    res = dict(variant=V, mode=MODE, reps=REPS, labels='labels6', n=len(y), rho=float(np.mean([spearmanr(o, y).statistic for o in oof])),
+    ll = lambda o: -np.average(y * np.log(np.clip(o, 1e-4, 1)) + (1 - y) * np.log(np.clip(1 - o, 1e-4, 1)), weights=w)
+    drop = np.array([L6[t['meta']['task_id']]['max_drop'] for t in tasks])
+    res = dict(variant=V, mode=MODE, reps=REPS, labels=os.path.basename(LAB), target=TGT, n=len(y), rho_drop=float(np.mean([spearmanr(o, drop).statistic for o in oof])), rho=float(np.mean([spearmanr(o, y).statistic for o in oof])),
                auc_hard=float(np.mean([roc_auc_score(hard[m], o[m]) for o in oof])), auc_hard_band=float(np.mean([roc_auc_score(hard != 0, o) for o in oof])),
                soft_ll=float(np.mean([ll(o) for o in oof])), sec=time.time() - t0)
 else:
@@ -57,4 +61,4 @@ else:
     res = dict(variant=V, mode=MODE, reps=REPS, auc=a, auc_sd=sa, ll=l, ll_sd=sl, sec=time.time() - t0)
 print(json.dumps(res), flush=True)
 open('gru_results_labels6.jsonl' if L6 else 'gru_results.jsonl', 'a').write(json.dumps(res) + '\n')
-np.save(f'oof_gru_{V}_{MODE}{"_labels6" if L6 else ""}.npy', oof)
+np.save(f'oof_gru_{V}_{MODE}{("_" + os.path.basename(LAB).split(".")[0] + "_" + TGT) if L6 else ""}.npy', oof)

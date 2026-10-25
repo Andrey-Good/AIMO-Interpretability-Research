@@ -1,0 +1,2 @@
+for V in D6 D3 C; do TARGET=cond "C:/Dev/AIMO-Interpretability-Challenge-2026/.venv/Scripts/python.exe" gru.py $V digit 3 "C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"; done
+TARGET=p "C:/Dev/AIMO-Interpretability-Challenge-2026/.venv/Scripts/python.exe" gru.py B digit 3 "C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"
