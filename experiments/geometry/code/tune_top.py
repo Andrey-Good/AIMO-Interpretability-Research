@@ -20,6 +20,9 @@ POOLS = {
     "D36": r"^(loglen|D36_.*)$",
     "Rvar+A36+D36": r"^(loglen|A36_.*|D36_.*|R(4|8|16)_(last4096|think)|R8_last2048)$",
     "len": r"^loglen$",
+    "R8 only": r"^A36_R_w8$",
+    "A36 no len": r"^A36_.*$",
+    "A36 R_w only": r"^A36_R_w\d+$",
 }
 
 

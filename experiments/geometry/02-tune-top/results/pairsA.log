@@ -1,0 +1,55 @@
+660 jobs
+done in 982s
+
+# single features (logistic), best 15 by LL
+R8_think                                                   AUC 0.832/0.799 BA 0.801 LL 0.2265
+R16_think                                                  AUC 0.800/0.774 BA 0.757 LL 0.2268
+A36_R_w32                                                  AUC 0.764/0.749 BA 0.677 LL 0.2270
+A36_R_w8                                                   AUC 0.827/0.795 BA 0.801 LL 0.2273
+A36_R_w16                                                  AUC 0.796/0.769 BA 0.757 LL 0.2276
+R4_think                                                   AUC 0.826/0.784 BA 0.799 LL 0.2288
+A36_R_w4                                                   AUC 0.824/0.784 BA 0.757 LL 0.2295
+A36_R_w64                                                  AUC 0.730/0.721 BA 0.636 LL 0.2300
+R4_last4096                                                AUC 0.802/0.758 BA 0.677 LL 0.2301
+R8_last4096                                                AUC 0.803/0.786 BA 0.719 LL 0.2324
+A36_mem_q90                                                AUC 0.656/0.674 BA 0.709 LL 0.2330
+R16_last4096                                               AUC 0.782/0.773 BA 0.719 LL 0.2344
+A36_R_w128                                                 AUC 0.718/0.714 BA 0.677 LL 0.2349
+A36_R_w256                                                 AUC 0.703/0.694 BA 0.663 LL 0.2365
+A36_msd_lag256                                             AUC 0.698/0.682 BA 0.628 LL 0.2375
+
+# pairs (logistic), best 15 by LL
+A36_mem_q90 + R4_last4096                                  AUC 0.805/0.783 BA 0.750 LL 0.2185
+A36_msd_lag2048 + R4_last4096                              AUC 0.808/0.789 BA 0.733 LL 0.2201
+A36_msd_lag256 + R4_last4096                               AUC 0.841/0.794 BA 0.722 LL 0.2207
+A36_R_w32 + R4_last4096                                    AUC 0.834/0.805 BA 0.760 LL 0.2224
+A36_mem_q90 + R4_think                                     AUC 0.790/0.772 BA 0.744 LL 0.2229
+A36_R_w128 + R4_last4096                                   AUC 0.819/0.797 BA 0.724 LL 0.2232
+A36_R_w64 + R4_last4096                                    AUC 0.819/0.798 BA 0.716 LL 0.2232
+A36_msd_lag512 + R4_last4096                               AUC 0.836/0.806 BA 0.707 LL 0.2232
+A36_msd_lag2048 + R8_last4096                              AUC 0.791/0.787 BA 0.733 LL 0.2233
+loglen + R4_last4096                                       AUC 0.813/0.795 BA 0.738 LL 0.2236
+A36_mem_q90 + R8_last4096                                  AUC 0.781/0.778 BA 0.728 LL 0.2238
+A36_R_w4 + A36_mem_q90                                     AUC 0.787/0.773 BA 0.741 LL 0.2239
+A36_msd_lag2048 + R4_think                                 AUC 0.794/0.782 BA 0.733 LL 0.2240
+A36_R_w256 + R4_last4096                                   AUC 0.816/0.789 BA 0.724 LL 0.2241
+R4_last4096 + R16_think                                    AUC 0.840/0.808 BA 0.804 LL 0.2244
+
+# R_w8 + one / R_w8 + len + one (stumps), best 15 by LL
+A36_R_w8 + A36_msd_lag128                                  AUC 0.860/0.770 BA 0.811 LL 0.2069
+A36_R_w8 + loglen + R8_last4096                            AUC 0.836/0.788 BA 0.822 LL 0.2071
+A36_R_w8 + A36_R_w512                                      AUC 0.852/0.756 BA 0.819 LL 0.2080
+A36_R_w8 + loglen + A36_Rwin_w128                          AUC 0.820/0.758 BA 0.822 LL 0.2086
+A36_R_w8 + A36_msd_lag1024                                 AUC 0.866/0.773 BA 0.766 LL 0.2087
+A36_R_w8 + loglen                                          AUC 0.825/0.754 BA 0.822 LL 0.2088
+A36_R_w8 + loglen + A36_mem_q80                            AUC 0.825/0.754 BA 0.822 LL 0.2088
+A36_R_w8 + A36_mem_q90                                     AUC 0.832/0.756 BA 0.819 LL 0.2091
+A36_R_w8 + loglen + A36_Rwin_w32                           AUC 0.820/0.749 BA 0.822 LL 0.2091
+A36_R_w8 + A36_R_w64                                       AUC 0.835/0.740 BA 0.830 LL 0.2091
+A36_R_w8 + A36_msd_lag2048                                 AUC 0.815/0.756 BA 0.813 LL 0.2091
+A36_R_w8 + loglen + A36_msd_lag128                         AUC 0.842/0.764 BA 0.813 LL 0.2092
+A36_R_w8 + loglen + A36_Rwin_w256                          AUC 0.819/0.755 BA 0.822 LL 0.2093
+A36_R_w8 + loglen + A36_Rwin_w64                           AUC 0.821/0.755 BA 0.822 LL 0.2093
+A36_R_w8 + loglen + A36_Rwin_w16                           AUC 0.812/0.748 BA 0.822 LL 0.2094
+
+# honest nested forward selection (<=3 features, logistic): {'auc_hard': 0.7556, 'auc_band': 0.768, 'rho': 0.2465, 'll': 0.2263, 'ba': 0.6802}
