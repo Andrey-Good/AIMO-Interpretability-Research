@@ -1,0 +1,31 @@
+{
+ "cl_switch": {
+  "null_mean": 0.812,
+  "null_p95": 0.879,
+  "null_max": 0.885
+ },
+ "cl_dwell_ent": {
+  "null_mean": 0.81,
+  "null_p95": 0.865,
+  "null_max": 0.914
+ },
+ "cl_revisit": {
+  "null_mean": 0.809,
+  "null_p95": 0.846,
+  "null_max": 0.87
+ },
+ "R8_argmax": {
+  "null_mean": 0.793,
+  "null_p95": 0.813,
+  "null_max": 0.83
+ },
+ "R8_slope": {
+  "null_mean": 0.806,
+  "null_p95": 0.873,
+  "null_max": 0.876
+ },
+ "risk_max_auc_null": {
+  "mean": 0.709,
+  "p95": 0.781
+ }
+}

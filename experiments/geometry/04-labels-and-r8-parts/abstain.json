@@ -1,0 +1,100 @@
+[
+ {
+  "zone": [
+   0,
+   0
+  ],
+  "undetermined": 0,
+  "und_r": 0,
+  "und_band": 0,
+  "und_nr": 0,
+  "TP": 12,
+  "FN": 2,
+  "FP": 38,
+  "TN": 140
+ },
+ {
+  "zone": [
+   -0.25,
+   0.25
+  ],
+  "undetermined": 3,
+  "und_r": 3,
+  "und_band": 0,
+  "und_nr": 0,
+  "TP": 12,
+  "FN": 2,
+  "FP": 38,
+  "TN": 137
+ },
+ {
+  "zone": [
+   -0.5,
+   0.5
+  ],
+  "undetermined": 18,
+  "und_r": 18,
+  "und_band": 0,
+  "und_nr": 0,
+  "TP": 12,
+  "FN": 2,
+  "FP": 35,
+  "TN": 125
+ },
+ {
+  "zone": [
+   -0.5,
+   1.0
+  ],
+  "undetermined": 55,
+  "und_r": 45,
+  "und_band": 3,
+  "und_nr": 7,
+  "TP": 5,
+  "FN": 2,
+  "FP": 8,
+  "TN": 125
+ },
+ {
+  "zone": [
+   -1,
+   1
+  ],
+  "undetermined": 147,
+  "und_r": 133,
+  "und_band": 6,
+  "und_nr": 8,
+  "TP": 5,
+  "FN": 1,
+  "FP": 8,
+  "TN": 37
+ },
+ {
+  "zone": [
+   0,
+   1.0
+  ],
+  "undetermined": 40,
+  "und_r": 30,
+  "und_band": 3,
+  "und_nr": 7,
+  "TP": 5,
+  "FN": 2,
+  "FP": 8,
+  "TN": 140
+ },
+ {
+  "zone": [
+   0,
+   1.5
+  ],
+  "undetermined": 43,
+  "und_r": 32,
+  "und_band": 4,
+  "und_nr": 7,
+  "TP": 5,
+  "FN": 2,
+  "FP": 6,
+  "TN": 140
+ }
+]
