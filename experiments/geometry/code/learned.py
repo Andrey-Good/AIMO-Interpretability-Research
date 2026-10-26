@@ -14,7 +14,7 @@ from sklearn.metrics import roc_auc_score
 from scipy.stats import spearmanr
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-LAB = r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"
+LAB = os.environ.get("LABELS", r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 
 

@@ -1,7 +1,7 @@
 """Checks of the lead feature R_w8 (slow-variance ratio at 8 tokens, layer 36) on all tasks with geom npz files.
 usage: confirm_r8.py <npz_dir> <out.json>
 R_w = w * var(means of w consecutive tokens) / var(tokens), on standardised projected states; =1 if order does not matter."""
-import csv, glob, json, sys
+import csv, glob, json, os, sys
 import numpy as np
 from scipy.stats import spearmanr, rankdata
 from sklearn.metrics import roc_auc_score
@@ -10,7 +10,7 @@ sys.path.insert(0, __file__.rsplit("\\", 1)[0] if "\\" in __file__ else ".")
 from eval_geom import cv_eval, fit_lr, boot_dll
 from features import tok_class
 
-LAB = r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"
+LAB = os.environ.get("LABELS", r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json")
 LOGIT = r"C:/Dev/AIMO-experiments/experiments/logits/code/features_all.csv"
 
 
