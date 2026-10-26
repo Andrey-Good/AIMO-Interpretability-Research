@@ -52,7 +52,9 @@ def process_task(shard_paths, aux, dev="cuda"):
     straight, roles_l, ids_l, top_l = [], [], [], []
     H = {l: [] for l in HL}
     ref_raw_norm = []
-    for p in shard_paths:
+    for si, p in enumerate(shard_paths):
+        if si % 20 == 0:
+            print('  shard', si, flush=True)
         with safe_open(p, "pt") as f:
             h = f.get_tensor("residual_initial").float().to(dev)
             roles_l.append(f.get_tensor("token_roles").numpy()); ids_l.append(f.get_tensor("input_ids").numpy())
@@ -138,7 +140,7 @@ def process_task(shard_paths, aux, dev="cuda"):
         for w in WINDOWS:
             sv = []
             for s in range(0, Zc.shape[0] - w + 1, w):
-                X = Zc[s:s + w]; X = X - X.mean(0)
+                X = torch.nan_to_num(Zc[s:s + w], nan=0.0, posinf=0.0, neginf=0.0); X = X - X.mean(0)
                 sv.append(torch.linalg.svdvals(X).pow(2).cpu())
             out[f"spec{l}_w{w}"] = (torch.stack(sv).numpy().astype(np.float32) if sv else np.zeros((0, w), np.float32))
     return out

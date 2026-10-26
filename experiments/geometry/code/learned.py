@@ -147,6 +147,9 @@ def run(sets_path, view, reps=3, inject=0.0, out=None):
     res = dict(view=view, inject=inject, auc_hard=float(np.mean([roc_auc_score(hard[m], o[m]) for o in oof])),
                auc_band=float(np.mean([roc_auc_score(hard != 0, o) for o in oof])),
                rho=float(np.mean([spearmanr(o, y).statistic for o in oof])), ll=float(ll), folds=log)
+    om = oof.mean(0); thr = np.average(y, weights=W); pr = om >= thr
+    res["ba"] = float(0.5 * (np.mean(pr[m & (hard == 1)]) + np.mean(~pr[m & (hard == 0)])))
+    res["ll_const"] = float(-(y * np.log(thr) + (1 - y) * np.log(1 - thr)) @ W / W.sum())
     print(json.dumps({k: v for k, v in res.items() if k != "folds"}), flush=True)
     if out:
         json.dump(res, open(out, "w"), indent=1)

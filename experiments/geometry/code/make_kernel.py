@@ -58,9 +58,11 @@ def prefetch():
 threading.Thread(target=prefetch, daemon=True).start()
 def stream(sp):
     for p in sp:
-        while p not in ready:
+        t_w = time.time()
+        while p not in ready and time.time() - t_w < 120:
             time.sleep(0.05)
-        ready[p].wait()
+        if p in ready:
+            ready[p].wait(timeout=120)
         yield p
         sem.release()
 for i in TASKS:

@@ -1,0 +1,52 @@
+n=62 robust=18 band=0 nonrobust=44 features=550
+
+# univariate: top 25 by |AUC_hard - 0.5| (q = BH over all features)
+D27_q1                             AUC 0.754 (+band 0.754) p 0.002 q 0.15 partial rho|len +0.275 rho_len -0.66
+E_outside_late                     AUC 0.751 (+band 0.751) p 0.002 q 0.15 partial rho|len +0.185 rho_len -0.84
+E_cc_late_hes                      AUC 0.250 (+band 0.250) p 0.003 q 0.15 partial rho|len -0.259 rho_len +0.86
+D9_q1                              AUC 0.747 (+band 0.747) p 0.002 q 0.15 partial rho|len +0.190 rho_len -0.53
+E_cc_late_all                      AUC 0.258 (+band 0.258) p 0.003 q 0.15 partial rho|len -0.188 rho_len +0.70
+E_wrM_late_hes                     AUC 0.258 (+band 0.258) p 0.004 q 0.15 partial rho|len -0.214 rho_len +0.81
+E_wrM_late_all                     AUC 0.259 (+band 0.259) p 0.003 q 0.15 partial rho|len -0.206 rho_len +0.57
+D27_auc                            AUC 0.264 (+band 0.264) p 0.004 q 0.15 partial rho|len -0.149 rho_len +0.73
+logprompt                          AUC 0.265 (+band 0.265) p 0.004 q 0.15 partial rho|len -0.260 rho_len +0.59
+E_wrM_late_word                    AUC 0.265 (+band 0.265) p 0.004 q 0.15 partial rho|len -0.179 rho_len +0.76
+E_relM_late_hes                    AUC 0.733 (+band 0.733) p 0.005 q 0.15 partial rho|len +0.178 rho_len -0.75
+E_wrA_early_hes                    AUC 0.269 (+band 0.269) p 0.005 q 0.15 partial rho|len -0.253 rho_len +0.80
+A36_msd_lag512                     AUC 0.730 (+band 0.730) p 0.005 q 0.15 partial rho|len +0.218 rho_len -0.78
+Dp36_departures                    AUC 0.270 (+band 0.270) p 0.005 q 0.15 partial rho|len -0.219 rho_len +0.87
+D27_q3                             AUC 0.729 (+band 0.729) p 0.005 q 0.15 partial rho|len +0.263 rho_len -0.63
+E_cc_late_word                     AUC 0.275 (+band 0.275) p 0.006 q 0.15 partial rho|len -0.161 rho_len +0.81
+D18_q3                             AUC 0.723 (+band 0.723) p 0.006 q 0.15 partial rho|len +0.198 rho_len -0.58
+E_relM_mid_word                    AUC 0.722 (+band 0.722) p 0.006 q 0.15 partial rho|len +0.178 rho_len -0.90
+E_cmd_late_all                     AUC 0.280 (+band 0.280) p 0.007 q 0.15 partial rho|len -0.129 rho_len +0.76
+E_relM_mid_all                     AUC 0.720 (+band 0.720) p 0.007 q 0.15 partial rho|len +0.140 rho_len -0.85
+D9_auc                             AUC 0.282 (+band 0.282) p 0.007 q 0.15 partial rho|len -0.170 rho_len +0.59
+E_outside_mid                      AUC 0.717 (+band 0.717) p 0.008 q 0.15 partial rho|len +0.141 rho_len -0.82
+D18_q1                             AUC 0.716 (+band 0.716) p 0.008 q 0.15 partial rho|len +0.132 rho_len -0.66
+A36_msd_lag1024                    AUC 0.715 (+band 0.715) p 0.010 q 0.15 partial rho|len +0.238 rho_len -0.86
+E_cc_late_digit                    AUC 0.285 (+band 0.285) p 0.009 q 0.15 partial rho|len -0.137 rho_len +0.51
+
+# length only: {'auc_hard': 0.6292929292929292, 'auc_band': 0.6292929292929292, 'rho': 0.20332594368212398, 'll': 0.6058617961794184}  (2s)
+constant LL 0.6024
+
+# families (nested): length + family vs length
+E tube width/outside       lr    AUC 0.672 +band 0.672 LL 0.5675 dLL -0.0384 CI [-0.0964;+0.0189] pick lr C=0.01 (52%) 10s
+E tube width/outside       gb    AUC 0.606 +band 0.606 LL 0.6223 dLL +0.0164 CI [-0.0663;+0.1062] pick gb d=2 it=50 (60%) 50s
+E tube width/outside       best1 AUC 0.659 +band 0.659 LL 0.5680 dLL -0.0379 CI [-0.0992;+0.0224] pick len+E_outside_late (70%) 5s
+E common direction         lr    AUC 0.656 +band 0.656 LL 0.5827 dLL -0.0232 CI [-0.0809;+0.0330] pick lr C=0.01 (48%) 11s
+E common direction         gb    AUC 0.636 +band 0.636 LL 0.5976 dLL -0.0083 CI [-0.0837;+0.0707] pick gb d=2 it=50 (70%) 82s
+E common direction         best1 AUC 0.626 +band 0.626 LL 0.5947 dLL -0.0112 CI [-0.0650;+0.0434] pick len+E_cmd_early_hes (40%) 3s
+E straightness             lr    AUC 0.581 +band 0.581 LL 0.6170 dLL +0.0111 CI [-0.0458;+0.0706] pick lr C=0.01 (48%) 7s
+E straightness             gb    AUC 0.496 +band 0.496 LL 0.6537 dLL +0.0479 CI [-0.0163;+0.1136] pick gb d=2 it=50 (80%) 48s
+E straightness             best1 AUC 0.574 +band 0.574 LL 0.6201 dLL +0.0142 CI [-0.0318;+0.0752] pick len+E_straight_iqr_word (40%) 2s
+E logit lens               lr    AUC 0.553 +band 0.553 LL 0.6116 dLL +0.0057 CI [-0.0436;+0.0459] pick lr C=0.01 (92%) 20s
+E logit lens               gb    AUC 0.586 +band 0.586 LL 0.6333 dLL +0.0274 CI [-0.0514;+0.1120] pick gb d=2 it=50 (90%) 35s
+E logit lens               best1 AUC 0.625 +band 0.625 LL 0.6005 dLL -0.0054 CI [-0.0577;+0.0541] pick len+E_llt_mid_all (60%) 8s
+
+# shuffle control (features recomputed after permuting token order)
+
+# positive control: 1 informative + 19 noise columns, same nested pipeline
+strength 0.25: informative col AUC 0.588 -> family AUC 0.517 dLL +0.0247 CI [-0.0372;+0.0822]
+strength 0.5: informative col AUC 0.808 -> family AUC 0.780 dLL -0.0916 CI [-0.2216;+0.0426]
+strength 1.0: informative col AUC 0.943 -> family AUC 0.673 dLL -0.0207 CI [-0.1342;+0.1008]
