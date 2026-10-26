@@ -145,7 +145,9 @@ table_html = "<table id='raw' class='raw'><thead><tr>" + "".join(f"<th onclick='
 fn_html = "".join(f"<li><code>{r['task_id']}</code>: R₈ = {f(r,'R8'):.3f}, {int(f(r,'n_tokens'))} токенов, max_drop = {f(r,'max_drop'):.2f}, base_acc = {f(r,'base_acc'):.2f}; точность по типам: опечатки {f(r,'acc_typos'):.2f}, переименование {f(r,'acc_rename'):.2f}, перефраз {f(r,'acc_rephrase'):.2f}, отвлечение {f(r,'acc_distract'):.2f}, домен {f(r,'acc_domain'):.2f}</li>" for r in fn_rows)
 
 html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "r8_report_template.html"), encoding="utf-8").read()
-rep = dict(IMG_CURVE=img_curve, IMG_SURFACE=img_surface, IMG_SHAPES=img_shapes, IMG_BINS=img_bins, IMG_OOF=img_oof, IMG_BASE=img_base,
+line_png = os.path.join(os.path.dirname(out_html), "r8_number_line.png")
+img_line = "data:image/png;base64," + base64.b64encode(open(line_png, "rb").read()).decode() if os.path.exists(line_png) else ""
+rep = dict(IMG_LINE=img_line, IMG_CURVE=img_curve, IMG_SURFACE=img_surface, IMG_SHAPES=img_shapes, IMG_BINS=img_bins, IMG_OOF=img_oof, IMG_BASE=img_base,
            HEAT_ST=heat(grid), HEAT_LR=heat(grid_lr), RAW_TABLE=table_html, FN_LIST=fn_html,
            B0=f"{b0:.2f}", B1=f"{b1:.2f}", R8THR=f"{A['lr_r8']['r8_at_thr']:.3f}", R8HALF=f"{A['lr_r8']['r8_at_half']:.3f}", THR=f"{thr:.3f}",
            B0L=f"{b0l:.2f}", BL=f"{bl:.3f}", BR=f"{br:.2f}",
