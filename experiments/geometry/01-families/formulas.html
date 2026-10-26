@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Формулы признаков</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1f2328; --muted:#5d6670; --card:#ffffff; --line:#e3e0d8; --accent:#2f5d8a; --good:#e5f2e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181c; --fg:#e6e6e6; --muted:#a0a8b0; --card:#1e2126; --line:#30343a; --accent:#7fb0e0; --good:#1f3324; } }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; padding:24px 16px 64px; }
+  main { max-width:860px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 10px; color:var(--accent); }
+  h3 { font-size:16px; margin:22px 0 6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:12px 0; overflow-x:auto; }
+  .note { background:var(--good); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  .muted { color:var(--muted); }
+  .katex-display { overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+</style>
+</head>
+<body><main>
+<h1>Четыре лучшие модели: формулы</h1>
+<p class="lead">Как из внутренних состояний модели получаются признаки и как по ним строится прогноз устойчивости. Всё — ровно как в коде (<code>features.py</code>, <code>eval_geom.py</code>).</p>
+
+<h2>0. Обозначения и подготовка</h2>
+<div class="card">
+<p>Для одной задачи у нас одно решение модели из \(N\) сгенерированных токенов. Для токена \(t\) берём состояние на последнем, 36-м слое:</p>
+$$h_t \in \mathbb{R}^{4096}, \qquad t = 1,\dots,N .$$
+<p><b>Шаг 1 — выбросить «огромные» токены</b> (пробелы, <code>^</code>, точки, у которых одна координата в тысячи раз больше остальных):</p>
+$$\text{keep}_t = \Big[\ \|h_t\| \le 10\cdot \operatorname{median}_s \|h_s\|\ \Big].$$
+<p><b>Шаг 2 — стандартизовать каждую координату</b> (\(\mu_d,\sigma_d\) — среднее и разброс координаты \(d\) по корпусу):</p>
+$$z_{t,d} = \frac{h_{t,d}-\mu_d}{\sigma_d}.$$
+<p><b>Шаг 3 — сжать до 256 чисел случайной проекцией</b> (расстояния между точками почти не меняются):</p>
+$$P_t = z_t\,R,\qquad R\in\mathbb{R}^{4096\times 256},\quad R_{ij}\sim\mathcal N\!\left(0,\tfrac{1}{256}\right).$$
+<p class="muted">Дальше \(t\) пробегает только оставленные токены, и \(N\) — их число.</p>
+</div>
+
+<h2>1. Гладкость \(R_8\) (логистическая регрессия на одном признаке)</h2>
+<div class="card">
+<p>Режем путь на блоки по \(w\) подряд идущих токенов, всего \(B=\lfloor N/w\rfloor\) блоков, и в каждом берём среднюю точку:</p>
+$$M_b = \frac{1}{w}\sum_{t=bw+1}^{bw+w} P_t,\qquad b = 0,\dots,B-1.$$
+<p>Признак — во сколько раз средние разбросаны сильнее, чем было бы при случайном порядке токенов:</p>
+$$\boxed{\;R_w = w\cdot\frac{\displaystyle\sum_{d=1}^{256}\operatorname{Var}_b\big(M_{b,d}\big)}{\displaystyle\sum_{d=1}^{256}\operatorname{Var}_t\big(P_{t,d}\big)}\;}\qquad R_8 = R_w\big|_{w=8}.$$
+<p>Если порядок токенов не важен, усреднение по \(w\) точкам уменьшает дисперсию ровно в \(w\) раз, и \(R_w=1\).</p>
+<h3>Что он на самом деле меряет</h3>
+<p>Разложим путь на быструю часть (дрожание от токена к токену, дисперсия \(F\)) и медленную (меняется медленнее, чем за 8 токенов, дисперсия \(S\)). Усреднение по 8 токенам гасит быструю часть в 8 раз, а медленную сохраняет:</p>
+$$\operatorname{Var}(M)\approx \frac{F}{8}+S
+\quad\Longrightarrow\quad
+R_8 \approx \frac{8\,(F/8+S)}{F+S} = 1+7\cdot\frac{S}{F+S}.$$
+<div class="note">Значит, \(R_8\) — это доля <b>медленной</b> дисперсии: насколько далёкие части рассуждения отличаются друг от друга по сравнению с дрожанием соседних токенов. У неустойчивых задач она больше. Однофакторно AUC 0.83 (у длины — 0.67).</div>
+<h3>Модель</h3>
+<p>Признак переводится в ранги, затем в нормальную шкалу (\(\hat F\) — эмпирическая функция распределения на обучающих задачах, \(\Phi^{-1}\) — обратная нормальная):</p>
+$$\tilde x = \operatorname{clip}\!\big(\Phi^{-1}(\hat F(R_8)),\,-4,\,4\big),\qquad
+p = \sigma(\beta_0+\beta_1\tilde x),\qquad \sigma(u)=\frac{1}{1+e^{-u}}.$$
+</div>
+
+<h2>2. Длина + \(R_8\) (логистическая регрессия на двух признаках)</h2>
+<div class="card">
+$$p=\sigma\big(\beta_0+\beta_1\,\tilde x_1+\beta_2\,\tilde x_2\big),\qquad x_1=\log N,\quad x_2=R_8 .$$
+</div>
+
+<h2>Как обучаются все модели</h2>
+<div class="card">
+<p>Цель мягкая: \(y_i = 1-\text{robust\_score}_i\in[0,1]\). Вес задачи \(v_i = 1-p^{\text{band}}_i\), чтобы пограничные задачи весили меньше. Логистическая регрессия минимизирует</p>
+$$\mathcal L(\beta) = -\sum_i v_i\Big[y_i\log p_i+(1-y_i)\log(1-p_i)\Big]+\frac{\|\beta\|^2}{2C}.$$
+<p>Сила регуляризации \(C\in\{0.003,\dots,1\}\) выбирается внутренней 5-кратной кросс-проверкой <b>внутри каждого обучающего фолда</b>; качество меряется только на отложенных задачах.</p>
+</div>
+
+<h2>3. Семейство A, слой 36 (бустинг на 27 признаках)</h2>
+<div class="card">
+<h3>а) \(R_w\) на восьми масштабах (8 признаков)</h3>
+$$R_w,\qquad w\in\{4,8,16,32,64,128,256,512\}.$$
+<h3>б) То же внутри окон по 2048 токенов (8 признаков)</h3>
+$$\mathrm{Rwin}_w = \operatorname*{median}_k\; R_w\big(P_{2048k+1},\dots,P_{2048k+2048}\big).$$
+<h3>в) Нормированное MSD (6 признаков)</h3>
+<p>Блоки по 16 токенов (\(M_b\) при \(w=16\)), лаг \(\ell\in\{64,128,256,512,1024,2048\}\) токенов, то есть \(s=\ell/16\) блоков:</p>
+$$\mathrm{msd}_\ell=\frac{\operatorname*{mean}_b\ \|M_{b+s}-M_b\|^2}{2\sum_d \operatorname{Var}_b(M_{b,d})}.$$
+<p class="muted">\(\approx 1\) — точки через \(\ell\) токенов уже не связаны (как два случайных блока); \(<1\) — ещё похожи.</p>
+<h3>г) Время памяти (2 признака)</h3>
+$$\mathrm{mem}_q=\log_2\Big(\min\{\ell:\ \mathrm{msd}_\ell\ge q\}\Big),\qquad q\in\{0.8,\,0.9\}\quad(\text{если такого }\ell\text{ нет}: \log_2 4096).$$
+<h3>д) Угол между соседними смещениями (2 признака)</h3>
+$$\mathrm{stepcos}_s=\operatorname*{mean}_t\ \cos\!\big(P_{t+2s}-P_{t+s},\ P_{t+s}-P_t\big),\qquad s\in\{1,16\}.$$
+<p class="muted">Вместе с \(\log N\) получается 27 входов.</p>
+<h3>Модель — градиентный бустинг деревьев</h3>
+$$F(x)=\sum_{m=1}^{M}\eta\,f_m(x),\qquad p=\sigma\big(F(x)\big).$$
+<table>
+<tr><td>\(f_m\)</td><td>дерево глубиной 2 или 3 (выбор внутри фолда), в каждом листе не меньше 15 задач</td></tr>
+<tr><td>\(\eta\)</td><td>шаг 0.05</td></tr>
+<tr><td>\(M\)</td><td>число деревьев: 50 или 150 (выбор внутри фолда)</td></tr>
+<tr><td>штраф</td><td>L2 на значения листьев, 1.0</td></tr>
+</table>
+<p>Деревья строятся по очереди: каждое следующее приближает градиент той же взвешенной функции потерь \(\mathcal L\).</p>
+<div class="note">Лучшая модель: AUC 0.84, прирост к длине значим. Почти весь вклад — \(R_w\) при малых \(w\) (\(R_4, R_8, R_{16}\)) плюс сочетание масштабов.</div>
+</div>
+
+<h2>4. Семейство D, слой 36 (логистическая регрессия на 8 признаках)</h2>
+<div class="card">
+<p>Здесь работаем в полной размерности 4096, а не в проекции.</p>
+<h3>Шаги и точка ответа</h3>
+<p>Ответ режется на шаги (абзацы) по токенам с пустой строкой; \(T_k\) — токены шага \(k\):</p>
+$$S_k=\operatorname*{mean}_{t\in T_k,\ \text{keep}_t} z_t,\qquad k=1,\dots,K.$$
+<p>Состояние ответа — среднее по 16 токенам, начиная с последнего токена <code>boxed</code> (если его нет — всё после <code>&lt;/think&gt;</code>, иначе последние 64 токена):</p>
+$$a=\operatorname*{mean}_{t\in \text{ответ}} z_t .$$
+<h3>Кривая «расстояние до ответа во времени»</h3>
+$$d_k = 1-\cos(S_k,\,a),\qquad \tau_k=\frac{k-1}{K-1}.$$
+$$\text{end}=\operatorname{median}\big(d_k \text{ по последним } \max(3,K/10)\text{ шагам}\big),\qquad
+\text{thr}=\text{end}+\tfrac12\big(\operatorname{median}_k d_k-\text{end}\big),\qquad
+c_k=\big[d_k\le \text{thr}\big].$$
+<h3>Признаки</h3>
+<table>
+<tr><td>\(\rho_{\text{time}}=\operatorname{Spearman}(\tau,d)\)</td><td>идёт ли расстояние вниз со временем</td></tr>
+<tr><td>\(\text{first\_close}=\tau_{\min\{k:\,c_k=1\}}\)</td><td>когда впервые подошёл к ответу</td></tr>
+<tr><td>\(\text{departures}=\dfrac{\#\{k:\ c_k=1,\ c_{k+1}=0\}}{\sqrt K}\)</td><td>сколько раз отходил обратно</td></tr>
+<tr><td>\(\text{auc}=\operatorname*{mean}_k \dfrac{d_k-\min d}{\max d-\min d}\)</td><td>площадь под нормированной кривой</td></tr>
+<tr><td>\(q_j=\operatorname{mean}\{d_k:\ \tau_k\in[\tfrac{j-1}{4},\tfrac{j}{4})\}-\text{end},\ j=1,2,3\)</td><td>насколько дальше от ответа в каждой четверти</td></tr>
+<tr><td>\(\text{min\_pos}=\tau_{\arg\min_k d_k}\) по первым 90% шагов</td><td>где ближе всего к ответу до финала</td></tr>
+</table>
+<p>Модель — логистическая регрессия на \(\log N\) и этих 8 признаках, как в пункте 2.</p>
+<div class="note">AUC 0.73; к длине добавляет немного и не значимо.</div>
+</div>
+
+<h2>Главное</h2>
+<div class="card">
+<p>Информацию несёт \(R_w\) при малых \(w\), посчитанный по всему ответу на последнем слое, то есть <b>доля медленной дисперсии</b>
+$$\frac{S}{F+S}\approx\frac{R_8-1}{7}.$$
+Внутри коротких окон (256 токенов) сигнала почти нет; он появляется на кусках от 2048 токенов. Развивать стоит именно это: полная кривая \(\operatorname{Var}(M)\) от масштаба \(w\), её наклон (показатель Хёрста), спектр медленной части и геометрия сглаженного «медленного пути».</p>
+</div>
+</main></body>
+</html>
