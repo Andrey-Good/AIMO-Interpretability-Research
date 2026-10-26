@@ -1,0 +1,11 @@
+rep 0 fold 0 hp {'h': 16, 'drop': 0.3, 'lr': 0.002, 'wd': 0.001} ep 61 inner LL 0.1690 (27s)
+rep 0 fold 1 hp {'h': 64, 'drop': 0.0, 'lr': 0.002, 'wd': 0.001} ep 63 inner LL 0.1931 (51s)
+rep 0 fold 2 hp {'h': 16, 'drop': 0.0, 'lr': 0.002, 'wd': 0.001} ep 21 inner LL 0.1877 (73s)
+rep 0 fold 3 hp {'h': 16, 'drop': 0.0, 'lr': 0.002, 'wd': 0.1} ep 3 inner LL 0.2152 (94s)
+rep 0 fold 4 hp {'h': 16, 'drop': 0.3, 'lr': 0.002, 'wd': 0.1} ep 98 inner LL 0.1428 (118s)
+rep 1 fold 0 hp {'h': 64, 'drop': 0.3, 'lr': 0.002, 'wd': 0.001} ep 63 inner LL 0.2426 (141s)
+rep 1 fold 1 hp {'h': 16, 'drop': 0.3, 'lr': 0.002, 'wd': 0.1} ep 23 inner LL 0.2392 (164s)
+rep 1 fold 2 hp {'h': 16, 'drop': 0.3, 'lr': 0.002, 'wd': 0.1} ep 7 inner LL 0.2755 (186s)
+rep 1 fold 3 hp {'h': 64, 'drop': 0.3, 'lr': 0.002, 'wd': 0.001} ep 85 inner LL 0.2378 (212s)
+rep 1 fold 4 hp {'h': 64, 'drop': 0.0, 'lr': 0.002, 'wd': 0.001} ep 88 inner LL 0.2282 (236s)
+{"view": "steps18", "inject": 0.0, "auc_hard": 0.6133363677742376, "auc_band": 0.6667371090448013, "rho": 0.15338168307521047, "ll": 0.23909594761280684}
