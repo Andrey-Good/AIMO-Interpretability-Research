@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анатомия R8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1f2328; --muted:#5d6670; --card:#fff; --line:#e3e0d8; --accent:#2f5d8a; --good:#e5f2e7; --warn:#fdf1dc; }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; margin:0; padding:24px 16px 80px; }
+  main { max-width:1100px; margin:0 auto; }
+  h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:21px; margin:40px 0 10px; color:var(--accent); } h3 { font-size:16px; margin:20px 0 6px; }
+  p.lead { color:var(--muted); margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:12px 0; overflow-x:auto; }
+  .note { background:var(--good); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  .warn { background:var(--warn); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  img { max-width:100%; height:auto; display:block; margin:8px 0; }
+  table { border-collapse:collapse; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  table.heat td, table.heat th { text-align:center; min-width:62px; }
+  table.cmp td:nth-child(n+2), table.cmp th:nth-child(n+2) { text-align:right; }
+  table.raw { font-size:12px; } table.raw th { cursor:pointer; position:sticky; top:0; background:#f1efe9; white-space:nowrap; }
+  table.raw td { white-space:nowrap; }
+  .o-FN td { background:#fde2df; } .o-FP td { background:#fff1d6; } .o-TP td { background:#e3f3e6; } .o-band_nr td { background:#f7f0e3; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:800px){ .grid2 { grid-template-columns:1fr; } }
+  .big { font-size:22px; font-weight:600; }
+  .kpi { display:flex; gap:12px; flex-wrap:wrap; } .kpi div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; }
+  .muted { color:var(--muted); } code { font-size:13px; }
+  #filters button { margin:2px; padding:4px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .scroll { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body><main>
+<h1>Анатомия признака R₈: веса, правила, ошибки</h1>
+<p class="lead">209 задач, наши итоговые метки: 178 устойчивых, 17 пограничных, 14 неустойчивых. Все вероятности ниже — на отложенных задачах (20 повторов 5-кратной кросс-проверки), кроме графиков весов, где модель обучена на всех задачах.</p>
+
+<div class="kpi">
+  <div><span class="muted">AUC длины</span><br><span class="big">0.64</span></div>
+  <div><span class="muted">AUC R₈ (одна лог. регрессия)</span><br><span class="big">0.83</span></div>
+  <div><span class="muted">Лучшая модель: длина + R₈, пни</span><br><span class="big">AUC 0.82 · BA 0.82</span></div>
+  <div><span class="muted">Log-loss: константа → длина → лучшая</span><br><span class="big">0.248 → 0.240 → 0.209</span></div>
+</div>
+
+<h2>1. Что такое R₈ (напоминание)</h2>
+<div class="card">
+<p>Состояния последнего слоя по токенам \(P_t\) (стандартизованы и сжаты до 256 чисел). Средние по блокам из 8 токенов \(M_b\):</p>
+$$R_8 = 8\cdot\frac{\sum_d \operatorname{Var}_b(M_{b,d})}{\sum_d \operatorname{Var}_t(P_{t,d})}\;\approx\;1+7\cdot\frac{S}{F+S},$$
+<p>где \(S\) — дисперсия медленной части пути (меняется медленнее 8 токенов), \(F\) — быстрое дрожание. \(R_8=1\): порядок токенов не важен; больше — далёкие части ответа сильнее отличаются друг от друга.</p>
+</div>
+
+<h2>2. Модели и их веса</h2>
+<div class="grid2">
+<div class="card">
+<h3>Логистическая регрессия на одном R₈</h3>
+<svg viewBox="0 0 470 120" width="100%">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+  <rect x="5" y="40" width="80" height="40" rx="8" fill="#e8f0fa" stroke="#3b7dd8"/><text x="45" y="65" text-anchor="middle" font-size="15">R₈</text>
+  <line x1="85" y1="60" x2="150" y2="60" stroke="#555" marker-end="url(#a)"/><text x="117" y="52" text-anchor="middle" font-size="13">× {{B1}}</text>
+  <circle cx="190" cy="60" r="34" fill="#fff" stroke="#555"/><text x="190" y="57" text-anchor="middle" font-size="13">Σ</text><text x="190" y="75" text-anchor="middle" font-size="11">+ ({{B0}})</text>
+  <line x1="224" y1="60" x2="290" y2="60" stroke="#555" marker-end="url(#a)"/>
+  <rect x="290" y="40" width="70" height="40" rx="8" fill="#fff" stroke="#555"/><text x="325" y="65" text-anchor="middle" font-size="15">σ(·)</text>
+  <line x1="360" y1="60" x2="400" y2="60" stroke="#555" marker-end="url(#a)"/><text x="435" y="65" text-anchor="middle" font-size="15">p</text>
+</svg>
+$$p=\sigma\big({{B0}}+{{B1}}\cdot R_8\big)$$
+<p>Порог решения \(p={{THR}}\) (доля неустойчивых в данных) достигается при <b>\(R_8={{R8THR}}\)</b>; \(p=0.5\) — при \(R_8={{R8HALF}}\).</p>
+<p class="muted">Каждые +0.1 к R₈ умножают шансы «неустойчивая» в \(e^{0.1\cdot {{B1}}}\approx\) 2.3 раза.</p>
+<img src="{{IMG_CURVE}}" alt="logistic curve">
+<p class="muted">Точки снизу — все 209 задач по своему R₈, цвет — метка.</p>
+</div>
+<div class="card">
+<h3>Логистическая регрессия: длина + R₈</h3>
+<svg viewBox="0 0 470 150" width="100%">
+  <rect x="5" y="20" width="95" height="38" rx="8" fill="#eee" stroke="#777"/><text x="52" y="44" text-anchor="middle" font-size="14">log N</text>
+  <rect x="5" y="92" width="95" height="38" rx="8" fill="#e8f0fa" stroke="#3b7dd8"/><text x="52" y="116" text-anchor="middle" font-size="14">R₈</text>
+  <line x1="100" y1="39" x2="160" y2="68" stroke="#555" marker-end="url(#a)"/><text x="122" y="44" font-size="12">× {{BL}}</text>
+  <line x1="100" y1="111" x2="160" y2="82" stroke="#555" marker-end="url(#a)"/><text x="118" y="118" font-size="12">× {{BR}}</text>
+  <circle cx="195" cy="75" r="34" fill="#fff" stroke="#555"/><text x="195" y="72" text-anchor="middle" font-size="13">Σ</text><text x="195" y="90" text-anchor="middle" font-size="11">+ ({{B0L}})</text>
+  <line x1="229" y1="75" x2="290" y2="75" stroke="#555" marker-end="url(#a)"/>
+  <rect x="290" y="55" width="70" height="40" rx="8" fill="#fff" stroke="#555"/><text x="325" y="80" text-anchor="middle" font-size="15">σ(·)</text>
+  <line x1="360" y1="75" x2="400" y2="75" stroke="#555" marker-end="url(#a)"/><text x="435" y="80" text-anchor="middle" font-size="15">p</text>
+</svg>
+$$p=\sigma\big({{B0L}}+{{BL}}\cdot\log N+{{BR}}\cdot R_8\big)$$
+<p class="muted">Вес длины почти нулевой: удвоение длины добавляет к лог-шансам всего \({{BL}}\cdot\ln 2\approx 0.17\), а +0.1 к R₈ — 0.70. Почти всю работу делает R₈.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Бустинг на пнях: длина + R₈ (лучшая модель)</h3>
+<p>80 деревьев глубины 1 («пней»): каждое дерево — одно правило «признак &gt; порог → добавить к лог-шансам a, иначе b». Так как каждое дерево смотрит на один признак, модель раскладывается в сумму двух функций:</p>
+$$\log\frac{p}{1-p}=c+f_{\text{len}}(\log N)+f_{R}(R_8)$$
+<p>Ниже — обе функции после обучения на всех задачах (вклад в лог-шансы относительно медианной задачи):</p>
+<img src="{{IMG_SHAPES}}" alt="shape functions">
+<p class="muted">Вклад R₈ — две ступеньки: при R₈ ≈ 2.17 (+0.5 к лог-шансам) и при R₈ ≈ 2.21 (+1.7). Ниже 2.17 R₈ ни на что не влияет. Вклад длины: небольшой минус для ответов длиннее ~4.5 тыс. токенов и большой плюс (+0.8…+1.3) для ответов длиннее ~42 тыс. токенов.</p>
+</div>
+
+<h2>3. Как меняется ответ при разных входах</h2>
+<div class="grid2">
+<div class="card"><h3>Бустинг (длина + R₈): вероятность «неустойчивая»</h3>{{HEAT_ST}}</div>
+<div class="card"><h3>Логистическая регрессия (длина + R₈)</h3>{{HEAT_LR}}</div>
+</div>
+<p class="muted">Цвет: синий — ниже порога ({{THR}}), то есть «устойчивая»; от бледно-оранжевого к красному — растущая вероятность «неустойчивая».</p>
+
+<div class="card">
+<h3>Одна и та же задача в разных моделях: какие входы что дают</h3>
+<table class="cmp">
+<tr><th>входные признаки</th><th>модель</th><th>AUC</th><th>BA</th><th>LL</th></tr>
+<tr><td>длина</td><td>лог. регрессия</td><td>0.644</td><td>0.625</td><td>0.240</td></tr>
+<tr><td>R₈</td><td>лог. регрессия</td><td>0.828</td><td>0.796</td><td>0.227</td></tr>
+<tr><td>R₈ только по размышлению (до &lt;/think&gt;)</td><td>лог. регрессия</td><td>0.832</td><td>0.801</td><td>0.227</td></tr>
+<tr><td>R₄ + R₈</td><td>лог. регрессия</td><td>0.826</td><td>0.793</td><td>0.228</td></tr>
+<tr><td>R₈</td><td>пни</td><td>0.783</td><td>0.833</td><td>0.217</td></tr>
+<tr><td>длина + R₈</td><td>лог. регрессия</td><td>0.797</td><td>0.722</td><td>0.229</td></tr>
+<tr><td><b>длина + R₈</b></td><td><b>пни</b></td><td><b>0.820</b></td><td><b>0.822</b></td><td><b>0.209</b></td></tr>
+<tr><td>R_w на 8 масштабах</td><td>пни</td><td>0.826</td><td>0.795</td><td>0.216</td></tr>
+<tr><td>всё семейство A (26 признаков)</td><td>пни</td><td>0.793</td><td>0.783</td><td>0.219</td></tr>
+<tr><td>честный выбор среди 84 вариантов внутри фолдов</td><td>—</td><td>0.825</td><td>0.822</td><td>0.210</td></tr>
+</table>
+<p class="muted">BA — balanced accuracy при пороге {{THR}}; LL — log-loss (константа 0.248).</p>
+</div>
+
+<h2>4. Где модель ошибается</h2>
+<div class="card">
+<img src="{{IMG_SURFACE}}" alt="decision surface">
+<p>Чёрная линия — граница решения (вероятность = {{THR}}). У бустинга это два правила: <b>R₈ &gt; ≈2.2</b> (горизонталь) <b>или длина &gt; ≈45 тыс. токенов</b> (вертикаль справа). Очень длинных ответов 22: 9 устойчивых, 8 пограничных, 5 неустойчивых — это отдельная группа риска; второе правило добавляет к первому 5 задач (4 устойчивые и 1 пограничную). У логистической регрессии граница наклонная, длина сдвигает её слабо.</p>
+</div>
+<div class="card">
+<img src="{{IMG_BINS}}" alt="deciles">
+<div class="note"><b>Две зоны.</b> Нижние 70% задач по R₈ (R₈ ≤ 2.19, 146 задач): 137 устойчивых, 7 пограничных и только <b>2 неустойчивые</b> — «безопасная зона». Верхние 30% (R₈ &gt; 2.19, 63 задачи): 41 устойчивая, 10 пограничных, <b>12 неустойчивых</b> — «зона риска», где неустойчивых ~19% против ~7% в среднем.</div>
+</div>
+<div class="card">
+<img src="{{IMG_OOF}}" alt="oof">
+<p>На отложенных задачах при пороге {{THR}} (бустинг): верно найдено <b>{{TP}}</b> из 14 неустойчивых, пропущено <b>{{FN}}</b>; ложных тревог <b>{{FP}}</b> из 178 устойчивых (верно — {{TN}}); пограничных отмечено {{BNR}}, не отмечено {{BR_}}.</p>
+<p class="muted">Логистическая регрессия на одном R₈ при том же пороге: пропуск 1, ложных тревог 65 — она «смелее» поднимает тревогу.</p>
+</div>
+
+<h3>Пропуски (неустойчивые с низким R₈)</h3>
+<div class="card"><ul>{{FN_LIST}}</ul>
+<p>Первая задача неустойчива только из-за одного типа возмущения (смена предметной области: 0.5), на всех остальных — 100%. По одному решению исходной задачи такое не увидеть в принципе. Вторая — у самого порога (max_drop 0.27 при пороге 0.25), равномерно немного хуже на всех типах.</p></div>
+
+<h3>Ложные тревоги (устойчивые с высоким R₈)</h3>
+<div class="card">
+<img src="{{IMG_BASE}}" alt="base acc">
+<div class="warn"><b>Главное наблюдение.</b> Устойчивые задачи в зоне риска (R₈ &gt; 2.19) модель в среднем решает хуже уже на исходном условии: средняя точность на оригинале <b>0.885</b> против <b>0.987</b> в безопасной зоне (p &lt; 0.001). Но разницу делают около 8 из 41 таких задач: на них модель ошибается почти всегда (точность 0.0–0.75), одинаково на всех формулировках, поэтому падения нет и метка — «устойчивая» (на графике — синие точки внизу справа). Остальные ~33 ложные тревоги решаются на оригинале так же хорошо (≥ 0.8), как и неустойчивые задачи, — их от неустойчивых ни точность на оригинале, ни верность ответа x7k (неверных в зоне риска всего 5 из 41 устойчивых) не отличают.</div>
+<p>Насколько R₈ — это просто «трудность»:</p>
+<ul>
+<li>предсказывает, что модель хоть раз ошибается на оригинале (base_acc &lt; 1): AUC 0.82 (длина — 0.92);</li>
+<li>предсказывает, что конкретный ответ x7k неверный (14 из 209): AUC 0.72 (длина — 0.80);</li>
+<li>но неустойчивость предсказывает лучше длины: 0.83 против 0.64; среди задач, где ответ x7k верный, — 0.85;</li>
+<li>после вычета точности на оригинале и длины остаток R₈ всё ещё даёт AUC 0.75;</li>
+<li>верность самого ответа x7k с неустойчивостью не связана (AUC 0.51).</li>
+</ul>
+<p>Внутри зоны риска я проверил все 608 признаков (геометрия + логиты): лучший — D36_min_pos, AUC 0.73, p = 0.015. При 608 проверках такое ожидается случайно, так что <b>ни один имеющийся признак не отделяет неустойчивые от «трудных, но стабильных» внутри зоны риска</b>.</p>
+</div>
+
+<h2>5. Сырые данные по задачам</h2>
+<div class="card">
+<div id="filters">Показать: <button onclick="flt('')">все</button><button onclick="flt('o-FN')">пропуски (FN)</button><button onclick="flt('o-FP')">ложные тревоги (FP)</button><button onclick="flt('o-TP')">найденные (TP)</button><button onclick="flt('o-band_nr')">пограничные, отмеченные</button></div>
+<p class="muted">Отсортировано по R₈ (сверху — самые «негладкие»). Клик по заголовку — сортировка. base_acc — точность на исходной задаче; столбцы «опечатки… домен» — точность на возмущениях; «p» — вероятности на отложенных задачах.</p>
+<div class="scroll">{{RAW_TABLE}}</div>
+</div>
+
+<h2>6. Выводы</h2>
+<div class="card">
+<ol>
+<li><b>R₈ работает как фильтр, а не как точный классификатор.</b> Ниже R₈ ≈ 2.19 (70% задач) неустойчивых почти нет (2 из 146). Выше — смесь: 12 неустойчивых, 10 пограничных, 41 устойчивая.</li>
+<li><b>Длина — второе, отдельное правило:</b> в линейной модели её вес мал, а бустинг использует её как порог «ответ длиннее ~45 тыс. токенов — риск». Среди 22 таких ответов 13 неустойчивых или пограничных.</li>
+<li><b>Пропусков всего 2, и их не закрыть:</b> одна задача ломается только на одном типе возмущения, другая — у самого порога метки.</li>
+<li><b>Основной резерв — ложные тревоги в зоне риска (~38).</b> Около 8 из них — задачи, которые модель почти всегда решает неверно (одинаково на всех формулировках): их можно отсечь детектором «ответ, скорее всего, неверный» (уверенность на итоговом ответе, пробы правильности по скрытым состояниям). Остальные ~30 по имеющимся признакам от неустойчивых не отличаются. R₈ отвечает на вопрос «насколько широко модель блуждает», а нужно ещё «блуждает ли она между разными ответами».</li>
+<li><b>Что нужно добавить, чтобы затянуть этот промежуток</b> — признаки, которые отличают «долго считает одно и то же» (трудно, но стабильно) от «колеблется между разными решениями» (хрупко):
+  <ul>
+  <li>сколько разных кандидатов ответа модель называет по ходу размышления (по тексту и по логитам на цифрах промежуточных ответов);</li>
+  <li>медленный путь как отдельная траектория: сколько различных областей он посещает и как часто переключается между ними (кластеры сглаженного пути);</li>
+  <li>R₈ отдельно для словесных токенов и для цифр: дрейф «рассуждения» против дрейфа «вычислений»;</li>
+  <li>профиль медленной дисперсии во времени: растёт ли она к концу (сомнения перед ответом) или равномерна;</li>
+  <li>куда направлен дрейф относительно состояния итогового ответа: возвращается ли путь к ответу после ухода.</li>
+  </ul>
+  Проверять их надо именно внутри зоны риска (63 задачи): там видно, отделяют ли они неустойчивые от трудных-стабильных.</li>
+</ol>
+</div>
+<script>
+function flt(c){ document.querySelectorAll('#raw tbody tr').forEach(r=>{ r.style.display = (!c || r.classList.contains(c)) ? '' : 'none'; }); }
+let dir = {};
+function sortT(i){ const tb=document.querySelector('#raw tbody'); const rows=[...tb.rows]; dir[i]=!dir[i];
+  rows.sort((a,b)=>{ let x=a.cells[i].innerText, y=b.cells[i].innerText; let nx=parseFloat(x), ny=parseFloat(y);
+    let r = (!isNaN(nx)&&!isNaN(ny)) ? nx-ny : x.localeCompare(y); return dir[i]? r : -r; });
+  rows.forEach(r=>tb.appendChild(r)); }
+</script>
+</main></body></html>
