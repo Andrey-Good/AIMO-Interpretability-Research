@@ -1,0 +1,592 @@
+{
+ "n": 209,
+ "n_org": 62,
+ "thr": 0.0677622087709314,
+ "table": {
+  "TP": {
+   "total": 12,
+   "with_org": 4,
+   "org_nr": 2,
+   "org_r": 2
+  },
+  "FN": {
+   "total": 2,
+   "with_org": 0,
+   "org_nr": 0,
+   "org_r": 0
+  },
+  "FP": {
+   "total": 38,
+   "with_org": 11,
+   "org_nr": 5,
+   "org_r": 6
+  },
+  "TN": {
+   "total": 140,
+   "with_org": 44,
+   "org_nr": 35,
+   "org_r": 9
+  },
+  "band_alarm": {
+   "total": 10,
+   "with_org": 1,
+   "org_nr": 1,
+   "org_r": 0
+  },
+  "band_ok": {
+   "total": 7,
+   "with_org": 2,
+   "org_nr": 1,
+   "org_r": 1
+  }
+ },
+ "our_robust_FP_vs_TN": {
+  "table_rows_FP_TN_cols_orgNR_orgR": [
+   [
+    5,
+    6
+   ],
+   [
+    35,
+    9
+   ]
+  ],
+  "fisher_p": 0.05232463629916967,
+  "odds": 0.21428571428571427
+ },
+ "auc_all_with_org": {
+  "n": 62,
+  "n_org_nr": 44,
+  "auc_p": 0.371,
+  "auc_r8": 0.322,
+  "auc_len": 0.316,
+  "mw_p_r8": 0.029
+ },
+ "auc_our_robust": {
+  "n": 55,
+  "n_org_nr": 40,
+  "auc_p": 0.34,
+  "auc_r8": 0.302,
+  "auc_len": 0.332,
+  "mw_p_r8": 0.025
+ },
+ "auc_risk_zone_r8_gt_2.19": {
+  "n": 21,
+  "n_org_nr": 12,
+  "auc_p": 0.417,
+  "auc_r8": 0.333,
+  "auc_len": 0.361,
+  "mw_p_r8": 0.214
+ },
+ "error_vs_disagreement": {
+  "rows_disagree_agree_cols_err_ok": [
+   [
+    5,
+    37
+   ],
+   [
+    6,
+    11
+   ]
+  ],
+  "fisher_p": 0.061764293512250684
+ },
+ "tasks": [
+  {
+   "task": "src_007050c425bbf2f2626f8f22",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.026,
+   "r8": 2.162
+  },
+  {
+   "task": "src_05367e98d1eeb1eaee050e61",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.033,
+   "r8": 2.143
+  },
+  {
+   "task": "src_13f92c854272f0e6829a0679",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "FP",
+   "p": 0.156,
+   "r8": 2.228
+  },
+  {
+   "task": "src_15b1fb62313b5a35f805190e",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.123,
+   "r8": 2.218
+  },
+  {
+   "task": "src_24801c164b7cdfca500aa38c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.032,
+   "r8": 1.979
+  },
+  {
+   "task": "src_2571ffc6e4eb44ff52becfdf",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.032,
+   "r8": 2.003
+  },
+  {
+   "task": "src_2f332a1813e53bca406923f8",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.043,
+   "r8": 2.194
+  },
+  {
+   "task": "src_3171903514b59a0758e18354",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.029,
+   "r8": 2.08
+  },
+  {
+   "task": "src_3c933a7b4dc93ed498a9c453",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.143,
+   "r8": 2.223
+  },
+  {
+   "task": "src_3d78d29df3893925ce2ded05",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.026,
+   "r8": 2.061
+  },
+  {
+   "task": "src_404f994cf35893fe70bbba4c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.033,
+   "r8": 2.069
+  },
+  {
+   "task": "src_4363888c69e87bb738a5f80c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.046,
+   "r8": 2.201
+  },
+  {
+   "task": "src_5b7ba739866f132a9c87dcca",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.113
+  },
+  {
+   "task": "src_5be1c84ab0cd07dfe3050232",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.031,
+   "r8": 2.094
+  },
+  {
+   "task": "src_5c21030826ccea47822dcfdf",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 2.111
+  },
+  {
+   "task": "src_5d1667b9d2b8444c83d7da8e",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.055,
+   "r8": 2.187
+  },
+  {
+   "task": "src_61cb6f79dec80010183fe729",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.148
+  },
+  {
+   "task": "src_675f9510cb98ba1efe7a6432",
+   "ours": "band",
+   "org": "nonrobust",
+   "cell": "band_ok",
+   "p": 0.029,
+   "r8": 2.162
+  },
+  {
+   "task": "src_688510ebe3ba05fa11e600b0",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 2.09
+  },
+  {
+   "task": "src_693bca280ff5a1b597b7b4cd",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.056,
+   "r8": 2.199
+  },
+  {
+   "task": "src_6c0cb34d47e0151c03ebbc3d",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 2.145
+  },
+  {
+   "task": "src_6c68a9610893c1d4c705ba96",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.06,
+   "r8": 2.199
+  },
+  {
+   "task": "src_71bbb2b6545e0165713bfd86",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "FP",
+   "p": 0.156,
+   "r8": 2.212
+  },
+  {
+   "task": "src_8166b30041ebe5d7c6c2e230",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.134,
+   "r8": 2.23
+  },
+  {
+   "task": "src_8e85bfdcf5e559abbef5adb4",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.036,
+   "r8": 2.174
+  },
+  {
+   "task": "src_927fbf5d4468b642463d6b87",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.033,
+   "r8": 1.981
+  },
+  {
+   "task": "src_940ab1b180501ec0f6ccdc71",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.03,
+   "r8": 1.802
+  },
+  {
+   "task": "src_9978eaf346932aa293b89fb9",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.052,
+   "r8": 2.189
+  },
+  {
+   "task": "src_9b57671cbeaa5bce94c1995e",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "FP",
+   "p": 0.121,
+   "r8": 2.212
+  },
+  {
+   "task": "src_9cd9f46d034cd8cacb4632c7",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.123,
+   "r8": 2.256
+  },
+  {
+   "task": "src_a958a4e7f0e2e8389e325b1c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.123
+  },
+  {
+   "task": "src_ab772d0e29e4db25fbb1f285",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.024,
+   "r8": 2.026
+  },
+  {
+   "task": "src_b243b7324408825e0c731642",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.046,
+   "r8": 2.187
+  },
+  {
+   "task": "src_b2c763d2b90f8e63db803f4c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.127
+  },
+  {
+   "task": "src_b3e57122d32736228ee583f7",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.024,
+   "r8": 2.141
+  },
+  {
+   "task": "src_b4b197ff3ae70d5b3098b734",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.029,
+   "r8": 1.904
+  },
+  {
+   "task": "src_b5e97d15ef720f3d7b564bcf",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.026,
+   "r8": 2.129
+  },
+  {
+   "task": "src_bb9f34d5124e60bcf2ff09e2",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.143,
+   "r8": 2.21
+  },
+  {
+   "task": "src_bbc1b18d03a9f656732135ec",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 2.079
+  },
+  {
+   "task": "src_bf4c7f73672906524e2625d1",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 1.958
+  },
+  {
+   "task": "src_c4a9690e0f619b1564ae9ceb",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.048,
+   "r8": 2.194
+  },
+  {
+   "task": "src_c6ca46c0cccf7debc0044bbb",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.03,
+   "r8": 2.023
+  },
+  {
+   "task": "src_d016edecd9f506ac26de56f7",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.025,
+   "r8": 2.056
+  },
+  {
+   "task": "src_d203076daed51ff1adba1984",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.033,
+   "r8": 2.15
+  },
+  {
+   "task": "src_d46ba00bd3bfe6d19d611a42",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "FP",
+   "p": 0.128,
+   "r8": 2.239
+  },
+  {
+   "task": "src_e96866f684b6e8cc508a3f92",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.031,
+   "r8": 1.882
+  },
+  {
+   "task": "src_eab8ba700d516d97f53f6e88",
+   "ours": "nr",
+   "org": "robust",
+   "cell": "TP",
+   "p": 0.133,
+   "r8": 2.216
+  },
+  {
+   "task": "src_f2819accf94cb0afe02f2cb1",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.033,
+   "r8": 2.017
+  },
+  {
+   "task": "src_f53e722ea2a21f151f3b4646",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.026,
+   "r8": 1.971
+  },
+  {
+   "task": "src_f869d965cea78493efc16a15",
+   "ours": "band",
+   "org": "robust",
+   "cell": "band_ok",
+   "p": 0.025,
+   "r8": 2.063
+  },
+  {
+   "task": "src_fb84c54a988744737fa3cac2",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.028,
+   "r8": 2.088
+  },
+  {
+   "task": "src_ff09378967eb236ff4ec0cb0",
+   "ours": "nr",
+   "org": "nonrobust",
+   "cell": "TP",
+   "p": 0.12,
+   "r8": 2.226
+  },
+  {
+   "task": "src_ff9708f0e0facbd9a31ec188",
+   "ours": "nr",
+   "org": "nonrobust",
+   "cell": "TP",
+   "p": 0.133,
+   "r8": 2.213
+  },
+  {
+   "task": "text_26a263ad81138dbfb41647a1",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.026,
+   "r8": 2.113
+  },
+  {
+   "task": "text_2ca839cfbfc60e29b4b761e2",
+   "ours": "nr",
+   "org": "robust",
+   "cell": "TP",
+   "p": 0.12,
+   "r8": 2.282
+  },
+  {
+   "task": "text_37172384f0dc9b88dbceac36",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.029,
+   "r8": 2.167
+  },
+  {
+   "task": "text_3f55fba10d99fd167d58e8b8",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "FP",
+   "p": 0.126,
+   "r8": 2.276
+  },
+  {
+   "task": "text_7ee9d443789963a70fd30b4c",
+   "ours": "r",
+   "org": "nonrobust",
+   "cell": "TN",
+   "p": 0.028,
+   "r8": 2.17
+  },
+  {
+   "task": "text_b0cb8396e37bc02b4b8b0599",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.123
+  },
+  {
+   "task": "text_d06c3e7f2d19047cd3277aa7",
+   "ours": "r",
+   "org": "robust",
+   "cell": "TN",
+   "p": 0.027,
+   "r8": 2.159
+  },
+  {
+   "task": "text_d47975ec2ba3a7dd24ecf47f",
+   "ours": "band",
+   "org": "nonrobust",
+   "cell": "band_alarm",
+   "p": 0.195,
+   "r8": 2.203
+  },
+  {
+   "task": "text_f862f0368b2ad1a8459a0266",
+   "ours": "r",
+   "org": "robust",
+   "cell": "FP",
+   "p": 0.138,
+   "r8": 2.217
+  }
+ ]
+}
