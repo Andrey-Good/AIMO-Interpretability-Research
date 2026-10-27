@@ -24,10 +24,10 @@ out = [dict(feat='len+R8 (base)', ll=round(lb.sum() / W.sum(), 4), auc=round(roc
 print(out[0], flush=True)
 for j, k in enumerate(fn):
     x = F[:, j]
-    a_all, s_all = auc(x, m); a_risk, s_risk = auc(x, risk); rho = spearmanr(x, R8, nan_policy='omit')[0]
+    a_all, s_all = auc(x, m); a_risk, s_risk = auc(x, risk); rho = spearmanr(x, R8, nan_policy='omit')[0]; rho_len = spearmanr(x, LN, nan_policy='omit')[0]
     p, _ = oof(np.c_[LN, R8, x], soft, W, strat, fit, REPS); lp = task_ll(p)
     d = (lp - lb); bs = d[B].sum(1) / W[B].sum(1)
-    r = dict(feat=k, auc_all=a_all, dir=s_all, auc_risk=a_risk, dir_risk=s_risk, rho_R8=round(rho, 2),
+    r = dict(feat=k, auc_all=a_all, dir=s_all, auc_risk=a_risk, dir_risk=s_risk, rho_R8=round(rho, 2), rho_len=round(rho_len, 2), n_missing=int(np.isnan(x).sum()),
              ll=round(lp.sum() / W.sum(), 4), dll=round(d.sum() / W.sum(), 4), ci=[round(np.percentile(bs, 2.5), 4), round(np.percentile(bs, 97.5), 4)],
              auc=round(roc_auc_score(hard[m], p[m]), 3))
     out.append(r); print(r, '%.0fs' % (time.time() - t0), flush=True)

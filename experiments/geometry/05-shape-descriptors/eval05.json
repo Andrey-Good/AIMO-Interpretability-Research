@@ -1,0 +1,653 @@
+[
+ {
+  "feat": "len+R8 (base)",
+  "ll": 0.2054,
+  "auc": 0.793
+ },
+ {
+  "feat": "nblocks",
+  "auc_all": 0.666,
+  "dir": "+",
+  "auc_risk": 0.597,
+  "dir_risk": "+",
+  "rho_R8": 0.54,
+  "rho_len": 1.0,
+  "n_missing": 0,
+  "ll": 0.2054,
+  "dll": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "auc": 0.793
+ },
+ {
+  "feat": "R8",
+  "auc_all": 0.805,
+  "dir": "+",
+  "auc_risk": 0.518,
+  "dir_risk": "+",
+  "rho_R8": 1.0,
+  "rho_len": 0.44,
+  "n_missing": 32,
+  "ll": 0.2092,
+  "dll": 0.0038,
+  "ci": [
+   -0.0001,
+   0.0114
+  ],
+  "auc": 0.786
+ },
+ {
+  "feat": "straight",
+  "auc_all": 0.654,
+  "dir": "-",
+  "auc_risk": 0.659,
+  "dir_risk": "-",
+  "rho_R8": -0.45,
+  "rho_len": -0.97,
+  "n_missing": 32,
+  "ll": 0.2071,
+  "dll": 0.0017,
+  "ci": [
+   -0.0017,
+   0.0057
+  ],
+  "auc": 0.795
+ },
+ {
+  "feat": "straight_sur",
+  "auc_all": 0.652,
+  "dir": "-",
+  "auc_risk": 0.645,
+  "dir_risk": "-",
+  "rho_R8": -0.45,
+  "rho_len": -0.99,
+  "n_missing": 32,
+  "ll": 0.2075,
+  "dll": 0.0021,
+  "ci": [
+   0.0003,
+   0.0043
+  ],
+  "auc": 0.769
+ },
+ {
+  "feat": "straight_ex",
+  "auc_all": 0.602,
+  "dir": "-",
+  "auc_risk": 0.611,
+  "dir_risk": "-",
+  "rho_R8": -0.25,
+  "rho_len": -0.56,
+  "n_missing": 32,
+  "ll": 0.2074,
+  "dll": 0.002,
+  "ci": [
+   0.0006,
+   0.0038
+  ],
+  "auc": 0.772
+ },
+ {
+  "feat": "dims",
+  "auc_all": 0.54,
+  "dir": "-",
+  "auc_risk": 0.582,
+  "dir_risk": "-",
+  "rho_R8": 0.29,
+  "rho_len": 0.78,
+  "n_missing": 32,
+  "ll": 0.2053,
+  "dll": -0.0001,
+  "ci": [
+   -0.0042,
+   0.0042
+  ],
+  "auc": 0.816
+ },
+ {
+  "feat": "dims_sur",
+  "auc_all": 0.503,
+  "dir": "-",
+  "auc_risk": 0.53,
+  "dir_risk": "-",
+  "rho_R8": 0.32,
+  "rho_len": 0.88,
+  "n_missing": 32,
+  "ll": 0.2063,
+  "dll": 0.0009,
+  "ci": [
+   -0.0026,
+   0.0048
+  ],
+  "auc": 0.808
+ },
+ {
+  "feat": "dims_ex",
+  "auc_all": 0.505,
+  "dir": "-",
+  "auc_risk": 0.509,
+  "dir_risk": "+",
+  "rho_R8": -0.33,
+  "rho_len": -0.88,
+  "n_missing": 32,
+  "ll": 0.2021,
+  "dll": -0.0033,
+  "ci": [
+   -0.01,
+   0.0024
+  ],
+  "auc": 0.875
+ },
+ {
+  "feat": "pc1",
+  "auc_all": 0.602,
+  "dir": "+",
+  "auc_risk": 0.63,
+  "dir_risk": "+",
+  "rho_R8": -0.21,
+  "rho_len": -0.57,
+  "n_missing": 32,
+  "ll": 0.2047,
+  "dll": -0.0007,
+  "ci": [
+   -0.0068,
+   0.0054
+  ],
+  "auc": 0.834
+ },
+ {
+  "feat": "pc1_sur",
+  "auc_all": 0.579,
+  "dir": "+",
+  "auc_risk": 0.625,
+  "dir_risk": "+",
+  "rho_R8": -0.22,
+  "rho_len": -0.69,
+  "n_missing": 32,
+  "ll": 0.2062,
+  "dll": 0.0008,
+  "ci": [
+   -0.0044,
+   0.0059
+  ],
+  "auc": 0.826
+ },
+ {
+  "feat": "pc1_ex",
+  "auc_all": 0.529,
+  "dir": "+",
+  "auc_risk": 0.52,
+  "dir_risk": "+",
+  "rho_R8": -0.06,
+  "rho_len": -0.15,
+  "n_missing": 32,
+  "ll": 0.2078,
+  "dll": 0.0024,
+  "ci": [
+   -0.0,
+   0.0057
+  ],
+  "auc": 0.772
+ },
+ {
+  "feat": "turns",
+  "auc_all": 0.61,
+  "dir": "+",
+  "auc_risk": 0.655,
+  "dir_risk": "+",
+  "rho_R8": 0.35,
+  "rho_len": 0.83,
+  "n_missing": 32,
+  "ll": 0.2075,
+  "dll": 0.0021,
+  "ci": [
+   0.0004,
+   0.0044
+  ],
+  "auc": 0.799
+ },
+ {
+  "feat": "turns_sur",
+  "auc_all": 0.516,
+  "dir": "-",
+  "auc_risk": 0.505,
+  "dir_risk": "+",
+  "rho_R8": 0.19,
+  "rho_len": 0.61,
+  "n_missing": 32,
+  "ll": 0.2073,
+  "dll": 0.0019,
+  "ci": [
+   -0.0004,
+   0.0047
+  ],
+  "auc": 0.806
+ },
+ {
+  "feat": "turns_ex",
+  "auc_all": 0.65,
+  "dir": "+",
+  "auc_risk": 0.673,
+  "dir_risk": "+",
+  "rho_R8": 0.27,
+  "rho_len": 0.61,
+  "n_missing": 32,
+  "ll": 0.2072,
+  "dll": 0.0018,
+  "ci": [
+   0.0005,
+   0.0035
+  ],
+  "auc": 0.793
+ },
+ {
+  "feat": "coherence",
+  "auc_all": 0.604,
+  "dir": "-",
+  "auc_risk": 0.568,
+  "dir_risk": "-",
+  "rho_R8": -0.16,
+  "rho_len": -0.53,
+  "n_missing": 32,
+  "ll": 0.2083,
+  "dll": 0.0029,
+  "ci": [
+   0.0004,
+   0.0059
+  ],
+  "auc": 0.785
+ },
+ {
+  "feat": "coherence_sur",
+  "auc_all": 0.657,
+  "dir": "-",
+  "auc_risk": 0.65,
+  "dir_risk": "-",
+  "rho_R8": -0.37,
+  "rho_len": -0.89,
+  "n_missing": 32,
+  "ll": 0.2088,
+  "dll": 0.0034,
+  "ci": [
+   0.0004,
+   0.0078
+  ],
+  "auc": 0.799
+ },
+ {
+  "feat": "coherence_ex",
+  "auc_all": 0.55,
+  "dir": "+",
+  "auc_risk": 0.539,
+  "dir_risk": "+",
+  "rho_R8": 0.3,
+  "rho_len": 0.6,
+  "n_missing": 32,
+  "ll": 0.2072,
+  "dll": 0.0018,
+  "ci": [
+   -0.0005,
+   0.005
+  ],
+  "auc": 0.804
+ },
+ {
+  "feat": "cumturns",
+  "auc_all": 0.604,
+  "dir": "-",
+  "auc_risk": 0.577,
+  "dir_risk": "-",
+  "rho_R8": -0.14,
+  "rho_len": -0.51,
+  "n_missing": 32,
+  "ll": 0.2087,
+  "dll": 0.0033,
+  "ci": [
+   0.0008,
+   0.0065
+  ],
+  "auc": 0.784
+ },
+ {
+  "feat": "cumturns_sur",
+  "auc_all": 0.638,
+  "dir": "-",
+  "auc_risk": 0.636,
+  "dir_risk": "-",
+  "rho_R8": -0.36,
+  "rho_len": -0.83,
+  "n_missing": 32,
+  "ll": 0.2073,
+  "dll": 0.0019,
+  "ci": [
+   0.0006,
+   0.0037
+  ],
+  "auc": 0.766
+ },
+ {
+  "feat": "cumturns_ex",
+  "auc_all": 0.525,
+  "dir": "+",
+  "auc_risk": 0.595,
+  "dir_risk": "+",
+  "rho_R8": 0.19,
+  "rho_len": 0.3,
+  "n_missing": 32,
+  "ll": 0.2074,
+  "dll": 0.002,
+  "ci": [
+   0.0007,
+   0.0037
+  ],
+  "auc": 0.783
+ },
+ {
+  "feat": "turn_deg",
+  "auc_all": 0.526,
+  "dir": "+",
+  "auc_risk": 0.505,
+  "dir_risk": "+",
+  "rho_R8": -0.17,
+  "rho_len": -0.42,
+  "n_missing": 32,
+  "ll": 0.2034,
+  "dll": -0.002,
+  "ci": [
+   -0.0075,
+   0.0046
+  ],
+  "auc": 0.825
+ },
+ {
+  "feat": "turn_deg_sur",
+  "auc_all": 0.645,
+  "dir": "+",
+  "auc_risk": 0.575,
+  "dir_risk": "+",
+  "rho_R8": 0.11,
+  "rho_len": 0.14,
+  "n_missing": 32,
+  "ll": 0.2069,
+  "dll": 0.0015,
+  "ci": [
+   -0.0042,
+   0.0071
+  ],
+  "auc": 0.807
+ },
+ {
+  "feat": "turn_deg_ex",
+  "auc_all": 0.664,
+  "dir": "-",
+  "auc_risk": 0.582,
+  "dir_risk": "-",
+  "rho_R8": -0.21,
+  "rho_len": -0.36,
+  "n_missing": 32,
+  "ll": 0.2037,
+  "dll": -0.0017,
+  "ci": [
+   -0.007,
+   0.0031
+  ],
+  "auc": 0.807
+ },
+ {
+  "feat": "vacf1",
+  "auc_all": 0.503,
+  "dir": "-",
+  "auc_risk": 0.502,
+  "dir_risk": "+",
+  "rho_R8": 0.2,
+  "rho_len": 0.46,
+  "n_missing": 32,
+  "ll": 0.2048,
+  "dll": -0.0006,
+  "ci": [
+   -0.0057,
+   0.0048
+  ],
+  "auc": 0.809
+ },
+ {
+  "feat": "vacf1_sur",
+  "auc_all": 0.644,
+  "dir": "-",
+  "auc_risk": 0.577,
+  "dir_risk": "-",
+  "rho_R8": -0.1,
+  "rho_len": -0.13,
+  "n_missing": 32,
+  "ll": 0.2066,
+  "dll": 0.0012,
+  "ci": [
+   -0.0051,
+   0.0075
+  ],
+  "auc": 0.809
+ },
+ {
+  "feat": "vacf1_ex",
+  "auc_all": 0.669,
+  "dir": "+",
+  "auc_risk": 0.582,
+  "dir_risk": "+",
+  "rho_R8": 0.22,
+  "rho_len": 0.37,
+  "n_missing": 32,
+  "ll": 0.2054,
+  "dll": -0.0,
+  "ci": [
+   -0.0051,
+   0.0048
+  ],
+  "auc": 0.814
+ },
+ {
+  "feat": "vacf_min",
+  "auc_all": 0.502,
+  "dir": "-",
+  "auc_risk": 0.505,
+  "dir_risk": "+",
+  "rho_R8": 0.28,
+  "rho_len": 0.66,
+  "n_missing": 32,
+  "ll": 0.206,
+  "dll": 0.0006,
+  "ci": [
+   -0.0033,
+   0.0056
+  ],
+  "auc": 0.809
+ },
+ {
+  "feat": "vacf_min_sur",
+  "auc_all": 0.531,
+  "dir": "+",
+  "auc_risk": 0.5,
+  "dir_risk": "+",
+  "rho_R8": 0.3,
+  "rho_len": 0.76,
+  "n_missing": 32,
+  "ll": 0.2074,
+  "dll": 0.002,
+  "ci": [
+   -0.0009,
+   0.006
+  ],
+  "auc": 0.794
+ },
+ {
+  "feat": "vacf_min_ex",
+  "auc_all": 0.563,
+  "dir": "-",
+  "auc_risk": 0.514,
+  "dir_risk": "-",
+  "rho_R8": -0.15,
+  "rho_len": -0.4,
+  "n_missing": 32,
+  "ll": 0.2093,
+  "dll": 0.0039,
+  "ci": [
+   0.0004,
+   0.0091
+  ],
+  "auc": 0.797
+ },
+ {
+  "feat": "vacf_zero",
+  "auc_all": 0.5,
+  "dir": "+",
+  "auc_risk": 0.5,
+  "dir_risk": "+",
+  "rho_R8": 0.0,
+  "rho_len": 0.0,
+  "n_missing": 32,
+  "ll": 0.2054,
+  "dll": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "auc": 0.793
+ },
+ {
+  "feat": "vacf_zero_sur",
+  "auc_all": 0.599,
+  "dir": "-",
+  "auc_risk": 0.569,
+  "dir_risk": "-",
+  "rho_R8": -0.06,
+  "rho_len": -0.06,
+  "n_missing": 32,
+  "ll": 0.2063,
+  "dll": 0.0009,
+  "ci": [
+   0.0001,
+   0.0021
+  ],
+  "auc": 0.791
+ },
+ {
+  "feat": "vacf_zero_ex",
+  "auc_all": 0.599,
+  "dir": "+",
+  "auc_risk": 0.569,
+  "dir_risk": "+",
+  "rho_R8": 0.06,
+  "rho_len": 0.06,
+  "n_missing": 32,
+  "ll": 0.2063,
+  "dll": 0.0009,
+  "ci": [
+   0.0001,
+   0.0021
+  ],
+  "auc": 0.791
+ },
+ {
+  "feat": "shrink",
+  "auc_all": 0.608,
+  "dir": "-",
+  "auc_risk": 0.627,
+  "dir_risk": "-",
+  "rho_R8": -0.32,
+  "rho_len": -0.37,
+  "n_missing": 32,
+  "ll": 0.2086,
+  "dll": 0.0032,
+  "ci": [
+   -0.001,
+   0.0087
+  ],
+  "auc": 0.793
+ },
+ {
+  "feat": "shrink_sur",
+  "auc_all": 0.516,
+  "dir": "+",
+  "auc_risk": 0.548,
+  "dir_risk": "+",
+  "rho_R8": -0.07,
+  "rho_len": -0.11,
+  "n_missing": 32,
+  "ll": 0.2089,
+  "dll": 0.0035,
+  "ci": [
+   0.0005,
+   0.0078
+  ],
+  "auc": 0.763
+ },
+ {
+  "feat": "shrink_ex",
+  "auc_all": 0.603,
+  "dir": "-",
+  "auc_risk": 0.65,
+  "dir_risk": "-",
+  "rho_R8": -0.31,
+  "rho_len": -0.35,
+  "n_missing": 32,
+  "ll": 0.2081,
+  "dll": 0.0027,
+  "ci": [
+   -0.0014,
+   0.0078
+  ],
+  "auc": 0.793
+ },
+ {
+  "feat": "lin_r2",
+  "auc_all": 0.721,
+  "dir": "+",
+  "auc_risk": 0.689,
+  "dir_risk": "+",
+  "rho_R8": 0.18,
+  "rho_len": 0.21,
+  "n_missing": 32,
+  "ll": 0.2081,
+  "dll": 0.0027,
+  "ci": [
+   -0.0032,
+   0.009
+  ],
+  "auc": 0.821
+ },
+ {
+  "feat": "lin_r2_sur",
+  "auc_all": 0.697,
+  "dir": "+",
+  "auc_risk": 0.745,
+  "dir_risk": "+",
+  "rho_R8": 0.04,
+  "rho_len": -0.14,
+  "n_missing": 32,
+  "ll": 0.2061,
+  "dll": 0.0007,
+  "ci": [
+   -0.0087,
+   0.0103
+  ],
+  "auc": 0.821
+ },
+ {
+  "feat": "lin_r2_ex",
+  "auc_all": 0.683,
+  "dir": "+",
+  "auc_risk": 0.655,
+  "dir_risk": "+",
+  "rho_R8": 0.21,
+  "rho_len": 0.38,
+  "n_missing": 32,
+  "ll": 0.2085,
+  "dll": 0.0031,
+  "ci": [
+   -0.0003,
+   0.0069
+  ],
+  "auc": 0.804
+ }
+]
