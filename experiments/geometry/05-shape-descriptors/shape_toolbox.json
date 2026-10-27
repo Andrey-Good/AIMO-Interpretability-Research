@@ -1,0 +1,98 @@
+{
+ "почти прямая": {
+  "R8": 2.022,
+  "straight": 0.481,
+  "dims": 1.171,
+  "pc1": 0.923,
+  "turns": 0.242,
+  "coherence": 0.045,
+  "turn_deg": 88.986,
+  "vacf_zero": null,
+  "vacf_min": 0.012,
+  "shrink": 1.105
+ },
+ "спираль внутрь": {
+  "R8": 2.018,
+  "straight": 0.048,
+  "dims": 2.108,
+  "pc1": 0.506,
+  "turns": 4.7,
+  "coherence": 1.0,
+  "turn_deg": 37.116,
+  "vacf_zero": 4.0,
+  "vacf_min": -0.926,
+  "shrink": 0.351
+ },
+ "метание туда-сюда": {
+  "R8": 1.999,
+  "straight": 0.02,
+  "dims": 2.939,
+  "pc1": 0.439,
+  "turns": 0.898,
+  "coherence": 0.087,
+  "turn_deg": 96.852,
+  "vacf_zero": 1.0,
+  "vacf_min": -0.304,
+  "shrink": 1.01
+ },
+ "случайное блуждание (чистый шум во всех 256 измерениях) — тоже «дуга»": {
+  "R8": 2.015,
+  "straight": 0.314,
+  "dims": 2.528,
+  "pc1": 0.605,
+  "turns": 0.605,
+  "coherence": 0.01,
+  "turn_deg": 44.599,
+  "vacf_zero": 8.0,
+  "vacf_min": -0.127,
+  "shrink": 0.987
+ },
+ "почти прямая: суррогат": {
+  "R8": 2.016,
+  "straight": 0.013,
+  "dims": 4.398,
+  "pc1": 0.336,
+  "turns": 0.728,
+  "coherence": 0.197,
+  "turn_deg": 47.956,
+  "vacf_zero": 7.0,
+  "vacf_min": -0.177,
+  "shrink": 1.004
+ },
+ "спираль внутрь: суррогат": {
+  "R8": 2.023,
+  "straight": 0.015,
+  "dims": 2.858,
+  "pc1": 0.444,
+  "turns": 4.223,
+  "coherence": 1.0,
+  "turn_deg": 29.883,
+  "vacf_zero": 4.0,
+  "vacf_min": -0.948,
+  "shrink": 1.018
+ },
+ "реальная задача g000": {
+  "R8": 2.162,
+  "straight": 0.027,
+  "dims": 11.854,
+  "pc1": 0.168,
+  "turns": 1.317,
+  "coherence": 0.64,
+  "turn_deg": 104.468,
+  "vacf_zero": 1.0,
+  "vacf_min": -0.227,
+  "shrink": 0.858
+ },
+ "g000: суррогат (тот же R₈)": {
+  "R8": 2.161,
+  "straight": 0.028,
+  "dims": 32.301,
+  "pc1": 0.069,
+  "turns": 0.753,
+  "coherence": 0.24,
+  "turn_deg": 88.41,
+  "vacf_zero": 2.0,
+  "vacf_min": -0.348,
+  "shrink": 1.176
+ }
+}
