@@ -1,0 +1,537 @@
+[
+ {
+  "feat": "len only",
+  "ll": 0.2241,
+  "auc": 0.569
+ },
+ {
+  "feat": "len+R8 (base)",
+  "ll": 0.2054,
+  "auc": 0.793
+ },
+ {
+  "feat": "R8",
+  "auc": 0.835,
+  "dir": "+",
+  "auc_risk": 0.508,
+  "rho_R8": 1.0,
+  "rho_len": 0.54,
+  "lenfeat_ll": 0.2054,
+  "lenfeat_auc": 0.793,
+  "lenfeat_vs_len": -0.0187,
+  "ci0": [
+   -0.0394,
+   -0.0017
+  ],
+  "lenfeat_vs_lenR8": 0.0,
+  "ci1": [
+   0.0,
+   0.0
+  ],
+  "plus_R8_dll": 0.0,
+  "ci2": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "feat": "R_sent",
+  "auc": 0.674,
+  "dir": "+",
+  "auc_risk": 0.557,
+  "rho_R8": 0.59,
+  "rho_len": 0.83,
+  "lenfeat_ll": 0.2289,
+  "lenfeat_auc": 0.528,
+  "lenfeat_vs_len": 0.0047,
+  "ci0": [
+   -0.0004,
+   0.0111
+  ],
+  "lenfeat_vs_lenR8": 0.0235,
+  "ci1": [
+   0.0054,
+   0.0463
+  ],
+  "plus_R8_dll": 0.0017,
+  "ci2": [
+   0.0002,
+   0.0036
+  ]
+ },
+ {
+  "feat": "Req_sent",
+  "auc": 0.591,
+  "dir": "+",
+  "auc_risk": 0.528,
+  "rho_R8": 0.3,
+  "rho_len": 0.64,
+  "lenfeat_ll": 0.2267,
+  "lenfeat_auc": 0.527,
+  "lenfeat_vs_len": 0.0026,
+  "ci0": [
+   -0.0001,
+   0.0058
+  ],
+  "lenfeat_vs_lenR8": 0.0213,
+  "ci1": [
+   0.0037,
+   0.0429
+  ],
+  "plus_R8_dll": 0.0009,
+  "ci2": [
+   -0.0009,
+   0.0029
+  ]
+ },
+ {
+  "feat": "n_sent",
+  "auc": 0.694,
+  "dir": "+",
+  "auc_risk": 0.627,
+  "rho_R8": 0.58,
+  "rho_len": 0.98,
+  "lenfeat_ll": 0.2256,
+  "lenfeat_auc": 0.537,
+  "lenfeat_vs_len": 0.0014,
+  "ci0": [
+   -0.0002,
+   0.0037
+  ],
+  "lenfeat_vs_lenR8": 0.0202,
+  "ci1": [
+   0.003,
+   0.0412
+  ],
+  "plus_R8_dll": 0.0008,
+  "ci2": [
+   -0.0005,
+   0.003
+  ]
+ },
+ {
+  "feat": "size_sent",
+  "auc": 0.583,
+  "dir": "+",
+  "auc_risk": 0.556,
+  "rho_R8": 0.21,
+  "rho_len": 0.7,
+  "lenfeat_ll": 0.2256,
+  "lenfeat_auc": 0.563,
+  "lenfeat_vs_len": 0.0014,
+  "ci0": [
+   -0.0004,
+   0.0037
+  ],
+  "lenfeat_vs_lenR8": 0.0202,
+  "ci1": [
+   0.0028,
+   0.0415
+  ],
+  "plus_R8_dll": 0.0012,
+  "ci2": [
+   -0.0001,
+   0.0028
+  ]
+ },
+ {
+  "feat": "sizecv_sent",
+  "auc": 0.59,
+  "dir": "-",
+  "auc_risk": 0.626,
+  "rho_R8": -0.03,
+  "rho_len": 0.09,
+  "lenfeat_ll": 0.2206,
+  "lenfeat_auc": 0.698,
+  "lenfeat_vs_len": -0.0035,
+  "ci0": [
+   -0.0107,
+   0.003
+  ],
+  "lenfeat_vs_lenR8": 0.0152,
+  "ci1": [
+   0.0003,
+   0.0323
+  ],
+  "plus_R8_dll": -0.0031,
+  "ci2": [
+   -0.0088,
+   0.0025
+  ]
+ },
+ {
+  "feat": "R_sent_rand",
+  "auc": 0.672,
+  "dir": "+",
+  "auc_risk": 0.549,
+  "rho_R8": 0.61,
+  "rho_len": 0.86,
+  "lenfeat_ll": 0.2276,
+  "lenfeat_auc": 0.561,
+  "lenfeat_vs_len": 0.0035,
+  "ci0": [
+   -0.0009,
+   0.0083
+  ],
+  "lenfeat_vs_lenR8": 0.0222,
+  "ci1": [
+   0.0048,
+   0.0448
+  ],
+  "plus_R8_dll": 0.0014,
+  "ci2": [
+   0.0002,
+   0.0031
+  ]
+ },
+ {
+  "feat": "R_sent_align",
+  "auc": 0.517,
+  "dir": "-",
+  "auc_risk": 0.575,
+  "rho_R8": -0.29,
+  "rho_len": -0.38,
+  "lenfeat_ll": 0.2248,
+  "lenfeat_auc": 0.642,
+  "lenfeat_vs_len": 0.0007,
+  "ci0": [
+   -0.0046,
+   0.0055
+  ],
+  "lenfeat_vs_lenR8": 0.0194,
+  "ci1": [
+   0.0045,
+   0.0378
+  ],
+  "plus_R8_dll": 0.0016,
+  "ci2": [
+   -0.0005,
+   0.0041
+  ]
+ },
+ {
+  "feat": "R_sent_wmed",
+  "auc": 0.674,
+  "dir": "+",
+  "auc_risk": 0.547,
+  "rho_R8": 0.62,
+  "rho_len": 0.86,
+  "lenfeat_ll": 0.2285,
+  "lenfeat_auc": 0.557,
+  "lenfeat_vs_len": 0.0044,
+  "ci0": [
+   0.0001,
+   0.0095
+  ],
+  "lenfeat_vs_lenR8": 0.0232,
+  "ci1": [
+   0.0056,
+   0.0458
+  ],
+  "plus_R8_dll": 0.001,
+  "ci2": [
+   0.0001,
+   0.0025
+  ]
+ },
+ {
+  "feat": "Rn_sent",
+  "auc": 0.77,
+  "dir": "+",
+  "auc_risk": 0.604,
+  "rho_R8": 0.74,
+  "rho_len": 0.2,
+  "lenfeat_ll": 0.223,
+  "lenfeat_auc": 0.701,
+  "lenfeat_vs_len": -0.0011,
+  "ci0": [
+   -0.0127,
+   0.0106
+  ],
+  "lenfeat_vs_lenR8": 0.0176,
+  "ci1": [
+   0.0035,
+   0.0358
+  ],
+  "plus_R8_dll": 0.0035,
+  "ci2": [
+   0.0002,
+   0.0079
+  ]
+ },
+ {
+  "feat": "Rn_sent_rand",
+  "auc": 0.778,
+  "dir": "+",
+  "auc_risk": 0.608,
+  "rho_R8": 0.79,
+  "rho_len": 0.31,
+  "lenfeat_ll": 0.2241,
+  "lenfeat_auc": 0.702,
+  "lenfeat_vs_len": -0.0001,
+  "ci0": [
+   -0.0106,
+   0.0105
+  ],
+  "lenfeat_vs_lenR8": 0.0187,
+  "ci1": [
+   0.0058,
+   0.036
+  ],
+  "plus_R8_dll": 0.003,
+  "ci2": [
+   0.0008,
+   0.0062
+  ]
+ },
+ {
+  "feat": "R_par",
+  "auc": 0.634,
+  "dir": "+",
+  "auc_risk": 0.539,
+  "rho_R8": 0.45,
+  "rho_len": 0.68,
+  "lenfeat_ll": 0.2274,
+  "lenfeat_auc": 0.523,
+  "lenfeat_vs_len": 0.0033,
+  "ci0": [
+   0.0003,
+   0.0068
+  ],
+  "lenfeat_vs_lenR8": 0.022,
+  "ci1": [
+   0.0045,
+   0.0439
+  ],
+  "plus_R8_dll": 0.0005,
+  "ci2": [
+   -0.0016,
+   0.0026
+  ]
+ },
+ {
+  "feat": "Req_par",
+  "auc": 0.612,
+  "dir": "+",
+  "auc_risk": 0.563,
+  "rho_R8": 0.23,
+  "rho_len": 0.48,
+  "lenfeat_ll": 0.2231,
+  "lenfeat_auc": 0.585,
+  "lenfeat_vs_len": -0.001,
+  "ci0": [
+   -0.0093,
+   0.0069
+  ],
+  "lenfeat_vs_lenR8": 0.0177,
+  "ci1": [
+   0.0012,
+   0.0374
+  ],
+  "plus_R8_dll": 0.0021,
+  "ci2": [
+   -0.0021,
+   0.0066
+  ]
+ },
+ {
+  "feat": "n_par",
+  "auc": 0.696,
+  "dir": "+",
+  "auc_risk": 0.626,
+  "rho_R8": 0.6,
+  "rho_len": 0.98,
+  "lenfeat_ll": 0.2245,
+  "lenfeat_auc": 0.563,
+  "lenfeat_vs_len": 0.0003,
+  "ci0": [
+   -0.0015,
+   0.0021
+  ],
+  "lenfeat_vs_lenR8": 0.0191,
+  "ci1": [
+   0.0022,
+   0.0397
+  ],
+  "plus_R8_dll": -0.0007,
+  "ci2": [
+   -0.0021,
+   0.0005
+  ]
+ },
+ {
+  "feat": "size_par",
+  "auc": 0.564,
+  "dir": "-",
+  "auc_risk": 0.513,
+  "rho_R8": -0.2,
+  "rho_len": 0.21,
+  "lenfeat_ll": 0.2247,
+  "lenfeat_auc": 0.647,
+  "lenfeat_vs_len": 0.0005,
+  "ci0": [
+   -0.0027,
+   0.0041
+  ],
+  "lenfeat_vs_lenR8": 0.0193,
+  "ci1": [
+   0.0029,
+   0.0397
+  ],
+  "plus_R8_dll": 0.0012,
+  "ci2": [
+   -0.0003,
+   0.0033
+  ]
+ },
+ {
+  "feat": "sizecv_par",
+  "auc": 0.504,
+  "dir": "+",
+  "auc_risk": 0.565,
+  "rho_R8": 0.1,
+  "rho_len": 0.05,
+  "lenfeat_ll": 0.2268,
+  "lenfeat_auc": 0.617,
+  "lenfeat_vs_len": 0.0026,
+  "ci0": [
+   -0.0009,
+   0.0063
+  ],
+  "lenfeat_vs_lenR8": 0.0214,
+  "ci1": [
+   0.0031,
+   0.043
+  ],
+  "plus_R8_dll": 0.0022,
+  "ci2": [
+   -0.0011,
+   0.0064
+  ]
+ },
+ {
+  "feat": "R_par_rand",
+  "auc": 0.643,
+  "dir": "+",
+  "auc_risk": 0.537,
+  "rho_R8": 0.49,
+  "rho_len": 0.71,
+  "lenfeat_ll": 0.2275,
+  "lenfeat_auc": 0.526,
+  "lenfeat_vs_len": 0.0033,
+  "ci0": [
+   0.0003,
+   0.0067
+  ],
+  "lenfeat_vs_lenR8": 0.0221,
+  "ci1": [
+   0.0047,
+   0.0443
+  ],
+  "plus_R8_dll": 0.0009,
+  "ci2": [
+   0.0,
+   0.0023
+  ]
+ },
+ {
+  "feat": "R_par_align",
+  "auc": 0.554,
+  "dir": "+",
+  "auc_risk": 0.587,
+  "rho_R8": -0.2,
+  "rho_len": -0.26,
+  "lenfeat_ll": 0.2235,
+  "lenfeat_auc": 0.633,
+  "lenfeat_vs_len": -0.0006,
+  "ci0": [
+   -0.0076,
+   0.0072
+  ],
+  "lenfeat_vs_lenR8": 0.0182,
+  "ci1": [
+   0.0011,
+   0.0404
+  ],
+  "plus_R8_dll": -0.0001,
+  "ci2": [
+   -0.0045,
+   0.0052
+  ]
+ },
+ {
+  "feat": "R_par_wmed",
+  "auc": 0.643,
+  "dir": "+",
+  "auc_risk": 0.53,
+  "rho_R8": 0.49,
+  "rho_len": 0.71,
+  "lenfeat_ll": 0.2282,
+  "lenfeat_auc": 0.494,
+  "lenfeat_vs_len": 0.0041,
+  "ci0": [
+   0.0009,
+   0.008
+  ],
+  "lenfeat_vs_lenR8": 0.0228,
+  "ci1": [
+   0.0049,
+   0.0451
+  ],
+  "plus_R8_dll": 0.0006,
+  "ci2": [
+   -0.0003,
+   0.002
+  ]
+ },
+ {
+  "feat": "Rn_par",
+  "auc": 0.774,
+  "dir": "+",
+  "auc_risk": 0.593,
+  "rho_R8": 0.8,
+  "rho_len": 0.44,
+  "lenfeat_ll": 0.223,
+  "lenfeat_auc": 0.683,
+  "lenfeat_vs_len": -0.0011,
+  "ci0": [
+   -0.0105,
+   0.0083
+  ],
+  "lenfeat_vs_lenR8": 0.0176,
+  "ci1": [
+   0.004,
+   0.0366
+  ],
+  "plus_R8_dll": 0.0025,
+  "ci2": [
+   0.0002,
+   0.0061
+  ]
+ },
+ {
+  "feat": "Rn_par_rand",
+  "auc": 0.775,
+  "dir": "+",
+  "auc_risk": 0.62,
+  "rho_R8": 0.8,
+  "rho_len": 0.49,
+  "lenfeat_ll": 0.221,
+  "lenfeat_auc": 0.713,
+  "lenfeat_vs_len": -0.0031,
+  "ci0": [
+   -0.016,
+   0.0086
+  ],
+  "lenfeat_vs_lenR8": 0.0156,
+  "ci1": [
+   0.0024,
+   0.0332
+  ],
+  "plus_R8_dll": 0.0028,
+  "ci2": [
+   -0.0012,
+   0.008
+  ]
+ }
+]
