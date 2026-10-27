@@ -1,0 +1,57 @@
+vectors 14s
+{'layer': 18, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.418, 'auc_risk_sd': 0.06, 'dll': np.float64(0.0024), 'ci': [np.float64(-0.0008), np.float64(0.0062)]} 14s
+{'layer': 18, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.475, 'auc_risk_sd': 0.077, 'dll': np.float64(0.0031), 'ci': [np.float64(0.0014), np.float64(0.0054)]} 15s
+{'layer': 18, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.527, 'auc_risk_sd': 0.025, 'dll': np.float64(0.002), 'ci': [np.float64(0.0003), np.float64(0.0037)]} 16s
+{'layer': 18, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.422, 'auc_risk_sd': 0.068, 'dll': np.float64(0.0002), 'ci': [np.float64(-0.0033), np.float64(0.0036)]} 17s
+{'layer': 18, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.478, 'auc_risk_sd': 0.048, 'dll': np.float64(0.0011), 'ci': [np.float64(0.0001), np.float64(0.0022)]} 18s
+{'layer': 18, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.515, 'auc_risk_sd': 0.029, 'dll': np.float64(-0.0025), 'ci': [np.float64(-0.009), np.float64(0.0028)]} 19s
+{'layer': 18, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.54, 'auc_risk_sd': 0.029, 'dll': np.float64(-0.0006), 'ci': [np.float64(-0.0024), np.float64(0.0012)]} 20s
+{'layer': 18, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.544, 'auc_risk_sd': 0.053, 'dll': np.float64(-0.0007), 'ci': [np.float64(-0.0021), np.float64(0.0006)]} 21s
+{'layer': 18, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.578, 'auc_risk_sd': 0.009, 'dll': np.float64(0.001), 'ci': [np.float64(-0.0002), np.float64(0.0025)]} 22s
+{'layer': 18, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.726, 'auc_risk_sd': 0.017, 'dll': np.float64(-0.0112), 'ci': [np.float64(-0.0219), np.float64(-0.0006)]} 23s
+{'layer': 18, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.474, 'auc_risk_sd': 0.045, 'dll': np.float64(0.0021), 'ci': [np.float64(0.0003), np.float64(0.0044)]} 24s
+{'layer': 18, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.723, 'auc_risk_sd': 0.011, 'dll': np.float64(-0.0092), 'ci': [np.float64(-0.0198), np.float64(0.0014)]} 25s
+{'layer': 18, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.662, 'auc_risk_sd': 0.016, 'dll': np.float64(-0.0076), 'ci': [np.float64(-0.0201), np.float64(0.0041)]} 25s
+{'layer': 18, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.534, 'auc_risk_sd': 0.06, 'dll': np.float64(-0.0), 'ci': [np.float64(-0.0024), np.float64(0.0025)]} 26s
+{'layer': 18, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.59, 'auc_risk_sd': 0.027, 'dll': np.float64(-0.007), 'ci': [np.float64(-0.0191), np.float64(0.0044)]} 27s
+{'layer': 27, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.318, 'auc_risk_sd': 0.058, 'dll': np.float64(0.0017), 'ci': [np.float64(-0.0021), np.float64(0.0065)]} 28s
+{'layer': 27, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.459, 'auc_risk_sd': 0.097, 'dll': np.float64(0.0027), 'ci': [np.float64(0.001), np.float64(0.0049)]} 29s
+{'layer': 27, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.488, 'auc_risk_sd': 0.046, 'dll': np.float64(0.0021), 'ci': [np.float64(0.0006), np.float64(0.004)]} 30s
+{'layer': 27, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.42, 'auc_risk_sd': 0.06, 'dll': np.float64(0.0015), 'ci': [np.float64(-0.0005), np.float64(0.004)]} 31s
+{'layer': 27, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.45, 'auc_risk_sd': 0.052, 'dll': np.float64(0.001), 'ci': [np.float64(0.0001), np.float64(0.0019)]} 32s
+{'layer': 27, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.517, 'auc_risk_sd': 0.029, 'dll': np.float64(0.0007), 'ci': [np.float64(-0.0023), np.float64(0.0038)]} 33s
+{'layer': 27, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.5, 'auc_risk_sd': 0.031, 'dll': np.float64(0.0002), 'ci': [np.float64(-0.0012), np.float64(0.0018)]} 34s
+{'layer': 27, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.511, 'auc_risk_sd': 0.079, 'dll': np.float64(-0.001), 'ci': [np.float64(-0.0022), np.float64(0.0001)]} 35s
+{'layer': 27, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.504, 'auc_risk_sd': 0.013, 'dll': np.float64(0.0016), 'ci': [np.float64(-0.0005), np.float64(0.004)]} 36s
+{'layer': 27, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.724, 'auc_risk_sd': 0.017, 'dll': np.float64(-0.0056), 'ci': [np.float64(-0.013), np.float64(0.0019)]} 36s
+{'layer': 27, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.537, 'auc_risk_sd': 0.077, 'dll': np.float64(0.0011), 'ci': [np.float64(-0.0012), np.float64(0.0041)]} 37s
+{'layer': 27, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.708, 'auc_risk_sd': 0.016, 'dll': np.float64(-0.0038), 'ci': [np.float64(-0.0121), np.float64(0.0051)]} 38s
+{'layer': 27, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.665, 'auc_risk_sd': 0.013, 'dll': np.float64(-0.0082), 'ci': [np.float64(-0.0202), np.float64(0.0031)]} 39s
+{'layer': 27, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.539, 'auc_risk_sd': 0.065, 'dll': np.float64(0.0003), 'ci': [np.float64(-0.0021), np.float64(0.003)]} 40s
+{'layer': 27, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.589, 'auc_risk_sd': 0.032, 'dll': np.float64(-0.0077), 'ci': [np.float64(-0.0198), np.float64(0.0032)]} 41s
+{'layer': 36, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.214, 'auc_risk_sd': 0.029, 'dll': np.float64(-0.004), 'ci': [np.float64(-0.0095), np.float64(0.0011)]} 42s
+{'layer': 36, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.336, 'auc_risk_sd': 0.085, 'dll': np.float64(0.0012), 'ci': [np.float64(-0.0018), np.float64(0.0048)]} 43s
+{'layer': 36, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.422, 'auc_risk_sd': 0.014, 'dll': np.float64(0.0007), 'ci': [np.float64(-0.0029), np.float64(0.0041)]} 44s
+{'layer': 36, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.426, 'auc_risk_sd': 0.039, 'dll': np.float64(-0.0021), 'ci': [np.float64(-0.0061), np.float64(0.0013)]} 45s
+{'layer': 36, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.473, 'auc_risk_sd': 0.044, 'dll': np.float64(0.0005), 'ci': [np.float64(-0.0004), np.float64(0.0016)]} 46s
+{'layer': 36, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.531, 'auc_risk_sd': 0.009, 'dll': np.float64(-0.0009), 'ci': [np.float64(-0.005), np.float64(0.0032)]} 47s
+{'layer': 36, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.489, 'auc_risk_sd': 0.021, 'dll': np.float64(0.0015), 'ci': [np.float64(0.0001), np.float64(0.0032)]} 47s
+{'layer': 36, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.43, 'auc_risk_sd': 0.032, 'dll': np.float64(-0.0002), 'ci': [np.float64(-0.0012), np.float64(0.0008)]} 48s
+{'layer': 36, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.43, 'auc_risk_sd': 0.015, 'dll': np.float64(-0.0003), 'ci': [np.float64(-0.0076), np.float64(0.0074)]} 49s
+{'layer': 36, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.714, 'auc_risk_sd': 0.015, 'dll': np.float64(-0.0063), 'ci': [np.float64(-0.0148), np.float64(0.0023)]} 50s
+{'layer': 36, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.528, 'auc_risk_sd': 0.049, 'dll': np.float64(0.001), 'ci': [np.float64(-0.001), np.float64(0.0036)]} 51s
+{'layer': 36, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.712, 'auc_risk_sd': 0.01, 'dll': np.float64(-0.0051), 'ci': [np.float64(-0.0147), np.float64(0.0048)]} 52s
+{'layer': 36, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.653, 'auc_risk_sd': 0.014, 'dll': np.float64(-0.0019), 'ci': [np.float64(-0.0107), np.float64(0.0098)]} 53s
+{'layer': 36, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.588, 'auc_risk_sd': 0.072, 'dll': np.float64(-0.0007), 'ci': [np.float64(-0.0044), np.float64(0.004)]} 54s
+{'layer': 36, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.548, 'auc_risk_sd': 0.015, 'dll': np.float64(0.0015), 'ci': [np.float64(-0.0019), np.float64(0.0056)]} 55s
+null 10 135s
+null 20 207s
+null 30 274s
+null 40 343s
+null 50 416s
+null 60 486s
+null 70 556s
+null 80 623s
+null 90 691s
+null 100 763s
+{'best_real': 0.726, 'p': 0.19, 'null_best_median': 0.666, 'null_best_p95': 0.797}

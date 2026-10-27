@@ -1,0 +1,193 @@
+[
+ {
+  "model": "A  stumps len+R8 (base)",
+  "ll": 0.2054,
+  "dll": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "auc": 0.793,
+  "auc_zone": 0.528,
+  "TP": 12,
+  "FN": 2,
+  "FP": 38,
+  "TN": 140,
+  "BA": 0.822,
+  "FP_at_TP12": 34,
+  "FP_at_TP10": 34,
+  "FP_at_TP8": 33
+ },
+ {
+  "model": "B  stumps len+R8+ffr_res",
+  "ll": 0.2037,
+  "dll": -0.0017,
+  "ci": [
+   -0.0107,
+   0.0075
+  ],
+  "auc": 0.831,
+  "auc_zone": 0.677,
+  "TP": 12,
+  "FN": 2,
+  "FP": 41,
+  "TN": 137,
+  "BA": 0.813,
+  "FP_at_TP12": 41,
+  "FP_at_TP10": 15,
+  "FP_at_TP8": 15
+ },
+ {
+  "model": "C  stumps len+R8+final_first_rel",
+  "ll": 0.2022,
+  "dll": -0.0032,
+  "ci": [
+   -0.0133,
+   0.0066
+  ],
+  "auc": 0.848,
+  "auc_zone": 0.671,
+  "TP": 12,
+  "FN": 2,
+  "FP": 42,
+  "TN": 136,
+  "BA": 0.811,
+  "FP_at_TP12": 40,
+  "FP_at_TP10": 12,
+  "FP_at_TP8": 12
+ },
+ {
+  "model": "D  stumps len+R8+own_slow_l1",
+  "ll": 0.2031,
+  "dll": -0.0022,
+  "ci": [
+   -0.0101,
+   0.0053
+  ],
+  "auc": 0.809,
+  "auc_zone": 0.732,
+  "TP": 12,
+  "FN": 2,
+  "FP": 38,
+  "TN": 140,
+  "BA": 0.822,
+  "FP_at_TP12": 36,
+  "FP_at_TP10": 11,
+  "FP_at_TP8": 11
+ },
+ {
+  "model": "E  stumps len+R8+ffr_res+own_slow_l1",
+  "ll": 0.2025,
+  "dll": -0.0029,
+  "ci": [
+   -0.0134,
+   0.0076
+  ],
+  "auc": 0.834,
+  "auc_zone": 0.754,
+  "TP": 12,
+  "FN": 2,
+  "FP": 40,
+  "TN": 138,
+  "BA": 0.816,
+  "FP_at_TP12": 17,
+  "FP_at_TP10": 17,
+  "FP_at_TP8": 10
+ },
+ {
+  "model": "F  logistic len+R8+ffr_res+own_slow_l1",
+  "ll": 0.2166,
+  "dll": 0.0112,
+  "ci": [
+   -0.006,
+   0.0304
+  ],
+  "auc": 0.81,
+  "auc_zone": 0.648,
+  "TP": 10,
+  "FN": 4,
+  "FP": 44,
+  "TN": 134,
+  "BA": 0.734,
+  "FP_at_TP12": 69,
+  "FP_at_TP10": 36,
+  "FP_at_TP8": 26
+ },
+ {
+  "model": "G  base + zone fix [ffr_res, own_slow_l1]",
+  "ll": 0.2029,
+  "dll": -0.0025,
+  "ci": [
+   -0.0184,
+   0.0139
+  ],
+  "auc": 0.815,
+  "auc_zone": 0.663,
+  "TP": 12,
+  "FN": 2,
+  "FP": 38,
+  "TN": 140,
+  "BA": 0.822,
+  "FP_at_TP12": 38,
+  "FP_at_TP10": 37,
+  "FP_at_TP8": 10
+ },
+ {
+  "model": "H  base + zone fix [ffr_res]",
+  "ll": 0.2056,
+  "dll": 0.0002,
+  "ci": [
+   -0.0075,
+   0.0082
+  ],
+  "auc": 0.818,
+  "auc_zone": 0.657,
+  "TP": 12,
+  "FN": 2,
+  "FP": 42,
+  "TN": 136,
+  "BA": 0.811,
+  "FP_at_TP12": 36,
+  "FP_at_TP10": 18,
+  "FP_at_TP8": 17
+ },
+ {
+  "model": "C  stumps len+R8+final_first_rel",
+  "null_ll_median": 0.2072,
+  "p_ll": 0.04,
+  "null_auc_median": 0.804,
+  "p_auc": 0.06,
+  "null_auc_zone_median": 0.56,
+  "p_auc_zone": 0.06,
+  "null_FP_at_TP10_median": 33.0,
+  "p_FP10": 0.0,
+  "null_FP_at_TP8_median": 26.0,
+  "p_FP8": 0.07
+ },
+ {
+  "model": "D  stumps len+R8+own_slow_l1",
+  "null_ll_median": 0.2069,
+  "p_ll": 0.02,
+  "null_auc_median": 0.796,
+  "p_auc": 0.28,
+  "null_auc_zone_median": 0.546,
+  "p_auc_zone": 0.01,
+  "null_FP_at_TP10_median": 34.0,
+  "p_FP10": 0.01,
+  "null_FP_at_TP8_median": 29.0,
+  "p_FP8": 0.03
+ },
+ {
+  "model": "E  stumps len+R8+ffr_res+own_slow_l1",
+  "null_ll_median": 0.2074,
+  "p_ll": 0.06,
+  "null_auc_median": 0.803,
+  "p_auc": 0.21,
+  "null_auc_zone_median": 0.602,
+  "p_auc_zone": 0.01,
+  "null_FP_at_TP10_median": 31.0,
+  "p_FP10": 0.05,
+  "null_FP_at_TP8_median": 22.0,
+  "p_FP8": 0.07
+ }
+]

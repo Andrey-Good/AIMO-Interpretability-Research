@@ -1,0 +1,135 @@
+{
+ "cells": {
+  "TP": {
+   "n": 12,
+   "base_acc_med": 0.958,
+   "base_lt_half": 0,
+   "pert_acc_med": 0.81,
+   "always_wrong": 0,
+   "any_error": 12,
+   "mean_all_acc": 0.807
+  },
+  "FN": {
+   "n": 2,
+   "base_acc_med": 0.958,
+   "base_lt_half": 0,
+   "pert_acc_med": 0.85,
+   "always_wrong": 0,
+   "any_error": 2,
+   "mean_all_acc": 0.868
+  },
+  "FP": {
+   "n": 38,
+   "base_acc_med": 1.0,
+   "base_lt_half": 4,
+   "pert_acc_med": 1.0,
+   "always_wrong": 2,
+   "any_error": 13,
+   "mean_all_acc": 0.883
+  },
+  "TN": {
+   "n": 140,
+   "base_acc_med": 1.0,
+   "base_lt_half": 1,
+   "pert_acc_med": 1.0,
+   "always_wrong": 1,
+   "any_error": 10,
+   "mean_all_acc": 0.992
+  },
+  "band_alarm": {
+   "n": 10,
+   "base_acc_med": 0.917,
+   "base_lt_half": 2,
+   "pert_acc_med": 0.835,
+   "always_wrong": 1,
+   "any_error": 10,
+   "mean_all_acc": 0.716
+  },
+  "band_ok": {
+   "n": 7,
+   "base_acc_med": 1.0,
+   "base_lt_half": 0,
+   "pert_acc_med": 0.97,
+   "always_wrong": 0,
+   "any_error": 7,
+   "mean_all_acc": 0.956
+  }
+ },
+ "targets": {
+  "ours: nonrobust (drop>=.25) vs robust": {
+   "n_pos": 14,
+   "n_neg": 178,
+   "auc_R8": 0.835,
+   "auc_len": 0.667,
+   "auc_lenR8_forecast": 0.798
+  },
+  "hard: base_acc < 1": {
+   "n_pos": 31,
+   "n_neg": 178,
+   "auc_R8": 0.819,
+   "auc_len": 0.915,
+   "auc_lenR8_forecast": 0.839
+  },
+  "any error (base or any type < 1)": {
+   "n_pos": 54,
+   "n_neg": 155,
+   "auc_R8": 0.763,
+   "auc_len": 0.795,
+   "auc_lenR8_forecast": 0.748
+  },
+  "weak: mean acc over all conditions < 0.9": {
+   "n_pos": 28,
+   "n_neg": 181,
+   "auc_R8": 0.85,
+   "auc_len": 0.898,
+   "auc_lenR8_forecast": 0.89
+  },
+  "always wrong (base<=.25 & pert<=.25)": {
+   "n_pos": 4,
+   "n_neg": 205,
+   "auc_R8": 0.833,
+   "auc_len": 0.934,
+   "auc_lenR8_forecast": 0.794
+  },
+  "fragile among base-solved (base=1): worst type < .75": {
+   "n_pos": 6,
+   "n_neg": 172,
+   "auc_R8": 0.821,
+   "auc_len": 0.561,
+   "auc_lenR8_forecast": 0.745
+  }
+ },
+ "spearman_R8": {
+  "base_acc": -0.4,
+  "pert_acc": -0.423,
+  "max_drop": 0.304,
+  "all_acc": -0.434
+ },
+ "FP_vs_TP": {
+  "base_acc": [
+   1.0,
+   0.958,
+   0.634
+  ],
+  "pert_acc": [
+   1.0,
+   0.81,
+   0.001
+  ]
+ },
+ "nonrobust_by_type": {
+  "base": 0.925,
+  "typos": 0.764,
+  "rename": 0.825,
+  "rephrase": 0.786,
+  "distract": 0.811,
+  "domain": 0.782,
+  "worst_type_counts": {
+   "typos": 3,
+   "rename": 1,
+   "rephrase": 3,
+   "distract": 3,
+   "domain": 4
+  }
+ }
+}

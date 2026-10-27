@@ -1,0 +1,616 @@
+{
+ "base_lr_ll": 0.2261,
+ "n_zone": 63,
+ "n_zone_nr": 12,
+ "n_zone_r": 41,
+ "missing": {
+  "18_start256": 0,
+  "18_think": 1,
+  "18_after": 3,
+  "18_boxed": 5,
+  "18_last64": 0,
+  "27_start256": 0,
+  "27_think": 1,
+  "27_after": 3,
+  "27_boxed": 5,
+  "27_last64": 0,
+  "36_start256": 0,
+  "36_think": 1,
+  "36_after": 3,
+  "36_boxed": 5,
+  "36_last64": 0
+ },
+ "variants": [
+  {
+   "layer": 18,
+   "window": "start256",
+   "dir": "mm_zone",
+   "auc_risk": 0.418,
+   "auc_risk_sd": 0.06,
+   "dll": 0.0024,
+   "ci": [
+    -0.0008,
+    0.0062
+   ],
+   "null_p": 0.76
+  },
+  {
+   "layer": 18,
+   "window": "start256",
+   "dir": "lda_zone",
+   "auc_risk": 0.475,
+   "auc_risk_sd": 0.077,
+   "dll": 0.0031,
+   "ci": [
+    0.0014,
+    0.0054
+   ],
+   "null_p": 0.61
+  },
+  {
+   "layer": 18,
+   "window": "start256",
+   "dir": "mm_all",
+   "auc_risk": 0.527,
+   "auc_risk_sd": 0.025,
+   "dll": 0.002,
+   "ci": [
+    0.0003,
+    0.0037
+   ],
+   "null_p": 0.35
+  },
+  {
+   "layer": 18,
+   "window": "think",
+   "dir": "mm_zone",
+   "auc_risk": 0.422,
+   "auc_risk_sd": 0.068,
+   "dll": 0.0002,
+   "ci": [
+    -0.0033,
+    0.0036
+   ],
+   "null_p": 0.66
+  },
+  {
+   "layer": 18,
+   "window": "think",
+   "dir": "lda_zone",
+   "auc_risk": 0.478,
+   "auc_risk_sd": 0.048,
+   "dll": 0.0011,
+   "ci": [
+    0.0001,
+    0.0022
+   ],
+   "null_p": 0.46
+  },
+  {
+   "layer": 18,
+   "window": "think",
+   "dir": "mm_all",
+   "auc_risk": 0.515,
+   "auc_risk_sd": 0.029,
+   "dll": -0.0025,
+   "ci": [
+    -0.009,
+    0.0028
+   ],
+   "null_p": 0.42
+  },
+  {
+   "layer": 18,
+   "window": "after",
+   "dir": "mm_zone",
+   "auc_risk": 0.54,
+   "auc_risk_sd": 0.029,
+   "dll": -0.0006,
+   "ci": [
+    -0.0024,
+    0.0012
+   ],
+   "null_p": 0.37
+  },
+  {
+   "layer": 18,
+   "window": "after",
+   "dir": "lda_zone",
+   "auc_risk": 0.544,
+   "auc_risk_sd": 0.053,
+   "dll": -0.0007,
+   "ci": [
+    -0.0021,
+    0.0006
+   ],
+   "null_p": 0.37
+  },
+  {
+   "layer": 18,
+   "window": "after",
+   "dir": "mm_all",
+   "auc_risk": 0.578,
+   "auc_risk_sd": 0.009,
+   "dll": 0.001,
+   "ci": [
+    -0.0002,
+    0.0025
+   ],
+   "null_p": 0.19
+  },
+  {
+   "layer": 18,
+   "window": "boxed",
+   "dir": "mm_zone",
+   "auc_risk": 0.726,
+   "auc_risk_sd": 0.017,
+   "dll": -0.0112,
+   "ci": [
+    -0.0219,
+    -0.0006
+   ],
+   "null_p": 0.01
+  },
+  {
+   "layer": 18,
+   "window": "boxed",
+   "dir": "lda_zone",
+   "auc_risk": 0.474,
+   "auc_risk_sd": 0.045,
+   "dll": 0.0021,
+   "ci": [
+    0.0003,
+    0.0044
+   ],
+   "null_p": 0.52
+  },
+  {
+   "layer": 18,
+   "window": "boxed",
+   "dir": "mm_all",
+   "auc_risk": 0.723,
+   "auc_risk_sd": 0.011,
+   "dll": -0.0092,
+   "ci": [
+    -0.0198,
+    0.0014
+   ],
+   "null_p": 0.01
+  },
+  {
+   "layer": 18,
+   "window": "last64",
+   "dir": "mm_zone",
+   "auc_risk": 0.662,
+   "auc_risk_sd": 0.016,
+   "dll": -0.0076,
+   "ci": [
+    -0.0201,
+    0.0041
+   ],
+   "null_p": 0.12
+  },
+  {
+   "layer": 18,
+   "window": "last64",
+   "dir": "lda_zone",
+   "auc_risk": 0.534,
+   "auc_risk_sd": 0.06,
+   "dll": -0.0,
+   "ci": [
+    -0.0024,
+    0.0025
+   ],
+   "null_p": 0.44
+  },
+  {
+   "layer": 18,
+   "window": "last64",
+   "dir": "mm_all",
+   "auc_risk": 0.59,
+   "auc_risk_sd": 0.027,
+   "dll": -0.007,
+   "ci": [
+    -0.0191,
+    0.0044
+   ],
+   "null_p": 0.22
+  },
+  {
+   "layer": 27,
+   "window": "start256",
+   "dir": "mm_zone",
+   "auc_risk": 0.318,
+   "auc_risk_sd": 0.058,
+   "dll": 0.0017,
+   "ci": [
+    -0.0021,
+    0.0065
+   ],
+   "null_p": 0.89
+  },
+  {
+   "layer": 27,
+   "window": "start256",
+   "dir": "lda_zone",
+   "auc_risk": 0.459,
+   "auc_risk_sd": 0.097,
+   "dll": 0.0027,
+   "ci": [
+    0.001,
+    0.0049
+   ],
+   "null_p": 0.64
+  },
+  {
+   "layer": 27,
+   "window": "start256",
+   "dir": "mm_all",
+   "auc_risk": 0.488,
+   "auc_risk_sd": 0.046,
+   "dll": 0.0021,
+   "ci": [
+    0.0006,
+    0.004
+   ],
+   "null_p": 0.53
+  },
+  {
+   "layer": 27,
+   "window": "think",
+   "dir": "mm_zone",
+   "auc_risk": 0.42,
+   "auc_risk_sd": 0.06,
+   "dll": 0.0015,
+   "ci": [
+    -0.0005,
+    0.004
+   ],
+   "null_p": 0.65
+  },
+  {
+   "layer": 27,
+   "window": "think",
+   "dir": "lda_zone",
+   "auc_risk": 0.45,
+   "auc_risk_sd": 0.052,
+   "dll": 0.001,
+   "ci": [
+    0.0001,
+    0.0019
+   ],
+   "null_p": 0.57
+  },
+  {
+   "layer": 27,
+   "window": "think",
+   "dir": "mm_all",
+   "auc_risk": 0.517,
+   "auc_risk_sd": 0.029,
+   "dll": 0.0007,
+   "ci": [
+    -0.0023,
+    0.0038
+   ],
+   "null_p": 0.43
+  },
+  {
+   "layer": 27,
+   "window": "after",
+   "dir": "mm_zone",
+   "auc_risk": 0.5,
+   "auc_risk_sd": 0.031,
+   "dll": 0.0002,
+   "ci": [
+    -0.0012,
+    0.0018
+   ],
+   "null_p": 0.48
+  },
+  {
+   "layer": 27,
+   "window": "after",
+   "dir": "lda_zone",
+   "auc_risk": 0.511,
+   "auc_risk_sd": 0.079,
+   "dll": -0.001,
+   "ci": [
+    -0.0022,
+    0.0001
+   ],
+   "null_p": 0.49
+  },
+  {
+   "layer": 27,
+   "window": "after",
+   "dir": "mm_all",
+   "auc_risk": 0.504,
+   "auc_risk_sd": 0.013,
+   "dll": 0.0016,
+   "ci": [
+    -0.0005,
+    0.004
+   ],
+   "null_p": 0.45
+  },
+  {
+   "layer": 27,
+   "window": "boxed",
+   "dir": "mm_zone",
+   "auc_risk": 0.724,
+   "auc_risk_sd": 0.017,
+   "dll": -0.0056,
+   "ci": [
+    -0.013,
+    0.0019
+   ],
+   "null_p": 0.01
+  },
+  {
+   "layer": 27,
+   "window": "boxed",
+   "dir": "lda_zone",
+   "auc_risk": 0.537,
+   "auc_risk_sd": 0.077,
+   "dll": 0.0011,
+   "ci": [
+    -0.0012,
+    0.0041
+   ],
+   "null_p": 0.38
+  },
+  {
+   "layer": 27,
+   "window": "boxed",
+   "dir": "mm_all",
+   "auc_risk": 0.708,
+   "auc_risk_sd": 0.016,
+   "dll": -0.0038,
+   "ci": [
+    -0.0121,
+    0.0051
+   ],
+   "null_p": 0.01
+  },
+  {
+   "layer": 27,
+   "window": "last64",
+   "dir": "mm_zone",
+   "auc_risk": 0.665,
+   "auc_risk_sd": 0.013,
+   "dll": -0.0082,
+   "ci": [
+    -0.0202,
+    0.0031
+   ],
+   "null_p": 0.11
+  },
+  {
+   "layer": 27,
+   "window": "last64",
+   "dir": "lda_zone",
+   "auc_risk": 0.539,
+   "auc_risk_sd": 0.065,
+   "dll": 0.0003,
+   "ci": [
+    -0.0021,
+    0.003
+   ],
+   "null_p": 0.36
+  },
+  {
+   "layer": 27,
+   "window": "last64",
+   "dir": "mm_all",
+   "auc_risk": 0.589,
+   "auc_risk_sd": 0.032,
+   "dll": -0.0077,
+   "ci": [
+    -0.0198,
+    0.0032
+   ],
+   "null_p": 0.26
+  },
+  {
+   "layer": 36,
+   "window": "start256",
+   "dir": "mm_zone",
+   "auc_risk": 0.214,
+   "auc_risk_sd": 0.029,
+   "dll": -0.004,
+   "ci": [
+    -0.0095,
+    0.0011
+   ],
+   "null_p": 1.0
+  },
+  {
+   "layer": 36,
+   "window": "start256",
+   "dir": "lda_zone",
+   "auc_risk": 0.336,
+   "auc_risk_sd": 0.085,
+   "dll": 0.0012,
+   "ci": [
+    -0.0018,
+    0.0048
+   ],
+   "null_p": 0.91
+  },
+  {
+   "layer": 36,
+   "window": "start256",
+   "dir": "mm_all",
+   "auc_risk": 0.422,
+   "auc_risk_sd": 0.014,
+   "dll": 0.0007,
+   "ci": [
+    -0.0029,
+    0.0041
+   ],
+   "null_p": 0.71
+  },
+  {
+   "layer": 36,
+   "window": "think",
+   "dir": "mm_zone",
+   "auc_risk": 0.426,
+   "auc_risk_sd": 0.039,
+   "dll": -0.0021,
+   "ci": [
+    -0.0061,
+    0.0013
+   ],
+   "null_p": 0.6
+  },
+  {
+   "layer": 36,
+   "window": "think",
+   "dir": "lda_zone",
+   "auc_risk": 0.473,
+   "auc_risk_sd": 0.044,
+   "dll": 0.0005,
+   "ci": [
+    -0.0004,
+    0.0016
+   ],
+   "null_p": 0.46
+  },
+  {
+   "layer": 36,
+   "window": "think",
+   "dir": "mm_all",
+   "auc_risk": 0.531,
+   "auc_risk_sd": 0.009,
+   "dll": -0.0009,
+   "ci": [
+    -0.005,
+    0.0032
+   ],
+   "null_p": 0.33
+  },
+  {
+   "layer": 36,
+   "window": "after",
+   "dir": "mm_zone",
+   "auc_risk": 0.489,
+   "auc_risk_sd": 0.021,
+   "dll": 0.0015,
+   "ci": [
+    0.0001,
+    0.0032
+   ],
+   "null_p": 0.56
+  },
+  {
+   "layer": 36,
+   "window": "after",
+   "dir": "lda_zone",
+   "auc_risk": 0.43,
+   "auc_risk_sd": 0.032,
+   "dll": -0.0002,
+   "ci": [
+    -0.0012,
+    0.0008
+   ],
+   "null_p": 0.71
+  },
+  {
+   "layer": 36,
+   "window": "after",
+   "dir": "mm_all",
+   "auc_risk": 0.43,
+   "auc_risk_sd": 0.015,
+   "dll": -0.0003,
+   "ci": [
+    -0.0076,
+    0.0074
+   ],
+   "null_p": 0.7
+  },
+  {
+   "layer": 36,
+   "window": "boxed",
+   "dir": "mm_zone",
+   "auc_risk": 0.714,
+   "auc_risk_sd": 0.015,
+   "dll": -0.0063,
+   "ci": [
+    -0.0148,
+    0.0023
+   ],
+   "null_p": 0.02
+  },
+  {
+   "layer": 36,
+   "window": "boxed",
+   "dir": "lda_zone",
+   "auc_risk": 0.528,
+   "auc_risk_sd": 0.049,
+   "dll": 0.001,
+   "ci": [
+    -0.001,
+    0.0036
+   ],
+   "null_p": 0.44
+  },
+  {
+   "layer": 36,
+   "window": "boxed",
+   "dir": "mm_all",
+   "auc_risk": 0.712,
+   "auc_risk_sd": 0.01,
+   "dll": -0.0051,
+   "ci": [
+    -0.0147,
+    0.0048
+   ],
+   "null_p": 0.02
+  },
+  {
+   "layer": 36,
+   "window": "last64",
+   "dir": "mm_zone",
+   "auc_risk": 0.653,
+   "auc_risk_sd": 0.014,
+   "dll": -0.0019,
+   "ci": [
+    -0.0107,
+    0.0098
+   ],
+   "null_p": 0.12
+  },
+  {
+   "layer": 36,
+   "window": "last64",
+   "dir": "lda_zone",
+   "auc_risk": 0.588,
+   "auc_risk_sd": 0.072,
+   "dll": -0.0007,
+   "ci": [
+    -0.0044,
+    0.004
+   ],
+   "null_p": 0.18
+  },
+  {
+   "layer": 36,
+   "window": "last64",
+   "dir": "mm_all",
+   "auc_risk": 0.548,
+   "auc_risk_sd": 0.015,
+   "dll": 0.0015,
+   "ci": [
+    -0.0019,
+    0.0056
+   ],
+   "null_p": 0.35
+  }
+ ],
+ "familywise": {
+  "best_real": 0.726,
+  "p": 0.19,
+  "null_best_median": 0.666,
+  "null_best_p95": 0.797
+ }
+}

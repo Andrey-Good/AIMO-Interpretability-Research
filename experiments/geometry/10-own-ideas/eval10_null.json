@@ -1,0 +1,192 @@
+[
+ {
+  "feat": "len only (stumps)",
+  "ll": 0.2246,
+  "auc": 0.575
+ },
+ {
+  "feat": "len+R8 stumps (base)",
+  "ll": 0.2054,
+  "auc": 0.798
+ },
+ {
+  "feat": "len+R8 logistic",
+  "ll": 0.2262,
+  "auc": 0.795
+ },
+ {
+  "feat": "len+R8 stumps + zone recalibration",
+  "ll": 0.208,
+  "auc": 0.797
+ },
+ {
+  "feat": "own_slow_l1",
+  "n": 209,
+  "auc": 0.659,
+  "dir": "+",
+  "auc_risk": 0.703,
+  "dir_risk": "+",
+  "rho_R8": -0.09,
+  "rho_len": -0.52,
+  "lenfeat_ll": 0.2234,
+  "lenfeat_vs_lenR8": 0.018,
+  "ci1": [
+   0.0016,
+   0.0379
+  ],
+  "st_dll": -0.0022,
+  "st_ci": [
+   -0.0102,
+   0.0053
+  ],
+  "lr_dll": -0.0076,
+  "lr_ci": [
+   -0.0185,
+   0.0022
+  ],
+  "zone_dll": -0.0026,
+  "zone_ci": [
+   -0.0131,
+   0.0072
+  ],
+  "zone_auc_risk": 0.693,
+  "null_p_lr": 0.005,
+  "null_p_zone": 0.04
+ },
+ {
+  "feat": "final_first_rel",
+  "n": 203,
+  "auc": 0.704,
+  "dir": "+",
+  "auc_risk": 0.788,
+  "dir_risk": "+",
+  "rho_R8": 0.06,
+  "rho_len": 0.26,
+  "lenfeat_ll": 0.2284,
+  "lenfeat_vs_lenR8": 0.0229,
+  "ci1": [
+   0.0035,
+   0.0462
+  ],
+  "st_dll": -0.0025,
+  "st_ci": [
+   -0.0128,
+   0.0071
+  ],
+  "lr_dll": -0.0068,
+  "lr_ci": [
+   -0.0181,
+   0.0047
+  ],
+  "zone_dll": -0.0025,
+  "zone_ci": [
+   -0.0108,
+   0.0057
+  ],
+  "zone_auc_risk": 0.683,
+  "null_p_lr": 0.0,
+  "null_p_zone": 0.065
+ },
+ {
+  "feat": "ans_digits",
+  "n": 203,
+  "auc": 0.637,
+  "dir": "+",
+  "auc_risk": 0.658,
+  "dir_risk": "+",
+  "rho_R8": 0.14,
+  "rho_len": 0.35,
+  "lenfeat_ll": 0.2257,
+  "lenfeat_vs_lenR8": 0.0203,
+  "ci1": [
+   0.0038,
+   0.0419
+  ],
+  "st_dll": 0.0012,
+  "st_ci": [
+   -0.0001,
+   0.003
+  ],
+  "lr_dll": -0.0015,
+  "lr_ci": [
+   -0.0092,
+   0.0068
+  ],
+  "zone_dll": 0.0018,
+  "zone_ci": [
+   -0.0062,
+   0.0126
+  ],
+  "zone_auc_risk": 0.616,
+  "null_p_lr": 0.09,
+  "null_p_zone": 0.525
+ },
+ {
+  "feat": "ffr_res",
+  "n": 203,
+  "auc": 0.7,
+  "dir": "+",
+  "auc_risk": 0.741,
+  "dir_risk": "+",
+  "rho_R8": 0.03,
+  "rho_len": 0.2,
+  "lenfeat_ll": 0.2266,
+  "lenfeat_vs_lenR8": 0.0212,
+  "ci1": [
+   0.006,
+   0.039
+  ],
+  "st_dll": -0.0009,
+  "st_ci": [
+   -0.01,
+   0.0083
+  ],
+  "lr_dll": -0.0069,
+  "lr_ci": [
+   -0.0184,
+   0.0045
+  ],
+  "zone_dll": -0.0026,
+  "zone_ci": [
+   -0.0105,
+   0.0053
+  ],
+  "zone_auc_risk": 0.669,
+  "null_p_lr": 0.0,
+  "null_p_zone": 0.075
+ },
+ {
+  "feat": "ans_in_prompt",
+  "n": 209,
+  "auc": 0.584,
+  "dir": "-",
+  "auc_risk": 0.61,
+  "dir_risk": "-",
+  "rho_R8": -0.1,
+  "rho_len": -0.17,
+  "lenfeat_ll": 0.2239,
+  "lenfeat_vs_lenR8": 0.0185,
+  "ci1": [
+   0.0017,
+   0.0385
+  ],
+  "st_dll": -0.0004,
+  "st_ci": [
+   -0.0012,
+   0.0002
+  ],
+  "lr_dll": -0.003,
+  "lr_ci": [
+   -0.0061,
+   -0.0004
+  ],
+  "zone_dll": -0.0041,
+  "zone_ci": [
+   -0.008,
+   -0.0003
+  ],
+  "zone_auc_risk": 0.618,
+  "null_p_lr": 0.07,
+  "null_p_zone": 0.04
+ }
+]

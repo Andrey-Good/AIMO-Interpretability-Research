@@ -1,0 +1,1046 @@
+[
+ {
+  "feat": "len only (stumps)",
+  "ll": 0.2246,
+  "auc": 0.575
+ },
+ {
+  "feat": "len+R8 stumps (base)",
+  "ll": 0.2054,
+  "auc": 0.798
+ },
+ {
+  "feat": "len+R8 logistic",
+  "ll": 0.2262,
+  "auc": 0.795
+ },
+ {
+  "feat": "len+R8 stumps + zone recalibration",
+  "ll": 0.208,
+  "auc": 0.797
+ },
+ {
+  "feat": "R8_36m27",
+  "n": 209,
+  "auc": 0.66,
+  "dir": "+",
+  "auc_risk": 0.537,
+  "dir_risk": "+",
+  "rho_R8": 0.7,
+  "rho_len": 0.42,
+  "lenfeat_ll": 0.2284,
+  "lenfeat_vs_lenR8": 0.023,
+  "ci1": [
+   0.007,
+   0.0442
+  ],
+  "st_dll": 0.0015,
+  "st_ci": [
+   0.0004,
+   0.0027
+  ],
+  "lr_dll": 0.0032,
+  "lr_ci": [
+   0.0009,
+   0.0063
+  ],
+  "zone_dll": 0.0033,
+  "zone_ci": [
+   0.0007,
+   0.0075
+  ],
+  "zone_auc_risk": 0.488
+ },
+ {
+  "feat": "R8_36d27",
+  "n": 209,
+  "auc": 0.701,
+  "dir": "+",
+  "auc_risk": 0.535,
+  "dir_risk": "+",
+  "rho_R8": 0.79,
+  "rho_len": 0.46,
+  "lenfeat_ll": 0.2296,
+  "lenfeat_vs_lenR8": 0.0242,
+  "ci1": [
+   0.0089,
+   0.0452
+  ],
+  "st_dll": 0.0012,
+  "st_ci": [
+   0.0005,
+   0.002
+  ],
+  "lr_dll": 0.0029,
+  "lr_ci": [
+   0.0008,
+   0.006
+  ],
+  "zone_dll": 0.0032,
+  "zone_ci": [
+   0.0007,
+   0.0078
+  ],
+  "zone_auc_risk": 0.492
+ },
+ {
+  "feat": "sfa_R8_k1",
+  "n": 209,
+  "auc": 0.517,
+  "dir": "-",
+  "auc_risk": 0.508,
+  "dir_risk": "-",
+  "rho_R8": -0.14,
+  "rho_len": -0.35,
+  "lenfeat_ll": 0.2244,
+  "lenfeat_vs_lenR8": 0.0189,
+  "ci1": [
+   0.0018,
+   0.0396
+  ],
+  "st_dll": -0.0001,
+  "st_ci": [
+   -0.0033,
+   0.003
+  ],
+  "lr_dll": 0.0021,
+  "lr_ci": [
+   0.0,
+   0.0045
+  ],
+  "zone_dll": 0.0007,
+  "zone_ci": [
+   -0.0023,
+   0.0039
+  ],
+  "zone_auc_risk": 0.555
+ },
+ {
+  "feat": "sfa_share_k1",
+  "n": 209,
+  "auc": 0.537,
+  "dir": "-",
+  "auc_risk": 0.512,
+  "dir_risk": "-",
+  "rho_R8": -0.15,
+  "rho_len": -0.4,
+  "lenfeat_ll": 0.2235,
+  "lenfeat_vs_lenR8": 0.018,
+  "ci1": [
+   0.0008,
+   0.0386
+  ],
+  "st_dll": 0.0003,
+  "st_ci": [
+   -0.0027,
+   0.0034
+  ],
+  "lr_dll": 0.0025,
+  "lr_ci": [
+   0.0003,
+   0.005
+  ],
+  "zone_dll": 0.0014,
+  "zone_ci": [
+   -0.0023,
+   0.006
+  ],
+  "zone_auc_risk": 0.553
+ },
+ {
+  "feat": "sfa_R8_k3",
+  "n": 209,
+  "auc": 0.516,
+  "dir": "-",
+  "auc_risk": 0.516,
+  "dir_risk": "+",
+  "rho_R8": -0.15,
+  "rho_len": -0.39,
+  "lenfeat_ll": 0.2273,
+  "lenfeat_vs_lenR8": 0.0218,
+  "ci1": [
+   0.0044,
+   0.0433
+  ],
+  "st_dll": 0.0018,
+  "st_ci": [
+   0.0003,
+   0.0036
+  ],
+  "lr_dll": 0.0022,
+  "lr_ci": [
+   0.0003,
+   0.0045
+  ],
+  "zone_dll": 0.0012,
+  "zone_ci": [
+   -0.0006,
+   0.0033
+  ],
+  "zone_auc_risk": 0.524
+ },
+ {
+  "feat": "sfa_share_k3",
+  "n": 209,
+  "auc": 0.559,
+  "dir": "-",
+  "auc_risk": 0.514,
+  "dir_risk": "+",
+  "rho_R8": -0.21,
+  "rho_len": -0.47,
+  "lenfeat_ll": 0.2273,
+  "lenfeat_vs_lenR8": 0.0219,
+  "ci1": [
+   0.005,
+   0.0436
+  ],
+  "st_dll": 0.0014,
+  "st_ci": [
+   -0.0006,
+   0.0037
+  ],
+  "lr_dll": 0.0031,
+  "lr_ci": [
+   0.0009,
+   0.0062
+  ],
+  "zone_dll": 0.0017,
+  "zone_ci": [
+   0.0003,
+   0.0035
+  ],
+  "zone_auc_risk": 0.51
+ },
+ {
+  "feat": "sfa_R8_k10",
+  "n": 209,
+  "auc": 0.614,
+  "dir": "+",
+  "auc_risk": 0.569,
+  "dir_risk": "+",
+  "rho_R8": 0.18,
+  "rho_len": 0.01,
+  "lenfeat_ll": 0.2273,
+  "lenfeat_vs_lenR8": 0.0219,
+  "ci1": [
+   0.0041,
+   0.0441
+  ],
+  "st_dll": 0.0024,
+  "st_ci": [
+   0.0007,
+   0.0045
+  ],
+  "lr_dll": -0.0003,
+  "lr_ci": [
+   -0.0043,
+   0.0041
+  ],
+  "zone_dll": 0.0007,
+  "zone_ci": [
+   -0.0013,
+   0.0028
+  ],
+  "zone_auc_risk": 0.555
+ },
+ {
+  "feat": "sfa_share_k10",
+  "n": 209,
+  "auc": 0.608,
+  "dir": "+",
+  "auc_risk": 0.551,
+  "dir_risk": "+",
+  "rho_R8": 0.2,
+  "rho_len": -0.05,
+  "lenfeat_ll": 0.2272,
+  "lenfeat_vs_lenR8": 0.0218,
+  "ci1": [
+   0.0047,
+   0.0428
+  ],
+  "st_dll": 0.0017,
+  "st_ci": [
+   0.0002,
+   0.0035
+  ],
+  "lr_dll": 0.0008,
+  "lr_ci": [
+   -0.0025,
+   0.005
+  ],
+  "zone_dll": 0.0012,
+  "zone_ci": [
+   -0.0,
+   0.0026
+  ],
+  "zone_auc_risk": 0.524
+ },
+ {
+  "feat": "sfa_R8_rest10",
+  "n": 209,
+  "auc": 0.819,
+  "dir": "+",
+  "auc_risk": 0.524,
+  "dir_risk": "-",
+  "rho_R8": 0.97,
+  "rho_len": 0.55,
+  "lenfeat_ll": 0.2131,
+  "lenfeat_vs_lenR8": 0.0077,
+  "ci1": [
+   -0.0045,
+   0.0207
+  ],
+  "st_dll": 0.0038,
+  "st_ci": [
+   -0.0003,
+   0.0094
+  ],
+  "lr_dll": 0.001,
+  "lr_ci": [
+   -0.0005,
+   0.0028
+  ],
+  "zone_dll": 0.0005,
+  "zone_ci": [
+   -0.0033,
+   0.0045
+  ],
+  "zone_auc_risk": 0.585
+ },
+ {
+  "feat": "sfa_R8_k30",
+  "n": 209,
+  "auc": 0.662,
+  "dir": "+",
+  "auc_risk": 0.565,
+  "dir_risk": "+",
+  "rho_R8": 0.35,
+  "rho_len": 0.09,
+  "lenfeat_ll": 0.2232,
+  "lenfeat_vs_lenR8": 0.0177,
+  "ci1": [
+   0.0012,
+   0.0365
+  ],
+  "st_dll": 0.0014,
+  "st_ci": [
+   -0.0018,
+   0.0046
+  ],
+  "lr_dll": -0.0008,
+  "lr_ci": [
+   -0.0054,
+   0.004
+  ],
+  "zone_dll": 0.0006,
+  "zone_ci": [
+   -0.0014,
+   0.0025
+  ],
+  "zone_auc_risk": 0.551
+ },
+ {
+  "feat": "sfa_share_k30",
+  "n": 209,
+  "auc": 0.674,
+  "dir": "+",
+  "auc_risk": 0.565,
+  "dir_risk": "+",
+  "rho_R8": 0.49,
+  "rho_len": -0.02,
+  "lenfeat_ll": 0.2184,
+  "lenfeat_vs_lenR8": 0.0129,
+  "ci1": [
+   -0.0034,
+   0.0289
+  ],
+  "st_dll": -0.0026,
+  "st_ci": [
+   -0.0099,
+   0.0038
+  ],
+  "lr_dll": 0.0006,
+  "lr_ci": [
+   -0.0027,
+   0.0043
+  ],
+  "zone_dll": 0.0012,
+  "zone_ci": [
+   0.0005,
+   0.0021
+  ],
+  "zone_auc_risk": 0.51
+ },
+ {
+  "feat": "sfa_R8_rest30",
+  "n": 209,
+  "auc": 0.809,
+  "dir": "+",
+  "auc_risk": 0.539,
+  "dir_risk": "-",
+  "rho_R8": 0.95,
+  "rho_len": 0.57,
+  "lenfeat_ll": 0.2151,
+  "lenfeat_vs_lenR8": 0.0096,
+  "ci1": [
+   -0.0015,
+   0.0217
+  ],
+  "st_dll": 0.0018,
+  "st_ci": [
+   0.0002,
+   0.0038
+  ],
+  "lr_dll": 0.0009,
+  "lr_ci": [
+   -0.0002,
+   0.0023
+  ],
+  "zone_dll": 0.0002,
+  "zone_ci": [
+   -0.004,
+   0.0044
+  ],
+  "zone_auc_risk": 0.591
+ },
+ {
+  "feat": "own_slow_l1",
+  "n": 209,
+  "auc": 0.659,
+  "dir": "+",
+  "auc_risk": 0.703,
+  "dir_risk": "+",
+  "rho_R8": -0.09,
+  "rho_len": -0.52,
+  "lenfeat_ll": 0.2234,
+  "lenfeat_vs_lenR8": 0.018,
+  "ci1": [
+   0.0016,
+   0.0379
+  ],
+  "st_dll": -0.0022,
+  "st_ci": [
+   -0.0102,
+   0.0053
+  ],
+  "lr_dll": -0.0076,
+  "lr_ci": [
+   -0.0185,
+   0.0022
+  ],
+  "zone_dll": -0.0026,
+  "zone_ci": [
+   -0.0131,
+   0.0072
+  ],
+  "zone_auc_risk": 0.693
+ },
+ {
+  "feat": "own_slow_l5",
+  "n": 209,
+  "auc": 0.597,
+  "dir": "-",
+  "auc_risk": 0.604,
+  "dir_risk": "-",
+  "rho_R8": -0.23,
+  "rho_len": -0.83,
+  "lenfeat_ll": 0.2255,
+  "lenfeat_vs_lenR8": 0.0201,
+  "ci1": [
+   0.0034,
+   0.0408
+  ],
+  "st_dll": 0.0027,
+  "st_ci": [
+   0.0006,
+   0.0055
+  ],
+  "lr_dll": 0.0017,
+  "lr_ci": [
+   -0.0,
+   0.0037
+  ],
+  "zone_dll": 0.003,
+  "zone_ci": [
+   -0.0003,
+   0.0078
+  ],
+  "zone_auc_risk": 0.522
+ },
+ {
+  "feat": "own_slow_n4",
+  "n": 209,
+  "auc": 0.611,
+  "dir": "-",
+  "auc_risk": 0.602,
+  "dir_risk": "-",
+  "rho_R8": -0.36,
+  "rho_len": -0.95,
+  "lenfeat_ll": 0.2231,
+  "lenfeat_vs_lenR8": 0.0176,
+  "ci1": [
+   0.0005,
+   0.0376
+  ],
+  "st_dll": -0.0005,
+  "st_ci": [
+   -0.0016,
+   0.0004
+  ],
+  "lr_dll": -0.0017,
+  "lr_ci": [
+   -0.0037,
+   0.0002
+  ],
+  "zone_dll": 0.0037,
+  "zone_ci": [
+   0.0004,
+   0.0093
+  ],
+  "zone_auc_risk": 0.506
+ },
+ {
+  "feat": "own_slow_pr",
+  "n": 209,
+  "auc": 0.687,
+  "dir": "+",
+  "auc_risk": 0.585,
+  "dir_risk": "+",
+  "rho_R8": 0.62,
+  "rho_len": 0.98,
+  "lenfeat_ll": 0.2278,
+  "lenfeat_vs_lenR8": 0.0224,
+  "ci1": [
+   0.0034,
+   0.0446
+  ],
+  "st_dll": 0.0029,
+  "st_ci": [
+   -0.0015,
+   0.0092
+  ],
+  "lr_dll": 0.0001,
+  "lr_ci": [
+   -0.0,
+   0.0003
+  ],
+  "zone_dll": 0.0018,
+  "zone_ci": [
+   0.0005,
+   0.0035
+  ],
+  "zone_auc_risk": 0.498
+ },
+ {
+  "feat": "sfa1_dwell_mean",
+  "n": 209,
+  "auc": 0.535,
+  "dir": "+",
+  "auc_risk": 0.52,
+  "dir_risk": "-",
+  "rho_R8": 0.08,
+  "rho_len": -0.13,
+  "lenfeat_ll": 0.2245,
+  "lenfeat_vs_lenR8": 0.019,
+  "ci1": [
+   0.003,
+   0.0386
+  ],
+  "st_dll": 0.0009,
+  "st_ci": [
+   -0.0019,
+   0.0036
+  ],
+  "lr_dll": 0.0034,
+  "lr_ci": [
+   0.0016,
+   0.0055
+  ],
+  "zone_dll": 0.0023,
+  "zone_ci": [
+   0.0005,
+   0.0048
+  ],
+  "zone_auc_risk": 0.504
+ },
+ {
+  "feat": "sfa1_dwell_max_share",
+  "n": 209,
+  "auc": 0.703,
+  "dir": "-",
+  "auc_risk": 0.626,
+  "dir_risk": "-",
+  "rho_R8": -0.46,
+  "rho_len": -0.92,
+  "lenfeat_ll": 0.2259,
+  "lenfeat_vs_lenR8": 0.0205,
+  "ci1": [
+   0.0051,
+   0.0392
+  ],
+  "st_dll": 0.0009,
+  "st_ci": [
+   -0.0001,
+   0.0019
+  ],
+  "lr_dll": 0.0005,
+  "lr_ci": [
+   -0.0009,
+   0.002
+  ],
+  "zone_dll": 0.0009,
+  "zone_ci": [
+   -0.0018,
+   0.0042
+  ],
+  "zone_auc_risk": 0.577
+ },
+ {
+  "feat": "sfa1_math_corr",
+  "n": 209,
+  "auc": 0.609,
+  "dir": "-",
+  "auc_risk": 0.528,
+  "dir_risk": "-",
+  "rho_R8": 0.0,
+  "rho_len": -0.08,
+  "lenfeat_ll": 0.2253,
+  "lenfeat_vs_lenR8": 0.0199,
+  "ci1": [
+   0.0007,
+   0.0423
+  ],
+  "st_dll": 0.0027,
+  "st_ci": [
+   -0.0014,
+   0.0071
+  ],
+  "lr_dll": 0.0004,
+  "lr_ci": [
+   -0.0054,
+   0.0067
+  ],
+  "zone_dll": 0.003,
+  "zone_ci": [
+   0.0007,
+   0.0062
+  ],
+  "zone_auc_risk": 0.51
+ },
+ {
+  "feat": "cand_n",
+  "n": 203,
+  "auc": 0.554,
+  "dir": "+",
+  "auc_risk": 0.58,
+  "dir_risk": "-",
+  "rho_R8": 0.22,
+  "rho_len": 0.36,
+  "lenfeat_ll": 0.2262,
+  "lenfeat_vs_lenR8": 0.0207,
+  "ci1": [
+   0.0036,
+   0.0419
+  ],
+  "st_dll": 0.0014,
+  "st_ci": [
+   0.0003,
+   0.0028
+  ],
+  "lr_dll": 0.0011,
+  "lr_ci": [
+   -0.002,
+   0.0047
+  ],
+  "zone_dll": -0.0007,
+  "zone_ci": [
+   -0.0053,
+   0.0039
+  ],
+  "zone_auc_risk": 0.634
+ },
+ {
+  "feat": "cand_distinct",
+  "n": 203,
+  "auc": 0.562,
+  "dir": "+",
+  "auc_risk": 0.523,
+  "dir_risk": "-",
+  "rho_R8": 0.12,
+  "rho_len": 0.3,
+  "lenfeat_ll": 0.2252,
+  "lenfeat_vs_lenR8": 0.0198,
+  "ci1": [
+   0.0023,
+   0.041
+  ],
+  "st_dll": 0.0003,
+  "st_ci": [
+   0.0,
+   0.0008
+  ],
+  "lr_dll": 0.0026,
+  "lr_ci": [
+   0.0004,
+   0.0062
+  ],
+  "zone_dll": 0.0012,
+  "zone_ci": [
+   -0.0003,
+   0.003
+  ],
+  "zone_auc_risk": 0.545
+ },
+ {
+  "feat": "cand_agree",
+  "n": 178,
+  "auc": 0.515,
+  "dir": "-",
+  "auc_risk": 0.54,
+  "dir_risk": "+",
+  "rho_R8": -0.1,
+  "rho_len": -0.21,
+  "lenfeat_ll": 0.2259,
+  "lenfeat_vs_lenR8": 0.0204,
+  "ci1": [
+   0.0028,
+   0.0417
+  ],
+  "st_dll": 0.0007,
+  "st_ci": [
+   0.0002,
+   0.0015
+  ],
+  "lr_dll": 0.0015,
+  "lr_ci": [
+   0.0003,
+   0.0036
+  ],
+  "zone_dll": 0.001,
+  "zone_ci": [
+   -0.0011,
+   0.0037
+  ],
+  "zone_auc_risk": 0.569
+ },
+ {
+  "feat": "cand_first_final_rel",
+  "n": 203,
+  "auc": 0.514,
+  "dir": "+",
+  "auc_risk": 0.604,
+  "dir_risk": "+",
+  "rho_R8": 0.13,
+  "rho_len": 0.23,
+  "lenfeat_ll": 0.2297,
+  "lenfeat_vs_lenR8": 0.0242,
+  "ci1": [
+   0.0056,
+   0.0468
+  ],
+  "st_dll": 0.003,
+  "st_ci": [
+   0.0008,
+   0.0056
+  ],
+  "lr_dll": 0.0028,
+  "lr_ci": [
+   0.0008,
+   0.0054
+  ],
+  "zone_dll": -0.0018,
+  "zone_ci": [
+   -0.0062,
+   0.0022
+  ],
+  "zone_auc_risk": 0.616
+ },
+ {
+  "feat": "cand_switch",
+  "n": 203,
+  "auc": 0.54,
+  "dir": "+",
+  "auc_risk": 0.54,
+  "dir_risk": "-",
+  "rho_R8": 0.18,
+  "rho_len": 0.28,
+  "lenfeat_ll": 0.2249,
+  "lenfeat_vs_lenR8": 0.0195,
+  "ci1": [
+   0.0021,
+   0.0404
+  ],
+  "st_dll": 0.0,
+  "st_ci": [
+   0.0,
+   0.0
+  ],
+  "lr_dll": 0.0021,
+  "lr_ci": [
+   -0.0003,
+   0.0059
+  ],
+  "zone_dll": 0.0013,
+  "zone_ci": [
+   -0.0016,
+   0.0057
+  ],
+  "zone_auc_risk": 0.573
+ },
+ {
+  "feat": "final_first_rel",
+  "n": 203,
+  "auc": 0.704,
+  "dir": "+",
+  "auc_risk": 0.788,
+  "dir_risk": "+",
+  "rho_R8": 0.06,
+  "rho_len": 0.26,
+  "lenfeat_ll": 0.2284,
+  "lenfeat_vs_lenR8": 0.0229,
+  "ci1": [
+   0.0035,
+   0.0462
+  ],
+  "st_dll": -0.0025,
+  "st_ci": [
+   -0.0128,
+   0.0071
+  ],
+  "lr_dll": -0.0068,
+  "lr_ci": [
+   -0.0181,
+   0.0047
+  ],
+  "zone_dll": -0.0025,
+  "zone_ci": [
+   -0.0108,
+   0.0057
+  ],
+  "zone_auc_risk": 0.683
+ },
+ {
+  "feat": "ent_R8",
+  "n": 209,
+  "auc": 0.576,
+  "dir": "+",
+  "auc_risk": 0.561,
+  "dir_risk": "+",
+  "rho_R8": 0.09,
+  "rho_len": 0.31,
+  "lenfeat_ll": 0.2275,
+  "lenfeat_vs_lenR8": 0.0221,
+  "ci1": [
+   0.0044,
+   0.0435
+  ],
+  "st_dll": 0.0017,
+  "st_ci": [
+   0.0007,
+   0.003
+  ],
+  "lr_dll": 0.0016,
+  "lr_ci": [
+   0.0003,
+   0.0035
+  ],
+  "zone_dll": 0.0025,
+  "zone_ci": [
+   0.0005,
+   0.0054
+  ],
+  "zone_auc_risk": 0.49
+ },
+ {
+  "feat": "ent_R64",
+  "n": 209,
+  "auc": 0.543,
+  "dir": "+",
+  "auc_risk": 0.53,
+  "dir_risk": "-",
+  "rho_R8": 0.22,
+  "rho_len": 0.36,
+  "lenfeat_ll": 0.2265,
+  "lenfeat_vs_lenR8": 0.0211,
+  "ci1": [
+   0.0042,
+   0.0419
+  ],
+  "st_dll": 0.0013,
+  "st_ci": [
+   -0.0003,
+   0.0034
+  ],
+  "lr_dll": 0.0023,
+  "lr_ci": [
+   -0.0008,
+   0.0065
+  ],
+  "zone_dll": 0.0021,
+  "zone_ci": [
+   -0.0027,
+   0.008
+  ],
+  "zone_auc_risk": 0.598
+ },
+ {
+  "feat": "nll_R8",
+  "n": 209,
+  "auc": 0.572,
+  "dir": "+",
+  "auc_risk": 0.567,
+  "dir_risk": "+",
+  "rho_R8": 0.1,
+  "rho_len": 0.39,
+  "lenfeat_ll": 0.2269,
+  "lenfeat_vs_lenR8": 0.0214,
+  "ci1": [
+   0.0033,
+   0.0433
+  ],
+  "st_dll": 0.0014,
+  "st_ci": [
+   0.0004,
+   0.003
+  ],
+  "lr_dll": 0.0015,
+  "lr_ci": [
+   0.0005,
+   0.0028
+  ],
+  "zone_dll": 0.0023,
+  "zone_ci": [
+   0.0006,
+   0.0046
+  ],
+  "zone_auc_risk": 0.49
+ },
+ {
+  "feat": "nll_R64",
+  "n": 209,
+  "auc": 0.538,
+  "dir": "+",
+  "auc_risk": 0.51,
+  "dir_risk": "-",
+  "rho_R8": 0.22,
+  "rho_len": 0.43,
+  "lenfeat_ll": 0.2253,
+  "lenfeat_vs_lenR8": 0.0199,
+  "ci1": [
+   0.0035,
+   0.0397
+  ],
+  "st_dll": 0.0003,
+  "st_ci": [
+   -0.0018,
+   0.0025
+  ],
+  "lr_dll": 0.0018,
+  "lr_ci": [
+   -0.001,
+   0.0057
+  ],
+  "zone_dll": 0.0024,
+  "zone_ci": [
+   -0.0015,
+   0.0074
+  ],
+  "zone_auc_risk": 0.575
+ },
+ {
+  "feat": "ent_acf1",
+  "n": 209,
+  "auc": 0.604,
+  "dir": "+",
+  "auc_risk": 0.571,
+  "dir_risk": "+",
+  "rho_R8": 0.17,
+  "rho_len": 0.5,
+  "lenfeat_ll": 0.2273,
+  "lenfeat_vs_lenR8": 0.0218,
+  "ci1": [
+   0.0047,
+   0.0427
+  ],
+  "st_dll": 0.0017,
+  "st_ci": [
+   0.0007,
+   0.0028
+  ],
+  "lr_dll": 0.0008,
+  "lr_ci": [
+   -0.0004,
+   0.0022
+  ],
+  "zone_dll": 0.0016,
+  "zone_ci": [
+   -0.0003,
+   0.0045
+  ],
+  "zone_auc_risk": 0.49
+ },
+ {
+  "feat": "ent_top5_share64",
+  "n": 209,
+  "auc": 0.547,
+  "dir": "-",
+  "auc_risk": 0.537,
+  "dir_risk": "+",
+  "rho_R8": -0.28,
+  "rho_len": 0.12,
+  "lenfeat_ll": 0.2271,
+  "lenfeat_vs_lenR8": 0.0217,
+  "ci1": [
+   0.0038,
+   0.043
+  ],
+  "st_dll": 0.002,
+  "st_ci": [
+   0.0007,
+   0.0037
+  ],
+  "lr_dll": 0.0011,
+  "lr_ci": [
+   0.0002,
+   0.0022
+  ],
+  "zone_dll": 0.0033,
+  "zone_ci": [
+   0.0003,
+   0.0073
+  ],
+  "zone_auc_risk": 0.51
+ },
+ {
+  "feat": "ent_start_ratio",
+  "n": 209,
+  "auc": 0.531,
+  "dir": "+",
+  "auc_risk": 0.589,
+  "dir_risk": "+",
+  "rho_R8": -0.23,
+  "rho_len": -0.5,
+  "lenfeat_ll": 0.2258,
+  "lenfeat_vs_lenR8": 0.0203,
+  "ci1": [
+   0.0041,
+   0.0402
+  ],
+  "st_dll": 0.0006,
+  "st_ci": [
+   -0.0016,
+   0.0027
+  ],
+  "lr_dll": -0.0005,
+  "lr_ci": [
+   -0.0049,
+   0.0044
+  ],
+  "zone_dll": 0.002,
+  "zone_ci": [
+   -0.0024,
+   0.007
+  ],
+  "zone_auc_risk": 0.593
+ }
+]
