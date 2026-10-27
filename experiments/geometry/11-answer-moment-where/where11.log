@@ -1,0 +1,377 @@
+base: stumps [len, R8]                   {'ll': np.float64(0.2054), 'auc': 0.793, 'auc_zone': 0.528, 'TP': 12, 'FP': 38, 'FP_at_TP12': 34, 'FP_at_TP10': 34, 'FP_at_TP8': 33, 'dll': np.float64(0.0), 'ci': [np.float64(0.0), np.float64(0.0)]}
+control: depth-2 boosting [len, R8]      {'ll': np.float64(0.2087), 'auc': 0.836, 'auc_zone': 0.565, 'TP': 12, 'FP': 37, 'FP_at_TP12': 36, 'FP_at_TP10': 36, 'FP_at_TP8': 23, 'dll': np.float64(0.0033), 'ci': [np.float64(-0.0039), np.float64(0.0106)]}
+stumps [len, R8, moment]                 {'ll': np.float64(0.2022), 'auc': 0.848, 'auc_zone': 0.671, 'TP': 12, 'FP': 42, 'FP_at_TP12': 40, 'FP_at_TP10': 12, 'FP_at_TP8': 12, 'dll': np.float64(-0.0032), 'ci': [np.float64(-0.0133), np.float64(0.0066)]}
+depth-2 boosting [len, R8, moment]       {'ll': np.float64(0.2008), 'auc': 0.87, 'auc_zone': 0.671, 'TP': 11, 'FP': 19, 'FP_at_TP12': 49, 'FP_at_TP10': 13, 'FP_at_TP8': 13, 'dll': np.float64(-0.0046), 'ci': [np.float64(-0.0191), np.float64(0.0108)]}
+depth-3 boosting [len, R8, moment]       {'ll': np.float64(0.2029), 'auc': 0.876, 'auc_zone': 0.663, 'TP': 11, 'FP': 22, 'FP_at_TP12': 28, 'FP_at_TP10': 13, 'FP_at_TP8': 13, 'dll': np.float64(-0.0025), 'ci': [np.float64(-0.0178), np.float64(0.0136)]}
+one tree depth 2 [len, R8, moment]       {'ll': np.float64(0.2072), 'auc': 0.794, 'auc_zone': 0.724, 'TP': 11, 'FP': 36, 'FP_at_TP12': 81, 'FP_at_TP10': 17, 'FP_at_TP8': 16, 'dll': np.float64(0.0018), 'ci': [np.float64(-0.0121), np.float64(0.0212)]}
+one tree depth 3 [len, R8, moment]       {'ll': np.float64(0.2078), 'auc': 0.773, 'auc_zone': 0.64, 'TP': 10, 'FP': 20, 'FP_at_TP12': 107, 'FP_at_TP10': 13, 'FP_at_TP8': 13, 'dll': np.float64(0.0024), 'ci': [np.float64(-0.0177), np.float64(0.0274)]}
+stumps [R8, moment]                      {'ll': np.float64(0.2032), 'auc': 0.852, 'auc_zone': 0.646, 'TP': 12, 'FP': 38, 'FP_at_TP12': 38, 'FP_at_TP10': 14, 'FP_at_TP8': 12, 'dll': np.float64(-0.0022), 'ci': [np.float64(-0.0154), np.float64(0.0097)]}
+depth-2 boosting [R8, moment]            {'ll': np.float64(0.2001), 'auc': 0.862, 'auc_zone': 0.65, 'TP': 11, 'FP': 18, 'FP_at_TP12': 48, 'FP_at_TP10': 13, 'FP_at_TP8': 13, 'dll': np.float64(-0.0053), 'ci': [np.float64(-0.0226), np.float64(0.0121)]}
+logistic [len, R8, moment]               {'ll': np.float64(0.22), 'auc': 0.793, 'auc_zone': 0.573, 'TP': 9, 'FP': 51, 'FP_at_TP12': 64, 'FP_at_TP10': 59, 'FP_at_TP8': 28, 'dll': np.float64(0.0146), 'ci': [np.float64(-0.0008), np.float64(0.0321)]}
+{
+ "stumps [len, R8, moment]": {
+  "zone nonrobust": {
+   "n": 12,
+   "dll_share": -0.0014,
+   "better": 7,
+   "worse": 5
+  },
+  "zone band": {
+   "n": 10,
+   "dll_share": -0.0004,
+   "better": 7,
+   "worse": 3
+  },
+  "zone robust": {
+   "n": 41,
+   "dll_share": -0.0015,
+   "better": 30,
+   "worse": 11
+  },
+  "outside zone": {
+   "n": 146,
+   "dll_share": 0.0001,
+   "better": 63,
+   "worse": 83
+  }
+ },
+ "depth-2 boosting [len, R8, moment]": {
+  "zone nonrobust": {
+   "n": 12,
+   "dll_share": -0.0032,
+   "better": 9,
+   "worse": 3
+  },
+  "zone band": {
+   "n": 10,
+   "dll_share": -0.0003,
+   "better": 7,
+   "worse": 3
+  },
+  "zone robust": {
+   "n": 41,
+   "dll_share": 0.0013,
+   "better": 28,
+   "worse": 13
+  },
+  "outside zone": {
+   "n": 146,
+   "dll_share": -0.0024,
+   "better": 93,
+   "worse": 49
+  }
+ },
+ "one tree depth 2 [len, R8, moment]": {
+  "zone nonrobust": {
+   "n": 12,
+   "dll_share": -0.0022,
+   "better": 10,
+   "worse": 2
+  },
+  "zone band": {
+   "n": 10,
+   "dll_share": -0.0005,
+   "better": 7,
+   "worse": 3
+  },
+  "zone robust": {
+   "n": 41,
+   "dll_share": 0.0013,
+   "better": 29,
+   "worse": 12
+  },
+  "outside zone": {
+   "n": 146,
+   "dll_share": 0.0033,
+   "better": 125,
+   "worse": 20
+  }
+ }
+}
+{
+ "stumps [len, R8, moment]": {
+  "thr": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 35,
+    "removed": 0,
+    "added": 1
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 4,
+    "alarm_after": 7,
+    "removed": 0,
+    "added": 3
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 10,
+    "removed": 0,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 12,
+    "alarm_after": 12,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  },
+  "catch10": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 12,
+    "removed": 22,
+    "added": 0
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 8,
+    "removed": 2,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 10,
+    "alarm_after": 10,
+    "removed": 1,
+    "added": 1
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  }
+ },
+ "depth-2 boosting [len, R8, moment]": {
+  "thr": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 16,
+    "removed": 19,
+    "added": 1
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 4,
+    "alarm_after": 3,
+    "removed": 4,
+    "added": 3
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 8,
+    "removed": 2,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 1,
+    "removed": 0,
+    "added": 1
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 12,
+    "alarm_after": 11,
+    "removed": 1,
+    "added": 0
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  },
+  "catch10": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 13,
+    "removed": 21,
+    "added": 0
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 7,
+    "removed": 3,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 10,
+    "alarm_after": 10,
+    "removed": 2,
+    "added": 2
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  }
+ },
+ "one tree depth 2 [len, R8, moment]": {
+  "thr": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 31,
+    "removed": 3,
+    "added": 0
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 4,
+    "alarm_after": 5,
+    "removed": 0,
+    "added": 1
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 10,
+    "removed": 0,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 12,
+    "alarm_after": 11,
+    "removed": 1,
+    "added": 0
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  },
+  "catch10": {
+   "robust_zone": {
+    "n": 41,
+    "alarm_before": 34,
+    "alarm_after": 13,
+    "removed": 21,
+    "added": 0
+   },
+   "robust_outside": {
+    "n": 137,
+    "alarm_before": 0,
+    "alarm_after": 4,
+    "removed": 0,
+    "added": 4
+   },
+   "band_zone": {
+    "n": 10,
+    "alarm_before": 10,
+    "alarm_after": 9,
+    "removed": 1,
+    "added": 0
+   },
+   "band_outside": {
+    "n": 7,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   },
+   "nonrobust_zone": {
+    "n": 12,
+    "alarm_before": 10,
+    "alarm_after": 10,
+    "removed": 1,
+    "added": 1
+   },
+   "nonrobust_outside": {
+    "n": 2,
+    "alarm_before": 0,
+    "alarm_after": 0,
+    "removed": 0,
+    "added": 0
+   }
+  }
+ }
+}
+stumps [len, R8, moment] {'null_ll_median': 0.2072, 'p_ll': 0.04, 'null_auc_zone_median': 0.56, 'p_auc_zone': 0.06, 'null_FP10_median': 33.0, 'p_FP10': 0.0, 'null_FP8_median': 26.0, 'p_FP8': 0.07}
+depth-2 boosting [len, R8, moment] {'null_ll_median': 0.2118, 'p_ll': 0.01, 'null_auc_zone_median': 0.562, 'p_auc_zone': 0.06, 'null_FP10_median': 32.0, 'p_FP10': 0.01, 'null_FP8_median': 25.5, 'p_FP8': 0.04}
+one tree depth 2 [len, R8, moment] {'null_ll_median': 0.2136, 'p_ll': 0.0, 'null_auc_zone_median': 0.537, 'p_auc_zone': 0.0, 'null_FP10_median': 38.0, 'p_FP10': 0.0, 'null_FP8_median': 37.0, 'p_FP8': 0.02}
+depth-2 boosting [R8, moment] {'null_ll_median': 0.2193, 'p_ll': 0.01, 'null_auc_zone_median': 0.516, 'p_auc_zone': 0.08, 'null_FP10_median': 31.0, 'p_FP10': 0.0, 'null_FP8_median': 24.0, 'p_FP8': 0.04}
+|--- log_len <= 10.79
+|   |--- R8 <= 2.20
+|   |   |--- weights: [127.28, 3.07] class: 0.0
+|   |--- R8 >  2.20
+|   |   |--- weights: [26.33, 4.11] class: 0.0
+|--- log_len >  10.79
+|   |--- moment <= 0.76
+|   |   |--- weights: [5.97, 1.31] class: 0.0
+|   |--- moment >  0.76
+|   |   |--- weights: [2.59, 3.31] class: 1.0
+
