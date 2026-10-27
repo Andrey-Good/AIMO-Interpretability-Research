@@ -1,0 +1,8 @@
+g117.npz  real: k 6, eta2(formula share) 0.85, |r(PC1, share)| 0.95   surrogate: k 1, eta2 0.00, |r| 0.11
+g153.npz  real: k 5, eta2(formula share) 0.65, |r(PC1, share)| 0.66   surrogate: k 1, eta2 0.00, |r| 0.01
+g000.npz  real: k 8, eta2(formula share) 0.44, |r(PC1, share)| 0.89   surrogate: k 1, eta2 0.00, |r| 0.03
+g093.npz  real: k 7, eta2(formula share) 0.77, |r(PC1, share)| 0.94   surrogate: k 1, eta2 0.00, |r| 0.06
+g007.npz  real: k 3, eta2(formula share) 0.50, |r(PC1, share)| 0.89   surrogate: k 1, eta2 0.00, |r| 0.01
+g175.npz  real: k 8, eta2(formula share) 0.69, |r(PC1, share)| 0.67   surrogate: k 3, eta2 0.01, |r| 0.04
+
+median over 26 tasks: real k 7, eta2 0.61, |r(PC1)| 0.86; surrogate k 1, eta2 0.00, |r(PC1)| 0.04

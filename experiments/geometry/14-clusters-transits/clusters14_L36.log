@@ -1,0 +1,3 @@
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+209 tasks, 1843 columns -> A:/Datasets/AIMO/x7k-geom-tab/f14_L36.csv  397s (slowest task 121s)

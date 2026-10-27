@@ -1,0 +1,6 @@
+steps 127845 from 209 tasks, 12s
+k-means K=12 inertia 98210  14s
+k-means K=50 inertia 88840  20s
+k-means K=100 inertia 83892  33s
+k-means K=200 inertia 78556  58s
+209 tasks, 123 columns -> A:/Datasets/AIMO/x7k-geom-tab/f14_graph.csv  93s

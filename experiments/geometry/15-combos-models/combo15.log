@@ -1,0 +1,20 @@
+baseline (main model, offset ensemble): {'ll': np.float64(0.2001), 'auc': 0.883, 'auc_zone': 0.679, 'TP': 11, 'FP': 20, 'FP_at_TP10': 16}
+stumps: 19 sets, 46s
+gb2: 19 sets, 100s
+gb3: 19 sets, 163s
+tree2: 19 sets, 166s
+tree3: 19 sets, 169s
+lr: 19 sets, 182s
+lr_inter: 19 sets, 196s
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+mlp: 4 sets, 286s
+best by LL: [('base+sent_sp_tr_old_share_dsur+p32_sp_ans_first_rel | gb3', np.float64(0.1816), 10), ('base+sent_sp_tr_old_share_dsur | gb3', np.float64(0.1836), 17), ('base+K100_mv_new_share_dsur+sent_sp_tr_old_share_dsur | gb3', np.float64(0.1838), 12), ('base+sent_sp_tr_old_share_dsur+loglen | gb3', np.float64(0.1838), 15), ('noop+all | gb3', np.float64(0.184), 17), ('base+sent_sp_tr_old_share_dsur+st_st_bc_mean | gb3', np.float64(0.1845), 15), ('base+sent_sp_tr_old_share_dsur+p32_sp_ans_first_rel | gb2', np.float64(0.1854), 16), ('base+all | gb3', np.float64(0.1859), 11), ('noop+all | gb2', np.float64(0.1866), 15), ('base+K100_mv_new_share_dsur+sent_sp_tr_old_share_dsur | gb2', np.float64(0.1872), 15), ('base+sent_sp_tr_old_share_dsur | gb2', np.float64(0.1874), 17), ('base+sent_sp_tr_old_share_dsur+loglen | gb2', np.float64(0.1877), 16), ('base+K100_mv_new_share_dsur+st_st_bc_mean | gb3', np.float64(0.1877), 16), ('base+K100_mv_new_share_dsur+p32_sp_ans_first_rel | gb3', np.float64(0.188), 12), ('base+sent_sp_tr_old_share_dsur+st_st_bc_mean | gb2', np.float64(0.1885), 16)]
+cascade all {'ll': np.float64(0.2012), 'auc': 0.849, 'auc_zone': 0.754, 'TP': 10, 'FP': 39, 'FP_at_TP10': 16, 'dll': np.float64(0.0011), 'ci': [np.float64(-0.0227), np.float64(0.0305)], 'note': 'offset 0'}
+cascade K100_mv_new_share_dsur {'ll': np.float64(0.2082), 'auc': 0.86, 'auc_zone': 0.695, 'TP': 11, 'FP': 47, 'FP_at_TP10': 20, 'dll': np.float64(0.0081), 'ci': [np.float64(-0.0082), np.float64(0.028)], 'note': 'offset 0'}
+cascade sent_sp_tr_old_share_dsur {'ll': np.float64(0.1945), 'auc': 0.899, 'auc_zone': 0.827, 'TP': 12, 'FP': 44, 'FP_at_TP10': 5, 'dll': np.float64(-0.0055), 'ci': [np.float64(-0.0218), np.float64(0.0079)], 'note': 'offset 0'}
+cascade st_st_bc_mean {'ll': np.float64(0.2088), 'auc': 0.864, 'auc_zone': 0.648, 'TP': 12, 'FP': 54, 'FP_at_TP10': 15, 'dll': np.float64(0.0088), 'ci': [np.float64(-0.003), np.float64(0.0204)], 'note': 'offset 0'}
+cascade p32_sp_ans_first_rel {'ll': np.float64(0.2086), 'auc': 0.855, 'auc_zone': 0.683, 'TP': 11, 'FP': 47, 'FP_at_TP10': 13, 'dll': np.float64(0.0085), 'ci': [np.float64(-0.0051), np.float64(0.025)], 'note': 'offset 0'}
+cascade loglen {'ll': np.float64(0.2091), 'auc': 0.868, 'auc_zone': 0.677, 'TP': 12, 'FP': 48, 'FP_at_TP10': 17, 'dll': np.float64(0.009), 'ci': [np.float64(-0.006), np.float64(0.0235)], 'note': 'offset 0'}
+nested: {'ll': np.float64(0.1863), 'auc': 0.876, 'auc_zone': 0.801, 'TP': 10, 'FP': 24, 'FP_at_TP10': 14, 'dll': np.float64(-0.0115), 'ci': [np.float64(-0.0246), np.float64(0.0008)], 'n_combos': 133, 'chosen': {'noop+all | gb3': 9, 'noop | gb3': 9, 'base+sent_sp_tr_old_share_dsur+st_st_bc_mean | gb3': 5, 'noop | gb2': 4, 'base+sent_sp_tr_old_share_dsur+p32_sp_ans_first_rel | gb3': 4, 'noop+all | gb2': 3, 'noop+all | stumps': 2, 'noop+all | tree2': 2, 'noop | stumps': 2, 'noop+all | tree3': 1, 'base+p32_sp_ans_first_rel | gb3': 1, 'noop | tree3': 1}, 'main_same_folds': {'ll': np.float64(0.1978), 'auc': 0.853, 'auc_zone': 0.665, 'TP': 11, 'FP': 18, 'FP_at_TP10': 13}}
+saved ../15-combos-models/combo15.json 363 s

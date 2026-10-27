@@ -1,0 +1,36 @@
+{'R8_vs_table': 3.946721093006644e-05, 'noop_vs_exp12': 0.0}
+R8_off       LL by offset: [0.2001 0.21   0.215  0.2146 0.2015 0.195  0.1992 0.1924]  mean 0.2035
+R8_noop_off  LL by offset: [0.1847 0.2032 0.2034 0.1991 0.203  0.1982 0.1919 0.1883]  mean 0.1965
+offset-averaged: R8_ph {'auc': 0.849, 'auc_zone': 0.62, 'auc_len_removed': 0.798, 'rho_len': 0.54, 'rho_R8': 1.0, 'rho_moment': 0.06, 'n_nan': 0, 'll': np.float64(0.2079), 'TP': 9, 'FP': 20, 'FP_at_TP10': 33, 'dll': np.float64(0.0079), 'ci': [np.float64(-0.0012), np.float64(0.0225)]}
+                 noop_ph {'auc': 0.904, 'auc_zone': 0.752, 'auc_len_removed': 0.807, 'rho_len': 0.57, 'rho_R8': 0.99, 'rho_moment': 0.07, 'n_nan': 0, 'll': np.float64(0.194), 'TP': 12, 'FP': 23, 'FP_at_TP10': 17, 'dll': np.float64(-0.0061), 'ci': [np.float64(-0.021), np.float64(0.0116)]}
+noop_ph vs R8_ph: {'ll': np.float64(0.194), 'auc': 0.904, 'auc_zone': 0.752, 'TP': 12, 'FP': 23, 'FP_at_TP10': 17, 'dll': np.float64(-0.014), 'ci': [np.float64(-0.038), np.float64(0.0075)]}
+random removal rand%d_noop    LL min 0.2033 median 0.2142 max 0.2189
+random removal rand%d_noop_ph LL min 0.2110 median 0.2130 max 0.2160
+R8               {'auc': 0.862, 'auc_zone': 0.65, 'll': np.float64(0.2001), 'dll': np.float64(0.0), 'ci': [np.float64(0.0), np.float64(0.0)], 'TP': 11, 'FP': 18, 'FP_at_TP10': 13}
+R8_noop          {'auc': 0.89, 'auc_zone': 0.801, 'll': np.float64(0.1847), 'dll': np.float64(-0.0154), 'ci': [np.float64(-0.03), np.float64(-0.0019)], 'TP': 10, 'FP': 23, 'FP_at_TP10': 13}
+R8_no_eq         {'auc': 0.87, 'auc_zone': 0.669, 'll': np.float64(0.2099), 'dll': np.float64(0.0098), 'ci': [np.float64(-0.0018), np.float64(0.0254)], 'TP': 11, 'FP': 19, 'FP_at_TP10': 17}
+R8_no_pm         {'auc': 0.907, 'auc_zone': 0.713, 'll': np.float64(0.1928), 'dll': np.float64(-0.0073), 'ci': [np.float64(-0.0208), np.float64(0.0027)], 'TP': 11, 'FP': 18, 'FP_at_TP10': 11}
+R8_no_muldiv     {'auc': 0.875, 'auc_zone': 0.62, 'll': np.float64(0.2006), 'dll': np.float64(0.0005), 'ci': [np.float64(-0.0086), np.float64(0.0087)], 'TP': 11, 'FP': 17, 'FP_at_TP10': 15}
+R8_no_powsub     {'auc': 0.855, 'auc_zone': 0.64, 'll': np.float64(0.2058), 'dll': np.float64(0.0057), 'ci': [np.float64(-0.0044), np.float64(0.0216)], 'TP': 9, 'FP': 19, 'FP_at_TP10': 28}
+R8_no_cmp        {'auc': 0.856, 'auc_zone': 0.667, 'll': np.float64(0.201), 'dll': np.float64(0.001), 'ci': [np.float64(-0.0058), np.float64(0.0078)], 'TP': 10, 'FP': 18, 'FP_at_TP10': 12}
+R8_no_other      {'auc': 0.848, 'auc_zone': 0.648, 'll': np.float64(0.1988), 'dll': np.float64(-0.0012), 'ci': [np.float64(-0.0063), np.float64(0.0051)], 'TP': 10, 'FP': 21, 'FP_at_TP10': 13}
+R8_noop_noblank  {'auc': 0.885, 'auc_zone': 0.724, 'll': np.float64(0.2083), 'dll': np.float64(0.0083), 'ci': [np.float64(-0.0076), np.float64(0.0284)], 'TP': 10, 'FP': 29, 'FP_at_TP10': 19}
+R4               {'auc': 0.784, 'auc_zone': 0.571, 'll': np.float64(0.2165), 'dll': np.float64(0.0164), 'ci': [np.float64(-0.003), np.float64(0.0396)], 'TP': 10, 'FP': 32, 'FP_at_TP10': 20}
+R4_noop          {'auc': 0.822, 'auc_zone': 0.618, 'll': np.float64(0.2154), 'dll': np.float64(0.0154), 'ci': [np.float64(-0.0067), np.float64(0.0418)], 'TP': 9, 'FP': 21, 'FP_at_TP10': 23}
+R16              {'auc': 0.811, 'auc_zone': 0.657, 'll': np.float64(0.2137), 'dll': np.float64(0.0136), 'ci': [np.float64(-0.0062), np.float64(0.04)], 'TP': 9, 'FP': 36, 'FP_at_TP10': 52}
+R16_noop         {'auc': 0.781, 'auc_zone': 0.636, 'll': np.float64(0.214), 'dll': np.float64(0.0139), 'ci': [np.float64(-0.0082), np.float64(0.0421)], 'TP': 7, 'FP': 39, 'FP_at_TP10': 61}
+R8_L27           {'auc': 0.723, 'auc_zone': 0.618, 'll': np.float64(0.2374), 'dll': np.float64(0.0373), 'ci': [np.float64(0.0013), np.float64(0.0762)], 'TP': 8, 'FP': 46, 'FP_at_TP10': 56}
+R8_noop_L27      {'auc': 0.679, 'auc_zone': 0.557, 'll': np.float64(0.2392), 'dll': np.float64(0.0392), 'ci': [np.float64(0.0033), np.float64(0.0781)], 'TP': 7, 'FP': 45, 'FP_at_TP10': 76}
+[R8, moment, share_mathop] {'ll': np.float64(0.2004), 'auc': 0.853, 'auc_zone': 0.701, 'TP': 11, 'FP': 22, 'FP_at_TP10': 13, 'dll': np.float64(0.0003), 'ci': [np.float64(-0.0061), np.float64(0.0072)]}
+[R8, moment, op shares] {'ll': np.float64(0.205), 'auc': 0.826, 'auc_zone': 0.665, 'TP': 11, 'FP': 22, 'FP_at_TP10': 16, 'dll': np.float64(0.0049), 'ci': [np.float64(-0.0023), np.float64(0.0131)]}
+[R8, moment, R8_noop - R8] {'ll': np.float64(0.2013), 'auc': 0.863, 'auc_zone': 0.661, 'TP': 11, 'FP': 19, 'FP_at_TP10': 13, 'dll': np.float64(0.0013), 'ci': [np.float64(-0.0027), np.float64(0.0053)]}
+share_mathop {'auc': 0.548, 'auc_zone': 0.634, 'auc_len_removed': 0.531, 'rho_len': 0.1, 'rho_R8': -0.18, 'rho_moment': 0.13, 'n_nan': 0, 'median': 0.0813}
+share_op_eq {'auc': 0.448, 'auc_zone': 0.573, 'auc_len_removed': 0.446, 'rho_len': 0.01, 'rho_R8': -0.26, 'rho_moment': 0.18, 'n_nan': 0, 'median': 0.0296}
+share_op_muldiv {'auc': 0.576, 'auc_zone': 0.567, 'auc_len_removed': 0.566, 'rho_len': 0.1, 'rho_R8': -0.0, 'rho_moment': 0.15, 'n_nan': 0, 'median': 0.0076}
+share_op_pm {'auc': 0.566, 'auc_zone': 0.604, 'auc_len_removed': 0.549, 'rho_len': 0.16, 'rho_R8': 0.01, 'rho_moment': 0.08, 'n_nan': 0, 'median': 0.0203}
+op_dev_ratio {'auc': 0.49, 'auc_zone': 0.343, 'auc_len_removed': 0.373, 'rho_len': 0.56, 'rho_R8': 0.51, 'rho_moment': 0.01, 'n_nan': 0, 'median': 1.0652}
+op_jump_ratio {'auc': 0.644, 'auc_zone': 0.472, 'auc_len_removed': 0.588, 'rho_len': 0.32, 'rho_R8': 0.49, 'rho_moment': 0.03, 'n_nan': 0, 'median': 1.0381}
+op_var_ratio {'auc': 0.474, 'auc_zone': 0.313, 'auc_len_removed': 0.364, 'rho_len': 0.52, 'rho_R8': 0.52, 'rho_moment': -0.01, 'n_nan': 0, 'median': 1.0332}
+R8_noop_minus_R8 {'auc': 0.612, 'auc_zone': 0.608, 'auc_len_removed': 0.578, 'rho_len': 0.21, 'rho_R8': 0.13, 'rho_moment': 0.02, 'n_nan': 0, 'median': -0.004, 'rho_share_mathop': 0.143}
+honest nested choice: {'ll': np.float64(0.1891), 'auc': 0.877, 'auc_zone': 0.789, 'TP': 11, 'FP': 22, 'FP_at_TP10': 16, 'dll': np.float64(-0.0141), 'ci': [np.float64(-0.0273), np.float64(-0.0016)], 'chosen': {'R8_without_mathop': 47, 'R8_noblank_glue': 2, 'R8_without_space': 1}, 'n_variants': 34, 'main_same_folds': {'ll': np.float64(0.2031), 'auc': 0.85, 'auc_zone': 0.632, 'TP': 10, 'FP': 17, 'FP_at_TP10': 13}}
+saved ../12-junk-tokens/eval12b.json 2323 s

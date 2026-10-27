@@ -1,0 +1,9 @@
+{
+ "tables": ["A:/Datasets/AIMO/x7k-geom-tab/f12b.csv", "A:/Datasets/AIMO/x7k-geom-tab/f14_graph.csv",
+            "A:/Datasets/AIMO/x7k-geom-tab/f14_sent.csv", "A:/Datasets/AIMO/x7k-geom-tab/f14_static.csv",
+            "A:/Datasets/AIMO/x7k-geom-tab/f14_L36.csv"],
+ "base": ["R8", "moment"],
+ "alt_base": {"noop": ["R8_noop", "moment"]},
+ "candidates": ["K100_mv_new_share_dsur", "sent_sp_tr_old_share_dsur", "st_st_bc_mean", "p32_sp_ans_first_rel", "loglen"],
+ "offsets": true
+}
