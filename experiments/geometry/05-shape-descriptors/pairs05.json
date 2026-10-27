@@ -1,0 +1,1757 @@
+[
+ {
+  "inputs": "len+R8 + turn_deg",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.827,
+  "ba": 0.822,
+  "ll": 0.2037,
+  "dll": -0.0017,
+  "ci": [
+   -0.0074,
+   0.005
+  ]
+ },
+ {
+  "inputs": "len+R8 + turn_deg + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.816,
+  "ba": 0.822,
+  "ll": 0.2043,
+  "dll": -0.0012,
+  "ci": [
+   -0.007,
+   0.0057
+  ]
+ },
+ {
+  "inputs": "len+R8 + turn_deg + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.823,
+  "ba": 0.822,
+  "ll": 0.2043,
+  "dll": -0.0011,
+  "ci": [
+   -0.0068,
+   0.0058
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.82,
+  "ba": 0.816,
+  "ll": 0.2044,
+  "dll": -0.0011,
+  "ci": [
+   -0.0065,
+   0.0054
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.832,
+  "ba": 0.816,
+  "ll": 0.205,
+  "dll": -0.0004,
+  "ci": [
+   -0.0068,
+   0.0068
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.82,
+  "ba": 0.816,
+  "ll": 0.2051,
+  "dll": -0.0003,
+  "ci": [
+   -0.0064,
+   0.0067
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf1",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.81,
+  "ba": 0.822,
+  "ll": 0.2052,
+  "dll": -0.0002,
+  "ci": [
+   -0.0053,
+   0.0055
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.831,
+  "ba": 0.822,
+  "ll": 0.2053,
+  "dll": -0.0002,
+  "ci": [
+   -0.0063,
+   0.006
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.823,
+  "ba": 0.819,
+  "ll": 0.2053,
+  "dll": -0.0002,
+  "ci": [
+   -0.0055,
+   0.0061
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + pc1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.831,
+  "ba": 0.819,
+  "ll": 0.2053,
+  "dll": -0.0002,
+  "ci": [
+   -0.0063,
+   0.006
+  ]
+ },
+ {
+  "inputs": "len+R8",
+  "with_base": true,
+  "k": 0,
+  "auc": 0.798,
+  "ba": 0.822,
+  "ll": 0.2054,
+  "dll": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.834,
+  "ba": 0.822,
+  "ll": 0.2055,
+  "dll": 0.0001,
+  "ci": [
+   -0.0051,
+   0.0066
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.816,
+  "ba": 0.819,
+  "ll": 0.2056,
+  "dll": 0.0001,
+  "ci": [
+   -0.0039,
+   0.0045
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf1 + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.809,
+  "ba": 0.822,
+  "ll": 0.2056,
+  "dll": 0.0001,
+  "ci": [
+   -0.0051,
+   0.0061
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns + turn_deg",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.818,
+  "ba": 0.816,
+  "ll": 0.2057,
+  "dll": 0.0002,
+  "ci": [
+   -0.0058,
+   0.0072
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.809,
+  "ba": 0.819,
+  "ll": 0.2058,
+  "dll": 0.0003,
+  "ci": [
+   -0.0048,
+   0.0063
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.834,
+  "ba": 0.819,
+  "ll": 0.2059,
+  "dll": 0.0005,
+  "ci": [
+   -0.006,
+   0.0075
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.825,
+  "ba": 0.822,
+  "ll": 0.206,
+  "dll": 0.0006,
+  "ci": [
+   -0.0057,
+   0.0073
+  ]
+ },
+ {
+  "inputs": "len+R8 + turn_deg + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.838,
+  "ba": 0.819,
+  "ll": 0.2061,
+  "dll": 0.0007,
+  "ci": [
+   -0.0069,
+   0.0086
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.807,
+  "ba": 0.819,
+  "ll": 0.2063,
+  "dll": 0.0009,
+  "ci": [
+   -0.0037,
+   0.0064
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf_min",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.805,
+  "ba": 0.822,
+  "ll": 0.2064,
+  "dll": 0.0009,
+  "ci": [
+   -0.0032,
+   0.006
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.807,
+  "ba": 0.819,
+  "ll": 0.2066,
+  "dll": 0.0011,
+  "ci": [
+   -0.0037,
+   0.0068
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + turns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.825,
+  "ba": 0.822,
+  "ll": 0.2066,
+  "dll": 0.0011,
+  "ci": [
+   -0.0053,
+   0.0078
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.806,
+  "ba": 0.816,
+  "ll": 0.2067,
+  "dll": 0.0012,
+  "ci": [
+   -0.0043,
+   0.0075
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + pc1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.819,
+  "ba": 0.819,
+  "ll": 0.2068,
+  "dll": 0.0013,
+  "ci": [
+   -0.0048,
+   0.0079
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + coherence",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.824,
+  "ba": 0.822,
+  "ll": 0.2068,
+  "dll": 0.0013,
+  "ci": [
+   -0.0051,
+   0.0083
+  ]
+ },
+ {
+  "inputs": "len+R8 + turn_deg + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.819,
+  "ba": 0.786,
+  "ll": 0.2068,
+  "dll": 0.0014,
+  "ci": [
+   -0.0047,
+   0.009
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + cumturns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.823,
+  "ba": 0.822,
+  "ll": 0.2069,
+  "dll": 0.0015,
+  "ci": [
+   -0.0048,
+   0.0083
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.813,
+  "ba": 0.822,
+  "ll": 0.2069,
+  "dll": 0.0015,
+  "ci": [
+   -0.0032,
+   0.0072
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.793,
+  "ba": 0.819,
+  "ll": 0.207,
+  "dll": 0.0015,
+  "ci": [
+   -0.0019,
+   0.0055
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + turns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.81,
+  "ba": 0.819,
+  "ll": 0.2071,
+  "dll": 0.0016,
+  "ci": [
+   -0.0029,
+   0.0066
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns + vacf1",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.805,
+  "ba": 0.816,
+  "ll": 0.2071,
+  "dll": 0.0017,
+  "ci": [
+   -0.0038,
+   0.0079
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + coherence",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.813,
+  "ba": 0.819,
+  "ll": 0.2073,
+  "dll": 0.0018,
+  "ci": [
+   -0.003,
+   0.0072
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.823,
+  "ba": 0.819,
+  "ll": 0.2073,
+  "dll": 0.0018,
+  "ci": [
+   -0.0045,
+   0.0087
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + dims",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.808,
+  "ba": 0.819,
+  "ll": 0.2074,
+  "dll": 0.0019,
+  "ci": [
+   -0.0024,
+   0.007
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + cumturns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.813,
+  "ba": 0.819,
+  "ll": 0.2075,
+  "dll": 0.0021,
+  "ci": [
+   -0.0025,
+   0.0074
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.804,
+  "ba": 0.816,
+  "ll": 0.2076,
+  "dll": 0.0021,
+  "ci": [
+   -0.002,
+   0.0074
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf1 + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.83,
+  "ba": 0.819,
+  "ll": 0.2078,
+  "dll": 0.0023,
+  "ci": [
+   -0.0047,
+   0.0098
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.819,
+  "ba": 0.813,
+  "ll": 0.208,
+  "dll": 0.0025,
+  "ci": [
+   -0.0033,
+   0.009
+  ]
+ },
+ {
+  "inputs": "len+R8 + pc1 + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.831,
+  "ba": 0.811,
+  "ll": 0.2081,
+  "dll": 0.0027,
+  "ci": [
+   -0.0037,
+   0.0098
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.808,
+  "ba": 0.822,
+  "ll": 0.2081,
+  "dll": 0.0027,
+  "ci": [
+   -0.0012,
+   0.0078
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf1 + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.804,
+  "ba": 0.822,
+  "ll": 0.2081,
+  "dll": 0.0026,
+  "ci": [
+   -0.003,
+   0.0095
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.791,
+  "ba": 0.816,
+  "ll": 0.2082,
+  "dll": 0.0027,
+  "ci": [
+   -0.0022,
+   0.0088
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.801,
+  "ba": 0.822,
+  "ll": 0.2083,
+  "dll": 0.0028,
+  "ci": [
+   0.0007,
+   0.0058
+  ]
+ },
+ {
+  "inputs": "len+R8 + dims + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.799,
+  "ba": 0.819,
+  "ll": 0.2083,
+  "dll": 0.0028,
+  "ci": [
+   -0.0023,
+   0.0089
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.791,
+  "ba": 0.822,
+  "ll": 0.2085,
+  "dll": 0.003,
+  "ci": [
+   0.0003,
+   0.0064
+  ]
+ },
+ {
+  "inputs": "len+R8 + lin_r2",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.822,
+  "ba": 0.819,
+  "ll": 0.2085,
+  "dll": 0.003,
+  "ci": [
+   -0.0032,
+   0.0096
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + coherence",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.799,
+  "ba": 0.819,
+  "ll": 0.2085,
+  "dll": 0.0031,
+  "ci": [
+   -0.0008,
+   0.0076
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns + vacf_min",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.791,
+  "ba": 0.816,
+  "ll": 0.2085,
+  "dll": 0.0031,
+  "ci": [
+   -0.0018,
+   0.0092
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf_min + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.823,
+  "ba": 0.819,
+  "ll": 0.2087,
+  "dll": 0.0032,
+  "ci": [
+   -0.0035,
+   0.0108
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + turns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.794,
+  "ba": 0.819,
+  "ll": 0.2088,
+  "dll": 0.0034,
+  "ci": [
+   -0.0003,
+   0.0075
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.822,
+  "ba": 0.813,
+  "ll": 0.2089,
+  "dll": 0.0035,
+  "ci": [
+   -0.0019,
+   0.0094
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + cumturns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.796,
+  "ba": 0.822,
+  "ll": 0.2091,
+  "dll": 0.0036,
+  "ci": [
+   -0.0002,
+   0.0083
+  ]
+ },
+ {
+  "inputs": "len+R8 + vacf_min + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.797,
+  "ba": 0.822,
+  "ll": 0.2091,
+  "dll": 0.0037,
+  "ci": [
+   -0.0015,
+   0.0103
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.785,
+  "ba": 0.822,
+  "ll": 0.2092,
+  "dll": 0.0038,
+  "ci": [
+   0.0009,
+   0.0074
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + cumturns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.787,
+  "ba": 0.822,
+  "ll": 0.2096,
+  "dll": 0.0041,
+  "ci": [
+   0.0012,
+   0.008
+  ]
+ },
+ {
+  "inputs": "len+R8 + shrink",
+  "with_base": true,
+  "k": 1,
+  "auc": 0.792,
+  "ba": 0.822,
+  "ll": 0.2097,
+  "dll": 0.0043,
+  "ci": [
+   -0.0002,
+   0.0104
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.791,
+  "ba": 0.822,
+  "ll": 0.2097,
+  "dll": 0.0042,
+  "ci": [
+   -0.0003,
+   0.0102
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.812,
+  "ba": 0.813,
+  "ll": 0.2101,
+  "dll": 0.0047,
+  "ci": [
+   -0.0018,
+   0.012
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + coherence",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.785,
+  "ba": 0.822,
+  "ll": 0.2104,
+  "dll": 0.005,
+  "ci": [
+   0.0017,
+   0.009
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.822,
+  "ba": 0.819,
+  "ll": 0.2106,
+  "dll": 0.0051,
+  "ci": [
+   -0.0008,
+   0.0118
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.811,
+  "ba": 0.813,
+  "ll": 0.2106,
+  "dll": 0.0051,
+  "ci": [
+   -0.0013,
+   0.0123
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.79,
+  "ba": 0.822,
+  "ll": 0.2108,
+  "dll": 0.0054,
+  "ci": [
+   0.0007,
+   0.0116
+  ]
+ },
+ {
+  "inputs": "len+R8 + turns + cumturns",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.784,
+  "ba": 0.822,
+  "ll": 0.2109,
+  "dll": 0.0055,
+  "ci": [
+   0.0021,
+   0.0096
+  ]
+ },
+ {
+  "inputs": "len+R8 + shrink + lin_r2",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.818,
+  "ba": 0.819,
+  "ll": 0.2113,
+  "dll": 0.0059,
+  "ci": [
+   -0.0008,
+   0.0138
+  ]
+ },
+ {
+  "inputs": "len+R8 + coherence + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.779,
+  "ba": 0.819,
+  "ll": 0.2116,
+  "dll": 0.0061,
+  "ci": [
+   0.0009,
+   0.0129
+  ]
+ },
+ {
+  "inputs": "len+R8 + cumturns + shrink",
+  "with_base": true,
+  "k": 2,
+  "auc": 0.781,
+  "ba": 0.819,
+  "ll": 0.212,
+  "dll": 0.0066,
+  "ci": [
+   0.0014,
+   0.0134
+  ]
+ },
+ {
+  "inputs": "len+R8 + straight + dims + pc1 + turns + coherence + cumturns + turn_deg + vacf1 + vacf_min + shrink + lin_r2",
+  "with_base": true,
+  "k": 11,
+  "auc": 0.804,
+  "ba": 0.811,
+  "ll": 0.212,
+  "dll": 0.0065,
+  "ci": [
+   -0.0006,
+   0.0144
+  ]
+ },
+ {
+  "inputs": "straight + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.673,
+  "ba": 0.734,
+  "ll": 0.2301,
+  "dll": 0.0246,
+  "ci": [
+   0.0075,
+   0.0464
+  ]
+ },
+ {
+  "inputs": "straight + pc1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.686,
+  "ba": 0.645,
+  "ll": 0.2304,
+  "dll": 0.025,
+  "ci": [
+   0.0048,
+   0.0482
+  ]
+ },
+ {
+  "inputs": "straight + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.608,
+  "ba": 0.597,
+  "ll": 0.2315,
+  "dll": 0.0261,
+  "ci": [
+   0.0067,
+   0.0502
+  ]
+ },
+ {
+  "inputs": "straight + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.606,
+  "ba": 0.636,
+  "ll": 0.2325,
+  "dll": 0.027,
+  "ci": [
+   0.008,
+   0.0499
+  ]
+ },
+ {
+  "inputs": "straight + dims",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.627,
+  "ba": 0.627,
+  "ll": 0.2328,
+  "dll": 0.0273,
+  "ci": [
+   0.0073,
+   0.0518
+  ]
+ },
+ {
+  "inputs": "straight",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.563,
+  "ba": 0.603,
+  "ll": 0.2334,
+  "dll": 0.0279,
+  "ci": [
+   0.0084,
+   0.0517
+  ]
+ },
+ {
+  "inputs": "straight + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.557,
+  "ba": 0.614,
+  "ll": 0.2338,
+  "dll": 0.0284,
+  "ci": [
+   0.0088,
+   0.0525
+  ]
+ },
+ {
+  "inputs": "straight + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.555,
+  "ba": 0.611,
+  "ll": 0.2342,
+  "dll": 0.0287,
+  "ci": [
+   0.0089,
+   0.0529
+  ]
+ },
+ {
+  "inputs": "straight + coherence",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.566,
+  "ba": 0.633,
+  "ll": 0.2345,
+  "dll": 0.0291,
+  "ci": [
+   0.0084,
+   0.0544
+  ]
+ },
+ {
+  "inputs": "straight + cumturns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.526,
+  "ba": 0.619,
+  "ll": 0.235,
+  "dll": 0.0296,
+  "ci": [
+   0.0086,
+   0.0555
+  ]
+ },
+ {
+  "inputs": "straight + dims + pc1 + turns + coherence + cumturns + turn_deg + vacf1 + vacf_min + shrink + lin_r2",
+  "with_base": false,
+  "k": 11,
+  "auc": 0.691,
+  "ba": 0.635,
+  "ll": 0.2356,
+  "dll": 0.0302,
+  "ci": [
+   0.0096,
+   0.0543
+  ]
+ },
+ {
+  "inputs": "straight + turns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.548,
+  "ba": 0.594,
+  "ll": 0.2369,
+  "dll": 0.0314,
+  "ci": [
+   0.0105,
+   0.0568
+  ]
+ },
+ {
+  "inputs": "shrink + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.665,
+  "ba": 0.617,
+  "ll": 0.2401,
+  "dll": 0.0346,
+  "ci": [
+   0.0104,
+   0.0622
+  ]
+ },
+ {
+  "inputs": "turn_deg + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.618,
+  "ba": 0.631,
+  "ll": 0.2414,
+  "dll": 0.0359,
+  "ci": [
+   0.0138,
+   0.0616
+  ]
+ },
+ {
+  "inputs": "coherence + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.661,
+  "ba": 0.703,
+  "ll": 0.2417,
+  "dll": 0.0362,
+  "ci": [
+   0.0103,
+   0.0656
+  ]
+ },
+ {
+  "inputs": "cumturns + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.572,
+  "ba": 0.563,
+  "ll": 0.2422,
+  "dll": 0.0368,
+  "ci": [
+   0.0115,
+   0.0661
+  ]
+ },
+ {
+  "inputs": "cumturns + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.673,
+  "ba": 0.664,
+  "ll": 0.2424,
+  "dll": 0.0369,
+  "ci": [
+   0.0109,
+   0.0668
+  ]
+ },
+ {
+  "inputs": "lin_r2",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.588,
+  "ba": 0.637,
+  "ll": 0.2425,
+  "dll": 0.0371,
+  "ci": [
+   0.0133,
+   0.0638
+  ]
+ },
+ {
+  "inputs": "coherence + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.577,
+  "ba": 0.574,
+  "ll": 0.2425,
+  "dll": 0.0371,
+  "ci": [
+   0.0117,
+   0.0666
+  ]
+ },
+ {
+  "inputs": "shrink",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.592,
+  "ba": 0.676,
+  "ll": 0.2427,
+  "dll": 0.0373,
+  "ci": [
+   0.0113,
+   0.0676
+  ]
+ },
+ {
+  "inputs": "turn_deg + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.524,
+  "ba": 0.425,
+  "ll": 0.2428,
+  "dll": 0.0374,
+  "ci": [
+   0.0143,
+   0.0648
+  ]
+ },
+ {
+  "inputs": "turn_deg + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.498,
+  "ba": 0.385,
+  "ll": 0.2429,
+  "dll": 0.0375,
+  "ci": [
+   0.0137,
+   0.064
+  ]
+ },
+ {
+  "inputs": "coherence + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.572,
+  "ba": 0.637,
+  "ll": 0.2432,
+  "dll": 0.0377,
+  "ci": [
+   0.0107,
+   0.0683
+  ]
+ },
+ {
+  "inputs": "vacf1 + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.59,
+  "ba": 0.587,
+  "ll": 0.2433,
+  "dll": 0.0378,
+  "ci": [
+   0.0153,
+   0.0639
+  ]
+ },
+ {
+  "inputs": "dims + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.597,
+  "ba": 0.593,
+  "ll": 0.2435,
+  "dll": 0.038,
+  "ci": [
+   0.0148,
+   0.064
+  ]
+ },
+ {
+  "inputs": "turns + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.63,
+  "ba": 0.623,
+  "ll": 0.2439,
+  "dll": 0.0385,
+  "ci": [
+   0.0134,
+   0.0673
+  ]
+ },
+ {
+  "inputs": "vacf_min + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.586,
+  "ba": 0.59,
+  "ll": 0.2439,
+  "dll": 0.0384,
+  "ci": [
+   0.0155,
+   0.0646
+  ]
+ },
+ {
+  "inputs": "cumturns + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.565,
+  "ba": 0.64,
+  "ll": 0.2441,
+  "dll": 0.0386,
+  "ci": [
+   0.0116,
+   0.0691
+  ]
+ },
+ {
+  "inputs": "pc1 + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.644,
+  "ba": 0.598,
+  "ll": 0.2446,
+  "dll": 0.0392,
+  "ci": [
+   0.0146,
+   0.0666
+  ]
+ },
+ {
+  "inputs": "turns + lin_r2",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.608,
+  "ba": 0.573,
+  "ll": 0.2454,
+  "dll": 0.04,
+  "ci": [
+   0.0164,
+   0.0669
+  ]
+ },
+ {
+  "inputs": "vacf_min + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.625,
+  "ba": 0.614,
+  "ll": 0.2454,
+  "dll": 0.0399,
+  "ci": [
+   0.015,
+   0.069
+  ]
+ },
+ {
+  "inputs": "turn_deg",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.522,
+  "ba": 0.475,
+  "ll": 0.2456,
+  "dll": 0.0402,
+  "ci": [
+   0.0151,
+   0.0702
+  ]
+ },
+ {
+  "inputs": "dims + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.594,
+  "ba": 0.607,
+  "ll": 0.2457,
+  "dll": 0.0402,
+  "ci": [
+   0.0144,
+   0.0708
+  ]
+ },
+ {
+  "inputs": "pc1 + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.645,
+  "ba": 0.621,
+  "ll": 0.2457,
+  "dll": 0.0402,
+  "ci": [
+   0.0126,
+   0.0716
+  ]
+ },
+ {
+  "inputs": "turns + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.597,
+  "ba": 0.59,
+  "ll": 0.2462,
+  "dll": 0.0408,
+  "ci": [
+   0.0151,
+   0.0709
+  ]
+ },
+ {
+  "inputs": "vacf1 + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.573,
+  "ba": 0.662,
+  "ll": 0.2462,
+  "dll": 0.0408,
+  "ci": [
+   0.0153,
+   0.0703
+  ]
+ },
+ {
+  "inputs": "turn_deg + shrink",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.602,
+  "ba": 0.657,
+  "ll": 0.2463,
+  "dll": 0.0409,
+  "ci": [
+   0.015,
+   0.0709
+  ]
+ },
+ {
+  "inputs": "pc1 + turns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.581,
+  "ba": 0.588,
+  "ll": 0.2464,
+  "dll": 0.0409,
+  "ci": [
+   0.0118,
+   0.0752
+  ]
+ },
+ {
+  "inputs": "coherence + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.526,
+  "ba": 0.587,
+  "ll": 0.2466,
+  "dll": 0.0412,
+  "ci": [
+   0.0134,
+   0.0716
+  ]
+ },
+ {
+  "inputs": "turns + coherence",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.583,
+  "ba": 0.617,
+  "ll": 0.2467,
+  "dll": 0.0412,
+  "ci": [
+   0.0139,
+   0.0718
+  ]
+ },
+ {
+  "inputs": "coherence",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.533,
+  "ba": 0.549,
+  "ll": 0.2468,
+  "dll": 0.0413,
+  "ci": [
+   0.0108,
+   0.0734
+  ]
+ },
+ {
+  "inputs": "coherence + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.52,
+  "ba": 0.584,
+  "ll": 0.2474,
+  "dll": 0.042,
+  "ci": [
+   0.0143,
+   0.0725
+  ]
+ },
+ {
+  "inputs": "dims + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.481,
+  "ba": 0.396,
+  "ll": 0.2479,
+  "dll": 0.0424,
+  "ci": [
+   0.0168,
+   0.0734
+  ]
+ },
+ {
+  "inputs": "cumturns + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.518,
+  "ba": 0.596,
+  "ll": 0.2479,
+  "dll": 0.0424,
+  "ci": [
+   0.0143,
+   0.0732
+  ]
+ },
+ {
+  "inputs": "turns + cumturns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.573,
+  "ba": 0.57,
+  "ll": 0.2482,
+  "dll": 0.0427,
+  "ci": [
+   0.0154,
+   0.0739
+  ]
+ },
+ {
+  "inputs": "coherence + cumturns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.518,
+  "ba": 0.558,
+  "ll": 0.2486,
+  "dll": 0.0432,
+  "ci": [
+   0.0124,
+   0.0757
+  ]
+ },
+ {
+  "inputs": "cumturns",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.515,
+  "ba": 0.591,
+  "ll": 0.2487,
+  "dll": 0.0432,
+  "ci": [
+   0.0122,
+   0.0761
+  ]
+ },
+ {
+  "inputs": "pc1 + turn_deg",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.534,
+  "ba": 0.598,
+  "ll": 0.2487,
+  "dll": 0.0432,
+  "ci": [
+   0.0158,
+   0.0756
+  ]
+ },
+ {
+  "inputs": "vacf1 + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.486,
+  "ba": 0.475,
+  "ll": 0.2487,
+  "dll": 0.0432,
+  "ci": [
+   0.0182,
+   0.0723
+  ]
+ },
+ {
+  "inputs": "vacf1",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.447,
+  "ba": 0.406,
+  "ll": 0.2488,
+  "dll": 0.0434,
+  "ci": [
+   0.0178,
+   0.0728
+  ]
+ },
+ {
+  "inputs": "pc1 + coherence",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.562,
+  "ba": 0.606,
+  "ll": 0.2488,
+  "dll": 0.0434,
+  "ci": [
+   0.0103,
+   0.0778
+  ]
+ },
+ {
+  "inputs": "cumturns + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.503,
+  "ba": 0.557,
+  "ll": 0.2488,
+  "dll": 0.0434,
+  "ci": [
+   0.0152,
+   0.0738
+  ]
+ },
+ {
+  "inputs": "dims + coherence",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.545,
+  "ba": 0.521,
+  "ll": 0.2494,
+  "dll": 0.044,
+  "ci": [
+   0.013,
+   0.0771
+  ]
+ },
+ {
+  "inputs": "turns",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.53,
+  "ba": 0.612,
+  "ll": 0.2497,
+  "dll": 0.0442,
+  "ci": [
+   0.0178,
+   0.0768
+  ]
+ },
+ {
+  "inputs": "vacf_min",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.482,
+  "ba": 0.563,
+  "ll": 0.2499,
+  "dll": 0.0445,
+  "ci": [
+   0.0196,
+   0.0731
+  ]
+ },
+ {
+  "inputs": "dims + pc1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.562,
+  "ba": 0.518,
+  "ll": 0.2502,
+  "dll": 0.0448,
+  "ci": [
+   0.0156,
+   0.0801
+  ]
+ },
+ {
+  "inputs": "dims + turns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.539,
+  "ba": 0.62,
+  "ll": 0.2502,
+  "dll": 0.0447,
+  "ci": [
+   0.0166,
+   0.0792
+  ]
+ },
+ {
+  "inputs": "pc1 + cumturns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.555,
+  "ba": 0.573,
+  "ll": 0.2505,
+  "dll": 0.045,
+  "ci": [
+   0.0114,
+   0.08
+  ]
+ },
+ {
+  "inputs": "turns + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.538,
+  "ba": 0.604,
+  "ll": 0.2507,
+  "dll": 0.0453,
+  "ci": [
+   0.018,
+   0.0776
+  ]
+ },
+ {
+  "inputs": "dims + cumturns",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.529,
+  "ba": 0.565,
+  "ll": 0.2509,
+  "dll": 0.0454,
+  "ci": [
+   0.0147,
+   0.0785
+  ]
+ },
+ {
+  "inputs": "pc1 + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.526,
+  "ba": 0.589,
+  "ll": 0.251,
+  "dll": 0.0455,
+  "ci": [
+   0.0177,
+   0.0777
+  ]
+ },
+ {
+  "inputs": "pc1 + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.522,
+  "ba": 0.525,
+  "ll": 0.2512,
+  "dll": 0.0458,
+  "ci": [
+   0.0185,
+   0.0773
+  ]
+ },
+ {
+  "inputs": "turns + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.536,
+  "ba": 0.596,
+  "ll": 0.2512,
+  "dll": 0.0457,
+  "ci": [
+   0.0189,
+   0.0779
+  ]
+ },
+ {
+  "inputs": "dims + vacf1",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.434,
+  "ba": 0.479,
+  "ll": 0.2515,
+  "dll": 0.046,
+  "ci": [
+   0.0192,
+   0.0763
+  ]
+ },
+ {
+  "inputs": "dims + vacf_min",
+  "with_base": false,
+  "k": 2,
+  "auc": 0.481,
+  "ba": 0.526,
+  "ll": 0.2519,
+  "dll": 0.0464,
+  "ci": [
+   0.0201,
+   0.0765
+  ]
+ },
+ {
+  "inputs": "pc1",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.531,
+  "ba": 0.526,
+  "ll": 0.2526,
+  "dll": 0.0472,
+  "ci": [
+   0.0163,
+   0.0842
+  ]
+ },
+ {
+  "inputs": "dims",
+  "with_base": false,
+  "k": 1,
+  "auc": 0.459,
+  "ba": 0.502,
+  "ll": 0.2533,
+  "dll": 0.0479,
+  "ci": [
+   0.0192,
+   0.0836
+  ]
+ }
+]
