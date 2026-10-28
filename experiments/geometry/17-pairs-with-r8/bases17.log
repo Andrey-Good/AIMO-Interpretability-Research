@@ -1,0 +1,107 @@
+811 of 3641 features kept (gain > 0 in the pair screen)
+base main = ['R8', 'mom']
+  real pass 39s; base {'ll': np.float64(0.199), 'auc': 0.863, 'auc_zone': 0.654, 'TP': 11, 'FP': 18, 'FP_at_TP10': 13}
+  null 1/10 68s
+  null 2/10 97s
+  null 3/10 126s
+  null 4/10 155s
+  null 5/10 185s
+  null 6/10 214s
+  null 7/10 242s
+  null 8/10 271s
+  null 9/10 301s
+  null 10/10 330s
+  f14_graph:K100_mv_back_share_dsur|r                        gain 0.0149 ll 0.1841 zone 0.807 FP10 13 p_all 0.27
+  f12:R8_without_mathop                                      gain 0.0141 ll 0.1848 zone 0.821 FP10 13 p_all 0.36
+  f12b:R8_noop                                               gain 0.0141 ll 0.1848 zone 0.821 FP10 13 p_all 0.36
+  f12b:R8_noop_off0                                          gain 0.0141 ll 0.1848 zone 0.821 FP10 13 p_all 0.36
+  f14_L36:p8_sp1_tr_same_dsur|r                              gain 0.0129 ll 0.1861 zone 0.785 FP10 13 p_all 0.36
+  f14_sent:sent_sp_tr_old_share_dsur                         gain 0.0129 ll 0.1861 zone 0.819 FP10 13 p_all 0.36
+  f12b:R8_noop_off7                                          gain 0.0111 ll 0.1878 zone 0.805 FP10 12 p_all 0.73
+  f08:acf6                                                   gain 0.0101 ll 0.1889 zone 0.791 FP10 12 p_all 1.00
+  f14_sent:sent_sp_tr_old_dsur                               gain 0.0101 ll 0.1889 zone 0.783 FP10 15 p_all 1.00
+  f14_L36:p256_sp1_tr_straight                               gain 0.0093 ll 0.1897 zone 0.813 FP10 18 p_all 1.00
+  f08:acf2                                                   gain 0.0092 ll 0.1898 zone 0.821 FP10 16 p_all 1.00
+  f14_L36:p32_hd_visits_per1k                                gain 0.0089 ll 0.1900 zone 0.783 FP10 14 p_all 1.00
+  f14_L36:p32_hd_place_entropy|r                             gain 0.0089 ll 0.1900 zone 0.789 FP10 14 p_all 1.00
+  f14_L36:p32_sp_ans_first_rel                               gain 0.0087 ll 0.1903 zone 0.789 FP10 13 p_all 1.00 (moment-like)
+  f14_L36:st_sp1_tr_tok_dsur                                 gain 0.0087 ll 0.1903 zone 0.821 FP10 14 p_all 1.00
+  confirm f14_graph:K100_mv_back_share_dsur|r                ll 0.1850 dll -0.0151 [-0.0313; +0.0004] zone 0.811 FP10 8 p_ll 0.048 p_zone 0.048
+  confirm f12:R8_without_mathop                              ll 0.1850 dll -0.0152 [-0.0317; -0.0012] zone 0.795 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f12b:R8_noop                                       ll 0.1850 dll -0.0152 [-0.0317; -0.0012] zone 0.795 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f12b:R8_noop_off0                                  ll 0.1850 dll -0.0152 [-0.0317; -0.0012] zone 0.795 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f14_L36:p8_sp1_tr_same_dsur|r                      ll 0.1888 dll -0.0113 [-0.0237; +0.0007] zone 0.799 FP10 11 p_ll 0.048 p_zone 0.095
+  confirm f14_sent:sent_sp_tr_old_share_dsur                 ll 0.1874 dll -0.0127 [-0.0239; -0.0021] zone 0.821 FP10 17 p_ll 0.048 p_zone 0.048
+  confirm f12b:R8_noop_off7                                  ll 0.1889 dll -0.0112 [-0.0278; +0.0035] zone 0.801 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f08:acf6                                           ll 0.1918 dll -0.0083 [-0.0191; +0.0014] zone 0.780 FP10 14 p_ll 0.048 p_zone 0.048
+base noop = ['R8n', 'mom']
+  real pass 33s; base {'ll': np.float64(0.1845), 'auc': 0.881, 'auc_zone': 0.799, 'TP': 10, 'FP': 21, 'FP_at_TP10': 14}
+  null 1/10 63s
+  null 2/10 94s
+  null 3/10 124s
+  null 4/10 153s
+  null 5/10 182s
+  null 6/10 211s
+  null 7/10 240s
+  null 8/10 269s
+  null 9/10 297s
+  null 10/10 326s
+  f14_L36:p8_hd_visit_len                                    gain 0.0068 ll 0.1777 zone 0.827 FP10 11 p_all 0.18
+  f14_L36:p8_hd_visit_tok                                    gain 0.0068 ll 0.1777 zone 0.827 FP10 11 p_all 0.18
+  f14_sent:sent_sp_tr_same_share                             gain 0.0064 ll 0.1780 zone 0.833 FP10 25 p_all 0.64
+  f16:sent_sp_same                                           gain 0.0064 ll 0.1780 zone 0.833 FP10 25 p_all 0.64
+  f14_sent:sent_sp_tr_old_per1k                              gain 0.0062 ll 0.1782 zone 0.841 FP10 27 p_all 0.73
+  f14_L36:p256_sp_R8_tr|r                                    gain 0.0052 ll 0.1792 zone 0.831 FP10 18 p_all 0.73
+  f16:p8_sp1_ret_dsur                                        gain 0.0050 ll 0.1795 zone 0.811 FP10 14 p_all 0.82
+  f14_L36:p8_sp1_tr_same_dsur|r                              gain 0.0040 ll 0.1805 zone 0.825 FP10 8 p_all 1.00
+  f14_sent:sent_sp_mom_tr_same_share                         gain 0.0039 ll 0.1805 zone 0.839 FP10 18 p_all 1.00 (moment-like)
+  f14_L36:p32_sp_ans_first_rel                               gain 0.0038 ll 0.1807 zone 0.833 FP10 11 p_all 1.00 (moment-like)
+  f14_static:p8_st_gmm_k|r                                   gain 0.0037 ll 0.1808 zone 0.776 FP10 20 p_all 1.00
+  f14_L36:p32_sp_ans_others_after|r                          gain 0.0035 ll 0.1809 zone 0.843 FP10 11 p_all 1.00
+  f16:km4_in_o0                                              gain 0.0035 ll 0.1809 zone 0.843 FP10 17 p_all 1.00
+  f14_graph:K100_mv_back_share_dsur|r                        gain 0.0034 ll 0.1811 zone 0.795 FP10 25 p_all 1.00
+  f14_graph:K100_mv_new_share_dsur                           gain 0.0034 ll 0.1811 zone 0.817 FP10 11 p_all 1.00
+  confirm f14_L36:p8_hd_visit_len                            ll 0.1869 dll -0.0051 [-0.0184; +0.0101] zone 0.785 FP10 16 p_ll 0.048 p_zone 0.190
+  confirm f14_L36:p8_hd_visit_tok                            ll 0.1869 dll -0.0051 [-0.0184; +0.0101] zone 0.785 FP10 16 p_ll 0.048 p_zone 0.190
+  confirm f14_sent:sent_sp_tr_same_share                     ll 0.1841 dll -0.0079 [-0.0168; -0.0004] zone 0.833 FP10 14 p_ll 0.048 p_zone 0.048
+  confirm f16:sent_sp_same                                   ll 0.1841 dll -0.0079 [-0.0168; -0.0004] zone 0.833 FP10 14 p_ll 0.048 p_zone 0.048
+  confirm f14_sent:sent_sp_tr_old_per1k                      ll 0.1838 dll -0.0082 [-0.0179; +0.0006] zone 0.823 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f14_L36:p256_sp_R8_tr|r                            ll 0.1863 dll -0.0057 [-0.0157; +0.0030] zone 0.793 FP10 11 p_ll 0.048 p_zone 0.095
+  confirm f16:p8_sp1_ret_dsur                                ll 0.1890 dll -0.0030 [-0.0114; +0.0050] zone 0.787 FP10 15 p_ll 0.048 p_zone 0.095
+  confirm f14_L36:p8_sp1_tr_same_dsur|r                      ll 0.1860 dll -0.0060 [-0.0166; +0.0055] zone 0.801 FP10 9 p_ll 0.048 p_zone 0.143
+base noopW = ['R8n', 'mom', 'W']
+  real pass 34s; base {'ll': np.float64(0.193), 'auc': 0.857, 'auc_zone': 0.762, 'TP': 9, 'FP': 23, 'FP_at_TP10': 35}
+  null 1/10 66s
+  null 2/10 97s
+  null 3/10 127s
+  null 4/10 157s
+  null 5/10 187s
+  null 6/10 217s
+  null 7/10 247s
+  null 8/10 278s
+  null 9/10 307s
+  null 10/10 338s
+  f14_sent:sent_sp1_tr_len                                   gain 0.0096 ll 0.1834 zone 0.821 FP10 19 p_all 0.55
+  f14_L36:p8_sp1_tr_same_dsur|r                              gain 0.0086 ll 0.1844 zone 0.809 FP10 12 p_all 0.64
+  f14_graph:K100_mv_back_share_dsur|r                        gain 0.0085 ll 0.1845 zone 0.801 FP10 25 p_all 0.64
+  f14_sent:sent_sp_tr_old_per1k                              gain 0.0084 ll 0.1846 zone 0.811 FP10 28 p_all 0.64
+  f14_L36:p8_hd_visit_len                                    gain 0.0083 ll 0.1848 zone 0.809 FP10 18 p_all 0.73
+  f14_L36:p8_hd_visit_tok                                    gain 0.0083 ll 0.1848 zone 0.809 FP10 18 p_all 0.73
+  f14_sent:sent_sp_tr_same_share                             gain 0.0080 ll 0.1850 zone 0.811 FP10 25 p_all 0.82
+  f16:sent_sp_same                                           gain 0.0080 ll 0.1850 zone 0.811 FP10 25 p_all 0.82
+  f14_L36:st_sp1_tr_tok_dsur                                 gain 0.0071 ll 0.1859 zone 0.833 FP10 16 p_all 1.00
+  f14_L36:p256_sp_R8_tr|r                                    gain 0.0070 ll 0.1860 zone 0.819 FP10 17 p_all 1.00
+  f14_L36:st_hd_R8_in|r                                      gain 0.0069 ll 0.1862 zone 0.801 FP10 17 p_all 1.00
+  f14_L36:p8_hd_place_entropy                                gain 0.0068 ll 0.1862 zone 0.815 FP10 18 p_all 1.00
+  f14_L36:p32_hd_transits_per1k                              gain 0.0063 ll 0.1867 zone 0.807 FP10 18 p_all 1.00
+  f209_plus:E_wrM_mid_digit                                  gain 0.0062 ll 0.1868 zone 0.811 FP10 15 p_all 1.00
+  f16:km4_in_o0                                              gain 0.0062 ll 0.1869 zone 0.799 FP10 17 p_all 1.00
+  confirm f14_sent:sent_sp1_tr_len                           ll 0.1867 dll -0.0047 [-0.0095; -0.0001] zone 0.803 FP10 10 p_ll 0.048 p_zone 0.048
+  confirm f14_L36:p8_sp1_tr_same_dsur|r                      ll 0.1848 dll -0.0066 [-0.0163; +0.0035] zone 0.833 FP10 13 p_ll 0.048 p_zone 0.048
+  confirm f14_graph:K100_mv_back_share_dsur|r                ll 0.1863 dll -0.0051 [-0.0174; +0.0072] zone 0.797 FP10 7 p_ll 0.048 p_zone 0.095
+  confirm f14_sent:sent_sp_tr_old_per1k                      ll 0.1851 dll -0.0063 [-0.0137; -0.0000] zone 0.825 FP10 8 p_ll 0.048 p_zone 0.048
+  confirm f14_L36:p8_hd_visit_len                            ll 0.1880 dll -0.0033 [-0.0147; +0.0096] zone 0.787 FP10 17 p_ll 0.048 p_zone 0.190
+  confirm f14_L36:p8_hd_visit_tok                            ll 0.1880 dll -0.0033 [-0.0147; +0.0096] zone 0.787 FP10 17 p_ll 0.048 p_zone 0.190
+  confirm f14_sent:sent_sp_tr_same_share                     ll 0.1849 dll -0.0065 [-0.0127; -0.0011] zone 0.813 FP10 9 p_ll 0.048 p_zone 0.095
+  confirm f16:sent_sp_same                                   ll 0.1849 dll -0.0065 [-0.0127; -0.0011] zone 0.813 FP10 9 p_ll 0.048 p_zone 0.095
+saved ../17-pairs-with-r8/bases17.json 2031 s

@@ -1,0 +1,33 @@
+baseline (offset ensemble, reps 20): {'ll': np.float64(0.2001), 'auc': 0.883, 'auc_zone': 0.679, 'TP': 11, 'FP': 20, 'FP_at_TP10': 16}
+  A: 24 features x 8 offsets x 5 reps, real pass 17s
+    A null 10/50  185s
+    A null 20/50  338s
+    A null 30/50  497s
+    A null 40/50  668s
+    A null 50/50  826s
+  A done 826s: best p8_sp1_old|r gain 0.0040; null max median 0.0041 p95 0.0117
+  A3: 12 features x 8 offsets x 5 reps, real pass 8s
+    A3 null 10/50  84s
+    A3 null 20/50  161s
+    A3 null 30/50  238s
+    A3 null 40/50  315s
+    A3 null 50/50  392s
+  A3 done 392s: best p8_sp1_tr_old|m gain 0.0065; null max median 0.0029 p95 0.0098
+  B: 7 features x 8 offsets x 5 reps, real pass 4s
+    B null 10/100  49s
+    B null 20/100  94s
+    B null 30/100  138s
+    B null 40/100  182s
+    B null 50/100  226s
+    B null 60/100  269s
+    B null 70/100  312s
+    B null 80/100  355s
+    B null 90/100  398s
+    B null 100/100  441s
+  B done 441s: best wid_max gain 0.0007; null max median 0.0014 p95 0.0070
+confirm p8_sp1_old|r: {'ll': np.float64(0.1957), 'auc': 0.9, 'auc_zone': 0.748, 'TP': 12, 'FP': 24, 'FP_at_TP10': 15, 'dll': np.float64(-0.0045), 'ci': [np.float64(-0.0119), np.float64(0.0029)], 'shuf_ll': 0.203, 'p_ll': 0.065, 'shuf_auc_zone': 0.699, 'p_auc_zone': 0.226, 'shuf_FP_at_TP10': 16.0, 'p_FP_at_TP10': 0.194}  (78s)
+confirm p8_sp1_same|z: {'ll': np.float64(0.1977), 'auc': 0.897, 'auc_zone': 0.734, 'TP': 11, 'FP': 29, 'FP_at_TP10': 16, 'dll': np.float64(-0.0024), 'ci': [np.float64(-0.0072), np.float64(0.0021)], 'shuf_ll': 0.2031, 'p_ll': 0.065, 'shuf_auc_zone': 0.694, 'p_auc_zone': 0.161, 'shuf_FP_at_TP10': 16.0, 'p_FP_at_TP10': 0.774}  (77s)
+confirm p8_sp1_tr_old|m: {'ll': np.float64(0.1923), 'auc': 0.913, 'auc_zone': 0.778, 'TP': 12, 'FP': 31, 'FP_at_TP10': 16, 'dll': np.float64(-0.0078), 'ci': [np.float64(-0.0167), np.float64(0.0003)], 'shuf_ll': 0.2017, 'p_ll': 0.032, 'shuf_auc_zone': 0.7, 'p_auc_zone': 0.032, 'shuf_FP_at_TP10': 16.0, 'p_FP_at_TP10': 0.645}  (76s)
+confirm wid_max: {'ll': np.float64(0.1996), 'auc': 0.882, 'auc_zone': 0.734, 'TP': 11, 'FP': 21, 'FP_at_TP10': 16, 'dll': np.float64(-0.0006), 'ci': [np.float64(-0.0049), np.float64(0.004)], 'shuf_ll': 0.2006, 'p_ll': 0.258, 'shuf_auc_zone': 0.697, 'p_auc_zone': 0.226, 'shuf_FP_at_TP10': 16.0, 'p_FP_at_TP10': 0.774}  (75s)
+confirm dist_mean: {'ll': np.float64(0.2008), 'auc': 0.872, 'auc_zone': 0.709, 'TP': 12, 'FP': 21, 'FP_at_TP10': 16, 'dll': np.float64(0.0007), 'ci': [np.float64(-0.0022), np.float64(0.0041)], 'shuf_ll': 0.2015, 'p_ll': 0.323, 'shuf_auc_zone': 0.691, 'p_auc_zone': 0.387, 'shuf_FP_at_TP10': 16.0, 'p_FP_at_TP10': 0.774}  (76s)
+saved ../16-r8-split-length-free/eval16_pre.json 2046 s
