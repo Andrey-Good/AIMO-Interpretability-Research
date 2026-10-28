@@ -1,0 +1,111 @@
+{
+ "real_road": {
+  "k": 0,
+  "backbone": "A36_msd_lag128",
+  "pool": [
+   "p8_sp_tr_speed_dsur",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok_dsur",
+   "p256_sp1_radius_place_rel",
+   "p256_sp1_radius_visit_rel",
+   "p8_sp_tr_len",
+   "p8_sp_tr_tok",
+   "p32_sp_n_visits_dsur",
+   "p32_sp_n_transits_dsur",
+   "st4096_rqa5_Lmax_rel",
+   "cl3_revisit",
+   "hes_maybe",
+   "p8_sp1_tr_old_dsur",
+   "p256_sp1_jitter_in_over_tr",
+   "p256_sp1_jitter_in_over_tr_dsur",
+   "D36_auc"
+  ],
+  "n_kept": 17,
+  "ll_srclen": 0.1651,
+  "ll_start": 0.1524,
+  "improvers": [
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_len",
+   "D36_auc",
+   "p8_sp_tr_speed_dsur",
+   "st4096_rqa5_Lmax_rel",
+   "hes_maybe",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "best": [
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_len_dsur",
+   "D36_auc",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "ll_best": 0.1294,
+  "ll_lr1_pool": 0.1371,
+  "seconds": 17,
+  "ll_best_check": 0.1294,
+  "auc_nr_best": 0.979,
+  "auc_nrb_best": 0.925,
+  "fp_best": 4
+ },
+ "n_perm": 100,
+ "auc_nr_best": {
+  "real": 0.979,
+  "p": 0.12871287128712872,
+  "null_q05_50_95": [
+   0.854,
+   0.942,
+   0.986
+  ]
+ },
+ "auc_nrb_best": {
+  "real": 0.925,
+  "p": 0.019801980198019802,
+  "null_q05_50_95": [
+   0.683,
+   0.83,
+   0.904
+  ]
+ },
+ "fp_best": {
+  "real": 4,
+  "p": 0.43564356435643564,
+  "null_q05_50_95": [
+   1.0,
+   6.0,
+   28.049999999999997
+  ]
+ },
+ "ll_best": {
+  "real": 0.1294,
+  "p": 0.0594059405940594,
+  "null_q05_50_95": [
+   0.1295,
+   0.1381,
+   0.1494
+  ]
+ },
+ "ll_lr1_pool": {
+  "real": 0.1371,
+  "p": 0.5544554455445545,
+  "null_q05_50_95": [
+   0.125,
+   0.1355,
+   0.1534
+  ]
+ },
+ "ll_start": {
+  "real": 0.1524,
+  "p": 0.009900990099009901,
+  "null_q05_50_95": [
+   0.1568,
+   0.1627,
+   0.1679
+  ]
+ },
+ "null_best_gain_vs_srclen": [
+  -0.0363,
+  -0.0268,
+  -0.0141
+ ],
+ "real_best_gain_vs_srclen": -0.0357
+}
