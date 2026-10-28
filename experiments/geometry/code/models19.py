@@ -122,10 +122,15 @@ def one_rep(d, designs, model, r, y=None, pca=False):
     return p
 
 
+def slim(d):
+    """only what one_rep needs: the workers must not receive the feature tables (d['col'] holds all of them)"""
+    return {k: d[k] for k in ("soft", "W", "strat", "n")}
+
+
 def oof(d, jobs):
     """jobs: dict name -> (designs, model, pca); returns name -> mean out-of-fold prediction over reps"""
-    keys = list(jobs); reps = d["reps"]; jl = [(k, r) for k in keys for r in range(reps)]
-    res = Parallel(n_jobs=H.JOBS)(delayed(one_rep)(d, jobs[k][0], jobs[k][1], r, None, jobs[k][2]) for k, r in jl)
+    keys = list(jobs); reps = d["reps"]; jl = [(k, r) for k in keys for r in range(reps)]; ds = slim(d)
+    res = Parallel(n_jobs=H.JOBS)(delayed(one_rep)(ds, jobs[k][0], jobs[k][1], r, None, jobs[k][2]) for k, r in jl)
     out = {k: np.zeros(d["n"]) for k in keys}
     for (k, r), p in zip(jl, res):
         out[k] += p / reps
@@ -137,7 +142,7 @@ def null_runs(d, designs, model, pca, n=20, reps=3):
     rng = np.random.default_rng(7); lls = []
     for s in range(n):
         pm = rng.permutation(d["n"]); e = dict(d); e["soft"], e["W"], e["strat"], e["hard"] = d["soft"][pm], d["W"][pm], d["strat"][pm], d["hard"][pm]
-        ps = Parallel(n_jobs=H.JOBS)(delayed(one_rep)(e, designs, model, r, None, pca) for r in range(reps))
+        ps = Parallel(n_jobs=H.JOBS)(delayed(one_rep)(slim(e), designs, model, r, None, pca) for r in range(reps))
         lls.append(report(e, np.mean(ps, 0))["ll"])
     return lls
 

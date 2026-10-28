@@ -1,0 +1,11 @@
+real done: 2702 features, base [source, length]: {'ll': 0.1648, 'auc_nr': 0.583, 'auc_nrb': 0.774, 'fp_at_k': 50, 'k': 4}  1771s
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 4 leaked folder objects to clean up at shutdown
+  warnings.warn(
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:375: UserWarning: resource_tracker: C:\Users\urako\AppData\Local\Temp\joblib_memmapping_folder_40836_909a159f5e384e3fb2434b158960dbe4_1d79fd6f405b438faaaa0c8edbdfacb3: FileNotFoundError(2, 'The system cannot find the file specified')
+  warnings.warn(f"resource_tracker: {name}: {e!r}")
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:375: UserWarning: resource_tracker: C:\Users\urako\AppData\Local\Temp\joblib_memmapping_folder_40836_909a159f5e384e3fb2434b158960dbe4_f1da179f89804391a7f963b7af4e7a7c: FileNotFoundError(2, 'The system cannot find the file specified')
+  warnings.warn(f"resource_tracker: {name}: {e!r}")
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:375: UserWarning: resource_tracker: C:\Users\urako\AppData\Local\Temp\joblib_memmapping_folder_40836_b64bc984a1d049ed8cb88619d3042228_d4369e0b7b30472b837ab76e40662651: FileNotFoundError(2, 'The system cannot find the file specified')
+  warnings.warn(f"resource_tracker: {name}: {e!r}")
+C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:375: UserWarning: resource_tracker: C:\Users\urako\AppData\Local\Temp\joblib_memmapping_folder_40836_909a159f5e384e3fb2434b158960dbe4_d25e1a67a7404c30a025bdef6f882e9c: FileNotFoundError(2, 'The system cannot find the file specified')
+  warnings.warn(f"resource_tracker: {name}: {e!r}")

@@ -1,0 +1,4153 @@
+{
+ "alive_families": [
+  "01A память пути (R_w, MSD)",
+  "01B форма облака",
+  "04 части R8, кластеры медл. пути",
+  "08 лексика, скачки, черновик, начало",
+  "10 медл. оси, кандидаты, неуверенность",
+  "13 фазы вокруг ответа",
+  "14 кучки и переходы",
+  "текст условия и ответа"
+ ],
+ "backbone": "A36_msd_lag128",
+ "screens": {
+  "pair": {
+   "lr2": {
+    "best": [
+     [
+      "p8_sp_tr_len_dsur",
+      -0.0127
+     ],
+     [
+      "p8_sp_tr_tok_dsur",
+      -0.0127
+     ],
+     [
+      "p8_sp_tr_len",
+      -0.0109
+     ],
+     [
+      "p8_sp_tr_tok",
+      -0.0109
+     ],
+     [
+      "p8_sp1_tr_old_dsur",
+      -0.0089
+     ],
+     [
+      "p8_sp_tr_speed_dsur",
+      -0.0081
+     ],
+     [
+      "p32_sp_mom_returns",
+      -0.0077
+     ],
+     [
+      "p32_hd_radius_place_rel",
+      -0.006
+     ],
+     [
+      "p8_sp1_visit_len",
+      -0.0059
+     ],
+     [
+      "p8_sp1_visit_tok",
+      -0.0059
+     ],
+     [
+      "p8_sp_tr_speed",
+      -0.0058
+     ],
+     [
+      "p8_sp_tr_straight",
+      -0.0056
+     ],
+     [
+      "verbal_run_max_share",
+      -0.0055
+     ],
+     [
+      "st4096_rqa10_Lmax_rel",
+      -0.0053
+     ],
+     [
+      "hes_maybe",
+      -0.0049
+     ]
+    ],
+    "null_best": [
+     -0.0114,
+     -0.0061,
+     -0.0061,
+     -0.0143,
+     -0.0087,
+     -0.0055,
+     -0.0046,
+     -0.0074,
+     -0.0053,
+     -0.011
+    ],
+    "p_best": 0.18181818181818182
+   },
+   "gb2": {
+    "best": [
+     [
+      "p8_sp1_tr_old_dsur",
+      -0.011
+     ],
+     [
+      "p8_sp_tr_len",
+      -0.0087
+     ],
+     [
+      "p8_sp_tr_tok",
+      -0.0087
+     ],
+     [
+      "st_sp1_tr_old_dsur",
+      -0.0075
+     ],
+     [
+      "A36_msd_lag2048",
+      -0.0073
+     ],
+     [
+      "p8_sp_tr_speed_dsur",
+      -0.0072
+     ],
+     [
+      "st_sp1_visit_len",
+      -0.0068
+     ],
+     [
+      "p8_sp1_tr_old_per1k_dsur",
+      -0.0062
+     ],
+     [
+      "steps_per1k",
+      -0.0059
+     ],
+     [
+      "st_sp1_R8_tr",
+      -0.0058
+     ],
+     [
+      "st_sp_mom_tr_per1k",
+      -0.0056
+     ],
+     [
+      "st_sp1_radius_place_rel",
+      -0.005
+     ],
+     [
+      "p256_sp1_transits_per1k_dsur",
+      -0.0047
+     ],
+     [
+      "p256_sp1_visits_per1k_dsur",
+      -0.0047
+     ],
+     [
+      "p32_hd_n_places",
+      -0.0047
+     ]
+    ],
+    "null_best": [
+     -0.0158,
+     -0.0099,
+     -0.014,
+     -0.0161,
+     -0.0145,
+     -0.0119,
+     -0.0082,
+     -0.0077,
+     -0.0129,
+     -0.0092
+    ],
+    "p_best": 0.6363636363636364
+   }
+  },
+  "triple": {
+   "lr2": {
+    "best": [
+     [
+      "p8_sp_tr_len_dsur",
+      -0.012
+     ],
+     [
+      "p8_sp_tr_tok_dsur",
+      -0.012
+     ],
+     [
+      "p8_sp1_tr_old_dsur",
+      -0.0115
+     ],
+     [
+      "p8_sp_tr_len",
+      -0.0112
+     ],
+     [
+      "p8_sp_tr_tok",
+      -0.0112
+     ],
+     [
+      "p32_sp_mom_returns",
+      -0.008
+     ],
+     [
+      "p8_sp1_visit_len",
+      -0.0066
+     ],
+     [
+      "p8_sp1_visit_tok",
+      -0.0066
+     ],
+     [
+      "p8_sp_tr_speed_dsur",
+      -0.0066
+     ],
+     [
+      "verbal_run_max_share",
+      -0.0064
+     ],
+     [
+      "p32_hd_radius_place_rel",
+      -0.0056
+     ],
+     [
+      "st4096_rqa10_Lmax_rel",
+      -0.0056
+     ],
+     [
+      "p32_hd_radius_visit_rel",
+      -0.0055
+     ],
+     [
+      "p32_hd_transits_per1k",
+      -0.0053
+     ],
+     [
+      "prompt_max_digits",
+      -0.0052
+     ]
+    ],
+    "null_best": [
+     -0.0106,
+     -0.0058,
+     -0.0056,
+     -0.0142,
+     -0.0102,
+     -0.0059,
+     -0.0059,
+     -0.007,
+     -0.0058,
+     -0.0112
+    ],
+    "p_best": 0.18181818181818182
+   },
+   "gb2": {
+    "best": [
+     [
+      "p8_sp1_tr_old_dsur",
+      -0.0101
+     ],
+     [
+      "p8_sp_tr_len",
+      -0.0094
+     ],
+     [
+      "p8_sp_tr_tok",
+      -0.0094
+     ],
+     [
+      "p8_sp_tr_speed_dsur",
+      -0.0074
+     ],
+     [
+      "st_sp1_R8_tr",
+      -0.007
+     ],
+     [
+      "B36_top1_med_w256",
+      -0.0067
+     ],
+     [
+      "p32_sp_radius_visit_rel_dsur",
+      -0.0064
+     ],
+     [
+      "st_sp1_tr_old_dsur",
+      -0.0064
+     ],
+     [
+      "p8_sp1_jitter_in_over_tr",
+      -0.0063
+     ],
+     [
+      "A36_msd_lag2048",
+      -0.0061
+     ],
+     [
+      "st_sp_mom_tr_per1k_dsur",
+      -0.0061
+     ],
+     [
+      "st_sp_jitter_in_over_tr_dsur",
+      -0.0057
+     ],
+     [
+      "st_sp1_tr_same_dsur",
+      -0.0056
+     ],
+     [
+      "verbal_run_max_share",
+      -0.0054
+     ],
+     [
+      "p8_sp1_tr_len_dsur",
+      -0.0051
+     ]
+    ],
+    "null_best": [
+     -0.0179,
+     -0.0089,
+     -0.0147,
+     -0.0134,
+     -0.0135,
+     -0.0113,
+     -0.011,
+     -0.0107,
+     -0.0117,
+     -0.0127
+    ],
+    "p_best": 0.9090909090909091
+   }
+  }
+ },
+ "confirm": {
+  "pair: base | gb1": {
+   "ll": 0.1585,
+   "auc_nr": 0.647,
+   "auc_nrb": 0.798,
+   "fp_at_k": 75,
+   "k": 4,
+   "dll_const": -0.0054,
+   "ci_const": [
+    -0.0213,
+    0.0095
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair: base | gb2": {
+   "ll": 0.1602,
+   "auc_nr": 0.624,
+   "auc_nrb": 0.785,
+   "fp_at_k": 96,
+   "k": 4,
+   "dll_const": -0.0037,
+   "ci_const": [
+    -0.0178,
+    0.0099
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair: base | gb3": {
+   "ll": 0.162,
+   "auc_nr": 0.622,
+   "auc_nrb": 0.776,
+   "fp_at_k": 94,
+   "k": 4,
+   "dll_const": -0.0019,
+   "ci_const": [
+    -0.0192,
+    0.0151
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair: base | lr2": {
+   "ll": 0.1548,
+   "auc_nr": 0.783,
+   "auc_nrb": 0.88,
+   "fp_at_k": 32,
+   "k": 4,
+   "dll_const": -0.0091,
+   "ci_const": [
+    -0.0259,
+    0.0042
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair: base | lr1": {
+   "ll": 0.1552,
+   "auc_nr": 0.784,
+   "auc_nrb": 0.881,
+   "fp_at_k": 31,
+   "k": 4,
+   "dll_const": -0.0086,
+   "ci_const": [
+    -0.0267,
+    0.0053
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair: p8_sp_tr_len_dsur | gb1": {
+   "ll": 0.1543,
+   "auc_nr": 0.807,
+   "auc_nrb": 0.856,
+   "fp_at_k": 44,
+   "k": 4,
+   "dll_const": -0.0096,
+   "ci_const": [
+    -0.0256,
+    0.0017
+   ],
+   "dll_base": -0.0041,
+   "ci_base": [
+    -0.0144,
+    0.0042
+   ]
+  },
+  "pair: p8_sp_tr_len_dsur | gb2": {
+   "ll": 0.1572,
+   "auc_nr": 0.831,
+   "auc_nrb": 0.874,
+   "fp_at_k": 55,
+   "k": 4,
+   "dll_const": -0.0067,
+   "ci_const": [
+    -0.0248,
+    0.0071
+   ],
+   "dll_base": -0.003,
+   "ci_base": [
+    -0.0112,
+    0.0041
+   ]
+  },
+  "pair: p8_sp_tr_len_dsur | gb3": {
+   "ll": 0.1618,
+   "auc_nr": 0.815,
+   "auc_nrb": 0.863,
+   "fp_at_k": 51,
+   "k": 4,
+   "dll_const": -0.0021,
+   "ci_const": [
+    -0.0185,
+    0.0123
+   ],
+   "dll_base": -0.0002,
+   "ci_base": [
+    -0.0073,
+    0.0064
+   ]
+  },
+  "pair: p8_sp_tr_len_dsur | lr2": {
+   "ll": 0.1421,
+   "auc_nr": 0.913,
+   "auc_nrb": 0.9,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0217,
+   "ci_const": [
+    -0.0476,
+    -0.0035
+   ],
+   "dll_base": -0.0126,
+   "ci_base": [
+    -0.0282,
+    0.0004
+   ]
+  },
+  "pair: p8_sp_tr_len_dsur | lr1": {
+   "ll": 0.1426,
+   "auc_nr": 0.912,
+   "auc_nrb": 0.898,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0213,
+   "ci_const": [
+    -0.0481,
+    -0.0021
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0283,
+    0.0005
+   ]
+  },
+  "pair: p8_sp_tr_tok_dsur | gb1": {
+   "ll": 0.1543,
+   "auc_nr": 0.807,
+   "auc_nrb": 0.856,
+   "fp_at_k": 44,
+   "k": 4,
+   "dll_const": -0.0096,
+   "ci_const": [
+    -0.0256,
+    0.0017
+   ],
+   "dll_base": -0.0041,
+   "ci_base": [
+    -0.0144,
+    0.0042
+   ]
+  },
+  "pair: p8_sp_tr_tok_dsur | gb2": {
+   "ll": 0.1572,
+   "auc_nr": 0.831,
+   "auc_nrb": 0.874,
+   "fp_at_k": 55,
+   "k": 4,
+   "dll_const": -0.0067,
+   "ci_const": [
+    -0.0248,
+    0.0071
+   ],
+   "dll_base": -0.003,
+   "ci_base": [
+    -0.0112,
+    0.0041
+   ]
+  },
+  "pair: p8_sp_tr_tok_dsur | gb3": {
+   "ll": 0.1618,
+   "auc_nr": 0.815,
+   "auc_nrb": 0.863,
+   "fp_at_k": 51,
+   "k": 4,
+   "dll_const": -0.0021,
+   "ci_const": [
+    -0.0185,
+    0.0123
+   ],
+   "dll_base": -0.0002,
+   "ci_base": [
+    -0.0073,
+    0.0064
+   ]
+  },
+  "pair: p8_sp_tr_tok_dsur | lr2": {
+   "ll": 0.1421,
+   "auc_nr": 0.913,
+   "auc_nrb": 0.9,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0217,
+   "ci_const": [
+    -0.0476,
+    -0.0035
+   ],
+   "dll_base": -0.0126,
+   "ci_base": [
+    -0.0282,
+    0.0004
+   ]
+  },
+  "pair: p8_sp_tr_tok_dsur | lr1": {
+   "ll": 0.1426,
+   "auc_nr": 0.912,
+   "auc_nrb": 0.898,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0213,
+   "ci_const": [
+    -0.0481,
+    -0.0021
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0283,
+    0.0005
+   ]
+  },
+  "pair: p8_sp_tr_len | gb1": {
+   "ll": 0.1516,
+   "auc_nr": 0.801,
+   "auc_nrb": 0.862,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0123,
+   "ci_const": [
+    -0.0303,
+    0.001
+   ],
+   "dll_base": -0.0068,
+   "ci_base": [
+    -0.0222,
+    0.0054
+   ]
+  },
+  "pair: p8_sp_tr_len | gb2": {
+   "ll": 0.1513,
+   "auc_nr": 0.835,
+   "auc_nrb": 0.883,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0126,
+   "ci_const": [
+    -0.0329,
+    0.0035
+   ],
+   "dll_base": -0.0089,
+   "ci_base": [
+    -0.0245,
+    0.0034
+   ]
+  },
+  "pair: p8_sp_tr_len | gb3": {
+   "ll": 0.1524,
+   "auc_nr": 0.773,
+   "auc_nrb": 0.845,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0115,
+   "ci_const": [
+    -0.0316,
+    0.0043
+   ],
+   "dll_base": -0.0095,
+   "ci_base": [
+    -0.0249,
+    0.0028
+   ]
+  },
+  "pair: p8_sp_tr_len | lr2": {
+   "ll": 0.1437,
+   "auc_nr": 0.911,
+   "auc_nrb": 0.904,
+   "fp_at_k": 9,
+   "k": 4,
+   "dll_const": -0.0201,
+   "ci_const": [
+    -0.046,
+    -0.0019
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0276,
+    0.0027
+   ]
+  },
+  "pair: p8_sp_tr_len | lr1": {
+   "ll": 0.1443,
+   "auc_nr": 0.91,
+   "auc_nrb": 0.9,
+   "fp_at_k": 9,
+   "k": 4,
+   "dll_const": -0.0195,
+   "ci_const": [
+    -0.046,
+    -0.0003
+   ],
+   "dll_base": -0.0109,
+   "ci_base": [
+    -0.0273,
+    0.0025
+   ]
+  },
+  "pair: p8_sp_tr_tok | gb1": {
+   "ll": 0.1516,
+   "auc_nr": 0.801,
+   "auc_nrb": 0.862,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0123,
+   "ci_const": [
+    -0.0303,
+    0.001
+   ],
+   "dll_base": -0.0068,
+   "ci_base": [
+    -0.0222,
+    0.0054
+   ]
+  },
+  "pair: p8_sp_tr_tok | gb2": {
+   "ll": 0.1513,
+   "auc_nr": 0.835,
+   "auc_nrb": 0.883,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0126,
+   "ci_const": [
+    -0.0329,
+    0.0035
+   ],
+   "dll_base": -0.0089,
+   "ci_base": [
+    -0.0245,
+    0.0034
+   ]
+  },
+  "pair: p8_sp_tr_tok | gb3": {
+   "ll": 0.1524,
+   "auc_nr": 0.773,
+   "auc_nrb": 0.845,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0115,
+   "ci_const": [
+    -0.0316,
+    0.0043
+   ],
+   "dll_base": -0.0095,
+   "ci_base": [
+    -0.0249,
+    0.0028
+   ]
+  },
+  "pair: p8_sp_tr_tok | lr2": {
+   "ll": 0.1437,
+   "auc_nr": 0.911,
+   "auc_nrb": 0.904,
+   "fp_at_k": 9,
+   "k": 4,
+   "dll_const": -0.0201,
+   "ci_const": [
+    -0.046,
+    -0.0019
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0276,
+    0.0027
+   ]
+  },
+  "pair: p8_sp_tr_tok | lr1": {
+   "ll": 0.1443,
+   "auc_nr": 0.91,
+   "auc_nrb": 0.9,
+   "fp_at_k": 9,
+   "k": 4,
+   "dll_const": -0.0195,
+   "ci_const": [
+    -0.046,
+    -0.0003
+   ],
+   "dll_base": -0.0109,
+   "ci_base": [
+    -0.0273,
+    0.0025
+   ]
+  },
+  "pair: p8_sp1_tr_old_dsur | gb1": {
+   "ll": 0.1569,
+   "auc_nr": 0.662,
+   "auc_nrb": 0.807,
+   "fp_at_k": 42,
+   "k": 4,
+   "dll_const": -0.007,
+   "ci_const": [
+    -0.0219,
+    0.0049
+   ],
+   "dll_base": -0.0016,
+   "ci_base": [
+    -0.0077,
+    0.0051
+   ]
+  },
+  "pair: p8_sp1_tr_old_dsur | gb2": {
+   "ll": 0.1491,
+   "auc_nr": 0.67,
+   "auc_nrb": 0.793,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0148,
+   "ci_const": [
+    -0.0386,
+    0.0043
+   ],
+   "dll_base": -0.0111,
+   "ci_base": [
+    -0.0265,
+    0.0022
+   ]
+  },
+  "pair: p8_sp1_tr_old_dsur | gb3": {
+   "ll": 0.1504,
+   "auc_nr": 0.642,
+   "auc_nrb": 0.78,
+   "fp_at_k": 19,
+   "k": 4,
+   "dll_const": -0.0135,
+   "ci_const": [
+    -0.0384,
+    0.0079
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.0259,
+    0.001
+   ]
+  },
+  "pair: p8_sp1_tr_old_dsur | lr2": {
+   "ll": 0.1461,
+   "auc_nr": 0.85,
+   "auc_nrb": 0.851,
+   "fp_at_k": 22,
+   "k": 4,
+   "dll_const": -0.0178,
+   "ci_const": [
+    -0.0442,
+    0.0006
+   ],
+   "dll_base": -0.0087,
+   "ci_base": [
+    -0.0221,
+    0.0021
+   ]
+  },
+  "pair: p8_sp1_tr_old_dsur | lr1": {
+   "ll": 0.1468,
+   "auc_nr": 0.855,
+   "auc_nrb": 0.855,
+   "fp_at_k": 17,
+   "k": 4,
+   "dll_const": -0.0171,
+   "ci_const": [
+    -0.0451,
+    0.0032
+   ],
+   "dll_base": -0.0084,
+   "ci_base": [
+    -0.0218,
+    0.0022
+   ]
+  },
+  "pair: p8_sp_tr_speed_dsur | gb1": {
+   "ll": 0.1557,
+   "auc_nr": 0.831,
+   "auc_nrb": 0.875,
+   "fp_at_k": 32,
+   "k": 4,
+   "dll_const": -0.0082,
+   "ci_const": [
+    -0.0212,
+    0.0019
+   ],
+   "dll_base": -0.0027,
+   "ci_base": [
+    -0.0163,
+    0.0083
+   ]
+  },
+  "pair: p8_sp_tr_speed_dsur | gb2": {
+   "ll": 0.1535,
+   "auc_nr": 0.866,
+   "auc_nrb": 0.895,
+   "fp_at_k": 21,
+   "k": 4,
+   "dll_const": -0.0104,
+   "ci_const": [
+    -0.0305,
+    0.006
+   ],
+   "dll_base": -0.0067,
+   "ci_base": [
+    -0.0246,
+    0.0065
+   ]
+  },
+  "pair: p8_sp_tr_speed_dsur | gb3": {
+   "ll": 0.156,
+   "auc_nr": 0.867,
+   "auc_nrb": 0.888,
+   "fp_at_k": 21,
+   "k": 4,
+   "dll_const": -0.0079,
+   "ci_const": [
+    -0.0279,
+    0.0095
+   ],
+   "dll_base": -0.006,
+   "ci_base": [
+    -0.0247,
+    0.008
+   ]
+  },
+  "pair: p8_sp_tr_speed_dsur | lr2": {
+   "ll": 0.1465,
+   "auc_nr": 0.913,
+   "auc_nrb": 0.916,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0174,
+   "ci_const": [
+    -0.0375,
+    -0.0023
+   ],
+   "dll_base": -0.0083,
+   "ci_base": [
+    -0.021,
+    0.0016
+   ]
+  },
+  "pair: p8_sp_tr_speed_dsur | lr1": {
+   "ll": 0.1467,
+   "auc_nr": 0.912,
+   "auc_nrb": 0.916,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0172,
+   "ci_const": [
+    -0.0387,
+    -0.0007
+   ],
+   "dll_base": -0.0085,
+   "ci_base": [
+    -0.021,
+    0.0012
+   ]
+  },
+  "pair: p32_sp_mom_returns | gb1": {
+   "ll": 0.1599,
+   "auc_nr": 0.639,
+   "auc_nrb": 0.798,
+   "fp_at_k": 46,
+   "k": 4,
+   "dll_const": -0.004,
+   "ci_const": [
+    -0.0156,
+    0.0067
+   ],
+   "dll_base": 0.0014,
+   "ci_base": [
+    -0.0041,
+    0.0081
+   ]
+  },
+  "pair: p32_sp_mom_returns | gb2": {
+   "ll": 0.1628,
+   "auc_nr": 0.609,
+   "auc_nrb": 0.777,
+   "fp_at_k": 34,
+   "k": 4,
+   "dll_const": -0.0011,
+   "ci_const": [
+    -0.0154,
+    0.0141
+   ],
+   "dll_base": 0.0026,
+   "ci_base": [
+    -0.0068,
+    0.0135
+   ]
+  },
+  "pair: p32_sp_mom_returns | gb3": {
+   "ll": 0.1627,
+   "auc_nr": 0.595,
+   "auc_nrb": 0.769,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0012,
+   "ci_const": [
+    -0.017,
+    0.0157
+   ],
+   "dll_base": 0.0008,
+   "ci_base": [
+    -0.0097,
+    0.0121
+   ]
+  },
+  "pair: p32_sp_mom_returns | lr2": {
+   "ll": 0.1471,
+   "auc_nr": 0.88,
+   "auc_nrb": 0.887,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0167,
+   "ci_const": [
+    -0.0393,
+    0.0024
+   ],
+   "dll_base": -0.0076,
+   "ci_base": [
+    -0.0216,
+    0.0036
+   ]
+  },
+  "pair: p32_sp_mom_returns | lr1": {
+   "ll": 0.1481,
+   "auc_nr": 0.882,
+   "auc_nrb": 0.895,
+   "fp_at_k": 17,
+   "k": 4,
+   "dll_const": -0.0158,
+   "ci_const": [
+    -0.0399,
+    0.0051
+   ],
+   "dll_base": -0.0071,
+   "ci_base": [
+    -0.0206,
+    0.0043
+   ]
+  },
+  "pair: p32_hd_radius_place_rel | gb1": {
+   "ll": 0.1589,
+   "auc_nr": 0.643,
+   "auc_nrb": 0.781,
+   "fp_at_k": 45,
+   "k": 4,
+   "dll_const": -0.005,
+   "ci_const": [
+    -0.0223,
+    0.0121
+   ],
+   "dll_base": 0.0004,
+   "ci_base": [
+    -0.0043,
+    0.0051
+   ]
+  },
+  "pair: p32_hd_radius_place_rel | gb2": {
+   "ll": 0.1593,
+   "auc_nr": 0.646,
+   "auc_nrb": 0.758,
+   "fp_at_k": 40,
+   "k": 4,
+   "dll_const": -0.0046,
+   "ci_const": [
+    -0.0244,
+    0.0137
+   ],
+   "dll_base": -0.0009,
+   "ci_base": [
+    -0.0098,
+    0.0071
+   ]
+  },
+  "pair: p32_hd_radius_place_rel | gb3": {
+   "ll": 0.1638,
+   "auc_nr": 0.636,
+   "auc_nrb": 0.722,
+   "fp_at_k": 42,
+   "k": 4,
+   "dll_const": -0.0001,
+   "ci_const": [
+    -0.017,
+    0.0169
+   ],
+   "dll_base": 0.0018,
+   "ci_base": [
+    -0.0047,
+    0.0086
+   ]
+  },
+  "pair: p32_hd_radius_place_rel | lr2": {
+   "ll": 0.1491,
+   "auc_nr": 0.82,
+   "auc_nrb": 0.852,
+   "fp_at_k": 19,
+   "k": 4,
+   "dll_const": -0.0148,
+   "ci_const": [
+    -0.0378,
+    0.0024
+   ],
+   "dll_base": -0.0057,
+   "ci_base": [
+    -0.0146,
+    0.0013
+   ]
+  },
+  "pair: p32_hd_radius_place_rel | lr1": {
+   "ll": 0.1495,
+   "auc_nr": 0.818,
+   "auc_nrb": 0.856,
+   "fp_at_k": 19,
+   "k": 4,
+   "dll_const": -0.0144,
+   "ci_const": [
+    -0.0377,
+    0.0032
+   ],
+   "dll_base": -0.0058,
+   "ci_base": [
+    -0.0146,
+    0.0013
+   ]
+  },
+  "pair: p8_sp1_visit_len | gb1": {
+   "ll": 0.1583,
+   "auc_nr": 0.644,
+   "auc_nrb": 0.787,
+   "fp_at_k": 114,
+   "k": 4,
+   "dll_const": -0.0056,
+   "ci_const": [
+    -0.0208,
+    0.0068
+   ],
+   "dll_base": -0.0001,
+   "ci_base": [
+    -0.0052,
+    0.0052
+   ]
+  },
+  "pair: p8_sp1_visit_len | gb2": {
+   "ll": 0.1607,
+   "auc_nr": 0.681,
+   "auc_nrb": 0.782,
+   "fp_at_k": 96,
+   "k": 4,
+   "dll_const": -0.0032,
+   "ci_const": [
+    -0.0202,
+    0.0126
+   ],
+   "dll_base": 0.0005,
+   "ci_base": [
+    -0.005,
+    0.0057
+   ]
+  },
+  "pair: p8_sp1_visit_len | gb3": {
+   "ll": 0.1624,
+   "auc_nr": 0.691,
+   "auc_nrb": 0.789,
+   "fp_at_k": 95,
+   "k": 4,
+   "dll_const": -0.0015,
+   "ci_const": [
+    -0.0173,
+    0.0137
+   ],
+   "dll_base": 0.0004,
+   "ci_base": [
+    -0.0046,
+    0.0055
+   ]
+  },
+  "pair: p8_sp1_visit_len | lr2": {
+   "ll": 0.1486,
+   "auc_nr": 0.841,
+   "auc_nrb": 0.851,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0153,
+   "ci_const": [
+    -0.0395,
+    0.0021
+   ],
+   "dll_base": -0.0062,
+   "ci_base": [
+    -0.0207,
+    0.0055
+   ]
+  },
+  "pair: p8_sp1_visit_len | lr1": {
+   "ll": 0.1501,
+   "auc_nr": 0.837,
+   "auc_nrb": 0.852,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0138,
+   "ci_const": [
+    -0.038,
+    0.0039
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.0182,
+    0.0057
+   ]
+  },
+  "pair: p8_sp1_visit_tok | gb1": {
+   "ll": 0.1583,
+   "auc_nr": 0.644,
+   "auc_nrb": 0.787,
+   "fp_at_k": 114,
+   "k": 4,
+   "dll_const": -0.0056,
+   "ci_const": [
+    -0.0208,
+    0.0068
+   ],
+   "dll_base": -0.0001,
+   "ci_base": [
+    -0.0052,
+    0.0052
+   ]
+  },
+  "pair: p8_sp1_visit_tok | gb2": {
+   "ll": 0.1607,
+   "auc_nr": 0.681,
+   "auc_nrb": 0.782,
+   "fp_at_k": 96,
+   "k": 4,
+   "dll_const": -0.0032,
+   "ci_const": [
+    -0.0202,
+    0.0126
+   ],
+   "dll_base": 0.0005,
+   "ci_base": [
+    -0.005,
+    0.0057
+   ]
+  },
+  "pair: p8_sp1_visit_tok | gb3": {
+   "ll": 0.1624,
+   "auc_nr": 0.691,
+   "auc_nrb": 0.789,
+   "fp_at_k": 95,
+   "k": 4,
+   "dll_const": -0.0015,
+   "ci_const": [
+    -0.0173,
+    0.0137
+   ],
+   "dll_base": 0.0004,
+   "ci_base": [
+    -0.0046,
+    0.0055
+   ]
+  },
+  "pair: p8_sp1_visit_tok | lr2": {
+   "ll": 0.1486,
+   "auc_nr": 0.841,
+   "auc_nrb": 0.851,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0153,
+   "ci_const": [
+    -0.0395,
+    0.0021
+   ],
+   "dll_base": -0.0062,
+   "ci_base": [
+    -0.0207,
+    0.0055
+   ]
+  },
+  "pair: p8_sp1_visit_tok | lr1": {
+   "ll": 0.1501,
+   "auc_nr": 0.837,
+   "auc_nrb": 0.852,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0138,
+   "ci_const": [
+    -0.038,
+    0.0039
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.0182,
+    0.0057
+   ]
+  },
+  "triple: base | gb1": {
+   "ll": 0.1617,
+   "auc_nr": 0.632,
+   "auc_nrb": 0.801,
+   "fp_at_k": 73,
+   "k": 4,
+   "dll_const": -0.0022,
+   "ci_const": [
+    -0.0134,
+    0.0087
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple: base | gb2": {
+   "ll": 0.1651,
+   "auc_nr": 0.607,
+   "auc_nrb": 0.777,
+   "fp_at_k": 68,
+   "k": 4,
+   "dll_const": 0.0012,
+   "ci_const": [
+    -0.0112,
+    0.0149
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple: base | gb3": {
+   "ll": 0.1683,
+   "auc_nr": 0.595,
+   "auc_nrb": 0.771,
+   "fp_at_k": 77,
+   "k": 4,
+   "dll_const": 0.0044,
+   "ci_const": [
+    -0.0105,
+    0.0211
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple: base | lr2": {
+   "ll": 0.1529,
+   "auc_nr": 0.81,
+   "auc_nrb": 0.897,
+   "fp_at_k": 42,
+   "k": 4,
+   "dll_const": -0.011,
+   "ci_const": [
+    -0.0273,
+    0.0018
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple: base | lr1": {
+   "ll": 0.1535,
+   "auc_nr": 0.808,
+   "auc_nrb": 0.897,
+   "fp_at_k": 40,
+   "k": 4,
+   "dll_const": -0.0104,
+   "ci_const": [
+    -0.0273,
+    0.003
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple: p8_sp_tr_len_dsur | gb1": {
+   "ll": 0.1569,
+   "auc_nr": 0.771,
+   "auc_nrb": 0.845,
+   "fp_at_k": 41,
+   "k": 4,
+   "dll_const": -0.007,
+   "ci_const": [
+    -0.0201,
+    0.0034
+   ],
+   "dll_base": -0.0048,
+   "ci_base": [
+    -0.0147,
+    0.0033
+   ]
+  },
+  "triple: p8_sp_tr_len_dsur | gb2": {
+   "ll": 0.1603,
+   "auc_nr": 0.786,
+   "auc_nrb": 0.858,
+   "fp_at_k": 48,
+   "k": 4,
+   "dll_const": -0.0036,
+   "ci_const": [
+    -0.0191,
+    0.0098
+   ],
+   "dll_base": -0.0049,
+   "ci_base": [
+    -0.0161,
+    0.0043
+   ]
+  },
+  "triple: p8_sp_tr_len_dsur | gb3": {
+   "ll": 0.1649,
+   "auc_nr": 0.714,
+   "auc_nrb": 0.819,
+   "fp_at_k": 47,
+   "k": 4,
+   "dll_const": 0.0011,
+   "ci_const": [
+    -0.0148,
+    0.0163
+   ],
+   "dll_base": -0.0034,
+   "ci_base": [
+    -0.0136,
+    0.0058
+   ]
+  },
+  "triple: p8_sp_tr_len_dsur | lr2": {
+   "ll": 0.1413,
+   "auc_nr": 0.903,
+   "auc_nrb": 0.918,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0226,
+   "ci_const": [
+    -0.0479,
+    -0.0042
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.027,
+    0.0012
+   ]
+  },
+  "triple: p8_sp_tr_len_dsur | lr1": {
+   "ll": 0.1419,
+   "auc_nr": 0.899,
+   "auc_nrb": 0.909,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.022,
+   "ci_const": [
+    -0.0481,
+    -0.0028
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.0272,
+    0.0014
+   ]
+  },
+  "triple: p8_sp_tr_tok_dsur | gb1": {
+   "ll": 0.1569,
+   "auc_nr": 0.771,
+   "auc_nrb": 0.845,
+   "fp_at_k": 41,
+   "k": 4,
+   "dll_const": -0.007,
+   "ci_const": [
+    -0.0201,
+    0.0034
+   ],
+   "dll_base": -0.0048,
+   "ci_base": [
+    -0.0147,
+    0.0033
+   ]
+  },
+  "triple: p8_sp_tr_tok_dsur | gb2": {
+   "ll": 0.1603,
+   "auc_nr": 0.786,
+   "auc_nrb": 0.858,
+   "fp_at_k": 48,
+   "k": 4,
+   "dll_const": -0.0036,
+   "ci_const": [
+    -0.0191,
+    0.0098
+   ],
+   "dll_base": -0.0049,
+   "ci_base": [
+    -0.0161,
+    0.0043
+   ]
+  },
+  "triple: p8_sp_tr_tok_dsur | gb3": {
+   "ll": 0.1649,
+   "auc_nr": 0.714,
+   "auc_nrb": 0.819,
+   "fp_at_k": 47,
+   "k": 4,
+   "dll_const": 0.0011,
+   "ci_const": [
+    -0.0148,
+    0.0163
+   ],
+   "dll_base": -0.0034,
+   "ci_base": [
+    -0.0136,
+    0.0058
+   ]
+  },
+  "triple: p8_sp_tr_tok_dsur | lr2": {
+   "ll": 0.1413,
+   "auc_nr": 0.903,
+   "auc_nrb": 0.918,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0226,
+   "ci_const": [
+    -0.0479,
+    -0.0042
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.027,
+    0.0012
+   ]
+  },
+  "triple: p8_sp_tr_tok_dsur | lr1": {
+   "ll": 0.1419,
+   "auc_nr": 0.899,
+   "auc_nrb": 0.909,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.022,
+   "ci_const": [
+    -0.0481,
+    -0.0028
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.0272,
+    0.0014
+   ]
+  },
+  "triple: p8_sp1_tr_old_dsur | gb1": {
+   "ll": 0.1599,
+   "auc_nr": 0.638,
+   "auc_nrb": 0.804,
+   "fp_at_k": 111,
+   "k": 4,
+   "dll_const": -0.004,
+   "ci_const": [
+    -0.0145,
+    0.0058
+   ],
+   "dll_base": -0.0018,
+   "ci_base": [
+    -0.0068,
+    0.004
+   ]
+  },
+  "triple: p8_sp1_tr_old_dsur | gb2": {
+   "ll": 0.1549,
+   "auc_nr": 0.686,
+   "auc_nrb": 0.815,
+   "fp_at_k": 91,
+   "k": 4,
+   "dll_const": -0.009,
+   "ci_const": [
+    -0.0271,
+    0.0069
+   ],
+   "dll_base": -0.0102,
+   "ci_base": [
+    -0.0234,
+    0.0007
+   ]
+  },
+  "triple: p8_sp1_tr_old_dsur | gb3": {
+   "ll": 0.1546,
+   "auc_nr": 0.613,
+   "auc_nrb": 0.781,
+   "fp_at_k": 133,
+   "k": 4,
+   "dll_const": -0.0093,
+   "ci_const": [
+    -0.0326,
+    0.0118
+   ],
+   "dll_base": -0.0137,
+   "ci_base": [
+    -0.0298,
+    -0.0013
+   ]
+  },
+  "triple: p8_sp1_tr_old_dsur | lr2": {
+   "ll": 0.1414,
+   "auc_nr": 0.891,
+   "auc_nrb": 0.92,
+   "fp_at_k": 4,
+   "k": 4,
+   "dll_const": -0.0225,
+   "ci_const": [
+    -0.0503,
+    -0.0029
+   ],
+   "dll_base": -0.0115,
+   "ci_base": [
+    -0.0272,
+    0.0004
+   ]
+  },
+  "triple: p8_sp1_tr_old_dsur | lr1": {
+   "ll": 0.1419,
+   "auc_nr": 0.888,
+   "auc_nrb": 0.917,
+   "fp_at_k": 6,
+   "k": 4,
+   "dll_const": -0.0219,
+   "ci_const": [
+    -0.0514,
+    -0.001
+   ],
+   "dll_base": -0.0116,
+   "ci_base": [
+    -0.0273,
+    0.0005
+   ]
+  },
+  "triple: p8_sp_tr_len | gb1": {
+   "ll": 0.1534,
+   "auc_nr": 0.77,
+   "auc_nrb": 0.85,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0105,
+   "ci_const": [
+    -0.026,
+    0.0021
+   ],
+   "dll_base": -0.0083,
+   "ci_base": [
+    -0.0237,
+    0.0037
+   ]
+  },
+  "triple: p8_sp_tr_len | gb2": {
+   "ll": 0.1542,
+   "auc_nr": 0.74,
+   "auc_nrb": 0.843,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0097,
+   "ci_const": [
+    -0.0279,
+    0.0061
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0276,
+    0.0023
+   ]
+  },
+  "triple: p8_sp_tr_len | gb3": {
+   "ll": 0.1562,
+   "auc_nr": 0.743,
+   "auc_nrb": 0.839,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0077,
+   "ci_const": [
+    -0.0226,
+    0.0066
+   ],
+   "dll_base": -0.0121,
+   "ci_base": [
+    -0.0272,
+    -0.0005
+   ]
+  },
+  "triple: p8_sp_tr_len | lr2": {
+   "ll": 0.1418,
+   "auc_nr": 0.913,
+   "auc_nrb": 0.927,
+   "fp_at_k": 13,
+   "k": 4,
+   "dll_const": -0.0221,
+   "ci_const": [
+    -0.0473,
+    -0.0033
+   ],
+   "dll_base": -0.0112,
+   "ci_base": [
+    -0.0285,
+    0.0027
+   ]
+  },
+  "triple: p8_sp_tr_len | lr1": {
+   "ll": 0.1425,
+   "auc_nr": 0.91,
+   "auc_nrb": 0.921,
+   "fp_at_k": 12,
+   "k": 4,
+   "dll_const": -0.0214,
+   "ci_const": [
+    -0.0472,
+    -0.0019
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0282,
+    0.0029
+   ]
+  },
+  "triple: p8_sp_tr_tok | gb1": {
+   "ll": 0.1534,
+   "auc_nr": 0.77,
+   "auc_nrb": 0.85,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0105,
+   "ci_const": [
+    -0.026,
+    0.0021
+   ],
+   "dll_base": -0.0083,
+   "ci_base": [
+    -0.0237,
+    0.0037
+   ]
+  },
+  "triple: p8_sp_tr_tok | gb2": {
+   "ll": 0.1542,
+   "auc_nr": 0.74,
+   "auc_nrb": 0.843,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0097,
+   "ci_const": [
+    -0.0279,
+    0.0061
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0276,
+    0.0023
+   ]
+  },
+  "triple: p8_sp_tr_tok | gb3": {
+   "ll": 0.1562,
+   "auc_nr": 0.743,
+   "auc_nrb": 0.839,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0077,
+   "ci_const": [
+    -0.0226,
+    0.0066
+   ],
+   "dll_base": -0.0121,
+   "ci_base": [
+    -0.0272,
+    -0.0005
+   ]
+  },
+  "triple: p8_sp_tr_tok | lr2": {
+   "ll": 0.1418,
+   "auc_nr": 0.913,
+   "auc_nrb": 0.927,
+   "fp_at_k": 13,
+   "k": 4,
+   "dll_const": -0.0221,
+   "ci_const": [
+    -0.0473,
+    -0.0033
+   ],
+   "dll_base": -0.0112,
+   "ci_base": [
+    -0.0285,
+    0.0027
+   ]
+  },
+  "triple: p8_sp_tr_tok | lr1": {
+   "ll": 0.1425,
+   "auc_nr": 0.91,
+   "auc_nrb": 0.921,
+   "fp_at_k": 12,
+   "k": 4,
+   "dll_const": -0.0214,
+   "ci_const": [
+    -0.0472,
+    -0.0019
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0282,
+    0.0029
+   ]
+  },
+  "triple: p32_sp_mom_returns | gb1": {
+   "ll": 0.1622,
+   "auc_nr": 0.622,
+   "auc_nrb": 0.797,
+   "fp_at_k": 121,
+   "k": 4,
+   "dll_const": -0.0017,
+   "ci_const": [
+    -0.0116,
+    0.0073
+   ],
+   "dll_base": 0.0005,
+   "ci_base": [
+    -0.0029,
+    0.0038
+   ]
+  },
+  "triple: p32_sp_mom_returns | gb2": {
+   "ll": 0.1649,
+   "auc_nr": 0.619,
+   "auc_nrb": 0.793,
+   "fp_at_k": 96,
+   "k": 4,
+   "dll_const": 0.001,
+   "ci_const": [
+    -0.0121,
+    0.0138
+   ],
+   "dll_base": -0.0002,
+   "ci_base": [
+    -0.0083,
+    0.0094
+   ]
+  },
+  "triple: p32_sp_mom_returns | gb3": {
+   "ll": 0.1662,
+   "auc_nr": 0.735,
+   "auc_nrb": 0.851,
+   "fp_at_k": 61,
+   "k": 4,
+   "dll_const": 0.0023,
+   "ci_const": [
+    -0.0132,
+    0.0181
+   ],
+   "dll_base": -0.0021,
+   "ci_base": [
+    -0.0127,
+    0.0089
+   ]
+  },
+  "triple: p32_sp_mom_returns | lr2": {
+   "ll": 0.145,
+   "auc_nr": 0.889,
+   "auc_nrb": 0.917,
+   "fp_at_k": 17,
+   "k": 4,
+   "dll_const": -0.0189,
+   "ci_const": [
+    -0.0417,
+    -0.0003
+   ],
+   "dll_base": -0.0079,
+   "ci_base": [
+    -0.0219,
+    0.0032
+   ]
+  },
+  "triple: p32_sp_mom_returns | lr1": {
+   "ll": 0.1458,
+   "auc_nr": 0.883,
+   "auc_nrb": 0.914,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0181,
+   "ci_const": [
+    -0.0421,
+    0.0019
+   ],
+   "dll_base": -0.0077,
+   "ci_base": [
+    -0.0214,
+    0.004
+   ]
+  },
+  "triple: p8_sp1_visit_len | gb1": {
+   "ll": 0.1606,
+   "auc_nr": 0.658,
+   "auc_nrb": 0.802,
+   "fp_at_k": 91,
+   "k": 4,
+   "dll_const": -0.0033,
+   "ci_const": [
+    -0.0139,
+    0.0065
+   ],
+   "dll_base": -0.0011,
+   "ci_base": [
+    -0.0053,
+    0.003
+   ]
+  },
+  "triple: p8_sp1_visit_len | gb2": {
+   "ll": 0.1641,
+   "auc_nr": 0.633,
+   "auc_nrb": 0.781,
+   "fp_at_k": 70,
+   "k": 4,
+   "dll_const": 0.0002,
+   "ci_const": [
+    -0.0115,
+    0.0128
+   ],
+   "dll_base": -0.001,
+   "ci_base": [
+    -0.0055,
+    0.0029
+   ]
+  },
+  "triple: p8_sp1_visit_len | gb3": {
+   "ll": 0.1644,
+   "auc_nr": 0.693,
+   "auc_nrb": 0.805,
+   "fp_at_k": 57,
+   "k": 4,
+   "dll_const": 0.0005,
+   "ci_const": [
+    -0.0121,
+    0.0139
+   ],
+   "dll_base": -0.004,
+   "ci_base": [
+    -0.0109,
+    0.0017
+   ]
+  },
+  "triple: p8_sp1_visit_len | lr2": {
+   "ll": 0.146,
+   "auc_nr": 0.843,
+   "auc_nrb": 0.883,
+   "fp_at_k": 19,
+   "k": 4,
+   "dll_const": -0.0178,
+   "ci_const": [
+    -0.0423,
+    0.0004
+   ],
+   "dll_base": -0.0069,
+   "ci_base": [
+    -0.0218,
+    0.0055
+   ]
+  },
+  "triple: p8_sp1_visit_len | lr1": {
+   "ll": 0.1472,
+   "auc_nr": 0.842,
+   "auc_nrb": 0.885,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0167,
+   "ci_const": [
+    -0.0414,
+    0.0022
+   ],
+   "dll_base": -0.0063,
+   "ci_base": [
+    -0.0205,
+    0.0056
+   ]
+  },
+  "triple: p8_sp1_visit_tok | gb1": {
+   "ll": 0.1606,
+   "auc_nr": 0.658,
+   "auc_nrb": 0.802,
+   "fp_at_k": 91,
+   "k": 4,
+   "dll_const": -0.0033,
+   "ci_const": [
+    -0.0139,
+    0.0065
+   ],
+   "dll_base": -0.0011,
+   "ci_base": [
+    -0.0053,
+    0.003
+   ]
+  },
+  "triple: p8_sp1_visit_tok | gb2": {
+   "ll": 0.1641,
+   "auc_nr": 0.633,
+   "auc_nrb": 0.781,
+   "fp_at_k": 70,
+   "k": 4,
+   "dll_const": 0.0002,
+   "ci_const": [
+    -0.0115,
+    0.0128
+   ],
+   "dll_base": -0.001,
+   "ci_base": [
+    -0.0055,
+    0.0029
+   ]
+  },
+  "triple: p8_sp1_visit_tok | gb3": {
+   "ll": 0.1644,
+   "auc_nr": 0.693,
+   "auc_nrb": 0.805,
+   "fp_at_k": 57,
+   "k": 4,
+   "dll_const": 0.0005,
+   "ci_const": [
+    -0.0121,
+    0.0139
+   ],
+   "dll_base": -0.004,
+   "ci_base": [
+    -0.0109,
+    0.0017
+   ]
+  },
+  "triple: p8_sp1_visit_tok | lr2": {
+   "ll": 0.146,
+   "auc_nr": 0.843,
+   "auc_nrb": 0.883,
+   "fp_at_k": 19,
+   "k": 4,
+   "dll_const": -0.0178,
+   "ci_const": [
+    -0.0423,
+    0.0004
+   ],
+   "dll_base": -0.0069,
+   "ci_base": [
+    -0.0218,
+    0.0055
+   ]
+  },
+  "triple: p8_sp1_visit_tok | lr1": {
+   "ll": 0.1472,
+   "auc_nr": 0.842,
+   "auc_nrb": 0.885,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0167,
+   "ci_const": [
+    -0.0414,
+    0.0022
+   ],
+   "dll_base": -0.0063,
+   "ci_base": [
+    -0.0205,
+    0.0056
+   ]
+  },
+  "triple: p8_sp_tr_speed_dsur | gb1": {
+   "ll": 0.1572,
+   "auc_nr": 0.773,
+   "auc_nrb": 0.851,
+   "fp_at_k": 36,
+   "k": 4,
+   "dll_const": -0.0067,
+   "ci_const": [
+    -0.0201,
+    0.0034
+   ],
+   "dll_base": -0.0045,
+   "ci_base": [
+    -0.0155,
+    0.0042
+   ]
+  },
+  "triple: p8_sp_tr_speed_dsur | gb2": {
+   "ll": 0.1559,
+   "auc_nr": 0.811,
+   "auc_nrb": 0.866,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.008,
+   "ci_const": [
+    -0.0267,
+    0.0078
+   ],
+   "dll_base": -0.0093,
+   "ci_base": [
+    -0.0268,
+    0.0038
+   ]
+  },
+  "triple: p8_sp_tr_speed_dsur | gb3": {
+   "ll": 0.1582,
+   "auc_nr": 0.759,
+   "auc_nrb": 0.841,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0057,
+   "ci_const": [
+    -0.0229,
+    0.0094
+   ],
+   "dll_base": -0.0102,
+   "ci_base": [
+    -0.0303,
+    0.0043
+   ]
+  },
+  "triple: p8_sp_tr_speed_dsur | lr2": {
+   "ll": 0.1462,
+   "auc_nr": 0.906,
+   "auc_nrb": 0.927,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0177,
+   "ci_const": [
+    -0.0373,
+    -0.0034
+   ],
+   "dll_base": -0.0067,
+   "ci_base": [
+    -0.0181,
+    0.0019
+   ]
+  },
+  "triple: p8_sp_tr_speed_dsur | lr1": {
+   "ll": 0.1467,
+   "auc_nr": 0.907,
+   "auc_nrb": 0.924,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0172,
+   "ci_const": [
+    -0.038,
+    -0.0018
+   ],
+   "dll_base": -0.0068,
+   "ci_base": [
+    -0.0179,
+    0.0018
+   ]
+  },
+  "triple: verbal_run_max_share | gb1": {
+   "ll": 0.1614,
+   "auc_nr": 0.613,
+   "auc_nrb": 0.787,
+   "fp_at_k": 73,
+   "k": 4,
+   "dll_const": -0.0025,
+   "ci_const": [
+    -0.0126,
+    0.008
+   ],
+   "dll_base": -0.0003,
+   "ci_base": [
+    -0.0036,
+    0.0029
+   ]
+  },
+  "triple: verbal_run_max_share | gb2": {
+   "ll": 0.1595,
+   "auc_nr": 0.676,
+   "auc_nrb": 0.812,
+   "fp_at_k": 34,
+   "k": 4,
+   "dll_const": -0.0044,
+   "ci_const": [
+    -0.0182,
+    0.0102
+   ],
+   "dll_base": -0.0056,
+   "ci_base": [
+    -0.0147,
+    0.0009
+   ]
+  },
+  "triple: verbal_run_max_share | gb3": {
+   "ll": 0.1627,
+   "auc_nr": 0.625,
+   "auc_nrb": 0.8,
+   "fp_at_k": 40,
+   "k": 4,
+   "dll_const": -0.0012,
+   "ci_const": [
+    -0.0136,
+    0.0133
+   ],
+   "dll_base": -0.0057,
+   "ci_base": [
+    -0.0174,
+    0.003
+   ]
+  },
+  "triple: verbal_run_max_share | lr2": {
+   "ll": 0.1472,
+   "auc_nr": 0.881,
+   "auc_nrb": 0.902,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0167,
+   "ci_const": [
+    -0.0399,
+    -0.0015
+   ],
+   "dll_base": -0.0057,
+   "ci_base": [
+    -0.0182,
+    0.0034
+   ]
+  },
+  "triple: verbal_run_max_share | lr1": {
+   "ll": 0.1484,
+   "auc_nr": 0.88,
+   "auc_nrb": 0.893,
+   "fp_at_k": 20,
+   "k": 4,
+   "dll_const": -0.0154,
+   "ci_const": [
+    -0.0393,
+    0.0007
+   ],
+   "dll_base": -0.0051,
+   "ci_base": [
+    -0.0169,
+    0.0037
+   ]
+  },
+  "pair+ctrl: base | gb1": {
+   "ll": 0.161,
+   "auc_nr": 0.59,
+   "auc_nrb": 0.776,
+   "fp_at_k": 92,
+   "k": 4,
+   "dll_const": -0.0029,
+   "ci_const": [
+    -0.0162,
+    0.01
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair+ctrl: base | gb2": {
+   "ll": 0.1623,
+   "auc_nr": 0.608,
+   "auc_nrb": 0.778,
+   "fp_at_k": 119,
+   "k": 4,
+   "dll_const": -0.0016,
+   "ci_const": [
+    -0.0154,
+    0.0116
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair+ctrl: base | gb3": {
+   "ll": 0.1643,
+   "auc_nr": 0.649,
+   "auc_nrb": 0.788,
+   "fp_at_k": 89,
+   "k": 4,
+   "dll_const": 0.0004,
+   "ci_const": [
+    -0.0176,
+    0.0182
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair+ctrl: base | lr2": {
+   "ll": 0.1598,
+   "auc_nr": 0.716,
+   "auc_nrb": 0.852,
+   "fp_at_k": 60,
+   "k": 4,
+   "dll_const": -0.0041,
+   "ci_const": [
+    -0.0177,
+    0.0091
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair+ctrl: base | lr1": {
+   "ll": 0.1592,
+   "auc_nr": 0.738,
+   "auc_nrb": 0.862,
+   "fp_at_k": 36,
+   "k": 4,
+   "dll_const": -0.0047,
+   "ci_const": [
+    -0.0193,
+    0.008
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len_dsur | gb1": {
+   "ll": 0.1551,
+   "auc_nr": 0.806,
+   "auc_nrb": 0.855,
+   "fp_at_k": 43,
+   "k": 4,
+   "dll_const": -0.0088,
+   "ci_const": [
+    -0.0241,
+    0.002
+   ],
+   "dll_base": -0.0058,
+   "ci_base": [
+    -0.0161,
+    0.0024
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len_dsur | gb2": {
+   "ll": 0.1579,
+   "auc_nr": 0.814,
+   "auc_nrb": 0.871,
+   "fp_at_k": 46,
+   "k": 4,
+   "dll_const": -0.006,
+   "ci_const": [
+    -0.0212,
+    0.0061
+   ],
+   "dll_base": -0.0044,
+   "ci_base": [
+    -0.012,
+    0.0025
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len_dsur | gb3": {
+   "ll": 0.1609,
+   "auc_nr": 0.802,
+   "auc_nrb": 0.863,
+   "fp_at_k": 53,
+   "k": 4,
+   "dll_const": -0.003,
+   "ci_const": [
+    -0.0178,
+    0.0099
+   ],
+   "dll_base": -0.0034,
+   "ci_base": [
+    -0.0113,
+    0.0037
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len_dsur | lr2": {
+   "ll": 0.1461,
+   "auc_nr": 0.871,
+   "auc_nrb": 0.888,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0178,
+   "ci_const": [
+    -0.0417,
+    -0.0014
+   ],
+   "dll_base": -0.0137,
+   "ci_base": [
+    -0.031,
+    0.0004
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len_dsur | lr1": {
+   "ll": 0.1453,
+   "auc_nr": 0.887,
+   "auc_nrb": 0.896,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0185,
+   "ci_const": [
+    -0.0432,
+    -0.0009
+   ],
+   "dll_base": -0.0138,
+   "ci_base": [
+    -0.0305,
+    0.0
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok_dsur | gb1": {
+   "ll": 0.1551,
+   "auc_nr": 0.806,
+   "auc_nrb": 0.855,
+   "fp_at_k": 43,
+   "k": 4,
+   "dll_const": -0.0088,
+   "ci_const": [
+    -0.0241,
+    0.002
+   ],
+   "dll_base": -0.0058,
+   "ci_base": [
+    -0.0161,
+    0.0024
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok_dsur | gb2": {
+   "ll": 0.1579,
+   "auc_nr": 0.814,
+   "auc_nrb": 0.871,
+   "fp_at_k": 46,
+   "k": 4,
+   "dll_const": -0.006,
+   "ci_const": [
+    -0.0212,
+    0.0061
+   ],
+   "dll_base": -0.0044,
+   "ci_base": [
+    -0.012,
+    0.0025
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok_dsur | gb3": {
+   "ll": 0.1609,
+   "auc_nr": 0.802,
+   "auc_nrb": 0.863,
+   "fp_at_k": 53,
+   "k": 4,
+   "dll_const": -0.003,
+   "ci_const": [
+    -0.0178,
+    0.0099
+   ],
+   "dll_base": -0.0034,
+   "ci_base": [
+    -0.0113,
+    0.0037
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok_dsur | lr2": {
+   "ll": 0.1461,
+   "auc_nr": 0.871,
+   "auc_nrb": 0.888,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0178,
+   "ci_const": [
+    -0.0417,
+    -0.0014
+   ],
+   "dll_base": -0.0137,
+   "ci_base": [
+    -0.031,
+    0.0004
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok_dsur | lr1": {
+   "ll": 0.1453,
+   "auc_nr": 0.887,
+   "auc_nrb": 0.896,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0185,
+   "ci_const": [
+    -0.0432,
+    -0.0009
+   ],
+   "dll_base": -0.0138,
+   "ci_base": [
+    -0.0305,
+    0.0
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len | gb1": {
+   "ll": 0.1519,
+   "auc_nr": 0.793,
+   "auc_nrb": 0.859,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.012,
+   "ci_const": [
+    -0.03,
+    0.0011
+   ],
+   "dll_base": -0.009,
+   "ci_base": [
+    -0.024,
+    0.0025
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len | gb2": {
+   "ll": 0.153,
+   "auc_nr": 0.823,
+   "auc_nrb": 0.879,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0109,
+   "ci_const": [
+    -0.0297,
+    0.0044
+   ],
+   "dll_base": -0.0092,
+   "ci_base": [
+    -0.0228,
+    0.0017
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len | gb3": {
+   "ll": 0.1544,
+   "auc_nr": 0.832,
+   "auc_nrb": 0.879,
+   "fp_at_k": 22,
+   "k": 4,
+   "dll_const": -0.0095,
+   "ci_const": [
+    -0.0262,
+    0.0043
+   ],
+   "dll_base": -0.0099,
+   "ci_base": [
+    -0.0251,
+    0.0013
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len | lr2": {
+   "ll": 0.1467,
+   "auc_nr": 0.869,
+   "auc_nrb": 0.902,
+   "fp_at_k": 28,
+   "k": 4,
+   "dll_const": -0.0172,
+   "ci_const": [
+    -0.0403,
+    -0.0009
+   ],
+   "dll_base": -0.0131,
+   "ci_base": [
+    -0.0316,
+    0.0023
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_len | lr1": {
+   "ll": 0.1469,
+   "auc_nr": 0.865,
+   "auc_nrb": 0.898,
+   "fp_at_k": 27,
+   "k": 4,
+   "dll_const": -0.0169,
+   "ci_const": [
+    -0.0409,
+    0.0006
+   ],
+   "dll_base": -0.0122,
+   "ci_base": [
+    -0.0299,
+    0.0021
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok | gb1": {
+   "ll": 0.1519,
+   "auc_nr": 0.793,
+   "auc_nrb": 0.859,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.012,
+   "ci_const": [
+    -0.03,
+    0.0011
+   ],
+   "dll_base": -0.009,
+   "ci_base": [
+    -0.024,
+    0.0025
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok | gb2": {
+   "ll": 0.153,
+   "auc_nr": 0.823,
+   "auc_nrb": 0.879,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0109,
+   "ci_const": [
+    -0.0297,
+    0.0044
+   ],
+   "dll_base": -0.0092,
+   "ci_base": [
+    -0.0228,
+    0.0017
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok | gb3": {
+   "ll": 0.1544,
+   "auc_nr": 0.832,
+   "auc_nrb": 0.879,
+   "fp_at_k": 22,
+   "k": 4,
+   "dll_const": -0.0095,
+   "ci_const": [
+    -0.0262,
+    0.0043
+   ],
+   "dll_base": -0.0099,
+   "ci_base": [
+    -0.0251,
+    0.0013
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok | lr2": {
+   "ll": 0.1467,
+   "auc_nr": 0.869,
+   "auc_nrb": 0.902,
+   "fp_at_k": 28,
+   "k": 4,
+   "dll_const": -0.0172,
+   "ci_const": [
+    -0.0403,
+    -0.0009
+   ],
+   "dll_base": -0.0131,
+   "ci_base": [
+    -0.0316,
+    0.0023
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_tok | lr1": {
+   "ll": 0.1469,
+   "auc_nr": 0.865,
+   "auc_nrb": 0.898,
+   "fp_at_k": 27,
+   "k": 4,
+   "dll_const": -0.0169,
+   "ci_const": [
+    -0.0409,
+    0.0006
+   ],
+   "dll_base": -0.0122,
+   "ci_base": [
+    -0.0299,
+    0.0021
+   ]
+  },
+  "pair+ctrl: p8_sp1_tr_old_dsur | gb1": {
+   "ll": 0.1578,
+   "auc_nr": 0.645,
+   "auc_nrb": 0.807,
+   "fp_at_k": 48,
+   "k": 4,
+   "dll_const": -0.0061,
+   "ci_const": [
+    -0.0203,
+    0.0055
+   ],
+   "dll_base": -0.0032,
+   "ci_base": [
+    -0.0082,
+    0.0016
+   ]
+  },
+  "pair+ctrl: p8_sp1_tr_old_dsur | gb2": {
+   "ll": 0.1525,
+   "auc_nr": 0.701,
+   "auc_nrb": 0.818,
+   "fp_at_k": 40,
+   "k": 4,
+   "dll_const": -0.0114,
+   "ci_const": [
+    -0.0334,
+    0.0059
+   ],
+   "dll_base": -0.0097,
+   "ci_base": [
+    -0.0219,
+    0.0003
+   ]
+  },
+  "pair+ctrl: p8_sp1_tr_old_dsur | gb3": {
+   "ll": 0.1543,
+   "auc_nr": 0.669,
+   "auc_nrb": 0.808,
+   "fp_at_k": 35,
+   "k": 4,
+   "dll_const": -0.0096,
+   "ci_const": [
+    -0.0333,
+    0.0101
+   ],
+   "dll_base": -0.01,
+   "ci_base": [
+    -0.0216,
+    -0.0003
+   ]
+  },
+  "pair+ctrl: p8_sp1_tr_old_dsur | lr2": {
+   "ll": 0.1491,
+   "auc_nr": 0.753,
+   "auc_nrb": 0.851,
+   "fp_at_k": 68,
+   "k": 4,
+   "dll_const": -0.0148,
+   "ci_const": [
+    -0.0403,
+    0.0041
+   ],
+   "dll_base": -0.0107,
+   "ci_base": [
+    -0.0274,
+    0.0025
+   ]
+  },
+  "pair+ctrl: p8_sp1_tr_old_dsur | lr1": {
+   "ll": 0.1485,
+   "auc_nr": 0.777,
+   "auc_nrb": 0.862,
+   "fp_at_k": 71,
+   "k": 4,
+   "dll_const": -0.0154,
+   "ci_const": [
+    -0.0416,
+    0.0038
+   ],
+   "dll_base": -0.0107,
+   "ci_base": [
+    -0.0261,
+    0.0017
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_speed_dsur | gb1": {
+   "ll": 0.156,
+   "auc_nr": 0.825,
+   "auc_nrb": 0.869,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0079,
+   "ci_const": [
+    -0.0194,
+    0.0019
+   ],
+   "dll_base": -0.0049,
+   "ci_base": [
+    -0.0182,
+    0.0054
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_speed_dsur | gb2": {
+   "ll": 0.1524,
+   "auc_nr": 0.869,
+   "auc_nrb": 0.887,
+   "fp_at_k": 14,
+   "k": 4,
+   "dll_const": -0.0115,
+   "ci_const": [
+    -0.0306,
+    0.0043
+   ],
+   "dll_base": -0.0099,
+   "ci_base": [
+    -0.0287,
+    0.0035
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_speed_dsur | gb3": {
+   "ll": 0.1528,
+   "auc_nr": 0.887,
+   "auc_nrb": 0.897,
+   "fp_at_k": 15,
+   "k": 4,
+   "dll_const": -0.0111,
+   "ci_const": [
+    -0.0311,
+    0.006
+   ],
+   "dll_base": -0.0114,
+   "ci_base": [
+    -0.0335,
+    0.0039
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_speed_dsur | lr2": {
+   "ll": 0.1511,
+   "auc_nr": 0.877,
+   "auc_nrb": 0.899,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0128,
+   "ci_const": [
+    -0.0292,
+    -0.0002
+   ],
+   "dll_base": -0.0087,
+   "ci_base": [
+    -0.0212,
+    0.001
+   ]
+  },
+  "pair+ctrl: p8_sp_tr_speed_dsur | lr1": {
+   "ll": 0.1504,
+   "auc_nr": 0.877,
+   "auc_nrb": 0.905,
+   "fp_at_k": 28,
+   "k": 4,
+   "dll_const": -0.0135,
+   "ci_const": [
+    -0.032,
+    0.0001
+   ],
+   "dll_base": -0.0088,
+   "ci_base": [
+    -0.0202,
+    0.0004
+   ]
+  },
+  "pair+ctrl: p32_sp_mom_returns | gb1": {
+   "ll": 0.1608,
+   "auc_nr": 0.625,
+   "auc_nrb": 0.794,
+   "fp_at_k": 58,
+   "k": 4,
+   "dll_const": -0.0031,
+   "ci_const": [
+    -0.0136,
+    0.0072
+   ],
+   "dll_base": -0.0002,
+   "ci_base": [
+    -0.0046,
+    0.0042
+   ]
+  },
+  "pair+ctrl: p32_sp_mom_returns | gb2": {
+   "ll": 0.1632,
+   "auc_nr": 0.666,
+   "auc_nrb": 0.805,
+   "fp_at_k": 35,
+   "k": 4,
+   "dll_const": -0.0006,
+   "ci_const": [
+    -0.0128,
+    0.0123
+   ],
+   "dll_base": 0.001,
+   "ci_base": [
+    -0.0076,
+    0.0109
+   ]
+  },
+  "pair+ctrl: p32_sp_mom_returns | gb3": {
+   "ll": 0.1642,
+   "auc_nr": 0.648,
+   "auc_nrb": 0.796,
+   "fp_at_k": 36,
+   "k": 4,
+   "dll_const": 0.0003,
+   "ci_const": [
+    -0.0155,
+    0.0169
+   ],
+   "dll_base": -0.0001,
+   "ci_base": [
+    -0.0098,
+    0.0107
+   ]
+  },
+  "pair+ctrl: p32_sp_mom_returns | lr2": {
+   "ll": 0.1514,
+   "auc_nr": 0.801,
+   "auc_nrb": 0.871,
+   "fp_at_k": 29,
+   "k": 4,
+   "dll_const": -0.0125,
+   "ci_const": [
+    -0.0359,
+    0.008
+   ],
+   "dll_base": -0.0084,
+   "ci_base": [
+    -0.0248,
+    0.0056
+   ]
+  },
+  "pair+ctrl: p32_sp_mom_returns | lr1": {
+   "ll": 0.152,
+   "auc_nr": 0.799,
+   "auc_nrb": 0.877,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0118,
+   "ci_const": [
+    -0.0353,
+    0.0083
+   ],
+   "dll_base": -0.0071,
+   "ci_base": [
+    -0.0207,
+    0.005
+   ]
+  },
+  "pair+ctrl: p32_hd_radius_place_rel | gb1": {
+   "ll": 0.1601,
+   "auc_nr": 0.623,
+   "auc_nrb": 0.774,
+   "fp_at_k": 55,
+   "k": 4,
+   "dll_const": -0.0038,
+   "ci_const": [
+    -0.0197,
+    0.0126
+   ],
+   "dll_base": -0.0009,
+   "ci_base": [
+    -0.006,
+    0.004
+   ]
+  },
+  "pair+ctrl: p32_hd_radius_place_rel | gb2": {
+   "ll": 0.1574,
+   "auc_nr": 0.677,
+   "auc_nrb": 0.773,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0065,
+   "ci_const": [
+    -0.026,
+    0.0102
+   ],
+   "dll_base": -0.0049,
+   "ci_base": [
+    -0.0138,
+    0.0027
+   ]
+  },
+  "pair+ctrl: p32_hd_radius_place_rel | gb3": {
+   "ll": 0.1622,
+   "auc_nr": 0.67,
+   "auc_nrb": 0.769,
+   "fp_at_k": 38,
+   "k": 4,
+   "dll_const": -0.0017,
+   "ci_const": [
+    -0.0176,
+    0.0142
+   ],
+   "dll_base": -0.0021,
+   "ci_base": [
+    -0.0097,
+    0.0043
+   ]
+  },
+  "pair+ctrl: p32_hd_radius_place_rel | lr2": {
+   "ll": 0.1536,
+   "auc_nr": 0.784,
+   "auc_nrb": 0.843,
+   "fp_at_k": 28,
+   "k": 4,
+   "dll_const": -0.0103,
+   "ci_const": [
+    -0.0301,
+    0.0059
+   ],
+   "dll_base": -0.0062,
+   "ci_base": [
+    -0.0154,
+    0.0008
+   ]
+  },
+  "pair+ctrl: p32_hd_radius_place_rel | lr1": {
+   "ll": 0.1534,
+   "auc_nr": 0.791,
+   "auc_nrb": 0.856,
+   "fp_at_k": 22,
+   "k": 4,
+   "dll_const": -0.0105,
+   "ci_const": [
+    -0.0299,
+    0.0054
+   ],
+   "dll_base": -0.0058,
+   "ci_base": [
+    -0.0138,
+    0.0007
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_len | gb1": {
+   "ll": 0.1595,
+   "auc_nr": 0.606,
+   "auc_nrb": 0.772,
+   "fp_at_k": 125,
+   "k": 4,
+   "dll_const": -0.0043,
+   "ci_const": [
+    -0.0186,
+    0.0074
+   ],
+   "dll_base": -0.0014,
+   "ci_base": [
+    -0.0052,
+    0.0021
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_len | gb2": {
+   "ll": 0.1613,
+   "auc_nr": 0.672,
+   "auc_nrb": 0.792,
+   "fp_at_k": 99,
+   "k": 4,
+   "dll_const": -0.0026,
+   "ci_const": [
+    -0.0179,
+    0.0113
+   ],
+   "dll_base": -0.0009,
+   "ci_base": [
+    -0.0043,
+    0.0024
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_len | gb3": {
+   "ll": 0.1627,
+   "auc_nr": 0.697,
+   "auc_nrb": 0.813,
+   "fp_at_k": 84,
+   "k": 4,
+   "dll_const": -0.0012,
+   "ci_const": [
+    -0.0162,
+    0.0131
+   ],
+   "dll_base": -0.0016,
+   "ci_base": [
+    -0.0067,
+    0.0031
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_len | lr2": {
+   "ll": 0.1518,
+   "auc_nr": 0.797,
+   "auc_nrb": 0.858,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0121,
+   "ci_const": [
+    -0.0341,
+    0.0039
+   ],
+   "dll_base": -0.008,
+   "ci_base": [
+    -0.0234,
+    0.0039
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_len | lr1": {
+   "ll": 0.1514,
+   "auc_nr": 0.819,
+   "auc_nrb": 0.871,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0124,
+   "ci_const": [
+    -0.0346,
+    0.0041
+   ],
+   "dll_base": -0.0077,
+   "ci_base": [
+    -0.0224,
+    0.004
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_tok | gb1": {
+   "ll": 0.1595,
+   "auc_nr": 0.606,
+   "auc_nrb": 0.772,
+   "fp_at_k": 125,
+   "k": 4,
+   "dll_const": -0.0043,
+   "ci_const": [
+    -0.0186,
+    0.0074
+   ],
+   "dll_base": -0.0014,
+   "ci_base": [
+    -0.0052,
+    0.0021
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_tok | gb2": {
+   "ll": 0.1613,
+   "auc_nr": 0.672,
+   "auc_nrb": 0.792,
+   "fp_at_k": 99,
+   "k": 4,
+   "dll_const": -0.0026,
+   "ci_const": [
+    -0.0179,
+    0.0113
+   ],
+   "dll_base": -0.0009,
+   "ci_base": [
+    -0.0043,
+    0.0024
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_tok | gb3": {
+   "ll": 0.1627,
+   "auc_nr": 0.697,
+   "auc_nrb": 0.813,
+   "fp_at_k": 84,
+   "k": 4,
+   "dll_const": -0.0012,
+   "ci_const": [
+    -0.0162,
+    0.0131
+   ],
+   "dll_base": -0.0016,
+   "ci_base": [
+    -0.0067,
+    0.0031
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_tok | lr2": {
+   "ll": 0.1518,
+   "auc_nr": 0.797,
+   "auc_nrb": 0.858,
+   "fp_at_k": 33,
+   "k": 4,
+   "dll_const": -0.0121,
+   "ci_const": [
+    -0.0341,
+    0.0039
+   ],
+   "dll_base": -0.008,
+   "ci_base": [
+    -0.0234,
+    0.0039
+   ]
+  },
+  "pair+ctrl: p8_sp1_visit_tok | lr1": {
+   "ll": 0.1514,
+   "auc_nr": 0.82,
+   "auc_nrb": 0.871,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0125,
+   "ci_const": [
+    -0.0346,
+    0.004
+   ],
+   "dll_base": -0.0078,
+   "ci_base": [
+    -0.0224,
+    0.0039
+   ]
+  },
+  "triple+ctrl: base | gb1": {
+   "ll": 0.1625,
+   "auc_nr": 0.612,
+   "auc_nrb": 0.791,
+   "fp_at_k": 90,
+   "k": 4,
+   "dll_const": -0.0014,
+   "ci_const": [
+    -0.0114,
+    0.0096
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple+ctrl: base | gb2": {
+   "ll": 0.1667,
+   "auc_nr": 0.601,
+   "auc_nrb": 0.777,
+   "fp_at_k": 88,
+   "k": 4,
+   "dll_const": 0.0028,
+   "ci_const": [
+    -0.0074,
+    0.0148
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple+ctrl: base | gb3": {
+   "ll": 0.1705,
+   "auc_nr": 0.588,
+   "auc_nrb": 0.766,
+   "fp_at_k": 72,
+   "k": 4,
+   "dll_const": 0.0066,
+   "ci_const": [
+    -0.0059,
+    0.022
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple+ctrl: base | lr2": {
+   "ll": 0.1586,
+   "auc_nr": 0.71,
+   "auc_nrb": 0.846,
+   "fp_at_k": 66,
+   "k": 4,
+   "dll_const": -0.0053,
+   "ci_const": [
+    -0.0208,
+    0.0079
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple+ctrl: base | lr1": {
+   "ll": 0.1579,
+   "auc_nr": 0.753,
+   "auc_nrb": 0.871,
+   "fp_at_k": 62,
+   "k": 4,
+   "dll_const": -0.006,
+   "ci_const": [
+    -0.0204,
+    0.0062
+   ],
+   "dll_base": 0.0,
+   "ci_base": [
+    0.0,
+    0.0
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len_dsur | gb1": {
+   "ll": 0.1573,
+   "auc_nr": 0.766,
+   "auc_nrb": 0.84,
+   "fp_at_k": 41,
+   "k": 4,
+   "dll_const": -0.0066,
+   "ci_const": [
+    -0.0194,
+    0.0038
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.0149,
+    0.0028
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len_dsur | gb2": {
+   "ll": 0.1612,
+   "auc_nr": 0.755,
+   "auc_nrb": 0.842,
+   "fp_at_k": 44,
+   "k": 4,
+   "dll_const": -0.0027,
+   "ci_const": [
+    -0.0163,
+    0.0096
+   ],
+   "dll_base": -0.0055,
+   "ci_base": [
+    -0.0163,
+    0.0033
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len_dsur | gb3": {
+   "ll": 0.1653,
+   "auc_nr": 0.684,
+   "auc_nrb": 0.808,
+   "fp_at_k": 51,
+   "k": 4,
+   "dll_const": 0.0014,
+   "ci_const": [
+    -0.013,
+    0.0157
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.016,
+    0.0035
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len_dsur | lr2": {
+   "ll": 0.1458,
+   "auc_nr": 0.862,
+   "auc_nrb": 0.892,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0181,
+   "ci_const": [
+    -0.0414,
+    -0.0011
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0295,
+    0.0009
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len_dsur | lr1": {
+   "ll": 0.1452,
+   "auc_nr": 0.875,
+   "auc_nrb": 0.899,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0186,
+   "ci_const": [
+    -0.0424,
+    -0.0009
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0287,
+    0.0007
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok_dsur | gb1": {
+   "ll": 0.1573,
+   "auc_nr": 0.766,
+   "auc_nrb": 0.84,
+   "fp_at_k": 41,
+   "k": 4,
+   "dll_const": -0.0066,
+   "ci_const": [
+    -0.0194,
+    0.0038
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.0149,
+    0.0028
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok_dsur | gb2": {
+   "ll": 0.1612,
+   "auc_nr": 0.755,
+   "auc_nrb": 0.842,
+   "fp_at_k": 44,
+   "k": 4,
+   "dll_const": -0.0027,
+   "ci_const": [
+    -0.0163,
+    0.0096
+   ],
+   "dll_base": -0.0055,
+   "ci_base": [
+    -0.0163,
+    0.0033
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok_dsur | gb3": {
+   "ll": 0.1653,
+   "auc_nr": 0.684,
+   "auc_nrb": 0.808,
+   "fp_at_k": 51,
+   "k": 4,
+   "dll_const": 0.0014,
+   "ci_const": [
+    -0.013,
+    0.0157
+   ],
+   "dll_base": -0.0052,
+   "ci_base": [
+    -0.016,
+    0.0035
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok_dsur | lr2": {
+   "ll": 0.1458,
+   "auc_nr": 0.862,
+   "auc_nrb": 0.892,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0181,
+   "ci_const": [
+    -0.0414,
+    -0.0011
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0295,
+    0.0009
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok_dsur | lr1": {
+   "ll": 0.1453,
+   "auc_nr": 0.875,
+   "auc_nrb": 0.899,
+   "fp_at_k": 30,
+   "k": 4,
+   "dll_const": -0.0186,
+   "ci_const": [
+    -0.0424,
+    -0.0009
+   ],
+   "dll_base": -0.0127,
+   "ci_base": [
+    -0.0287,
+    0.0007
+   ]
+  },
+  "triple+ctrl: p8_sp1_tr_old_dsur | gb1": {
+   "ll": 0.1602,
+   "auc_nr": 0.631,
+   "auc_nrb": 0.802,
+   "fp_at_k": 114,
+   "k": 4,
+   "dll_const": -0.0037,
+   "ci_const": [
+    -0.0143,
+    0.0062
+   ],
+   "dll_base": -0.0022,
+   "ci_base": [
+    -0.007,
+    0.0028
+   ]
+  },
+  "triple+ctrl: p8_sp1_tr_old_dsur | gb2": {
+   "ll": 0.1579,
+   "auc_nr": 0.644,
+   "auc_nrb": 0.795,
+   "fp_at_k": 120,
+   "k": 4,
+   "dll_const": -0.006,
+   "ci_const": [
+    -0.0221,
+    0.008
+   ],
+   "dll_base": -0.0088,
+   "ci_base": [
+    -0.0197,
+    -0.0002
+   ]
+  },
+  "triple+ctrl: p8_sp1_tr_old_dsur | gb3": {
+   "ll": 0.157,
+   "auc_nr": 0.608,
+   "auc_nrb": 0.779,
+   "fp_at_k": 119,
+   "k": 4,
+   "dll_const": -0.0069,
+   "ci_const": [
+    -0.0278,
+    0.0131
+   ],
+   "dll_base": -0.0135,
+   "ci_base": [
+    -0.0301,
+    -0.0014
+   ]
+  },
+  "triple+ctrl: p8_sp1_tr_old_dsur | lr2": {
+   "ll": 0.1468,
+   "auc_nr": 0.827,
+   "auc_nrb": 0.897,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0171,
+   "ci_const": [
+    -0.0431,
+    0.0006
+   ],
+   "dll_base": -0.0118,
+   "ci_base": [
+    -0.0294,
+    0.0019
+   ]
+  },
+  "triple+ctrl: p8_sp1_tr_old_dsur | lr1": {
+   "ll": 0.1459,
+   "auc_nr": 0.849,
+   "auc_nrb": 0.907,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.018,
+   "ci_const": [
+    -0.0449,
+    0.0008
+   ],
+   "dll_base": -0.012,
+   "ci_base": [
+    -0.0286,
+    0.0006
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len | gb1": {
+   "ll": 0.1538,
+   "auc_nr": 0.768,
+   "auc_nrb": 0.846,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0101,
+   "ci_const": [
+    -0.0257,
+    0.0022
+   ],
+   "dll_base": -0.0087,
+   "ci_base": [
+    -0.0235,
+    0.0025
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len | gb2": {
+   "ll": 0.1553,
+   "auc_nr": 0.732,
+   "auc_nrb": 0.836,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0086,
+   "ci_const": [
+    -0.0263,
+    0.0071
+   ],
+   "dll_base": -0.0114,
+   "ci_base": [
+    -0.0281,
+    0.0016
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len | gb3": {
+   "ll": 0.1577,
+   "auc_nr": 0.725,
+   "auc_nrb": 0.829,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0062,
+   "ci_const": [
+    -0.0213,
+    0.0084
+   ],
+   "dll_base": -0.0128,
+   "ci_base": [
+    -0.0293,
+    0.0001
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len | lr2": {
+   "ll": 0.1464,
+   "auc_nr": 0.87,
+   "auc_nrb": 0.907,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0175,
+   "ci_const": [
+    -0.0406,
+    0.0001
+   ],
+   "dll_base": -0.0122,
+   "ci_base": [
+    -0.0303,
+    0.0026
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_len | lr1": {
+   "ll": 0.1467,
+   "auc_nr": 0.879,
+   "auc_nrb": 0.91,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0172,
+   "ci_const": [
+    -0.0405,
+    0.0009
+   ],
+   "dll_base": -0.0113,
+   "ci_base": [
+    -0.0289,
+    0.0029
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok | gb1": {
+   "ll": 0.1538,
+   "auc_nr": 0.768,
+   "auc_nrb": 0.846,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0101,
+   "ci_const": [
+    -0.0257,
+    0.0022
+   ],
+   "dll_base": -0.0087,
+   "ci_base": [
+    -0.0235,
+    0.0025
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok | gb2": {
+   "ll": 0.1553,
+   "auc_nr": 0.732,
+   "auc_nrb": 0.836,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0086,
+   "ci_const": [
+    -0.0263,
+    0.0071
+   ],
+   "dll_base": -0.0114,
+   "ci_base": [
+    -0.0281,
+    0.0016
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok | gb3": {
+   "ll": 0.1577,
+   "auc_nr": 0.725,
+   "auc_nrb": 0.829,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0062,
+   "ci_const": [
+    -0.0213,
+    0.0084
+   ],
+   "dll_base": -0.0128,
+   "ci_base": [
+    -0.0293,
+    0.0001
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok | lr2": {
+   "ll": 0.1464,
+   "auc_nr": 0.87,
+   "auc_nrb": 0.907,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0175,
+   "ci_const": [
+    -0.0406,
+    0.0001
+   ],
+   "dll_base": -0.0122,
+   "ci_base": [
+    -0.0303,
+    0.0026
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_tok | lr1": {
+   "ll": 0.1466,
+   "auc_nr": 0.879,
+   "auc_nrb": 0.91,
+   "fp_at_k": 23,
+   "k": 4,
+   "dll_const": -0.0173,
+   "ci_const": [
+    -0.0405,
+    0.0007
+   ],
+   "dll_base": -0.0114,
+   "ci_base": [
+    -0.0289,
+    0.0028
+   ]
+  },
+  "triple+ctrl: p32_sp_mom_returns | gb1": {
+   "ll": 0.1627,
+   "auc_nr": 0.621,
+   "auc_nrb": 0.795,
+   "fp_at_k": 122,
+   "k": 4,
+   "dll_const": -0.0012,
+   "ci_const": [
+    -0.0104,
+    0.0075
+   ],
+   "dll_base": 0.0002,
+   "ci_base": [
+    -0.0031,
+    0.0034
+   ]
+  },
+  "triple+ctrl: p32_sp_mom_returns | gb2": {
+   "ll": 0.1657,
+   "auc_nr": 0.593,
+   "auc_nrb": 0.784,
+   "fp_at_k": 102,
+   "k": 4,
+   "dll_const": 0.0019,
+   "ci_const": [
+    -0.0091,
+    0.0134
+   ],
+   "dll_base": -0.0009,
+   "ci_base": [
+    -0.0072,
+    0.006
+   ]
+  },
+  "triple+ctrl: p32_sp_mom_returns | gb3": {
+   "ll": 0.1671,
+   "auc_nr": 0.642,
+   "auc_nrb": 0.808,
+   "fp_at_k": 75,
+   "k": 4,
+   "dll_const": 0.0032,
+   "ci_const": [
+    -0.0115,
+    0.0195
+   ],
+   "dll_base": -0.0034,
+   "ci_base": [
+    -0.0102,
+    0.0025
+   ]
+  },
+  "triple+ctrl: p32_sp_mom_returns | lr2": {
+   "ll": 0.1505,
+   "auc_nr": 0.829,
+   "auc_nrb": 0.891,
+   "fp_at_k": 18,
+   "k": 4,
+   "dll_const": -0.0134,
+   "ci_const": [
+    -0.0363,
+    0.0057
+   ],
+   "dll_base": -0.0081,
+   "ci_base": [
+    -0.0243,
+    0.0063
+   ]
+  },
+  "triple+ctrl: p32_sp_mom_returns | lr1": {
+   "ll": 0.151,
+   "auc_nr": 0.825,
+   "auc_nrb": 0.895,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.0361,
+    0.0064
+   ],
+   "dll_base": -0.0069,
+   "ci_base": [
+    -0.0201,
+    0.0052
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_len | gb1": {
+   "ll": 0.1613,
+   "auc_nr": 0.642,
+   "auc_nrb": 0.793,
+   "fp_at_k": 95,
+   "k": 4,
+   "dll_const": -0.0026,
+   "ci_const": [
+    -0.0131,
+    0.0072
+   ],
+   "dll_base": -0.0011,
+   "ci_base": [
+    -0.0048,
+    0.0022
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_len | gb2": {
+   "ll": 0.1652,
+   "auc_nr": 0.619,
+   "auc_nrb": 0.777,
+   "fp_at_k": 72,
+   "k": 4,
+   "dll_const": 0.0013,
+   "ci_const": [
+    -0.0095,
+    0.0135
+   ],
+   "dll_base": -0.0014,
+   "ci_base": [
+    -0.0053,
+    0.002
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_len | gb3": {
+   "ll": 0.1657,
+   "auc_nr": 0.675,
+   "auc_nrb": 0.801,
+   "fp_at_k": 58,
+   "k": 4,
+   "dll_const": 0.0018,
+   "ci_const": [
+    -0.0099,
+    0.0149
+   ],
+   "dll_base": -0.0048,
+   "ci_base": [
+    -0.0119,
+    0.0008
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_len | lr2": {
+   "ll": 0.151,
+   "auc_nr": 0.799,
+   "auc_nrb": 0.867,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.036,
+    0.0047
+   ],
+   "dll_base": -0.0075,
+   "ci_base": [
+    -0.0226,
+    0.0042
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_len | lr1": {
+   "ll": 0.151,
+   "auc_nr": 0.81,
+   "auc_nrb": 0.874,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.0358,
+    0.0048
+   ],
+   "dll_base": -0.007,
+   "ci_base": [
+    -0.0212,
+    0.0048
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_tok | gb1": {
+   "ll": 0.1613,
+   "auc_nr": 0.642,
+   "auc_nrb": 0.793,
+   "fp_at_k": 95,
+   "k": 4,
+   "dll_const": -0.0026,
+   "ci_const": [
+    -0.0131,
+    0.0072
+   ],
+   "dll_base": -0.0011,
+   "ci_base": [
+    -0.0048,
+    0.0022
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_tok | gb2": {
+   "ll": 0.1652,
+   "auc_nr": 0.619,
+   "auc_nrb": 0.777,
+   "fp_at_k": 72,
+   "k": 4,
+   "dll_const": 0.0013,
+   "ci_const": [
+    -0.0095,
+    0.0135
+   ],
+   "dll_base": -0.0014,
+   "ci_base": [
+    -0.0053,
+    0.002
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_tok | gb3": {
+   "ll": 0.1657,
+   "auc_nr": 0.675,
+   "auc_nrb": 0.801,
+   "fp_at_k": 58,
+   "k": 4,
+   "dll_const": 0.0018,
+   "ci_const": [
+    -0.0099,
+    0.0149
+   ],
+   "dll_base": -0.0048,
+   "ci_base": [
+    -0.0119,
+    0.0008
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_tok | lr2": {
+   "ll": 0.151,
+   "auc_nr": 0.799,
+   "auc_nrb": 0.867,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.036,
+    0.0047
+   ],
+   "dll_base": -0.0075,
+   "ci_base": [
+    -0.0226,
+    0.0042
+   ]
+  },
+  "triple+ctrl: p8_sp1_visit_tok | lr1": {
+   "ll": 0.151,
+   "auc_nr": 0.81,
+   "auc_nrb": 0.874,
+   "fp_at_k": 25,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.0358,
+    0.0048
+   ],
+   "dll_base": -0.007,
+   "ci_base": [
+    -0.0212,
+    0.0048
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_speed_dsur | gb1": {
+   "ll": 0.1576,
+   "auc_nr": 0.773,
+   "auc_nrb": 0.848,
+   "fp_at_k": 36,
+   "k": 4,
+   "dll_const": -0.0063,
+   "ci_const": [
+    -0.0183,
+    0.0033
+   ],
+   "dll_base": -0.0049,
+   "ci_base": [
+    -0.016,
+    0.0039
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_speed_dsur | gb2": {
+   "ll": 0.1557,
+   "auc_nr": 0.801,
+   "auc_nrb": 0.856,
+   "fp_at_k": 35,
+   "k": 4,
+   "dll_const": -0.0082,
+   "ci_const": [
+    -0.027,
+    0.0082
+   ],
+   "dll_base": -0.0109,
+   "ci_base": [
+    -0.0308,
+    0.004
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_speed_dsur | gb3": {
+   "ll": 0.1595,
+   "auc_nr": 0.75,
+   "auc_nrb": 0.832,
+   "fp_at_k": 37,
+   "k": 4,
+   "dll_const": -0.0044,
+   "ci_const": [
+    -0.0209,
+    0.0107
+   ],
+   "dll_base": -0.011,
+   "ci_base": [
+    -0.0296,
+    0.0033
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_speed_dsur | lr2": {
+   "ll": 0.1513,
+   "auc_nr": 0.86,
+   "auc_nrb": 0.898,
+   "fp_at_k": 24,
+   "k": 4,
+   "dll_const": -0.0125,
+   "ci_const": [
+    -0.0298,
+    0.0006
+   ],
+   "dll_base": -0.0072,
+   "ci_base": [
+    -0.0184,
+    0.0014
+   ]
+  },
+  "triple+ctrl: p8_sp_tr_speed_dsur | lr1": {
+   "ll": 0.151,
+   "auc_nr": 0.873,
+   "auc_nrb": 0.91,
+   "fp_at_k": 26,
+   "k": 4,
+   "dll_const": -0.0129,
+   "ci_const": [
+    -0.0307,
+    0.0003
+   ],
+   "dll_base": -0.0069,
+   "ci_base": [
+    -0.0167,
+    0.0008
+   ]
+  },
+  "triple+ctrl: verbal_run_max_share | gb1": {
+   "ll": 0.1617,
+   "auc_nr": 0.608,
+   "auc_nrb": 0.785,
+   "fp_at_k": 72,
+   "k": 4,
+   "dll_const": -0.0021,
+   "ci_const": [
+    -0.0123,
+    0.0085
+   ],
+   "dll_base": -0.0007,
+   "ci_base": [
+    -0.0035,
+    0.0017
+   ]
+  },
+  "triple+ctrl: verbal_run_max_share | gb2": {
+   "ll": 0.163,
+   "auc_nr": 0.641,
+   "auc_nrb": 0.796,
+   "fp_at_k": 35,
+   "k": 4,
+   "dll_const": -0.0009,
+   "ci_const": [
+    -0.0125,
+    0.0128
+   ],
+   "dll_base": -0.0037,
+   "ci_base": [
+    -0.0111,
+    0.0018
+   ]
+  },
+  "triple+ctrl: verbal_run_max_share | gb3": {
+   "ll": 0.1651,
+   "auc_nr": 0.607,
+   "auc_nrb": 0.789,
+   "fp_at_k": 43,
+   "k": 4,
+   "dll_const": 0.0012,
+   "ci_const": [
+    -0.0102,
+    0.0161
+   ],
+   "dll_base": -0.0055,
+   "ci_base": [
+    -0.014,
+    0.0004
+   ]
+  },
+  "triple+ctrl: verbal_run_max_share | lr2": {
+   "ll": 0.1523,
+   "auc_nr": 0.794,
+   "auc_nrb": 0.866,
+   "fp_at_k": 37,
+   "k": 4,
+   "dll_const": -0.0116,
+   "ci_const": [
+    -0.0345,
+    0.003
+   ],
+   "dll_base": -0.0063,
+   "ci_base": [
+    -0.0212,
+    0.0056
+   ]
+  },
+  "triple+ctrl: verbal_run_max_share | lr1": {
+   "ll": 0.1522,
+   "auc_nr": 0.795,
+   "auc_nrb": 0.865,
+   "fp_at_k": 46,
+   "k": 4,
+   "dll_const": -0.0117,
+   "ci_const": [
+    -0.0348,
+    0.0035
+   ],
+   "dll_base": -0.0057,
+   "ci_base": [
+    -0.0205,
+    0.0058
+   ]
+  }
+ },
+ "l1_alive": {
+  "n_features": 910,
+  "report": {
+   "ll": 0.1775,
+   "auc_nr": 0.569,
+   "auc_nrb": 0.672,
+   "fp_at_k": 78,
+   "k": 4,
+   "dll_const": 0.0136,
+   "ci_const": [
+    -0.01,
+    0.0365
+   ]
+  },
+  "null_ll": [
+   0.1722,
+   0.1768,
+   0.1806,
+   0.1902,
+   0.1876,
+   0.1873,
+   0.1598,
+   0.1765,
+   0.1796,
+   0.1711
+  ]
+ },
+ "zone": {
+  "af_final_first_rel": 0.66,
+  "p8_sp_tr_len_dsur": 0.865,
+  "p8_sp_tr_tok_dsur": 0.865,
+  "p8_sp_tr_len": 0.726
+ },
+ "org": {
+  "pair: base | gb1": {
+   "auc_org_of_ours_model": 0.843,
+   "auc_org_trained_on_org": 0.857
+  },
+  "pair: base | gb2": {
+   "auc_org_of_ours_model": 0.831,
+   "auc_org_trained_on_org": 0.851
+  },
+  "pair: base | lr2": {
+   "auc_org_of_ours_model": 0.911,
+   "auc_org_trained_on_org": 0.918
+  },
+  "pair: p8_sp_tr_len_dsur | gb1": {
+   "auc_org_of_ours_model": 0.876,
+   "auc_org_trained_on_org": 0.913
+  },
+  "pair: p8_sp_tr_len_dsur | gb2": {
+   "auc_org_of_ours_model": 0.893,
+   "auc_org_trained_on_org": 0.914
+  },
+  "pair: p8_sp_tr_len_dsur | lr2": {
+   "auc_org_of_ours_model": 0.898,
+   "auc_org_trained_on_org": 0.934
+  },
+  "triple: base | gb1": {
+   "auc_org_of_ours_model": 0.853,
+   "auc_org_trained_on_org": 0.837
+  },
+  "triple: base | gb2": {
+   "auc_org_of_ours_model": 0.83,
+   "auc_org_trained_on_org": 0.865
+  },
+  "triple: base | lr2": {
+   "auc_org_of_ours_model": 0.928,
+   "auc_org_trained_on_org": 0.94
+  },
+  "triple: p8_sp_tr_len_dsur | gb1": {
+   "auc_org_of_ours_model": 0.874,
+   "auc_org_trained_on_org": 0.907
+  },
+  "triple: p8_sp_tr_len_dsur | gb2": {
+   "auc_org_of_ours_model": 0.888,
+   "auc_org_trained_on_org": 0.917
+  },
+  "triple: p8_sp_tr_len_dsur | lr2": {
+   "auc_org_of_ours_model": 0.927,
+   "auc_org_trained_on_org": 0.955
+  }
+ },
+ "seconds": 1642
+}
