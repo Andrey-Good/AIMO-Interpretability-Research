@@ -1,0 +1,15 @@
+moment                       {'nr+band': {'auc': 0.587, 'p_one_sided': 0.1128, 'z': 1.212}, 'nr': {'auc': 0.597, 'p_one_sided': 0.2102, 'z': 0.806}}
+MSD lag 128                  {'nr+band': {'auc': 0.59, 'p_one_sided': 0.8916, 'z': -1.235}, 'nr': {'auc': 0.721, 'p_one_sided': 0.9736, 'z': -1.937}}
+transit length - surrogate   {'nr+band': {'auc': 0.493, 'p_one_sided': 0.5409, 'z': -0.103}, 'nr': {'auc': 0.501, 'p_one_sided': 0.5009, 'z': -0.002}}
+R8                           {'nr+band': {'auc': 0.54, 'p_one_sided': 0.2929, 'z': 0.545}, 'nr': {'auc': 0.584, 'p_one_sided': 0.2458, 'z': 0.688}}
+R8 without math signs        {'nr+band': {'auc': 0.522, 'p_one_sided': 0.3871, 'z': 0.287}, 'nr': {'auc': 0.534, 'p_one_sided': 0.3955, 'z': 0.265}}
+cluster count, 8-token points, time-free {'nr+band': {'auc': 0.631, 'p_one_sided': 0.0276, 'z': 1.917}, 'nr': {'auc': 0.623, 'p_one_sided': 0.118, 'z': 1.185}}
+cluster visits, 32-token points {'nr+band': {'auc': 0.539, 'p_one_sided': 0.2949, 'z': 0.539}, 'nr': {'auc': 0.477, 'p_one_sided': 0.5637, 'z': -0.16}}
+R8 inside clusters / on transits {'nr+band': {'auc': 0.53, 'p_one_sided': 0.3451, 'z': 0.398}, 'nr': {'auc': 0.544, 'p_one_sided': 0.3575, 'z': 0.365}}
+source + length | lr2                    {'ll': 0.1517, 'auc_nr': 0.288, 'auc_nrb': 0.584, 'fp_at_k': 182, 'k': 5, 'dll_const': 0.0041, 'ci_const': [-0.0024, 0.0131], 'dll_srclen': 0.0, 'ci_srclen': [0.0, 0.0]}
+A [MSD128, transit] | lr2                {'ll': 0.1523, 'auc_nr': 0.147, 'auc_nrb': 0.268, 'fp_at_k': 182, 'k': 5, 'dll_const': 0.0047, 'ci_const': [0.0019, 0.0084], 'dll_srclen': 0.0006, 'ci_srclen': [-0.0061, 0.0064]}
+B [MSD128, moment, transit] | lr2        {'ll': 0.1506, 'auc_nr': 0.524, 'auc_nrb': 0.537, 'fp_at_k': 101, 'k': 5, 'dll_const': 0.0029, 'ci_const': [-0.0017, 0.0086], 'dll_srclen': -0.0011, 'ci_srclen': [-0.0108, 0.0073]}
+C [moment, length] | lr2                 {'ll': 0.1504, 'auc_nr': 0.364, 'auc_nrb': 0.597, 'fp_at_k': 155, 'k': 5, 'dll_const': 0.0027, 'ci_const': [-0.0035, 0.0113], 'dll_srclen': -0.0013, 'ci_srclen': [-0.0062, 0.0022]}
+D [R8, moment] | DeepSeek boosting       {'ll': 0.1571, 'auc_nr': 0.254, 'auc_nrb': 0.454, 'fp_at_k': 158, 'k': 5, 'dll_const': 0.0094, 'ci_const': [0.0023, 0.0199], 'dll_srclen': 0.0054, 'ci_srclen': [-0.0013, 0.0126]}
+D [R8, moment] | lr2                     {'ll': 0.1491, 'auc_nr': 0.468, 'auc_nrb': 0.583, 'fp_at_k': 131, 'k': 5, 'dll_const': 0.0014, 'ci_const': [-0.0026, 0.0061], 'dll_srclen': -0.0026, 'ci_srclen': [-0.0105, 0.0033]}
+saved A:\Dev\AIMO-experiments\experiments\geometry\21-skywork-olmo\olmo\check21.json 10 s

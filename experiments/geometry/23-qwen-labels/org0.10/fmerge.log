@@ -1,0 +1,75 @@
+{
+ "real_road": {
+  "k": 0,
+  "backbone": "A36_msd_lag128",
+  "pool": [
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok_dsur",
+   "p8_sp_tr_len",
+   "p8_sp_tr_tok",
+   "gmm_k_o2",
+   "p256_sp1_radius_place_rel",
+   "st4096_rqa10_far_share",
+   "gmm_k_o1",
+   "st_rqa5_far_share",
+   "p256_sp1_jitter_in_over_tr",
+   "st4096_rqa5_far_share",
+   "p256_sp1_radius_visit_rel",
+   "sent_sp1_same_z",
+   "sent_sp1_n_places_dsur",
+   "sent_sp1_tr_new_dsur",
+   "p32_sp_n_places_dsur",
+   "p32_sp_tr_new_dsur",
+   "sent_sp1_ret_z"
+  ],
+  "n_kept": 19,
+  "ll_srclen": 0.4394,
+  "ll_start": 0.425,
+  "improvers": [
+   "sent_sp1_tr_new_dsur",
+   "sent_sp1_same_z",
+   "p32_sp_n_places_dsur",
+   "sent_sp1_ret_z",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_len",
+   "p256_sp1_jitter_in_over_tr",
+   "p256_sp1_radius_place_rel"
+  ],
+  "best": [
+   "sent_sp1_tr_new_dsur",
+   "p32_sp_n_places_dsur",
+   "p8_sp_tr_len_dsur",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "ll_best": 0.4092,
+  "ll_lr1_pool": 0.4125,
+  "seconds": 8
+ },
+ "n_perm": 30,
+ "ll_best": {
+  "real": 0.4092,
+  "p": 0.0967741935483871,
+  "null_q05_50_95": [
+   0.4091,
+   0.4147,
+   0.4179
+  ]
+ },
+ "ll_lr1_pool": {
+  "real": 0.4125,
+  "p": 0.12903225806451613,
+  "null_q05_50_95": [
+   0.4112,
+   0.4183,
+   0.4256
+  ]
+ },
+ "gain_over_start": {
+  "real": -0.0158,
+  "null_q05_50_95": [
+   -0.0159,
+   -0.0103,
+   -0.0071
+  ]
+ }
+}

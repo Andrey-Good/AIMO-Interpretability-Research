@@ -1,0 +1,113 @@
+{
+ "real_road": {
+  "k": 0,
+  "backbone": "A36_msd_lag128",
+  "pool": [
+   "K50_diameter_hop_dsur",
+   "p256_sp1_jitter_in_over_tr",
+   "p256_sp1_radius_place_rel",
+   "st4096_rqa5_Lmax_rel",
+   "p256_sp1_radius_visit_rel",
+   "p8_sp_tr_speed_dsur",
+   "p256_sp1_jitter_in_over_tr_dsur",
+   "p32_sp_n_visits_dsur",
+   "p32_sp_n_transits_dsur",
+   "gmm_k_o2",
+   "gmm_k_o1",
+   "st4096_rqa10_far_share",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok_dsur",
+   "p8_sp_tr_len",
+   "p8_sp_tr_tok",
+   "p32_hd_radius_place_rel",
+   "p8_sp1_tr_old_dsur"
+  ],
+  "n_kept": 19,
+  "ll_srclen": 0.2172,
+  "ll_start": 0.2034,
+  "improvers": [
+   "p8_sp_tr_len_dsur",
+   "p32_hd_radius_place_rel",
+   "p8_sp_tr_len",
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_speed_dsur",
+   "K50_diameter_hop_dsur",
+   "st4096_rqa5_Lmax_rel",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "best": [
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_speed_dsur",
+   "K50_diameter_hop_dsur",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "ll_best": 0.1793,
+  "ll_lr1_pool": 0.1796,
+  "seconds": 7,
+  "ll_best_check": 0.1793,
+  "auc_nr_best": 0.977,
+  "auc_nrb_best": 0.821,
+  "fp_best": 1
+ },
+ "n_perm": 50,
+ "auc_nr_best": {
+  "real": 0.977,
+  "p": 0.11764705882352941,
+  "null_q05_50_95": [
+   0.851,
+   0.935,
+   0.984
+  ]
+ },
+ "auc_nrb_best": {
+  "real": 0.821,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.534,
+   0.639,
+   0.764
+  ]
+ },
+ "fp_best": {
+  "real": 1,
+  "p": 0.13725490196078433,
+  "null_q05_50_95": [
+   1.0,
+   4.0,
+   15.0
+  ]
+ },
+ "ll_best": {
+  "real": 0.1793,
+  "p": 0.058823529411764705,
+  "null_q05_50_95": [
+   0.1814,
+   0.191,
+   0.2006
+  ]
+ },
+ "ll_lr1_pool": {
+  "real": 0.1796,
+  "p": 0.11764705882352941,
+  "null_q05_50_95": [
+   0.1772,
+   0.1912,
+   0.2028
+  ]
+ },
+ "ll_start": {
+  "real": 0.2034,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.2099,
+   0.2154,
+   0.2203
+  ]
+ },
+ "null_best_gain_vs_srclen": [
+  -0.0415,
+  -0.0294,
+  -0.0194
+ ],
+ "real_best_gain_vs_srclen": -0.0379
+}

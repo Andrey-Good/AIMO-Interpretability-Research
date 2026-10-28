@@ -1,0 +1,38 @@
+qwen done: 2702 features, 6 nonrobust, 7 band  67s
+skywork done: 2639 features, 3 nonrobust, 23 band  136s
+olmo done: 2750 features, 7 nonrobust, 17 band  204s
+
+nrb: top features by Stouffer Z over ['qwen', 'skywork', 'olmo'] (p_global over 2439 features)
+  p8_st_hd_k                         14 кучки без времени               Z +4.82 p_glob 0.010  {'qwen': 0.806, 'skywork': 0.719, 'olmo': 0.631}
+  sfa_share_k1                       10 медл. оси, кандидаты, неуверенн Z -3.85 p_glob 0.098  {'qwen': 0.26, 'skywork': 0.332, 'olmo': 0.349}
+  C36_DET_q0.1                       01C повторяемость RQA              Z +3.74 p_glob 0.138  {'qwen': 0.73, 'skywork': 0.623, 'olmo': 0.691}
+  sent_rqa5_far_share                14 кучки по предложениям           Z +3.71 p_glob 0.160  {'qwen': 0.642, 'skywork': 0.718, 'olmo': 0.655}
+  sfa_R8_k1                          10 медл. оси, кандидаты, неуверенн Z -3.61 p_glob 0.215  {'qwen': 0.276, 'skywork': 0.319, 'olmo': 0.381}
+  p32_sp1_tr_new_per1k_dsur          14 кучки и переходы                Z -3.61 p_glob 0.219  {'qwen': 0.25, 'skywork': 0.392, 'olmo': 0.328}
+  p32_sp1_places_per1k               14 кучки и переходы                Z -3.60 p_glob 0.228  {'qwen': 0.353, 'skywork': 0.348, 'olmo': 0.309}
+  p32_sp1_places_per1k_dsur          14 кучки и переходы                Z -3.58 p_glob 0.242  {'qwen': 0.264, 'skywork': 0.386, 'olmo': 0.329}
+  sfa_share_k10                      10 медл. оси, кандидаты, неуверенн Z -3.54 p_glob 0.272  {'qwen': 0.232, 'skywork': 0.36, 'olmo': 0.377}
+  p8_st_hd_k_dsur                    14 кучки без времени               Z +3.53 p_glob 0.279  {'qwen': 0.595, 'skywork': 0.712, 'olmo': 0.629}
+  sent_rqa5_far_share_dsur           14 кучки по предложениям           Z +3.52 p_glob 0.281  {'qwen': 0.619, 'skywork': 0.686, 'olmo': 0.673}
+  prompt_chars_log                   текст условия и ответа             Z +3.52 p_glob 0.288  {'qwen': 0.731, 'skywork': 0.687, 'olmo': 0.599}
+  Cp36_DET_q0.2                      01C повторяемость RQA              Z +3.50 p_glob 0.303  {'qwen': 0.619, 'skywork': 0.631, 'olmo': 0.725}
+  Cp36_DET_q0.1                      01C повторяемость RQA              Z +3.47 p_glob 0.321  {'qwen': 0.664, 'skywork': 0.613, 'olmo': 0.716}
+  p32_hd_n_visits                    14 кучки и переходы                Z +3.47 p_glob 0.323  {'qwen': 0.694, 'skywork': 0.743, 'olmo': 0.539}
+
+nr: top features by Stouffer Z over ['qwen', 'skywork', 'olmo'] (p_global over 2439 features)
+  K200_clustering                    14 граф рассуждения                Z +3.30 p_glob 0.403  {'qwen': 0.669, 'skywork': 0.86, 'olmo': 0.839}
+  other_before                       13 фазы вокруг ответа              Z +3.19 p_glob 0.516  {'qwen': 0.603, 'skywork': 0.468, 'olmo': 0.642}
+  st_rqa5_Lmax_rel_dsur              14 кучки и переходы                Z +3.08 p_glob 0.661  {'qwen': 0.73, 'skywork': 0.777, 'olmo': 0.789}
+  sfa_share_k1                       10 медл. оси, кандидаты, неуверенн Z -2.96 p_glob 0.795  {'qwen': 0.259, 'skywork': 0.184, 'olmo': 0.282}
+  p32_sp_mom_tr_new_share_dsur       14 кучки и переходы                Z -2.87 p_glob 0.861  {'qwen': 0.22, 'skywork': 0.013, 'olmo': 0.369}
+  p8_st_hd_k                         14 кучки без времени               Z +2.87 p_glob 0.867  {'qwen': 0.853, 'skywork': 0.681, 'olmo': 0.623}
+  gmm_r8c_big_o4                     16 R8 по кучкам, без длины         Z -2.86 p_glob 0.867  {'qwen': 0.219, 'skywork': 0.082, 'olmo': 0.385}
+  K50_clustering                     14 граф рассуждения                Z +2.85 p_glob 0.882  {'qwen': 0.844, 'skywork': 0.855, 'olmo': 0.561}
+  mode2_share                        14 граф рассуждения                Z -2.83 p_glob 0.891  {'qwen': 0.218, 'skywork': 0.486, 'olmo': 0.19}
+  sfa_share_k10                      10 медл. оси, кандидаты, неуверенн Z -2.82 p_glob 0.905  {'qwen': 0.218, 'skywork': 0.087, 'olmo': 0.393}
+  gmm_wid_big_o4                     16 R8 по кучкам, без длины         Z -2.77 p_glob 0.935  {'qwen': 0.231, 'skywork': 0.072, 'olmo': 0.399}
+  K200_mv_old_share_dsur             14 граф рассуждения                Z +2.75 p_glob 0.942  {'qwen': 0.613, 'skywork': 0.754, 'olmo': 0.831}
+  sfa_R8_k1                          10 медл. оси, кандидаты, неуверенн Z -2.75 p_glob 0.943  {'qwen': 0.283, 'skywork': 0.174, 'olmo': 0.308}
+  ent_top5_share64                   10 медл. оси, кандидаты, неуверенн Z -2.74 p_glob 0.947  {'qwen': 0.433, 'skywork': 0.164, 'olmo': 0.157}
+  K50_diameter_hop                   14 граф рассуждения                Z -2.74 p_glob 0.947  {'qwen': 0.189, 'skywork': 0.261, 'olmo': 0.364}
+saved 204s

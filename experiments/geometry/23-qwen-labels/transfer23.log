@@ -1,0 +1,12 @@
+real risks 3s
+null risks 46s
+deepseek, our labels       new pos  6 | len 0.49 mom 0.71 msd 0.47 start 0.52 best 0.34 | label-null med 0.52 p 0.96 | noise-null med 0.50 p 0.96
+olmo, our labels           new pos  4 | len 0.30 mom 0.84 msd 0.35 start 0.46 best 0.40 | label-null med 0.45 p 0.62 | noise-null med 0.52 p 0.86
+deepseek, organizer 0.10   new pos 21 | len 0.67 mom 0.68 msd 0.65 start 0.64 best 0.59 | label-null med 0.57 p 0.32 | noise-null med 0.62 p 0.69
+deepseek, organizer 0.20   new pos  9 | len 0.54 mom 0.71 msd 0.55 start 0.59 best 0.42 | label-null med 0.55 p 0.91 | noise-null med 0.56 p 0.96
+deepseek, organizer 0.30   new pos  4 | len 0.55 mom 0.72 msd 0.54 start 0.58 best 0.41 | label-null med 0.53 p 0.87 | noise-null med 0.53 p 0.92
+skywork, organizer 0.10    new pos 22 | len 0.73 mom 0.70 msd 0.73 start 0.79 best 0.65 | label-null med 0.59 p 0.15 | noise-null med 0.65 p 0.51
+skywork, organizer 0.20    new pos  9 | len 0.65 mom 0.87 msd 0.69 start 0.82 best 0.64 | label-null med 0.56 p 0.27 | noise-null med 0.64 p 0.49
+olmo, organizer 0.10       new pos 40 | len 0.62 mom 0.59 msd 0.57 start 0.57 best 0.57 | label-null med 0.53 p 0.21 | noise-null med 0.54 p 0.33
+olmo, organizer 0.20       new pos  8 | len 0.40 mom 0.73 msd 0.45 start 0.51 best 0.54 | label-null med 0.47 p 0.25 | noise-null med 0.53 p 0.43
+saved 46s

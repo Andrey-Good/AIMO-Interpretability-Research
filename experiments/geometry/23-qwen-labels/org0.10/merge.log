@@ -1,0 +1,113 @@
+{
+ "real_road": {
+  "k": 0,
+  "backbone": "A36_msd_lag128",
+  "pool": [
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok_dsur",
+   "p8_sp_tr_len",
+   "p8_sp_tr_tok",
+   "gmm_k_o2",
+   "p256_sp1_radius_place_rel",
+   "st4096_rqa10_far_share",
+   "gmm_k_o1",
+   "st_rqa5_far_share",
+   "p256_sp1_jitter_in_over_tr",
+   "st4096_rqa5_far_share",
+   "p256_sp1_radius_visit_rel",
+   "sent_sp1_same_z",
+   "sent_sp1_n_places_dsur",
+   "sent_sp1_tr_new_dsur",
+   "p32_sp_n_places_dsur",
+   "p32_sp_tr_new_dsur",
+   "sent_sp1_ret_z"
+  ],
+  "n_kept": 19,
+  "ll_srclen": 0.4394,
+  "ll_start": 0.425,
+  "improvers": [
+   "sent_sp1_tr_new_dsur",
+   "sent_sp1_same_z",
+   "p32_sp_n_places_dsur",
+   "sent_sp1_ret_z",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_len",
+   "p256_sp1_jitter_in_over_tr",
+   "p256_sp1_radius_place_rel"
+  ],
+  "best": [
+   "sent_sp1_tr_new_dsur",
+   "p32_sp_n_places_dsur",
+   "p8_sp_tr_len_dsur",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "ll_best": 0.4092,
+  "ll_lr1_pool": 0.4125,
+  "seconds": 7,
+  "ll_best_check": 0.4092,
+  "auc_nr_best": 0.98,
+  "auc_nrb_best": 0.904,
+  "fp_best": 0
+ },
+ "n_perm": 50,
+ "auc_nr_best": {
+  "real": 0.98,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.89,
+   0.921,
+   0.963
+  ]
+ },
+ "auc_nrb_best": {
+  "real": 0.904,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.723,
+   0.787,
+   0.837
+  ]
+ },
+ "fp_best": {
+  "real": 0,
+  "p": 0.3137254901960784,
+  "null_q05_50_95": [
+   0.0,
+   1.0,
+   5.0
+  ]
+ },
+ "ll_best": {
+  "real": 0.4092,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.4221,
+   0.4303,
+   0.4349
+  ]
+ },
+ "ll_lr1_pool": {
+  "real": 0.4125,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.4164,
+   0.4272,
+   0.4338
+  ]
+ },
+ "ll_start": {
+  "real": 0.425,
+  "p": 0.0196078431372549,
+  "null_q05_50_95": [
+   0.4433,
+   0.4517,
+   0.4563
+  ]
+ },
+ "null_best_gain_vs_srclen": [
+  -0.0206,
+  -0.0126,
+  -0.0078
+ ],
+ "real_best_gain_vs_srclen": -0.0302
+}

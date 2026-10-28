@@ -42,6 +42,7 @@ START = ["A36_msd_lag128", "af_final_first_rel"]
 BASE = ["src", "loglen"]
 K_AUC, K_LL = 12, 11           # the real pool: AUC nonrobust + band >= 7 p.p. above [source, length] (12), LL >= 5% better (11)
 MAX_IMP, MAX_ADD, REPS = 8, 4, 10
+NR_ONLY = os.environ.get("AIMO_POS") == "nr"   # organizer-style labels (exp 23): 'band' = excluded (weight 0), positives = nonrobust only
 CGRID = np.logspace(-2.5, 1, 36)
 WAVE2 = {"wave 2: [MSD128, transit length]": ["A36_msd_lag128", "p8_sp_tr_len"],
          "wave 2: [MSD128, moment, transit length - surrogate]": ["A36_msd_lag128", "af_final_first_rel", "p8_sp_tr_len_dsur"],
@@ -245,7 +246,8 @@ def null(tab, lab, w1, out, k0, k1, n_perm, mode="null"):
     Xall = np.column_stack([d["src"], d["loglen"]] + [M.feat(d, f) for f in feats]); Gall = H._prep(Xall, Xall)[0]
     rfe =[r["feature"] for r in rows if r["family"] in R_FAMILIES and float(r["nan_share"]) <= 0.10 and r["auc_nrb_s"] not in ("", "nan")]
     h = d["hard"]; sc = S19.Screen(h, d["soft"], np.zeros(d["n"]), d["loglen"], n_perm, d["src"].astype(int), seed=22)
-    Abb = np.vstack([sc.auc_s(Xall[:, ix[f]], (h == 1) | (h == -1), h == 0) for f in rfe])
+    pos = (h == 1) if NR_ONLY else (h == 1) | (h == -1)
+    Abb = np.vstack([sc.auc_s(Xall[:, ix[f]], pos, h == 0) for f in rfe])
     print("backbone AUCs done %.0fs; real backbone %s" % (time.time() - t0, rfe[int(np.nanargmax(np.abs(Abb[:, 0] - 0.5)))]), flush=True)
     path = os.path.join(out, "%s22_%03d_%03d.json" % (mode, k0, k1)); recs = []
     rng = np.random.default_rng(33); fperm = [np.arange(d["n"])] + [rng.permutation(d["n"]) for _ in range(n_perm)]
@@ -260,7 +262,7 @@ def null(tab, lab, w1, out, k0, k1, n_perm, mode="null"):
             G = Gall.copy(); G[:, 2:] = Gall[pf, 2:]; Xall = X0.copy(); Xall[:, 2:] = X0[pf, 2:]
             Xall[:, ix[START[0]]], Xall[:, ix[START[1]]] = X0[:, ix[START[0]]], X0[:, ix[START[1]]]
         P = cv(G, [(0, 1)] + [(0, 1, ix[f]) for f in feats], Lk, 3, pre=True)
-        l = ll(P, Lk); a = auc(P, Lk["hard"] != 0, Lk["hard"] == 0); dauc = 100 * (a[1:] - a[0]); dll = 100 * (l[1:] - l[0]) / l[0]
+        l = ll(P, Lk); a = auc(P, (Lk["hard"] == 1) if NR_ONLY else (Lk["hard"] != 0), Lk["hard"] == 0); dauc = 100 * (a[1:] - a[0]); dll = 100 * (l[1:] - l[0]) / l[0]
         excl = {bb, "af_final_first_rel"}
         o_auc = [feats[j] for j in np.argsort(-dauc, kind="stable") if feats[j] not in excl][:K_AUC]
         o_ll = [feats[j] for j in np.argsort(dll, kind="stable") if feats[j] not in excl][:K_LL]

@@ -1,0 +1,214 @@
+{
+ "n_null_labels": 100,
+ "n_null_noise": 50,
+ "targets": {
+  "deepseek, our labels": {
+   "n_new_pos": 6,
+   "n_neg": 173,
+   "auc": {
+    "length": 0.492,
+    "moment": 0.714,
+    "memory path (MSD128)": 0.474,
+    "cluster count (p8_st_hd_k)": 0.576,
+    "start [MSD128, moment]": 0.515,
+    "wave 2 [MSD128, transit length]": 0.395,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.427,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.343
+   },
+   "best_vs_label_null": {
+    "median": 0.524,
+    "p": 0.96
+   },
+   "best_vs_noise_null": {
+    "median": 0.5,
+    "q95": 0.688,
+    "p": 0.961
+   }
+  },
+  "olmo, our labels": {
+   "n_new_pos": 4,
+   "n_neg": 176,
+   "auc": {
+    "length": 0.3,
+    "moment": 0.837,
+    "memory path (MSD128)": 0.347,
+    "cluster count (p8_st_hd_k)": 0.332,
+    "start [MSD128, moment]": 0.456,
+    "wave 2 [MSD128, transit length]": 0.361,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.564,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.396
+   },
+   "best_vs_label_null": {
+    "median": 0.451,
+    "p": 0.624
+   },
+   "best_vs_noise_null": {
+    "median": 0.515,
+    "q95": 0.714,
+    "p": 0.863
+   }
+  },
+  "deepseek, organizer 0.10": {
+   "n_new_pos": 21,
+   "n_neg": 154,
+   "auc": {
+    "length": 0.672,
+    "moment": 0.682,
+    "memory path (MSD128)": 0.653,
+    "cluster count (p8_st_hd_k)": 0.516,
+    "start [MSD128, moment]": 0.644,
+    "wave 2 [MSD128, transit length]": 0.593,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.588,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.595
+   },
+   "best_vs_label_null": {
+    "median": 0.567,
+    "p": 0.317
+   },
+   "best_vs_noise_null": {
+    "median": 0.621,
+    "q95": 0.692,
+    "p": 0.686
+   }
+  },
+  "deepseek, organizer 0.20": {
+   "n_new_pos": 9,
+   "n_neg": 154,
+   "auc": {
+    "length": 0.535,
+    "moment": 0.71,
+    "memory path (MSD128)": 0.552,
+    "cluster count (p8_st_hd_k)": 0.53,
+    "start [MSD128, moment]": 0.594,
+    "wave 2 [MSD128, transit length]": 0.449,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.523,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.416
+   },
+   "best_vs_label_null": {
+    "median": 0.549,
+    "p": 0.911
+   },
+   "best_vs_noise_null": {
+    "median": 0.564,
+    "q95": 0.726,
+    "p": 0.961
+   }
+  },
+  "deepseek, organizer 0.30": {
+   "n_new_pos": 4,
+   "n_neg": 154,
+   "auc": {
+    "length": 0.554,
+    "moment": 0.716,
+    "memory path (MSD128)": 0.536,
+    "cluster count (p8_st_hd_k)": 0.787,
+    "start [MSD128, moment]": 0.578,
+    "wave 2 [MSD128, transit length]": 0.459,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.532,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.412
+   },
+   "best_vs_label_null": {
+    "median": 0.532,
+    "p": 0.871
+   },
+   "best_vs_noise_null": {
+    "median": 0.53,
+    "q95": 0.719,
+    "p": 0.922
+   }
+  },
+  "skywork, organizer 0.10": {
+   "n_new_pos": 22,
+   "n_neg": 149,
+   "auc": {
+    "length": 0.729,
+    "moment": 0.704,
+    "memory path (MSD128)": 0.734,
+    "cluster count (p8_st_hd_k)": 0.624,
+    "start [MSD128, moment]": 0.788,
+    "wave 2 [MSD128, transit length]": 0.668,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.693,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.649
+   },
+   "best_vs_label_null": {
+    "median": 0.587,
+    "p": 0.149
+   },
+   "best_vs_noise_null": {
+    "median": 0.647,
+    "q95": 0.763,
+    "p": 0.51
+   }
+  },
+  "skywork, organizer 0.20": {
+   "n_new_pos": 9,
+   "n_neg": 149,
+   "auc": {
+    "length": 0.654,
+    "moment": 0.873,
+    "memory path (MSD128)": 0.69,
+    "cluster count (p8_st_hd_k)": 0.522,
+    "start [MSD128, moment]": 0.819,
+    "wave 2 [MSD128, transit length]": 0.518,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.754,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.644
+   },
+   "best_vs_label_null": {
+    "median": 0.562,
+    "p": 0.267
+   },
+   "best_vs_noise_null": {
+    "median": 0.636,
+    "q95": 0.805,
+    "p": 0.49
+   }
+  },
+  "olmo, organizer 0.10": {
+   "n_new_pos": 40,
+   "n_neg": 119,
+   "auc": {
+    "length": 0.621,
+    "moment": 0.587,
+    "memory path (MSD128)": 0.57,
+    "cluster count (p8_st_hd_k)": 0.52,
+    "start [MSD128, moment]": 0.568,
+    "wave 2 [MSD128, transit length]": 0.551,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.544,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.57
+   },
+   "best_vs_label_null": {
+    "median": 0.534,
+    "p": 0.208
+   },
+   "best_vs_noise_null": {
+    "median": 0.537,
+    "q95": 0.618,
+    "p": 0.333
+   }
+  },
+  "olmo, organizer 0.20": {
+   "n_new_pos": 8,
+   "n_neg": 119,
+   "auc": {
+    "length": 0.404,
+    "moment": 0.732,
+    "memory path (MSD128)": 0.45,
+    "cluster count (p8_st_hd_k)": 0.366,
+    "start [MSD128, moment]": 0.509,
+    "wave 2 [MSD128, transit length]": 0.389,
+    "wave 2 [MSD128, moment, old-cluster transits]": 0.602,
+    "exp 22 best: start + old transits + transit length + visit length + RQA": 0.535
+   },
+   "best_vs_label_null": {
+    "median": 0.474,
+    "p": 0.248
+   },
+   "best_vs_noise_null": {
+    "median": 0.525,
+    "q95": 0.682,
+    "p": 0.431
+   }
+  }
+ },
+ "seconds": 46
+}

@@ -1,0 +1,75 @@
+{
+ "real_road": {
+  "k": 0,
+  "backbone": "A36_msd_lag128",
+  "pool": [
+   "K50_diameter_hop_dsur",
+   "p256_sp1_jitter_in_over_tr",
+   "p256_sp1_radius_place_rel",
+   "st4096_rqa5_Lmax_rel",
+   "p256_sp1_radius_visit_rel",
+   "p8_sp_tr_speed_dsur",
+   "p256_sp1_jitter_in_over_tr_dsur",
+   "p32_sp_n_visits_dsur",
+   "p32_sp_n_transits_dsur",
+   "gmm_k_o2",
+   "gmm_k_o1",
+   "st4096_rqa10_far_share",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok_dsur",
+   "p8_sp_tr_len",
+   "p8_sp_tr_tok",
+   "p32_hd_radius_place_rel",
+   "p8_sp1_tr_old_dsur"
+  ],
+  "n_kept": 19,
+  "ll_srclen": 0.2172,
+  "ll_start": 0.2034,
+  "improvers": [
+   "p8_sp_tr_len_dsur",
+   "p32_hd_radius_place_rel",
+   "p8_sp_tr_len",
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_speed_dsur",
+   "K50_diameter_hop_dsur",
+   "st4096_rqa5_Lmax_rel",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "best": [
+   "p8_sp1_tr_old_dsur",
+   "p8_sp_tr_speed_dsur",
+   "K50_diameter_hop_dsur",
+   "p256_sp1_jitter_in_over_tr"
+  ],
+  "ll_best": 0.1793,
+  "ll_lr1_pool": 0.1796,
+  "seconds": 7
+ },
+ "n_perm": 30,
+ "ll_best": {
+  "real": 0.1793,
+  "p": 0.3870967741935484,
+  "null_q05_50_95": [
+   0.173,
+   0.18,
+   0.1916
+  ]
+ },
+ "ll_lr1_pool": {
+  "real": 0.1796,
+  "p": 0.1935483870967742,
+  "null_q05_50_95": [
+   0.1752,
+   0.1839,
+   0.1998
+  ]
+ },
+ "gain_over_start": {
+  "real": -0.0241,
+  "null_q05_50_95": [
+   -0.0304,
+   -0.0234,
+   -0.0118
+  ]
+ }
+}

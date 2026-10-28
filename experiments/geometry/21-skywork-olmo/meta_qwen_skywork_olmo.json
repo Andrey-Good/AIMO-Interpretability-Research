@@ -1,0 +1,571 @@
+{
+ "models": {
+  "qwen": {
+   "nonrobust": 6,
+   "band": 7
+  },
+  "skywork": {
+   "nonrobust": 3,
+   "band": 23
+  },
+  "olmo": {
+   "nonrobust": 7,
+   "band": 17
+  }
+ },
+ "n_common": 2439,
+ "nrb": [
+  {
+   "feature": "p8_st_hd_k",
+   "family": "14 кучки без времени",
+   "Z": 4.82,
+   "p_global": 0.00999000999000999,
+   "auc": {
+    "qwen": 0.806,
+    "skywork": 0.719,
+    "olmo": 0.631
+   }
+  },
+  {
+   "feature": "sfa_share_k1",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -3.85,
+   "p_global": 0.0979020979020979,
+   "auc": {
+    "qwen": 0.26,
+    "skywork": 0.332,
+    "olmo": 0.349
+   }
+  },
+  {
+   "feature": "C36_DET_q0.1",
+   "family": "01C повторяемость RQA",
+   "Z": 3.74,
+   "p_global": 0.13786213786213786,
+   "auc": {
+    "qwen": 0.73,
+    "skywork": 0.623,
+    "olmo": 0.691
+   }
+  },
+  {
+   "feature": "sent_rqa5_far_share",
+   "family": "14 кучки по предложениям",
+   "Z": 3.71,
+   "p_global": 0.15984015984015984,
+   "auc": {
+    "qwen": 0.642,
+    "skywork": 0.718,
+    "olmo": 0.655
+   }
+  },
+  {
+   "feature": "sfa_R8_k1",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -3.61,
+   "p_global": 0.21478521478521478,
+   "auc": {
+    "qwen": 0.276,
+    "skywork": 0.319,
+    "olmo": 0.381
+   }
+  },
+  {
+   "feature": "p32_sp1_tr_new_per1k_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -3.61,
+   "p_global": 0.21878121878121878,
+   "auc": {
+    "qwen": 0.25,
+    "skywork": 0.392,
+    "olmo": 0.328
+   }
+  },
+  {
+   "feature": "p32_sp1_places_per1k",
+   "family": "14 кучки и переходы",
+   "Z": -3.6,
+   "p_global": 0.22777222777222778,
+   "auc": {
+    "qwen": 0.353,
+    "skywork": 0.348,
+    "olmo": 0.309
+   }
+  },
+  {
+   "feature": "p32_sp1_places_per1k_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -3.58,
+   "p_global": 0.24175824175824176,
+   "auc": {
+    "qwen": 0.264,
+    "skywork": 0.386,
+    "olmo": 0.329
+   }
+  },
+  {
+   "feature": "sfa_share_k10",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -3.54,
+   "p_global": 0.27172827172827174,
+   "auc": {
+    "qwen": 0.232,
+    "skywork": 0.36,
+    "olmo": 0.377
+   }
+  },
+  {
+   "feature": "p8_st_hd_k_dsur",
+   "family": "14 кучки без времени",
+   "Z": 3.53,
+   "p_global": 0.2787212787212787,
+   "auc": {
+    "qwen": 0.595,
+    "skywork": 0.712,
+    "olmo": 0.629
+   }
+  },
+  {
+   "feature": "sent_rqa5_far_share_dsur",
+   "family": "14 кучки по предложениям",
+   "Z": 3.52,
+   "p_global": 0.2807192807192807,
+   "auc": {
+    "qwen": 0.619,
+    "skywork": 0.686,
+    "olmo": 0.673
+   }
+  },
+  {
+   "feature": "prompt_chars_log",
+   "family": "текст условия и ответа",
+   "Z": 3.52,
+   "p_global": 0.28771228771228774,
+   "auc": {
+    "qwen": 0.731,
+    "skywork": 0.687,
+    "olmo": 0.599
+   }
+  },
+  {
+   "feature": "Cp36_DET_q0.2",
+   "family": "01C повторяемость RQA",
+   "Z": 3.5,
+   "p_global": 0.3026973026973027,
+   "auc": {
+    "qwen": 0.619,
+    "skywork": 0.631,
+    "olmo": 0.725
+   }
+  },
+  {
+   "feature": "Cp36_DET_q0.1",
+   "family": "01C повторяемость RQA",
+   "Z": 3.47,
+   "p_global": 0.3206793206793207,
+   "auc": {
+    "qwen": 0.664,
+    "skywork": 0.613,
+    "olmo": 0.716
+   }
+  },
+  {
+   "feature": "p32_hd_n_visits",
+   "family": "14 кучки и переходы",
+   "Z": 3.47,
+   "p_global": 0.3226773226773227,
+   "auc": {
+    "qwen": 0.694,
+    "skywork": 0.743,
+    "olmo": 0.539
+   }
+  },
+  {
+   "feature": "sfa_R8_k10",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -3.44,
+   "p_global": 0.34865134865134867,
+   "auc": {
+    "qwen": 0.295,
+    "skywork": 0.367,
+    "olmo": 0.34
+   }
+  },
+  {
+   "feature": "C36_DET_q0.2",
+   "family": "01C повторяемость RQA",
+   "Z": 3.42,
+   "p_global": 0.3806193806193806,
+   "auc": {
+    "qwen": 0.609,
+    "skywork": 0.637,
+    "olmo": 0.718
+   }
+  },
+  {
+   "feature": "p32_sp1_n_places_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -3.38,
+   "p_global": 0.4125874125874126,
+   "auc": {
+    "qwen": 0.241,
+    "skywork": 0.398,
+    "olmo": 0.351
+   }
+  },
+  {
+   "feature": "D36_q3",
+   "family": "01D приближение к ответу",
+   "Z": -3.38,
+   "p_global": 0.42157842157842157,
+   "auc": {
+    "qwen": 0.274,
+    "skywork": 0.344,
+    "olmo": 0.38
+   }
+  },
+  {
+   "feature": "p32_sp1_tr_new_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -3.37,
+   "p_global": 0.43156843156843155,
+   "auc": {
+    "qwen": 0.238,
+    "skywork": 0.401,
+    "olmo": 0.351
+   }
+  },
+  {
+   "feature": "p8_hd_n_visits_dsur",
+   "family": "14 кучки и переходы",
+   "Z": 3.36,
+   "p_global": 0.43756243756243757,
+   "auc": {
+    "qwen": 0.667,
+    "skywork": 0.726,
+    "olmo": 0.53
+   }
+  },
+  {
+   "feature": "log_search",
+   "family": "13 фазы вокруг ответа",
+   "Z": 3.35,
+   "p_global": 0.44455544455544455,
+   "auc": {
+    "qwen": 0.734,
+    "skywork": 0.657,
+    "olmo": 0.605
+   }
+  },
+  {
+   "feature": "sent_rqa10_far_share",
+   "family": "14 кучки по предложениям",
+   "Z": 3.34,
+   "p_global": 0.45754245754245754,
+   "auc": {
+    "qwen": 0.651,
+    "skywork": 0.7,
+    "olmo": 0.622
+   }
+  },
+  {
+   "feature": "p8_sp1_R8_in_over_tr",
+   "family": "14 кучки и переходы",
+   "Z": 3.33,
+   "p_global": 0.46553446553446554,
+   "auc": {
+    "qwen": 0.75,
+    "skywork": 0.732,
+    "olmo": 0.53
+   }
+  },
+  {
+   "feature": "sent_sp_n_places",
+   "family": "14 кучки по предложениям",
+   "Z": 3.28,
+   "p_global": 0.5194805194805194,
+   "auc": {
+    "qwen": 0.652,
+    "skywork": 0.582,
+    "olmo": 0.556
+   }
+  }
+ ],
+ "nr": [
+  {
+   "feature": "K200_clustering",
+   "family": "14 граф рассуждения",
+   "Z": 3.3,
+   "p_global": 0.4025974025974026,
+   "auc": {
+    "qwen": 0.669,
+    "skywork": 0.86,
+    "olmo": 0.839
+   }
+  },
+  {
+   "feature": "other_before",
+   "family": "13 фазы вокруг ответа",
+   "Z": 3.19,
+   "p_global": 0.5164835164835165,
+   "auc": {
+    "qwen": 0.603,
+    "skywork": 0.468,
+    "olmo": 0.642
+   }
+  },
+  {
+   "feature": "st_rqa5_Lmax_rel_dsur",
+   "family": "14 кучки и переходы",
+   "Z": 3.08,
+   "p_global": 0.6613386613386614,
+   "auc": {
+    "qwen": 0.73,
+    "skywork": 0.777,
+    "olmo": 0.789
+   }
+  },
+  {
+   "feature": "sfa_share_k1",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -2.96,
+   "p_global": 0.7952047952047953,
+   "auc": {
+    "qwen": 0.259,
+    "skywork": 0.184,
+    "olmo": 0.282
+   }
+  },
+  {
+   "feature": "p32_sp_mom_tr_new_share_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -2.87,
+   "p_global": 0.8611388611388612,
+   "auc": {
+    "qwen": 0.22,
+    "skywork": 0.013,
+    "olmo": 0.369
+   }
+  },
+  {
+   "feature": "p8_st_hd_k",
+   "family": "14 кучки без времени",
+   "Z": 2.87,
+   "p_global": 0.8671328671328671,
+   "auc": {
+    "qwen": 0.853,
+    "skywork": 0.681,
+    "olmo": 0.623
+   }
+  },
+  {
+   "feature": "gmm_r8c_big_o4",
+   "family": "16 R8 по кучкам, без длины",
+   "Z": -2.86,
+   "p_global": 0.8671328671328671,
+   "auc": {
+    "qwen": 0.219,
+    "skywork": 0.082,
+    "olmo": 0.385
+   }
+  },
+  {
+   "feature": "K50_clustering",
+   "family": "14 граф рассуждения",
+   "Z": 2.85,
+   "p_global": 0.8821178821178821,
+   "auc": {
+    "qwen": 0.844,
+    "skywork": 0.855,
+    "olmo": 0.561
+   }
+  },
+  {
+   "feature": "mode2_share",
+   "family": "14 граф рассуждения",
+   "Z": -2.83,
+   "p_global": 0.8911088911088911,
+   "auc": {
+    "qwen": 0.218,
+    "skywork": 0.486,
+    "olmo": 0.19
+   }
+  },
+  {
+   "feature": "sfa_share_k10",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -2.82,
+   "p_global": 0.9050949050949051,
+   "auc": {
+    "qwen": 0.218,
+    "skywork": 0.087,
+    "olmo": 0.393
+   }
+  },
+  {
+   "feature": "gmm_wid_big_o4",
+   "family": "16 R8 по кучкам, без длины",
+   "Z": -2.77,
+   "p_global": 0.935064935064935,
+   "auc": {
+    "qwen": 0.231,
+    "skywork": 0.072,
+    "olmo": 0.399
+   }
+  },
+  {
+   "feature": "K200_mv_old_share_dsur",
+   "family": "14 граф рассуждения",
+   "Z": 2.75,
+   "p_global": 0.942057942057942,
+   "auc": {
+    "qwen": 0.613,
+    "skywork": 0.754,
+    "olmo": 0.831
+   }
+  },
+  {
+   "feature": "sfa_R8_k1",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -2.75,
+   "p_global": 0.9430569430569431,
+   "auc": {
+    "qwen": 0.283,
+    "skywork": 0.174,
+    "olmo": 0.308
+   }
+  },
+  {
+   "feature": "ent_top5_share64",
+   "family": "10 медл. оси, кандидаты, неуверенность",
+   "Z": -2.74,
+   "p_global": 0.9470529470529471,
+   "auc": {
+    "qwen": 0.433,
+    "skywork": 0.164,
+    "olmo": 0.157
+   }
+  },
+  {
+   "feature": "K50_diameter_hop",
+   "family": "14 граф рассуждения",
+   "Z": -2.74,
+   "p_global": 0.9470529470529471,
+   "auc": {
+    "qwen": 0.189,
+    "skywork": 0.261,
+    "olmo": 0.364
+   }
+  },
+  {
+   "feature": "K200_avg_path",
+   "family": "14 граф рассуждения",
+   "Z": -2.72,
+   "p_global": 0.951048951048951,
+   "auc": {
+    "qwen": 0.332,
+    "skywork": 0.198,
+    "olmo": 0.234
+   }
+  },
+  {
+   "feature": "K200_mv_back_share_dsur",
+   "family": "14 граф рассуждения",
+   "Z": -2.7,
+   "p_global": 0.957042957042957,
+   "auc": {
+    "qwen": 0.417,
+    "skywork": 0.188,
+    "olmo": 0.176
+   }
+  },
+  {
+   "feature": "D36_q3",
+   "family": "01D приближение к ответу",
+   "Z": -2.68,
+   "p_global": 0.964035964035964,
+   "auc": {
+    "qwen": 0.276,
+    "skywork": 0.285,
+    "olmo": 0.264
+   }
+  },
+  {
+   "feature": "C36_DET_q0.1",
+   "family": "01C повторяемость RQA",
+   "Z": 2.67,
+   "p_global": 0.9690309690309691,
+   "auc": {
+    "qwen": 0.737,
+    "skywork": 0.734,
+    "olmo": 0.704
+   }
+  },
+  {
+   "feature": "sur_top5_share64",
+   "family": "логиты (полный словарь)",
+   "Z": -2.67,
+   "p_global": 0.9690309690309691,
+   "auc": {
+    "qwen": 0.395,
+    "skywork": 0.164,
+    "olmo": 0.213
+   }
+  },
+  {
+   "feature": "st_rqa10_rec_time_med_rel_dsur",
+   "family": "14 кучки и переходы",
+   "Z": 2.64,
+   "p_global": 0.974025974025974,
+   "auc": {
+    "qwen": 0.609,
+    "skywork": 0.746,
+    "olmo": 0.816
+   }
+  },
+  {
+   "feature": "sent_sp_tr_turn_cos_dsur",
+   "family": "14 кучки по предложениям",
+   "Z": -2.64,
+   "p_global": 0.974025974025974,
+   "auc": {
+    "qwen": 0.246,
+    "skywork": 0.148,
+    "olmo": 0.38
+   }
+  },
+  {
+   "feature": "p32_st_hd_noise",
+   "family": "14 кучки без времени",
+   "Z": -2.63,
+   "p_global": 0.978021978021978,
+   "auc": {
+    "qwen": 0.353,
+    "skywork": 0.279,
+    "olmo": 0.228
+   }
+  },
+  {
+   "feature": "p32_sp1_visits_per1k_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -2.62,
+   "p_global": 0.98001998001998,
+   "auc": {
+    "qwen": 0.303,
+    "skywork": 0.321,
+    "olmo": 0.241
+   }
+  },
+  {
+   "feature": "p32_sp1_tr_new_per1k_dsur",
+   "family": "14 кучки и переходы",
+   "Z": -2.62,
+   "p_global": 0.981018981018981,
+   "auc": {
+    "qwen": 0.266,
+    "skywork": 0.42,
+    "olmo": 0.218
+   }
+  }
+ ]
+}
