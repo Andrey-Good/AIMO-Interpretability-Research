@@ -5,7 +5,7 @@ Tables (one row per task):
                   answer: digits and size of the final answer, answer already in the problem, trace correct;
                   lengths of <think> and of the answer part; hesitation words per 1000 words; blank-line steps per 1000 tokens;
                   feats10.answer_feats with the final-answer fallback (candidates, switches, moment)
-  fx_logits.csv - full-vocabulary logits (qwen_logits.py): entropy and surprise (-log p of the written token) of generated
+  fx_logits.csv - full-vocabulary logits (logits_last.py): entropy and surprise (-log p of the written token) of generated
                   positions: mean, median, p90, share > 1 nat, R_w of both series, <think> vs answer part, last 64 tokens,
                   burst share, lag-1 autocorrelation; top-1 margin from the top-20
   fx_R.csv      - R8 in full dimension (z-scored, 8 block offsets averaged), without z-scoring (raw), full-dimension <think> only
@@ -18,12 +18,10 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 os.environ.setdefault("AIMO_FINAL_FALLBACK", "1")
 import csv, json, re, sys, time
 import numpy as np
-import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from features import _slow_ratio
 from feats10 import answer_feats, final_of, norm, same, NUM
 
-DEV = "cuda"
 HES = ("wait", "hmm", "but", "alternatively", "actually", "let me", "double-check", "verify", "check", "however", "maybe")
 
 
@@ -89,25 +87,29 @@ def logit_feats(tid, t, te):
     return f
 
 
-def r_full(Z, keep):
-    Zk = Z[keep]
-    return float(np.mean([_slow_ratio_t(Zk[s:], 8) for s in range(8)]))
-
-
-def _slow_ratio_t(P, w):
+def slow_ratio_lowmem(P, w=8):
+    """features._slow_ratio for a large [n, H] float32 array, without full-size float64 temporaries (CPU)"""
     B = len(P) // w
     if B < 2:
         return np.nan
-    M = P[:B * w].reshape(B, w, -1).mean(1)
-    return float(w * M.var(0, correction=0).sum() / P.var(0, correction=0).sum())     # numpy var (ddof 0), as features._slow_ratio
+    M = P[:B * w].reshape(B, w, -1).mean(1, dtype=np.float64)
+    s1 = np.zeros(P.shape[1]); s2 = np.zeros(P.shape[1])
+    for a in range(0, len(P), 8192):
+        c = P[a:a + 8192].astype(np.float64); s1 += c.sum(0); s2 += (c * c).sum(0)
+    return float(w * M.var(0).sum() / (s2 / len(P) - (s1 / len(P)) ** 2).sum())
+
+
+def r_full(Z, keep):
+    Zk = Z[keep]                                     # one copy of the kept rows; the 8 offsets are views of it
+    return float(np.mean([slow_ratio_lowmem(Zk[s:], 8) for s in range(8)]))
 
 
 def main(gdir, sdir, tdir, pdir, gold_json, out):
     os.makedirs(out, exist_ok=True); t0 = time.time()
     idx = json.load(open(os.path.join(gdir, "index.json")))
     gold = {g["task_id"]: g["answer"] for g in json.load(open(gold_json, encoding="utf-8"))["answers"]}
-    a = np.load(os.path.join(pdir, "aux.npz")); mu = torch.from_numpy(a["mu"]).float().to(DEV)
-    sd = torch.from_numpy(np.maximum(a["sd"], 1e-4)).float().to(DEV)
+    a = np.load(os.path.join(pdir, "aux.npz")); mu = a["mu"].astype(np.float32); sd = np.maximum(a["sd"], 1e-4).astype(np.float32)
+    nan = np.full(len(mu), np.nan, np.float32)
     T, L, R, V = [], [], [], {k: [] for k in ("prompt_mean", "prompt_sd", "last_prompt", "think_end", "after_mean", "last_tok", "think_mean", "think_sd")}
     for r in idx:
         i, tid = r["i"], r["task_id"]
@@ -117,23 +119,24 @@ def main(gdir, sdir, tdir, pdir, gold_json, out):
         n_think = te if te >= 0 else n_gen; n_after = n_gen - n_think - 1 if te >= 0 else 0
         T.append(text_feats(tid, meta["generated_text"], meta["original_text"], gold.get(tid, ""), n_think, n_after, n_gen, n_prompt, len(g["step_bounds"])))
         L.append(logit_feats(tid, t, te))
-        x = torch.from_numpy((s["final_bits"].astype(np.uint32) << 16).view(np.float32)).to(DEV)
-        Z = (x - mu) / sd; gen = torch.from_numpy(roles == 1).to(DEV); Zg = Z[gen]; Xg = x[gen]; keep = torch.from_numpy(g["keep36"]).to(DEV)
-        rr = {"task_id": tid, "R8_full": r_full(Zg, keep), "R8_raw": r_full(Xg, keep)}
-        rr["R8_full_think"] = r_full(Zg[:n_think], keep[:n_think]) if n_think >= 256 else np.nan
-        P = g["proj36"].astype(np.float64)[g["keep36"]]; rr["R8_proj"] = float(np.mean([_slow_ratio(P[s0:], 8) for s0 in range(8)]))
+        assert (roles[:n_prompt] == 0).all() and (roles[n_prompt:] == 1).all()       # prompt first, then the generation
+        x = (s["final_bits"].astype(np.uint32) << 16).view(np.float32); keep = g["keep36"]
+        rr = {"task_id": tid, "R8_raw": r_full(x[n_prompt:], keep)}
+        x -= mu; x /= sd                                                                    # z-score in place
+        Zp, Zg = x[:n_prompt], x[n_prompt:]
+        rr["R8_full"] = r_full(Zg, keep); rr["R8_full_think"] = r_full(Zg[:n_think], keep[:n_think]) if n_think >= 256 else np.nan
+        P = g["proj36"].astype(np.float64)[keep]; rr["R8_proj"] = float(np.mean([_slow_ratio(P[s0:], 8) for s0 in range(8)]))
         rr["R8_last4096"] = float(np.mean([_slow_ratio(P[-4096:][s0:], 8) for s0 in range(8)]))      # as confirm_r8 (DeepSeek AUC 0.82)
         R.append(rr)
-        Zp = Z[~gen]
-        V["prompt_mean"].append(Zp.mean(0)); V["prompt_sd"].append(Zp.std(0)); V["last_prompt"].append(Zp[-1])
-        V["think_end"].append(Zg[te] if te >= 0 else torch.full_like(Zg[0], float("nan")))
-        V["after_mean"].append(Zg[te + 1:][keep[te + 1:]].mean(0) if te >= 0 and n_after > 0 else torch.full_like(Zg[0], float("nan")))
-        V["last_tok"].append(Zg[-1]); Zt = Zg[:n_think][keep[:n_think]]; V["think_mean"].append(Zt.mean(0)); V["think_sd"].append(Zt.std(0))
+        V["prompt_mean"].append(Zp.mean(0)); V["prompt_sd"].append(Zp.std(0)); V["last_prompt"].append(Zp[-1].copy())
+        V["think_end"].append(Zg[te].copy() if te >= 0 else nan)
+        V["after_mean"].append(Zg[te + 1:][keep[te + 1:]].mean(0) if te >= 0 and n_after > 0 else nan)
+        Zt = Zg[:n_think][keep[:n_think]]; V["last_tok"].append(Zg[-1].copy()); V["think_mean"].append(Zt.mean(0)); V["think_sd"].append(Zt.std(0))
         if i % 25 == 0:
             print("%d/%d %s %.0fs" % (i + 1, len(idx), tid, time.time() - t0), flush=True)
     write(T, os.path.join(out, "fx_text.csv")); write(L, os.path.join(out, "fx_logits.csv")); write(R, os.path.join(out, "fx_R.csv"))
     np.savez(os.path.join(out, "vectors.npz"), ids=np.array([r["task_id"] for r in idx]),
-             **{k: torch.stack(v).float().cpu().numpy() for k, v in V.items()})
+             **{k: np.stack(v).astype(np.float32) for k, v in V.items()})
     print("DONE %d tasks %.0fs" % (len(idx), time.time() - t0), flush=True)
 
 

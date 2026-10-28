@@ -5,7 +5,7 @@ Same definitions as geom_lib: z = (x - corpus mu) / sd over generated tokens (mu
 keep36 = norm <= 10 x the task's median norm; proj36 = the 256-d projection of project_last.py (copied, identical);
 steps = blank-line steps of the generated tokens, full-dimension means of kept z; ans36_after_think / _boxed (16 tokens from the
 last boxed token) / _last64; spec36_w256/512/1024 = squared singular values of centred kept z in non-overlapping windows;
-top1 = argmax of the logits (qwen_logits.py t-file) when present.
+top1 = argmax of the logits (logits_last.py t-file) when present.
 Writes <out>/g{i:03d}.npz and <out>/index.json ([{i, task_id}], tasks sorted by id).
 usage: to_geom.py <states_dir> <proj_dir> <tokenizer.json> <out_dir> [<logits_dir>]"""
 import glob, json, os, sys, time

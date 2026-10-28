@@ -6,10 +6,16 @@ Per feature (finite values only):
   rho_len  - the same after removing a linear fit on rank(length) from rank(feature) (as harness12.single);
   auc_org  - organizer-style labels at threshold 0.10 (nonrobust against 'no errors at all'; excluded tasks left out);
   ds_*     - the same feature on DeepSeek (same code), to see whether the direction agrees.
-Family null: the task labels are permuted jointly (hard, soft, organizer) 2000 times; for each family the largest
+  *_sl     - the same, the feature's rank first freed from a linear fit on rank(length) (length is a known confound).
+  *_s      - controlled for the task source (ids text_* vs src_*): AUC over pairs of tasks from the same source only, Spearman of
+             ranks centred inside each source. Added after the first look at Qwen (28.10): all 7 band tasks of Qwen are text_
+             tasks (35 of 207), whose paths differ strongly (MSD at lag 128 tells text_ from src_ with AUC 0.89), so the plain
+             nr+band AUC mostly finds the source. DeepSeek's R8 keeps its AUC inside each source (0.82 / 0.79); its length does not.
+Family null: the task labels are permuted jointly (hard, soft, organizer) 2000 times inside each source; for each family the largest
 |auc_nrb - 0.5| and |rho| over its features is compared with the real largest -> p_family (and over all features -> p_global).
-Rule written before the run (PLAN-19-waves.md): a family is alive if p_family < 0.10 for auc_nrb or rho and its best feature
-points the same way as on DeepSeek (when DeepSeek had |auc_nrb - 0.5| >= 0.1 for it).
+Rule written before the run (PLAN-19-waves.md), applied to the source-controlled measures (stricter; reason above): a family is
+alive if p_family < 0.10 for auc_nrb_s or rho_s and its best feature points the same way as on DeepSeek (when DeepSeek had
+|auc_nrb_s - 0.5| >= 0.1, resp. |rho_s| >= 0.1, for it).
 usage: screen19.py <tab_dir> <labels.csv> <org.csv> <out_prefix> [n_perm=2000]"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -27,7 +33,7 @@ FILES = {"f209_real": None, "f04": "04 части R8, кластеры медл.
          "f14_static": "14 кучки без времени", "f14_graph": "14 граф рассуждения", "f16": "16 R8 по кучкам, без длины",
          "f16_noop": "16 ширина без знаков", "fx_text": "текст условия и ответа", "fx_logits": "логиты (полный словарь)",
          "fx_R": "R8 полная размерность / сырой"}
-SKIP = re.compile(r"^(task_id|i|seconds|n_win|found|think_tok|n_tok)$|_sur$")
+SKIP = re.compile(r"^(task_id|i|seconds|n_win|found|think_tok|n_tok)$|_sur$")      # pure surrogate columns are controls, as in 14-17 (search, not match)
 
 
 def fam_of(table, col):
@@ -50,7 +56,7 @@ def load_tables(tab, ids=None):
         if ids is None:
             ids = sorted(rows)
         for c in next(iter(rows.values())):
-            if SKIP.match(c) or c in data:
+            if SKIP.search(c) or c in data:
                 continue
             f = fam_of(table, c)
             if f is None:
@@ -72,9 +78,15 @@ def labels(path, org_path, ids):
 class Screen:
     """vectorised AUC / Spearman over many permutations of the task labels"""
 
-    def __init__(self, hard, soft, org, loglen, n_perm, seed=0):
-        n = len(hard); rng = np.random.default_rng(seed)
-        self.P = np.vstack([np.arange(n)] + [rng.permutation(n) for _ in range(n_perm)])      # row 0 = real labels
+    def __init__(self, hard, soft, org, loglen, n_perm, strata, seed=0):
+        n = len(hard); rng = np.random.default_rng(seed); self.strata = strata
+        rows = [np.arange(n)]                                                                   # row 0 = real labels
+        for _ in range(n_perm):                                                                 # permutations inside each source
+            pm = np.arange(n)
+            for g in np.unique(strata):
+                ix = np.where(strata == g)[0]; pm[ix] = rng.permutation(ix)
+            rows.append(pm)
+        self.P = np.vstack(rows)
         self.hard, self.soft, self.org, self.loglen = hard, soft, org, loglen
         self.sr = rankdata(soft)
 
@@ -92,20 +104,52 @@ class Screen:
         with np.errstate(invalid="ignore", divide="ignore"):
             return ((rsub * Ys).sum(1) - n1 * (n1 + 1) / 2) / (n1 * n0)
 
-    def rho(self, f, resid_len=False):
+    def rho(self, f, resid_len=False, by_source=False):
         m = np.isfinite(f)
         if m.sum() < 20 or np.nanstd(f) == 0:
             return np.full(len(self.P), np.nan)
         rf = rankdata(f[m]).astype(float)
         if resid_len:
             rl = rankdata(self.loglen[m]); c = np.polyfit(rl, rf, 1); rf = rf - np.polyval(c, rl)
-        rf = rf - rf.mean(); S = self.sr[self.P][:, m]; S = S - S.mean(1, keepdims=True)
+        S = self.sr[self.P][:, m]
+        if by_source:                                   # centre both rank vectors inside each source
+            st = self.strata[m]
+            for g in np.unique(st):
+                k = st == g; rf[k] -= rf[k].mean(); S[:, k] -= S[:, k].mean(1, keepdims=True)
+        else:
+            rf = rf - rf.mean(); S = S - S.mean(1, keepdims=True)
         return (S @ rf) / (np.sqrt((S ** 2).sum(1)) * np.sqrt((rf ** 2).sum()) + 1e-12)
+
+    def auc_s(self, f, pos, neg):
+        """AUC over pairs of tasks from the same source: sum over sources of AUC_g x pairs_g / all such pairs.
+        The permutations stay inside each source, so a task of source g always carries a label of source g."""
+        num = np.zeros(len(self.P)); den = np.zeros(len(self.P))
+        rk, Y, N, _, _ = self._prep(f, pos, neg)
+        for g in np.unique(self.strata):
+            sg = (self.strata == g)[None, :]; Yg, Ng = Y & sg, N & sg
+            n1, n0 = Yg.sum(1), Ng.sum(1); a = self._auc_sub(rk, Yg, Ng, n1, n0); pr = n1 * n0
+            ok = np.isfinite(a) & (pr > 0); num[ok] += (a * pr)[ok]; den[ok] += pr[ok]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            return num / den
 
     def all(self, f):
         nr, rb, bd = self.hard == 1, self.hard == 0, self.hard == -1
         return dict(auc_nrb=self._auc_sub(*self._prep(f, nr | bd, rb)), auc_nr=self._auc_sub(*self._prep(f, nr, rb)),
-                    rho=self.rho(f), rho_len=self.rho(f, True), auc_org=self._auc_sub(*self._prep(f, self.org == 1, self.org == 0)))
+                    rho=self.rho(f), rho_len=self.rho(f, True), auc_org=self._auc_sub(*self._prep(f, self.org == 1, self.org == 0)),
+                    auc_nrb_s=self.auc_s(f, nr | bd, rb), auc_nr_s=self.auc_s(f, nr, rb), rho_s=self.rho(f, by_source=True),
+                    rho_len_s=self.rho(f, True, True), auc_nrb_sl=self.auc_s(self.len_free(f), nr | bd, rb),
+                    auc_nr_sl=self.auc_s(self.len_free(f), nr, rb))
+
+    def len_free(self, f):
+        """rank of f minus a linear fit on rank(length), finite tasks only"""
+        m = np.isfinite(f); out = np.full(len(f), np.nan)
+        if m.sum() < 20 or np.nanstd(f) == 0:
+            return out
+        rf = rankdata(f[m]).astype(float); rl = rankdata(self.loglen[m])
+        if abs(np.corrcoef(rf, rl)[0, 1]) > 0.99:              # the length itself (or a copy of it): nothing left
+            return out
+        c = np.polyfit(rl, rf, 1); out[m] = rf - np.polyval(c, rl)
+        return out
 
     def _prep(self, f, pos, neg):
         m = np.isfinite(f); rk = np.zeros(len(f)); rk[m] = rankdata(f[m])
@@ -119,12 +163,12 @@ def main(tab, lab_csv, org_csv, out, n_perm="2000"):
     hard, soft, org = labels(lab_csv, org_csv, ids)
     keep = [c for c in cols if np.isfinite(data[c]).mean() >= 0.7 and np.nanstd(data[c]) > 0]
     fam = {c: f for c, f in zip(cols, fam)}; cols = keep
-    loglen = data["loglen"]
-    S = Screen(hard, soft, org, loglen, n_perm)
+    loglen = data["loglen"]; src = np.array([t.startswith("text_") for t in ids]).astype(int)
+    S = Screen(hard, soft, org, loglen, n_perm, src)
     # DeepSeek: same columns from its tables (same code), real labels only
     dids, dcols, dfam, ddata = load_tables(DS_TAB)
     dh, ds_, do = labels(DS_LAB, DS_ORG, dids)
-    D = Screen(dh, ds_, do, ddata["loglen"], 0)
+    D = Screen(dh, ds_, do, ddata["loglen"], 0, np.array([t.startswith("text_") for t in dids]).astype(int))
     print("%d tasks, %d features in %d families; DeepSeek has %d of them  %.0fs" % (len(ids), len(cols), len(set(fam[c] for c in cols)),
           sum(c in ddata for c in cols), time.time() - t0), flush=True)
     res, perm = {}, {}
@@ -139,34 +183,42 @@ def main(tab, lab_csv, org_csv, out, n_perm="2000"):
             print("%d/%d features %.0fs" % (k, len(cols), time.time() - t0), flush=True)
     fams = sorted(set(fam[c] for c in cols)); summary = {}
     stat = lambda m, v: np.abs(v - 0.5) if m.startswith("auc") else np.abs(v)
-    glob_max = {m: np.nanmax(np.vstack([stat(m, perm[c][m]) for c in cols]), 0) for m in ("auc_nrb", "rho")}
+    glob_max = {m: np.nanmax(np.vstack([stat(m, perm[c][m]) for c in cols]), 0) for m in ("auc_nrb", "rho", "auc_nrb_s", "rho_s")}
     for f in fams:
         cs = [c for c in cols if fam[c] == f]; s = {"n_features": len(cs)}
-        for m in ("auc_nrb", "rho", "auc_nr", "rho_len", "auc_org"):
+        for m in ("auc_nrb_s", "rho_s", "auc_nr_s", "rho_len_s", "auc_nrb_sl", "auc_nr_sl", "auc_nrb", "rho", "auc_nr", "rho_len", "auc_org"):
             M = np.vstack([stat(m, perm[c][m]) for c in cs]); mx = np.nanmax(M, 0)
             best = cs[int(np.nanargmax(M[:, 0]))]
             s[m] = dict(best=best, value=round(res[best][m], 3), p_family=float((1 + (mx[1:] >= mx[0]).sum()) / n_perm),
                         ds=round(res[best].get("ds_" + m, np.nan), 3))
             if m in glob_max:
                 s[m]["p_global"] = float((1 + (glob_max[m][1:] >= mx[0]).sum()) / n_perm)
-        b = s["auc_nrb"]; ds = res[b["best"]].get("ds_auc_nrb", np.nan)
-        same_dir = (not np.isfinite(ds)) or abs(ds - 0.5) < 0.1 or np.sign(ds - 0.5) == np.sign(res[b["best"]]["auc_nrb"] - 0.5)
-        br = s["rho"]; dr = res[br["best"]].get("ds_rho", np.nan)
-        same_dir_r = (not np.isfinite(dr)) or abs(dr) < 0.1 or np.sign(dr) == np.sign(res[br["best"]]["rho"])
+        b = s["auc_nrb_s"]; ds = res[b["best"]].get("ds_auc_nrb_s", np.nan)
+        same_dir = (not np.isfinite(ds)) or abs(ds - 0.5) < 0.1 or np.sign(ds - 0.5) == np.sign(res[b["best"]]["auc_nrb_s"] - 0.5)
+        br = s["rho_s"]; dr = res[br["best"]].get("ds_rho_s", np.nan)
+        same_dir_r = (not np.isfinite(dr)) or abs(dr) < 0.1 or np.sign(dr) == np.sign(res[br["best"]]["rho_s"])
         s["alive"] = bool((b["p_family"] < 0.10 and same_dir) or (br["p_family"] < 0.10 and same_dir_r))
+        s["alive_length_free"] = bool(s["auc_nrb_sl"]["p_family"] < 0.10 or s["auc_nr_sl"]["p_family"] < 0.10)
         summary[f] = s
     json.dump(dict(n_tasks=len(ids), n_features=len(cols), n_perm=n_perm, families=summary), open(out + "_families.json", "w", encoding="utf-8"),
               indent=1, ensure_ascii=False, default=float)
-    keys = ["family", "nan_share", "auc_nrb", "auc_nr", "rho", "rho_len", "auc_org", "ds_auc_nrb", "ds_auc_nr", "ds_rho", "ds_rho_len", "ds_auc_org"]
+    keys = ["family", "nan_share", "auc_nrb_s", "auc_nr_s", "rho_s", "rho_len_s", "auc_nrb_sl", "auc_nr_sl", "auc_nrb", "auc_nr", "rho", "rho_len", "auc_org",
+            "ds_auc_nrb_s", "ds_auc_nr_s", "ds_rho_s", "ds_auc_nrb_sl", "ds_auc_nr_sl", "ds_auc_nrb", "ds_auc_nr", "ds_rho", "ds_rho_len", "ds_auc_org"]
     with open(out + "_features.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["feature"] + keys)
-        for c in sorted(cols, key=lambda c: -abs(res[c]["auc_nrb"] - 0.5)):
+        for c in sorted(cols, key=lambda c: -abs(res[c]["auc_nrb_s"] - 0.5) if np.isfinite(res[c]["auc_nrb_s"]) else 0):
             w.writerow([c] + [res[c].get(k, "") if k == "family" else (round(res[c][k], 4) if k in res[c] and np.isfinite(res[c][k]) else "") for k in keys])
-    print("\n%-40s %5s | %-34s %6s %6s %5s | %-34s %6s %6s %5s | alive" % ("family", "n", "best by auc_nrb", "value", "p_fam", "DS", "best by rho", "value", "p_fam", "DS"))
-    for f in sorted(fams, key=lambda f: summary[f]["auc_nrb"]["p_family"]):
-        s = summary[f]; a, r = s["auc_nrb"], s["rho"]
+    print("\nsource-controlled (pairs / ranks inside text_ and src_):")
+    print("%-40s %5s | %-34s %6s %6s %5s | %-34s %6s %6s %5s | alive" % ("family", "n", "best by auc_nrb_s", "value", "p_fam", "DS", "best by rho_s", "value", "p_fam", "DS"))
+    for f in sorted(fams, key=lambda f: min(summary[f]["auc_nrb_s"]["p_family"], summary[f]["rho_s"]["p_family"])):
+        s = summary[f]; a, r = s["auc_nrb_s"], s["rho_s"]
         print("%-40s %5d | %-34s %6.3f %6.3f %5.2f | %-34s %6.3f %6.3f %5.2f | %s" % (f[:40], s["n_features"], a["best"][:34], a["value"], a["p_family"], a["ds"],
-              r["best"][:34], r["value"], r["p_family"], r["ds"], "ALIVE" if s["alive"] else ""), flush=True)
+              r["best"][:34], r["value"], r["p_family"], r["ds"], ("ALIVE" if s["alive"] else "") + (" +len-free" if s["alive_length_free"] else "")), flush=True)
+    print("\nlength-free and source-controlled AUC (nonrobust only / nonrobust + band):")
+    for f in sorted(fams, key=lambda f: summary[f]["auc_nr_sl"]["p_family"]):
+        s = summary[f]
+        print("%-40s | nr: %-30s %6.3f p %.3f DS %5.2f | nr+band: %-30s %6.3f p %.3f" % (f[:40], s["auc_nr_sl"]["best"][:30], s["auc_nr_sl"]["value"],
+              s["auc_nr_sl"]["p_family"], s["auc_nr_sl"]["ds"], s["auc_nrb_sl"]["best"][:30], s["auc_nrb_sl"]["value"], s["auc_nrb_sl"]["p_family"]), flush=True)
     print("done %.0fs" % (time.time() - t0))
 
 

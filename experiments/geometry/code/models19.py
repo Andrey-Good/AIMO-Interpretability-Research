@@ -11,8 +11,9 @@ Sets:
   l1_30  - the 30 features named before the run (chosen on DeepSeek); also 20 runs on permuted labels;
   vec_*  - Q-only (prompt mean + sd), the <think> part (mean + sd), states at the last prompt token / </think> / answer part /
            last token, all four states together: PCA (k = 10, fitted inside the fold) -> lr1 / lr2; lr1 also on permuted labels.
-Protocol: soft target as two weighted copies, 5-fold CV x 20 stratified by r/band/nr; LL against the constant and against
-length (lr2 on log length) with a 95% bootstrap CI; AUC nonrobust / nonrobust + band against robust; false alarms at k caught.
+Protocol: soft target as two weighted copies, 5-fold CV x 20 stratified by r/band/nr; LL against the constant, against
+length (lr2 on log length) and against source + length (lr2 on [text_ task, log length]; the task source alone separates much,
+see screen19) with a 95% bootstrap CI; AUC nonrobust / nonrobust + band against robust; false alarms at k caught.
 usage: models19.py <tab_dir> <labels.csv> <out.json> [reps=20] [parts=table,l1_30,vec]"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -63,7 +64,7 @@ def load(tab, lab_csv):
     d["Wo"] = np.stack([col("km4_wid_big_o%d" % s) for s in range(OFF)], 1)
     d["loglen"] = col("loglen"); d["mom"] = col("af_final_first_rel")
     d["f1"], d["f2"] = col("sent_sp_tr_old_per1k"), col("sent_sp_tr_same_share"); d["f3"] = resid(col("p8_sp1_tr_same_dsur"), d["loglen"])
-    d["W_mean"] = d["Wo"].mean(1)
+    d["W_mean"] = d["Wo"].mean(1); d["src"] = np.array([t.startswith("text_") for t in ids], dtype=float)
     return d
 
 
@@ -162,16 +163,18 @@ def main(tab, lab_csv, out_json, reps="20", parts="table,l1_30,vec"):
     t0 = time.time(); d = load(tab, lab_csv); d["reps"] = int(reps); parts = parts.split(",")
     c = float(np.average(d["soft"], weights=d["W"])); res = {"const_ll": round(float(task_ll(d, np.full(d["n"], c)).sum() / d["W"].sum()), 4),
                                                              "n": d["n"], "nonrobust": int((d["hard"] == 1).sum()), "band": int((d["hard"] == -1).sum())}
-    base = oof(d, {"length lr2": ([np.c_[d["loglen"]]], "lr2", False)})["length lr2"]
-    bases = {"const": np.full(d["n"], c), "len": base}
-    res["length lr2"] = report(d, base, {"const": bases["const"]}); print("length lr2", res["length lr2"], flush=True)
+    B0 = oof(d, {"length lr2": ([np.c_[d["loglen"]]], "lr2", False), "source + length lr2": ([np.c_[d["src"], d["loglen"]]], "lr2", False)})
+    bases = {"const": np.full(d["n"], c), "len": B0["length lr2"], "srclen": B0["source + length lr2"]}
+    for k in B0:
+        res[k] = report(d, B0[k], {"const": bases["const"]}); print(k, res[k], flush=True)
     if "table" in parts:
         off = lambda names: [np.column_stack([d[n][:, s] if d[n].ndim == 2 else d[n] for n in names]) for s in range(OFF)]
         one_ = lambda names: [np.column_stack([d[n] for n in names])]
         sets = {"R8": off(["R8o"]), "main [R8, moment]": off(["R8o", "mom"]), "cand [R8n, moment]": off(["R8no", "mom"]),
                 "cand + W": off(["R8no", "mom", "Wo"]), "cand + f1 f2 f3": off(["R8no", "mom", "f1", "f2", "f3"]),
                 "length": one_(["loglen"]), "moment": one_(["mom"]), "moment + length": one_(["mom", "loglen"]),
-                "length + problem length": [np.c_[d["loglen"], d["col"]("prompt_tok_log")]]}
+                "length + problem length": [np.c_[d["loglen"], d["col"]("prompt_tok_log")]], "source": one_(["src"]),
+                "main + source": off(["R8o", "mom", "src"]), "moment + source": one_(["mom", "src"])}
         P = oof(d, {f"{s} | {m}": (X, m, False) for s, X in sets.items() for m in MODELS})
         res["table"] = {}
         for k, p in P.items():

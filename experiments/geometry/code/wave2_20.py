@@ -1,11 +1,14 @@
 """Exp 20, wave 2 (PLAN-19-waves.md): the stages whose content depends on wave 1 (screen19 + models19), on one model's labels.
-1. Backbone, by the rule written before the run: the best R variant (by |auc_nrb - 0.5| among the R families) if an R family is
-   alive in screen19; otherwise the answer moment (the only input that carried over from DeepSeek, exp 18).
+1. Backbone, by the rule written before the run: the best R variant (by |auc_nrb_s - 0.5|, the source-controlled measure, among
+   the alive R / path-memory families, features defined for >= 90% of tasks) if such a family is alive in screen19; otherwise the
+   answer moment (the only input that carried over from DeepSeek, exp 18).
 2. Pair screen: [backbone, f] against [backbone]; if the backbone is not the moment, also [backbone, moment, f] against
    [backbone, moment]. Candidates: every feature of the alive families + the DeepSeek candidates (R8 without math signs, W,
-   f1, f2, f3, moment, length). Models lr2 and gb2, 5-fold CV x 5. Null: all candidate rows permuted jointly (10 copies),
+   f1, f2, f3, moment, length). Models lr2 and gb2, 5-fold CV x 3 (as exp 17). Null: all candidate rows permuted jointly (10 copies),
    best-of-N gain of each copy -> p for the real best (exp 17 rule).
-3. Confirmation of the 10 best of each screen with every model type (gb1 gb2 gb3 lr2 lr1), 5-fold CV x 20, 95% CI of dLL.
+3. Confirmation of the 10 best of each screen with every model type (gb1 gb2 gb3 lr2 lr1), 5-fold CV x 20, 95% CI of dLL;
+   once on the base as screened and once with length and task source added to the base ('+ctrl'): the task source (text_ vs
+   src_) and the length both separate much on Qwen (exp 19), a candidate must add more than they do.
 4. L1 on all features of the alive families (lr1, C inside the folds) + 10 runs on permuted labels.
 5. Only for an R-like backbone: inside its risk zone (top share as DeepSeek's zone), AUC of the moment and of the confirmed best.
 6. Organizer-style labels (threshold 0.10): AUC of the confirmed models' out-of-fold predictions on org nonrobust vs robust, and
@@ -26,7 +29,7 @@ DS_CANDIDATES = ("R8_noop_ph", "W_mean", "f1", "f2", "f3", "af_final_first_rel",
 DS_ZONE_SHARE = 63 / 209                     # DeepSeek: 63 of 209 tasks have R8 > 2.19
 
 
-def screen(d, base_cols, cands, models=("lr2", "gb2"), reps=5, perm=None):
+def screen(d, base_cols, cands, models=("lr2", "gb2"), reps=3, perm=None):
     """gain in LL of [base, f] over [base] for every candidate f; perm: permutation applied to every candidate row"""
     e = dict(d); e["reps"] = reps
     B = np.column_stack([M.feat(d, c) for c in base_cols])
@@ -46,9 +49,9 @@ def main(tab, lab_csv, org_csv, sp, out):
     alive = [f for f, s in fams.items() if s["alive"]]; res = {"alive_families": alive}
     # 1. backbone
     r_alive = [f for f in alive if f in R_FAMILIES]
-    if r_alive:
-        rows = [r for r in feats if r["family"] in r_alive]
-        bb = max(rows, key=lambda r: abs(float(r["auc_nrb"]) - 0.5))["feature"]
+    rows = [r for r in feats if r["family"] in r_alive and float(r["nan_share"]) <= 0.10 and r["auc_nrb_s"] not in ("", "nan")]
+    if rows:
+        bb = max(rows, key=lambda r: abs(float(r["auc_nrb_s"]) - 0.5))["feature"]
     else:
         bb = "af_final_first_rel"
     res["backbone"] = bb; print("alive:", alive, "| backbone:", bb, flush=True)
@@ -75,10 +78,10 @@ def main(tab, lab_csv, org_csv, sp, out):
         res["screens"][bn] = out_s
     # 3. confirmation of the 10 best of each screen, every model type
     res["confirm"] = {}
-    for bn, bc in bases.items():
+    for bn, bc in list(bases.items()) + [(k + "+ctrl", v + ["loglen", "src"]) for k, v in bases.items()]:
         top = []
         for m in ("lr2", "gb2"):
-            top += [f for f, _ in res["screens"][bn][m]["best"][:10] if f not in top]
+            top += [f for f, _ in res["screens"][bn.replace("+ctrl", "")][m]["best"][:10] if f not in top]
         jobs = {}
         for f in [None] + top[:10]:
             X = np.column_stack([M.feat(d, x) for x in bc + ([f] if f else [])])
@@ -96,8 +99,8 @@ def main(tab, lab_csv, org_csv, sp, out):
         res["l1_alive"] = dict(n_features=len(al), report=M.report(d, p, {"const": const}), null_ll=M.null_runs(d, [X], "lr1", False, n=10))
         print("l1 on %d alive features:" % len(al), res["l1_alive"], flush=True)
     # 5. zone (R-like backbone only)
-    if r_alive:
-        b = M.feat(d, bb); up = float(next(r["auc_nrb"] for r in feats if r["feature"] == bb)) >= 0.5   # risk side of the backbone
+    if rows:
+        b = M.feat(d, bb); up = float(next(r["auc_nrb_s"] for r in feats if r["feature"] == bb)) >= 0.5   # risk side of the backbone
         z = b > np.nanquantile(b, 1 - DS_ZONE_SHARE) if up else b < np.nanquantile(b, DS_ZONE_SHARE)
         top = [f for f, _ in res["screens"]["pair"]["lr2"]["best"][:3]]
         h = d["hard"]; m = (h >= 0) & z

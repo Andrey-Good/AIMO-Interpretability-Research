@@ -1,14 +1,17 @@
-"""Wave 0: logits of Qwen3.5-4B from its saved last-layer states (final residual, before the final norm):
-logits = RMSNorm(h) @ embed_tokens^T (tied output layer, qwen_lmhead.py). The norm convention (weight w or 1 + w, as in the
-Qwen3-Next family) is chosen by `check`: the right one makes the most likely token equal the written next token far more
-often (DeepSeek with sampling at T = 1: 89%).
+"""Wave 0: logits of a model from its saved last-layer states (final residual, before the final norm):
+logits = RMSNorm(h) @ W^T with W = lm_head, or the input embedding when the model ties them (lmhead.py). Norm convention:
+weight w (Qwen2 / Skywork, Olmo-3) or 1 + w (Qwen3.5: Qwen3_5RMSNorm initialises the weight at zero, transformers 28.10).
+`check` prints how often the most likely token is the written next token (DeepSeek, sampling at T = 1: 89%; Qwen3.5: 89.5%)
+and the mean entropy for both conventions.
+Files without the generated text in their meta (Molab extracts) get it by decoding the generated token ids with the model's
+tokenizer (special tokens kept), and the problem text from texts.json (task_id -> problem, taken from the Qwen files).
 Output per task, same layout as DeepSeek's x7k-logits-top20 t*.npz (logits[t] belongs to token t + 1):
   top20_token_ids int64 [T, 20], top20_logits uint16 [T, 20] (bf16 bits, sorted, descending), input_ids, token_roles, meta
   (json: i, task_id, labels, tokens, group, prompt_length, generated_text, original_text); extra fields from the full
   vocabulary: ent_full f16 [T] (entropy, nats), logp_next f16 [T] (log-probability of the token actually written next; nan at
   the last position).
-usage: qwen_logits.py check <qwen_dir> <lmhead_dir> <task_id>
-       qwen_logits.py run <qwen_dir> <lmhead_dir> <index.json> <out_dir> <plus_one 0|1>"""
+usage: logits_last.py check <states_dir> <lmhead_dir> <task_id>
+       logits_last.py run <states_dir> <lmhead_dir> <index.json> <out_dir> <plus_one 0|1> [<tokenizer.json> <texts.json>]"""
 import glob, json, os, sys, time
 import numpy as np
 import torch
@@ -17,7 +20,9 @@ DEV = "cuda"
 
 
 def load_head(lm):
-    E = torch.from_numpy(np.load(os.path.join(lm, "embed_tokens_bf16.npy")).view(np.int16)).view(torch.bfloat16).to(DEV).half()
+    f = os.path.join(lm, "lm_head_bf16.npy")
+    f = f if os.path.exists(f) else os.path.join(lm, "embed_tokens_bf16.npy")
+    E = torch.from_numpy(np.load(f).view(np.int16)).view(torch.bfloat16).to(DEV).half()
     w = torch.from_numpy((np.load(os.path.join(lm, "norm_bf16.npy")).astype(np.uint32) << 16).view(np.float32)).to(DEV)
     return E, w
 
@@ -55,8 +60,13 @@ def bf16_bits(t):
     return (t.float().cpu().numpy().view(np.uint32) >> 16).astype(np.uint16)
 
 
-def run(qdir, lm, index_json, out, plus_one):
+def run(qdir, lm, index_json, out, plus_one, tok_json=None, texts_json=None):
     plus_one = int(plus_one); os.makedirs(out, exist_ok=True); E, w = load_head(lm); t0 = time.time()
+    tk = None
+    if tok_json:
+        from tokenizers import Tokenizer
+        tk = Tokenizer.from_file(tok_json)
+    texts = json.load(open(texts_json, encoding="utf-8")) if texts_json else {}
     idx = json.load(open(index_json, encoding="utf-8"))
     for k, r in enumerate(idx):
         dst = os.path.join(out, "t%03d.npz" % r["i"])
@@ -71,9 +81,10 @@ def run(qdir, lm, index_json, out, plus_one):
             lp = torch.log_softmax(lg, 1); ent[sl] = (-(lp.exp() * lp).sum(1)).cpu().numpy()
             lpn[sl] = lp.gather(1, nxt[sl].unsqueeze(1)).squeeze(1).cpu().numpy()
         lpn[-1] = np.nan
+        text = meta.get("generated_text") or (tk.decode(ids[z["origin"] == 1].tolist(), skip_special_tokens=False) if tk else "")
         m = dict(i=int(r["i"]), task_id=r["task_id"], labels=[], tokens=int(T), group=meta.get("split_group_id", ""),
-                 prompt_length=int((z["origin"] == 0).sum()), generated_text=meta.get("generated_text", ""),
-                 original_text=meta.get("original_text", ""))
+                 prompt_length=int((z["origin"] == 0).sum()), generated_text=text,
+                 original_text=meta.get("original_text") or texts.get(r["task_id"], ""))
         np.savez(dst + ".tmp.npz", top20_token_ids=top_i, top20_logits=top_l, input_ids=ids, token_roles=z["origin"].astype(np.int64),
                  ent_full=ent, logp_next=lpn, meta=json.dumps(m))
         os.replace(dst + ".tmp.npz", dst)
