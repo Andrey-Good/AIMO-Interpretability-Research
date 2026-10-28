@@ -1,0 +1,37 @@
+qwen done: 2702 features, 6 nonrobust, 7 band  56s
+skywork done: 2639 features, 3 nonrobust, 23 band  105s
+
+nrb: top features by Stouffer Z over ['qwen', 'skywork'] (p_global over 2448 features)
+  p8_st_hd_k                         14 кучки без времени               Z +4.46 p_glob 0.047  {'qwen': 0.806, 'skywork': 0.719}
+  p32_hd_n_visits                    14 кучки и переходы                Z +3.87 p_glob 0.142  {'qwen': 0.694, 'skywork': 0.743}
+  p32_hd_n_places                    14 кучки и переходы                Z +3.86 p_glob 0.147  {'qwen': 0.746, 'skywork': 0.701}
+  p8_hd_n_visits_dsur                14 кучки и переходы                Z +3.81 p_glob 0.169  {'qwen': 0.667, 'skywork': 0.726}
+  p8_sp1_R8_in_over_tr               14 кучки и переходы                Z +3.79 p_glob 0.179  {'qwen': 0.75, 'skywork': 0.732}
+  p8_hd_n_visits                     14 кучки и переходы                Z +3.72 p_glob 0.197  {'qwen': 0.668, 'skywork': 0.718}
+  p8_hd_n_places                     14 кучки и переходы                Z +3.51 p_glob 0.313  {'qwen': 0.654, 'skywork': 0.694}
+  sent_hd_n_visits_dsur              14 кучки по предложениям           Z +3.41 p_glob 0.391  {'qwen': 0.619, 'skywork': 0.735}
+  sent_sp1_n_visits                  14 кучки по предложениям           Z +3.34 p_glob 0.443  {'qwen': 0.703, 'skywork': 0.707}
+  prompt_chars_log                   текст условия и ответа             Z +3.34 p_glob 0.446  {'qwen': 0.731, 'skywork': 0.687}
+  K50_clustering                     14 граф рассуждения                Z +3.34 p_glob 0.450  {'qwen': 0.802, 'skywork': 0.631}
+  D36_q2                             01D приближение к ответу           Z -3.29 p_glob 0.496  {'qwen': 0.25, 'skywork': 0.32}
+  D36_q1                             01D приближение к ответу           Z -3.25 p_glob 0.545  {'qwen': 0.294, 'skywork': 0.297}
+  sfa_R8_k1                          10 медл. оси, кандидаты, неуверенн Z -3.25 p_glob 0.546  {'qwen': 0.276, 'skywork': 0.319}
+  sfa_share_k1                       10 медл. оси, кандидаты, неуверенн Z -3.23 p_glob 0.554  {'qwen': 0.26, 'skywork': 0.332}
+
+nr: top features by Stouffer Z over ['qwen', 'skywork'] (p_global over 2448 features)
+  K50_clustering                     14 граф рассуждения                Z +3.12 p_glob 0.490  {'qwen': 0.844, 'skywork': 0.855}
+  gmm_r8c_big_o4                     16 R8 по кучкам, без длины         Z -2.82 p_glob 0.807  {'qwen': 0.219, 'skywork': 0.082}
+  p32_sp_mom_tr_per1k_dsur           14 кучки и переходы                Z -2.81 p_glob 0.824  {'qwen': 0.196, 'skywork': 0.116}
+  gmm_wid_big_o4                     16 R8 по кучкам, без длины         Z -2.79 p_glob 0.832  {'qwen': 0.231, 'skywork': 0.072}
+  p32_sp_mom_tr_new_share_dsur       14 кучки и переходы                Z -2.79 p_glob 0.834  {'qwen': 0.22, 'skywork': 0.013}
+  sfa_share_k10                      10 медл. оси, кандидаты, неуверенн Z -2.79 p_glob 0.840  {'qwen': 0.218, 'skywork': 0.087}
+  p8_st_hd_k                         14 кучки без времени               Z +2.69 p_glob 0.917  {'qwen': 0.853, 'skywork': 0.681}
+  R8_minus_type                      08 лексика, скачки, черновик, нача Z -2.55 p_glob 0.987  {'qwen': 0.26, 'skywork': 0.101}
+  R8_minus_type2                     08 лексика, скачки, черновик, нача Z -2.53 p_glob 0.987  {'qwen': 0.26, 'skywork': 0.106}
+  sfa_share_k30                      10 медл. оси, кандидаты, неуверенн Z -2.51 p_glob 0.992  {'qwen': 0.259, 'skywork': 0.097}
+  K50_diameter_hop                   14 граф рассуждения                Z -2.49 p_glob 0.995  {'qwen': 0.189, 'skywork': 0.261}
+  sent_sp_tr_turn_cos_dsur           14 кучки по предложениям           Z -2.49 p_glob 0.995  {'qwen': 0.246, 'skywork': 0.148}
+  p8_sp1_R8_in_over_tr               14 кучки и переходы                Z +2.48 p_glob 0.996  {'qwen': 0.773, 'skywork': 0.837}
+  A36_Rwin_w16                       01A память пути (R_w, MSD)         Z -2.46 p_glob 0.996  {'qwen': 0.288, 'skywork': 0.082}
+  R8_last4096                        R8 полная размерность / сырой      Z -2.46 p_glob 0.996  {'qwen': 0.298, 'skywork': 0.058}
+saved 105s

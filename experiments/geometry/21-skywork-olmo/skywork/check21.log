@@ -1,0 +1,12 @@
+moment                       {'nr+band': {'auc': 0.547, 'p_one_sided': 0.2511, 'z': 0.671}, 'nr': {'auc': 0.698, 'p_one_sided': 0.244, 'z': 0.694}}
+MSD lag 128                  {'nr+band': {'auc': 0.485, 'p_one_sided': 0.4133, 'z': 0.219}, 'nr': {'auc': 0.546, 'p_one_sided': 0.5731, 'z': -0.184}}
+transit length - surrogate   {'nr+band': {'auc': 0.573, 'p_one_sided': 0.1622, 'z': 0.986}, 'nr': {'auc': 0.25, 'p_one_sided': 0.829, 'z': -0.95}}
+R8                           {'nr+band': {'auc': 0.52, 'p_one_sided': 0.3989, 'z': 0.256}, 'nr': {'auc': 0.077, 'p_one_sided': 0.99, 'z': -2.326}}
+R8 without math signs        {'nr+band': {'auc': 0.512, 'p_one_sided': 0.4349, 'z': 0.164}, 'nr': {'auc': 0.077, 'p_one_sided': 0.9908, 'z': -2.358}}
+source + length | lr2                    {'ll': 0.1172, 'auc_nr': 0.603, 'auc_nrb': 0.695, 'fp_at_k': 24, 'k': 2, 'dll_const': -0.0016, 'ci_const': [-0.01, 0.0061], 'dll_srclen': 0.0, 'ci_srclen': [0.0, 0.0]}
+A [MSD128, transit] | lr2                {'ll': 0.1194, 'auc_nr': 0.583, 'auc_nrb': 0.582, 'fp_at_k': 57, 'k': 2, 'dll_const': 0.0006, 'ci_const': [-0.0031, 0.0046], 'dll_srclen': 0.0022, 'ci_srclen': [-0.0026, 0.0079]}
+B [MSD128, moment, transit] | lr2        {'ll': 0.1233, 'auc_nr': 0.268, 'auc_nrb': 0.51, 'fp_at_k': 166, 'k': 2, 'dll_const': 0.0045, 'ci_const': [-0.0003, 0.0113], 'dll_srclen': 0.0061, 'ci_srclen': [-0.0012, 0.0166]}
+C [moment, length] | lr2                 {'ll': 0.1208, 'auc_nr': 0.386, 'auc_nrb': 0.658, 'fp_at_k': 107, 'k': 2, 'dll_const': 0.0019, 'ci_const': [-0.0018, 0.0074], 'dll_srclen': 0.0036, 'ci_srclen': [-0.0033, 0.0122]}
+D [R8, moment] | DeepSeek boosting       {'ll': 0.1199, 'auc_nr': 0.619, 'auc_nrb': 0.524, 'fp_at_k': 90, 'k': 2, 'dll_const': 0.0011, 'ci_const': [-0.0045, 0.0063], 'dll_srclen': 0.0027, 'ci_srclen': [-0.0095, 0.0148]}
+D [R8, moment] | lr2                     {'ll': 0.1226, 'auc_nr': 0.299, 'auc_nrb': 0.416, 'fp_at_k': 157, 'k': 2, 'dll_const': 0.0037, 'ci_const': [-0.0004, 0.009], 'dll_srclen': 0.0054, 'ci_srclen': [-0.0058, 0.0188]}
+saved A:\Dev\AIMO-experiments\experiments\geometry\21-skywork-olmo\skywork\check21.json 10 s

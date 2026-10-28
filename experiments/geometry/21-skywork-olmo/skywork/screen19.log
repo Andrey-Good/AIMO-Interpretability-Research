@@ -1,0 +1,60 @@
+209 tasks, 2639 features in 22 families; DeepSeek has 2578 of them  1s
+0/2639 features 2s
+300/2639 features 53s
+600/2639 features 106s
+900/2639 features 147s
+1200/2639 features 189s
+1500/2639 features 227s
+1800/2639 features 268s
+2100/2639 features 310s
+2400/2639 features 352s
+
+source-controlled (pairs / ranks inside text_ and src_):
+family                                       n | best by auc_nrb_s                   value  p_fam    DS | best by rho_s                       value  p_fam    DS | alive
+14 кучки по предложениям                   217 | sent_hd_n_visits_dsur               0.735  0.106  0.61 | sent_sp_tr_speed_dsur               0.278  0.011 -0.19 | 
+05 форма медленного пути                     1 | nblocks                             0.652  0.029  0.60 | nblocks                            -0.158  0.021  0.10 | ALIVE
+01D приближение к ответу                    16 | Dp36_departures                     0.711  0.025  0.66 | D36_first_close                     0.140  0.306  0.05 | ALIVE
+длины                                        2 | loglen                              0.657  0.056  0.61 | loglen                             -0.165  0.026  0.10 | ALIVE +len-free
+12 мусорные токены                          54 | share_mixed                         0.277  0.029  0.38 | R8_only_bracket                    -0.189  0.097  0.04 | ALIVE +len-free
+01A память пути (R_w, MSD)                  24 | A36_Rwin_w256                       0.386  0.614  0.56 | A36_msd_lag512                      0.201  0.039 -0.14 |  +len-free
+16 R8 по кучкам, без длины                 949 | km8_r8c_min_o2                      0.726  0.256  0.62 | km2_wid_max_o1                     -0.259  0.041  0.15 | 
+10 медл. оси, кандидаты, неуверенность      30 | sfa1_math_corr                      0.701  0.069  0.50 | sfa1_dwell_max_share                0.206  0.059 -0.13 | ALIVE
+01C повторяемость RQA                       48 | C36_DET_trend_q0.05                 0.361  0.475  0.57 | Cp36_LAM_q0.05                     -0.197  0.061  0.15 | 
+14 кучки и переходы                        656 | p32_sp1_ans_time_after              0.252  0.148  0.44 | p32_sp_R8_tr                       -0.260  0.091  0.12 | 
+08 лексика, скачки, черновик, начало        45 | start_dist36                        0.629  0.785  0.64 | jtop_w8                            -0.198  0.104  0.05 | 
+16 ширина без знаков                       144 | km4n_dist_max_o7                    0.318  0.265  0.48 | km4n_r8c_max_o2                    -0.201  0.107  0.24 | 
+текст условия и ответа                      32 | prompt_chars_log                    0.687  0.130   nan | trace_correct                       0.180  0.229   nan | 
+04 части R8, кластеры медл. пути            24 | share_other                         0.315  0.144  0.42 | R8_dec5                            -0.185  0.133  0.18 | 
+14 кучки без времени                       120 | p8_st_hd_k                          0.719  0.133  0.53 | sent_st_gmm_w_max                   0.193  0.343 -0.06 | 
+14 граф рассуждения                        117 | K50_cycle_count_dsur                0.289  0.135  0.36 | mode3_share                        -0.176  0.403  0.11 | 
+07 предложения/абзацы                       20 | n_par                               0.666  0.199  0.65 | n_sent                             -0.166  0.146  0.13 | 
+13 фазы вокруг ответа                       35 | log_check                           0.684  0.187  0.51 | conf_boxed_min_p                    0.178  0.298 -0.07 | 
+R8 полная размерность / сырой                5 | R8_raw                              0.431  0.598   nan | R8_full_think                      -0.117  0.191   nan |  +len-free
+логиты (полный словарь)                     24 | margin_lt1                          0.577  0.937   nan | sur_last64                         -0.153  0.211   nan | 
+12б без знаков                              61 | op_jump_ratio                       0.650  0.254  0.61 | R8_noop                            -0.127  0.493  0.27 | 
+01B форма облака                            15 | B36_d90_med_w512                    0.370  0.362  0.51 | B36_slope_med_w1024                 0.116  0.452 -0.03 |  +len-free
+
+length-free and source-controlled AUC (nonrobust only / nonrobust + band):
+01B форма облака                         | nr: B36_pr_iqr_w512                 0.010 p 0.003 DS  0.57 | nr+band: B36_pr_iqr_w256                 0.387 p 0.562
+длины                                    | nr: logprompt                       0.918 p 0.030 DS  0.53 | nr+band: logprompt                       0.565 p 0.360
+R8 полная размерность / сырой            | nr: R8_last4096                     0.072 p 0.047 DS   nan | nr+band: R8_raw                          0.350 p 0.084
+01A память пути (R_w, MSD)               | nr: A36_Rwin_w8                     0.058 p 0.103 DS  0.68 | nr+band: A36_R_w256                      0.286 p 0.028
+12 мусорные токены                       | nr: R8_without_digit                0.048 p 0.114 DS  0.73 | nr+band: R8_only_mixed                   0.269 p 0.024
+04 части R8, кластеры медл. пути         | nr: R8_nodigit                      0.048 p 0.117 DS  0.73 | nr+band: share_other                     0.303 p 0.102
+14 граф рассуждения                      | nr: K50_cycle_count_dsur            0.024 p 0.118 DS  0.46 | nr+band: K12_diameter_w_dsur             0.315 p 0.418
+логиты (полный словарь)                  | nr: ent_think_mean                  0.078 p 0.183 DS   nan | nr+band: sur_last64                      0.401 p 0.777
+текст условия и ответа                   | nr: hes_hmm                         0.053 p 0.188 DS   nan | nr+band: prompt_latex_share              0.302 p 0.118
+12б без знаков                           | nr: R16                             0.082 p 0.215 DS  0.77 | nr+band: share_op_powsub                 0.332 p 0.170
+07 предложения/абзацы                    | nr: R_par                           0.082 p 0.229 DS  0.51 | nr+band: Req_sent                        0.339 p 0.235
+08 лексика, скачки, черновик, начало     | nr: acf1                            0.072 p 0.354 DS  0.72 | nr+band: acf64                           0.304 p 0.154
+01D приближение к ответу                 | nr: D36_first_close                 0.106 p 0.369 DS  0.62 | nr+band: Dp36_departures                 0.649 p 0.298
+10 медл. оси, кандидаты, неуверенность   | nr: sfa_share_k30                   0.082 p 0.374 DS  0.66 | nr+band: sfa1_math_corr                  0.653 p 0.445
+01C повторяемость RQA                    | nr: C36_winDET_std_q0.05            0.903 p 0.418 DS  0.62 | nr+band: Cp36_winDET_std_q0.05           0.350 p 0.420
+16 ширина без знаков                     | nr: km4n_dist_mean_o0               0.082 p 0.453 DS  0.61 | nr+band: km4n_r8c_max_o5                 0.328 p 0.371
+14 кучки и переходы                      | nr: p32_sp_mom_tr_new_share_dsur    0.025 p 0.538 DS  0.62 | nr+band: p32_sp1_ans_time_after          0.253 p 0.185
+16 R8 по кучкам, без длины               | nr: km2_wid_max_o1                  0.043 p 0.600 DS  0.63 | nr+band: gmm_r8c_min_o5                  0.694 p 0.712
+13 фазы вокруг ответа                    | nr: R8_last1024                     0.111 p 0.672 DS  0.78 | nr+band: other_before                    0.317 p 0.233
+14 кучки без времени                     | nr: sent_st_hd_k                    0.923 p 0.739 DS  0.46 | nr+band: p8_st_hd_k                      0.681 p 0.599
+14 кучки по предложениям                 | nr: sent_sp1_R8_in                  0.070 p 0.818 DS  0.61 | nr+band: sent_hd_n_visits_dsur           0.729 p 0.165
+05 форма медленного пути                 | nr: nblocks                           nan p 1.000 DS   nan | nr+band: nblocks                           nan p 1.000
+done 384s

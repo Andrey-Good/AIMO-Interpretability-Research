@@ -187,7 +187,10 @@ def main(tab, lab_csv, org_csv, out, n_perm="2000"):
     for f in fams:
         cs = [c for c in cols if fam[c] == f]; s = {"n_features": len(cs)}
         for m in ("auc_nrb_s", "rho_s", "auc_nr_s", "rho_len_s", "auc_nrb_sl", "auc_nr_sl", "auc_nrb", "rho", "auc_nr", "rho_len", "auc_org"):
-            M = np.vstack([stat(m, perm[c][m]) for c in cs]); mx = np.nanmax(M, 0)
+            M = np.vstack([stat(m, perm[c][m]) for c in cs])
+            if np.isnan(M[:, 0]).all():                   # e.g. length-free measures of the length family itself
+                s[m] = dict(best=cs[0], value=float("nan"), p_family=1.0, ds=float("nan"), p_global=1.0); continue
+            mx = np.nanmax(np.nan_to_num(M, nan=-1.0), 0)
             best = cs[int(np.nanargmax(M[:, 0]))]
             s[m] = dict(best=best, value=round(res[best][m], 3), p_family=float((1 + (mx[1:] >= mx[0]).sum()) / n_perm),
                         ds=round(res[best].get("ds_" + m, np.nan), 3))
