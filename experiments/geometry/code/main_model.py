@@ -91,7 +91,7 @@ def fit_cmd(f209, f10, f12b, gdir, tdir, out):
         p = np.mean(P8(kw), 0)
         res["neighbours"][json.dumps(kw)] = report(p, lb); print(kw, res["neighbours"][json.dumps(kw)], flush=True)
     # the predict path must give the same inputs as the training table
-    idx = {r["task_id"]: r["i"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["task_id"]: r["i"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     chk = []
     for j in np.random.default_rng(0).choice(len(ids), 10, replace=False):
         i = idx[ids[j]]; v = inputs(os.path.join(gdir, "g%03d.npz" % i), text_of(os.path.join(tdir, "t%03d.npz" % i)))

@@ -43,7 +43,7 @@ while True:
         for m in models:
             os.makedirs(os.path.join(dst, m), exist_ok=True)
             for f in os.listdir(os.path.join(src, m)) if os.path.isdir(os.path.join(src, m)) else []:
-                if not f.endswith(".npz"):
+                if not f.endswith(".npz") or " (" in f:      # Drive duplicates "x (1).npz" when two workers wrote one task
                     continue
                 a, b = os.path.join(src, m, f), os.path.join(dst, m, f)
                 if not os.path.exists(b) or os.path.getsize(b) != os.path.getsize(a):
@@ -57,7 +57,7 @@ while True:
         total += got
         print(time.strftime("%H:%M:%S"), "copied %d files %.2f GB in %.0fs (%.1f MB/s) | total %.1f GB" %
               (len(todo), got / 1e9, time.time() - t1, got / 1e6 / max(time.time() - t1, 1e-3), total / 1e9), flush=True)
-    have = {m: len([f for f in os.listdir(os.path.join(dst, m)) if f.endswith(".npz")]) for m in models}
+    have = {m: len([f for f in os.listdir(os.path.join(dst, m)) if f.endswith(".npz") and " (" not in f]) for m in models}
     print(time.strftime("%H:%M:%S"), "local:", have, flush=True)
     if all(have[m] >= EXPECTED[m] for m in models) or time.time() - t0 > max_hours * 3600:
         break

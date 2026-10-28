@@ -136,7 +136,7 @@ def main(gdir, out_csv, reps=",".join(REPS)):
     reps = tuple(reps.split(",")); t0 = time.time()
     files = sorted(glob.glob(os.path.join(gdir, "g*.npz")), key=lambda f: -os.path.getsize(f))
     rows = sorted(Parallel(n_jobs=int(os.environ.get("JOBS", "6")))(delayed(task)(f, reps) for f in files), key=lambda r: r["i"])
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     keys = []
     for r in rows:
         keys += [k for k in r if k not in keys]

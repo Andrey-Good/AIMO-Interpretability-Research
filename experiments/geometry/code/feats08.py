@@ -86,16 +86,18 @@ def one(gpath, tpath, rng):
         f["after_len"] = float(np.log1p(af.sum())); f["R8_think"] = _slow_ratio(P[th], 8)
         if af.sum() >= 64:
             f["R8_after"] = _slow_ratio(P[af], 8); f["R8_ta_ratio"] = f["R8_think"] / f["R8_after"]; f["R8_ta_diff"] = f["R8_think"] - f["R8_after"]
-        for l in (27, 36):
+        for l in [l for l in (27, 36) if f"proj{l}" in z.files]:
             kl = z[f"keep{l}"]; idx = np.arange(len(kl)); Pl = z[f"proj{l}"]
             A, B = kl & (idx < te), kl & (idx > te)
             if B.sum() >= 16:
                 u = Pl[np.where(A)[0][-256:]].astype(np.float64).mean(0); v = Pl[B].astype(np.float64).mean(0)
                 f[f"cos_ta{l}"] = 1 - u @ v / (np.linalg.norm(u) * np.linalg.norm(v))
+                if "lay_nrm" not in z.files:
+                    continue
                 nr = z["lay_nrm"][roles == 1, l].astype(np.float64)
                 f[f"nrm_ta{l}"] = nr[B].mean() / nr[np.where(A)[0][-256:]].mean()
     # --- idea 4: absolute start window (problem restatement) vs the whole trace
-    for l in (18, 27, 36):
+    for l in [l for l in (18, 27, 36) if f"proj{l}" in z.files]:
         Pl = P if l == 36 else z[f"proj{l}"].astype(np.float64)[z[f"keep{l}"]]
         tot = Pl.var(0).sum(); S0 = Pl[:256]; st = np.linalg.norm(np.diff(Pl, axis=0), axis=1)
         f[f"start_var{l}"] = S0.var(0).sum() / tot; f[f"start_step{l}"] = st[:255].mean() / st.mean()
@@ -114,7 +116,7 @@ if __name__ == "__main__":
     files = sorted(glob.glob(os.path.join(sys.argv[1], "g*.npz")))
     if "--limit" in sys.argv:
         files = files[:int(sys.argv[sys.argv.index("--limit") + 1])]
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     from multiprocessing import Pool
     t0 = time.time()
     with Pool(8) as pool:

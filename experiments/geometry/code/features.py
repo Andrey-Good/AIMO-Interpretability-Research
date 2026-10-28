@@ -1,12 +1,12 @@
 """Families A-E of path-geometry features from one g{i}.npz (output of geom_lib.process_task).
 Every function returns a flat dict name -> float. `shuffle=True` permutes token order first (control)."""
-import json
+import json, os
 import numpy as np
 from scipy.stats import spearmanr
 
-HL = (9, 18, 27, 36)
-T6 = np.load(r"A:\Datasets\AIMO\x7k-logits-top20\types6.npy")
-TOK_JSON = r"C:\Users\urako\.cache\huggingface\hub\models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B\snapshots\6e8885a6ff5c1dc5201574c8fd700323f23c25fa\tokenizer.json"
+HL = tuple(int(x) for x in os.environ.get("AIMO_LAYERS", "9,18,27,36").split(","))   # other models: last layer only, as 36
+T6 = np.load(os.environ.get("AIMO_T6", r"A:\Datasets\AIMO\x7k-logits-top20\types6.npy"))
+TOK_JSON = os.environ.get("AIMO_TOK_JSON") or r"C:\Users\urako\.cache\huggingface\hub\models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B\snapshots\6e8885a6ff5c1dc5201574c8fd700323f23c25fa\tokenizer.json"
 _v = json.load(open(TOK_JSON, encoding="utf-8"))["model"]["vocab"]
 WAIT = {i for s, i in _v.items() if s.strip("Ġ") in ("Wait", "wait", "Hmm", "But", "Alternatively")}
 
@@ -254,7 +254,7 @@ def task_features(path, eps_by_layer=None, dev_q95=None, shuffle=False, seed=0):
                 a = z[key].astype(np.float32); break
         for k, v in fam_D(S[:-1] if len(S) > 8 else S, a).items():
             feats[f"D{l}_{k}"] = v
-    if not shuffle:
+    if not shuffle and "lay_rel_a" in z:          # per-layer arrays exist only for DeepSeek
         feats.update(fam_E(z, gen, cls, dev_q95))
     return feats
 

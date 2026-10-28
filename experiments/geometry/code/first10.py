@@ -16,7 +16,7 @@ ids, names, X = E.load(sys.argv[1], L); hard, soft, W, _ = E.targets(ids, L)
 R8 = X[:, names.index("A36_R_w8")]; zone = R8 > 2.19
 F10 = {r["task_id"]: r for r in csv.DictReader(open(sys.argv[2], encoding="utf-8"))}
 ffr = np.array([float(F10[t]["final_first_rel"]) if F10[t]["final_first_rel"] not in ("", "nan") else np.nan for t in ids])
-idx = {r["task_id"]: r["i"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+idx = {r["task_id"]: r["i"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
 VERB = r"(?:=|\\approx|\bis\b|\bbe\b|\bget\b|\bgets\b|\bgives\b|\bequals\b|\bwas\b|\\boxed\{)"
 res, inp, nd = [], [], []
 for t in ids:

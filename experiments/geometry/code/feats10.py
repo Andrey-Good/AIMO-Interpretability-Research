@@ -32,6 +32,20 @@ def boxed_all(s):
     return out
 
 
+def final_of(text):
+    """final answer: the last \\boxed{} of the text. Models that rarely box (Qwen3.5; set AIMO_FINAL_FALLBACK=1): otherwise the
+    last number of the part after </think>, after its last word 'answer' if any (as lastlayer/feats_other.final_answer)"""
+    bx = boxed_all(text)
+    if bx:
+        return norm(bx[-1][1])
+    if os.environ.get("AIMO_FINAL_FALLBACK") != "1" or "</think>" not in text:
+        return None
+    tail = text.split("</think>")[-1]; k = tail.lower().rfind("answer"); part = tail[k:] if k >= 0 else tail
+    part = re.sub(r"\\[dt]?frac\{(-?\d+)\}\{(\d+)\}", r"\1/\2", part); part = re.sub(r"(?<=\d),(?=\d{3}\b)", "", part)
+    m = NUM.findall(part)
+    return m[-1] if m else None
+
+
 def norm(a):
     a = re.sub(r"\\text\{([^}]*)\}", r"\1", a).replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
     a = re.sub(r"\\left|\\right|\\[,;!]|\\quad|[\s$]", "", a).rstrip(".")
@@ -72,10 +86,10 @@ def answer_feats(text):
     f = dict.fromkeys(["cand_n", "cand_distinct", "cand_agree", "cand_first_final_rel", "cand_switch", "final_first_rel"], np.nan)
     if "</think>" not in text:
         return f
-    think = text.split("</think>")[0]; bx = boxed_all(text)
-    if not bx:
+    think = text.split("</think>")[0]; final = final_of(text)
+    if final is None:
         return f
-    final = norm(bx[-1][1]); n = max(len(think), 1)
+    n = max(len(think), 1)
     st = [(m.start(), value(m.group(1))) for m in STATE.finditer(think)] + [(i, norm(v)) for i, v in boxed_all(think)]
     st = sorted([(i, v) for i, v in st if v])
     f["cand_n"] = len(st); f["cand_distinct"], f["cand_switch"], f["cand_first_final_rel"] = 0, 0, 1.0
@@ -141,7 +155,7 @@ if __name__ == "__main__":
     files = sorted(glob.glob(os.path.join(sys.argv[1], "g*.npz")))
     if "--limit" in sys.argv:
         files = files[:int(sys.argv[sys.argv.index("--limit") + 1])]
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     from multiprocessing import Pool
     t0 = time.time()
     with Pool(8) as pool:

@@ -10,6 +10,7 @@ Output MyDrive/aimo-lastlayer/<model>/<task_id>.npz (uncompressed):
 - Olmo / Skywork (own Molab run, 64-token npz, plan_molab.json): only branch additions are stored, so every chunk is
   downloaded whole, checked against its sha256, and the residual = input embedding + sum of all attention and MLP additions
   (summed in float32, rounded to bf16)."""
+import random
 import hashlib, io, json, os, sys, threading, time, traceback
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -271,7 +272,10 @@ def main():
             jobs += [('qwen', t, e) for t, e in sorted(q.items(), key=lambda kv: -kv[1]['tokens'])]
         else:
             mp = json.load(open(os.path.join(HOME, 'plan_molab.json')))[m]
-            jobs += [(m, t, e) for t, e in sorted(mp.items(), key=lambda kv: -kv[1]['tokens'])]
+            mj = [(m, t, e) for t, e in sorted(mp.items(), key=lambda kv: -kv[1]['tokens'])]
+            # Drive syncs claim files with a delay, so two notebooks walking the same order took the same task (28.10):
+            # every worker walks the tasks in its own random order
+            random.Random(WORKER).shuffle(mj); jobs += mj
     t_start = time.time(); tot_b = 0; n_ok = n_skip = 0; fails = []
     with ThreadPoolExecutor(THREADS) as pool:
         for k, (m, t, e) in enumerate(jobs):

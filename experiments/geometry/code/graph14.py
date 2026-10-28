@@ -96,8 +96,8 @@ def task_feats(Cs, mom_step, rng):
 
 def main(gdir, f13, out_csv, modes_json):
     from sklearn.cluster import MiniBatchKMeans
-    t0 = time.time(); R = rproj()
-    files = sorted(glob.glob(os.path.join(gdir, "g*.npz")))
+    t0 = time.time()
+    files = sorted(glob.glob(os.path.join(gdir, "g*.npz"))); R = rproj(np.load(files[0])["steps36"].shape[1])
     data = Parallel(n_jobs=int(os.environ.get("JOBS", "6")))(delayed(load_steps)(f, R) for f in files)
     ii = [int(os.path.basename(f)[1:4]) for f in files]
     X = np.concatenate([d[0] for d in data]); off = np.cumsum([0] + [len(d[0]) for d in data])
@@ -107,7 +107,7 @@ def main(gdir, f13, out_csv, modes_json):
         km = MiniBatchKMeans(K, batch_size=8192, n_init=3, random_state=0).fit(X)
         labs[K] = km.labels_; cents[K] = km.cluster_centers_
         print("k-means K=%d inertia %.0f  %.0fs" % (K, km.inertia_, time.time() - t0), flush=True)
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     F13 = {r["task_id"]: r for r in csv.DictReader(open(f13, encoding="utf-8"))}
     rows = []; rng = np.random.default_rng(0)
     for t, (i, d) in enumerate(zip(ii, data)):

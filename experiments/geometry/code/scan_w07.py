@@ -11,7 +11,7 @@ if __name__ == "__main__":
     from sklearn.metrics import roc_auc_score
     from scipy.stats import spearmanr
     with Pool(8) as pool: res = dict(pool.map(work, sorted(glob.glob(sys.argv[1] + "/g*.npz"))))
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     L = {r['task_id']: r for r in json.load(open(E.LAB, encoding='utf-8'))['rows']}
     ids, names, X = E.load(sys.argv[2], L); hard, *_ = E.targets(ids, L); inv = {t: i for i, t in idx.items()}
     R = np.array([res[inv[t]] for t in ids]); m = hard >= 0; LN = X[:, names.index('loglen')]

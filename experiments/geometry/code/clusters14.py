@@ -32,12 +32,13 @@ REPS = ("p8", "p32", "p256", "st")
 _R = {}
 
 
-def rproj():
-    if "R" not in _R:
+def rproj(H=4096):
+    """the projection of geom_lib / project_last.py: randn(H, 256, seed 12345) / 16 (H = hidden size of the model)"""
+    if H not in _R:
         import torch
         g = torch.Generator().manual_seed(12345)
-        _R["R"] = (torch.randn(4096, 256, generator=g) / math.sqrt(256)).numpy().astype(np.float64)
-    return _R["R"]
+        _R[H] = (torch.randn(H, 256, generator=g) / math.sqrt(256)).numpy().astype(np.float64)
+    return _R[H]
 
 
 def surrogate(P, rng):
@@ -265,7 +266,7 @@ def _task(gpath, mom, layer, n_sur, reps=REPS):
         te = n
     pos = np.where(keep[:te])[0]; P = z[f"proj{layer}"][:te].astype(np.float64)[pos]
     sb = z["step_bounds"]; sb = sb[sb[:, 1] <= te]
-    ans = z[f"ans{layer}_boxed"].astype(np.float64) @ rproj() if f"ans{layer}_boxed" in z.files else None
+    ans = z[f"ans{layer}_boxed"].astype(np.float64) @ rproj(z[f"ans{layer}_boxed"].shape[0]) if f"ans{layer}_boxed" in z.files else None
     bounds = {"st": sb}
     if "sent" in reps:   # sentences as in exp 07: a newline, or . ? ! followed by a space / newline token
         from text_units07 import units
@@ -296,7 +297,7 @@ def _task(gpath, mom, layer, n_sur, reps=REPS):
 
 def main(gdir, f13, out_csv, layer="36", n_sur="2", limit=None, reps=",".join(REPS)):
     layer, n_sur = int(layer), int(n_sur); t0 = time.time(); reps = tuple(reps.split(",")); limit = None if limit in (None, "0") else limit
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     F13 = {r["task_id"]: r for r in csv.DictReader(open(f13, encoding="utf-8"))}
     def mom_of(i):
         r = F13.get(idx[i], {})

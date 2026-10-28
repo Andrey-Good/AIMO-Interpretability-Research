@@ -76,7 +76,7 @@ if __name__ == "__main__":
     files = sorted(glob.glob(os.path.join(sys.argv[1], "g*.npz")))
     if "--limit" in sys.argv:
         files = files[:int(sys.argv[sys.argv.index("--limit") + 1])]
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     t0 = time.time(); rows = []
     with Pool(8) as pool:
         for n, f in enumerate(pool.imap_unordered(work, files)):

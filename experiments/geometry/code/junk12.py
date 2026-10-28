@@ -73,7 +73,7 @@ def task(path, kinds, blank):
     for kk, name in enumerate(KINDS):
         out["share_" + name] = float((k == kk).mean())
     rng = np.random.default_rng(out["i"])
-    for l in (36, 27):
+    for l in [l for l in (36, 27) if f"proj{l}" in z.files]:
         keep = z[f"keep{l}"]
         P = z[f"proj{l}"].astype(np.float64)
         n = min(len(P), len(gid)); P, keep, kj, jj = P[:n], keep[:n], k[:n], junk[:n]
@@ -111,7 +111,7 @@ def main(gdir, out_csv):
     print("vocab kinds %.0fs" % (time.time() - t0), flush=True)
     files = sorted(glob.glob(os.path.join(gdir, "g*.npz")))
     rows = Parallel(n_jobs=int(os.environ.get("JOBS", "8")), verbose=0)(delayed(task)(f, kinds, blank) for f in files)
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     keys = list(rows[0])
     with open(out_csv, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["task_id"] + keys)

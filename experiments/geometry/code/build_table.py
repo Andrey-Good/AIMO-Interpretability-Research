@@ -18,6 +18,8 @@ def calib_one(p):
     q = F.step_dist_quantiles(p)
     z = np.load(p)
     gen = z["roles"] == 1
+    if "lay_dev" not in z.files:                      # other models: no per-layer arrays
+        return {f"{k[0]}|{k[1]}": v.tolist() for k, v in q.items()}, np.zeros((0, 36), np.float32)
     D = z["lay_dev"][gen].astype(np.float32)[:, 1:]
     rng = np.random.default_rng(0)
     take = D[rng.choice(len(D), min(len(D), 2000), replace=False)]
@@ -56,7 +58,7 @@ def main():
         for k, v in q.items():
             eps.setdefault(k, []).append(v)
     eps = {k: np.median(np.array(v), 0).tolist() for k, v in eps.items()}
-    dev_q95 = np.quantile(np.concatenate([t for _, t in cal]), 0.95, axis=0).tolist()
+    allD = np.concatenate([t for _, t in cal]); dev_q95 = np.quantile(allD, 0.95, axis=0).tolist() if len(allD) else []
     calib = dict(eps=eps, dev_q95=dev_q95)
     json.dump(calib, open(a.out + "_calib.json", "w"), indent=1)
     print("calibrated", {k: np.round(v, 3).tolist() for k, v in eps.items()}, flush=True)

@@ -77,7 +77,7 @@ if __name__ == "__main__":
     a = sys.argv; W = int(a[a.index("--W") + 1]) if "--W" in a else 256; nsur = int(a[a.index("--nsur") + 1]) if "--nsur" in a else 5
     files = sorted(glob.glob(os.path.join(a[1], "g*.npz")))
     if "--limit" in a: files = files[:int(a[a.index("--limit") + 1])]
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     t0 = time.time(); rows, sig, sigs, paths = [], {}, {}, {}
     with Pool(8) as pool:
         for n, (row, sr, ss, zz) in enumerate(pool.imap_unordered(work, [(f, W, nsur) for f in files])):

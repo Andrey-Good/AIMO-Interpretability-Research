@@ -15,7 +15,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import csv, glob, json, re, sys, time, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from features import TOK_JSON
-from feats10 import boxed_all, norm, value, same, NUM, STATE
+from feats10 import boxed_all, norm, value, same, NUM, STATE, final_of
 from joblib import Parallel, delayed
 
 _DEC = {}
@@ -57,9 +57,9 @@ def task(gpath, tpath):
     P = z["proj36"].astype(np.float64); keep = z["keep36"]
     text = meta["generated_text"]; bx = boxed_all(text)
     out["n_tok"] = n; out["think_tok"] = te
-    if te < 0 or not bx:
+    final = final_of(text)
+    if te < 0 or final is None:
         return out
-    final = norm(bx[-1][1])
     # decoded tokens of <think> with the token index of every char; the same stripping as answer_feats
     pieces = [D[x] for x in gid[:te]]
     tok_of = np.repeat(np.arange(te), [len(s) for s in pieces])
@@ -149,7 +149,7 @@ def main(gdir, tdir, out_csv):
     files = sorted(glob.glob(os.path.join(gdir, "g*.npz")))
     jobs = [(f, os.path.join(tdir, "t" + os.path.basename(f)[1:])) for f in files]
     rows = Parallel(n_jobs=int(os.environ.get("JOBS", "8")))(delayed(task)(g, t) for g, t in jobs)
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     keys = []
     for r in rows:
         keys += [k for k in r if k not in keys]

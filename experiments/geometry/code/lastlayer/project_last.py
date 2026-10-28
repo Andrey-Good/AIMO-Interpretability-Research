@@ -27,7 +27,7 @@ def gen_states(path):
 
 def run(model):
     src = os.path.join(HOME, model); out = os.path.join(HOME, model + '-proj'); os.makedirs(out, exist_ok=True)
-    files = sorted(glob.glob(os.path.join(src, '*.npz')))
+    files = sorted(f for f in glob.glob(os.path.join(src, '*.npz')) if ' (' not in os.path.basename(f))   # Drive duplicates 'x (1).npz'
     if LIMIT:
         files = files[:LIMIT]
     elif len(files) < EXPECTED.get(model, 0):

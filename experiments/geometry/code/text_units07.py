@@ -73,7 +73,7 @@ if __name__ == "__main__":
         sys.exit()
     if "--limit" in sys.argv:
         files = files[:int(sys.argv[sys.argv.index("--limit") + 1])]
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     from multiprocessing import Pool
     t0 = time.time()
     with Pool(8) as pool:

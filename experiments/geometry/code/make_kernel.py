@@ -2,7 +2,7 @@
 usage: make_kernel.py <out_dir> <slug> <task_i,...> [--no-gpu]"""
 import json, os, sys
 
-INDEX = r"A:\Datasets\AIMO\x7k-meta\index.json"
+INDEX = os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")
 out_dir, slug, tasks = sys.argv[1], sys.argv[2], [int(x) for x in sys.argv[3].split(",")]
 gpu = "--no-gpu" not in sys.argv
 ix = {e["i"]: e for e in json.load(open(INDEX, encoding="utf-8"))}
