@@ -17,7 +17,10 @@ import models19 as M
 import screen19 as S19
 
 FEATS = [("moment", "af_final_first_rel", +1), ("MSD lag 128", "A36_msd_lag128", -1), ("transit length - surrogate", "p8_sp_tr_len_dsur", +1),
-         ("R8", "A36_R_w8", +1), ("R8 without math signs", "R8_noop_ph", +1)]
+         ("R8", "A36_R_w8", +1), ("R8 without math signs", "R8_noop_ph", +1),
+         # named 28.10 22:50 from the Qwen + Skywork meta-screen, for Olmo only (on Qwen / Skywork they are not a test)
+         ("cluster count, 8-token points, time-free", "p8_st_hd_k", +1), ("cluster visits, 32-token points", "p32_hd_n_visits", +1),
+         ("R8 inside clusters / on transits", "p8_sp1_R8_in_over_tr", +1)]
 
 
 def main(tab, lab, org, out):
