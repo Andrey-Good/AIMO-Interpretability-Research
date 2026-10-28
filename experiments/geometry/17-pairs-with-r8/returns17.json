@@ -1,0 +1,148 @@
+{
+ "main": {
+  "ll": 0.2001,
+  "auc": 0.883,
+  "auc_zone": 0.679,
+  "TP": 11,
+  "FP": 20,
+  "FP_at_TP10": 16
+ },
+ "candidate": {
+  "ll": 0.192,
+  "auc": 0.912,
+  "auc_zone": 0.76,
+  "TP": 12,
+  "FP": 28,
+  "FP_at_TP10": 11,
+  "dll": -0.0082,
+  "ci": [
+   -0.0202,
+   0.0033
+  ]
+ },
+ "f1 old/1k sent": {
+  "ll": 0.1838,
+  "auc": 0.911,
+  "auc_zone": 0.823,
+  "TP": 11,
+  "FP": 29,
+  "FP_at_TP10": 13,
+  "dll": -0.0163,
+  "ci": [
+   -0.0307,
+   -0.0033
+  ],
+  "vs_candidate": -0.0082
+ },
+ "f2 same share sent": {
+  "ll": 0.1841,
+  "auc": 0.913,
+  "auc_zone": 0.833,
+  "TP": 12,
+  "FP": 33,
+  "FP_at_TP10": 14,
+  "dll": -0.0161,
+  "ci": [
+   -0.0306,
+   -0.0029
+  ],
+  "vs_candidate": -0.0079
+ },
+ "f3 same p8 dsur|r": {
+  "ll": 0.186,
+  "auc": 0.9,
+  "auc_zone": 0.801,
+  "TP": 12,
+  "FP": 26,
+  "FP_at_TP10": 9,
+  "dll": -0.0142,
+  "ci": [
+   -0.0313,
+   0.0023
+  ],
+  "vs_candidate": -0.006
+ },
+ "f1 old/1k sent + f2 same share sent": {
+  "ll": 0.1833,
+  "auc": 0.91,
+  "auc_zone": 0.817,
+  "TP": 11,
+  "FP": 31,
+  "FP_at_TP10": 13,
+  "dll": -0.0168,
+  "ci": [
+   -0.0315,
+   -0.0036
+  ],
+  "vs_candidate": -0.0087
+ },
+ "f1 old/1k sent + f3 same p8 dsur|r": {
+  "ll": 0.1808,
+  "auc": 0.917,
+  "auc_zone": 0.854,
+  "TP": 12,
+  "FP": 30,
+  "FP_at_TP10": 17,
+  "dll": -0.0193,
+  "ci": [
+   -0.0354,
+   -0.0046
+  ],
+  "vs_candidate": -0.0111
+ },
+ "f2 same share sent + f3 same p8 dsur|r": {
+  "ll": 0.181,
+  "auc": 0.918,
+  "auc_zone": 0.856,
+  "TP": 12,
+  "FP": 30,
+  "FP_at_TP10": 9,
+  "dll": -0.0191,
+  "ci": [
+   -0.0357,
+   -0.004
+  ],
+  "vs_candidate": -0.011
+ },
+ "f1 old/1k sent + f2 same share sent + f3 same p8 dsur|r": {
+  "ll": 0.1805,
+  "auc": 0.916,
+  "auc_zone": 0.852,
+  "TP": 12,
+  "FP": 32,
+  "FP_at_TP10": 17,
+  "dll": -0.0197,
+  "ci": [
+   -0.0361,
+   -0.0051
+  ],
+  "vs_candidate": -0.0115
+ },
+ "all three, depth 3": {
+  "ll": 0.1759,
+  "auc": 0.913,
+  "auc_zone": 0.856,
+  "TP": 12,
+  "FP": 26,
+  "FP_at_TP10": 15,
+  "dll": -0.0243,
+  "ci": [
+   -0.044,
+   -0.0071
+  ]
+ },
+ "shuffle_all_three": {
+  "ll": {
+   "median": 0.19425,
+   "p": 0.047619047619047616
+  },
+  "auc_zone": {
+   "median": 0.763,
+   "p": 0.047619047619047616
+  },
+  "FP_at_TP10": {
+   "median": 12.5,
+   "p": 0.9523809523809523
+  }
+ }
+}
