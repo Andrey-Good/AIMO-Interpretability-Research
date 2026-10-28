@@ -12,14 +12,27 @@ EXPECTED = {"qwen": 207, "skywork": 209, "olmo": 209}
 
 
 def copy(a, b):
-    for attempt in range(12):               # a short internet drop gives Errno 22 on G:; wait and retry (up to ~15 min)
+    """resumable: an internet drop or a DriveFS hiccup (Errno 22 on G:) mid-file continues from the bytes already copied"""
+    size = os.path.getsize(a); part = b + ".part"
+    for attempt in range(30):
         try:
-            with open(a, "rb") as fi, open(b + ".part", "wb") as fo:
-                shutil.copyfileobj(fi, fo, 16 << 20)
-            os.replace(b + ".part", b)
-            return os.path.getsize(b)
+            done = os.path.getsize(part) if os.path.exists(part) else 0
+            with open(a, "rb") as fi, open(part, "ab") as fo:
+                fi.seek(done)
+                while True:
+                    buf = fi.read(16 << 20)
+                    if not buf:
+                        break
+                    fo.write(buf)
+            if os.path.getsize(part) == size:
+                os.replace(part, b)
+                return size
+            raise OSError("size mismatch %d != %d" % (os.path.getsize(part), size))
         except OSError as e:
-            print("retry", os.path.basename(a), attempt, e, flush=True); time.sleep(min(15 * (attempt + 1), 120))
+            print(time.strftime("%H:%M:%S"), "retry", os.path.basename(a), attempt, e, flush=True)
+            if "mismatch" in str(e):
+                os.remove(part)
+            time.sleep(min(10 * (attempt + 1), 120))
     return 0                                  # left for the next pass of the outer loop
 
 
