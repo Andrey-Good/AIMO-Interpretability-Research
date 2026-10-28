@@ -98,6 +98,8 @@ def fit(model, Xtr, ytr, wtr, Xte):
         return fit_lr1(Xtr, ytr, wtr, Xte)[0]
     if model == "lr2":
         return H.fit_predict("lr", Xtr, ytr, wtr, Xte, {"C": 1.0})
+    if model == "gb2ds":                          # DeepSeek's main model as fitted there (main_model.PARAMS, leaf 20)
+        return H.fit_predict("gb", Xtr, ytr, wtr, Xte, {})
     return H.fit_predict("gb", Xtr, ytr, wtr, Xte, {"max_depth": int(model[2]), "min_samples_leaf": 5})
 
 
