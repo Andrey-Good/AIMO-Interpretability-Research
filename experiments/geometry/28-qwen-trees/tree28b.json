@@ -1,0 +1,2481 @@
+{
+ "n_split": 300,
+ "labels": {
+  "ours": {
+   "n_train_pos": 3,
+   "n_test_pos": 3,
+   "lr_rec_test_auc": 0.875,
+   "models": {
+    "stumps": {
+     "moment": {
+      "test_auc": 0.596,
+      "beats_lr_same": 0.133,
+      "beats_lr_rec": 0.007
+     },
+     "memory path": {
+      "test_auc": 0.73,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count": {
+      "test_auc": 0.817,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.11
+     },
+     "Wait": {
+      "test_auc": 0.708,
+      "beats_lr_same": 0.11,
+      "beats_lr_rec": 0.02
+     },
+     "jumps": {
+      "test_auc": 0.724,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.07
+     },
+     "moment + memory path": {
+      "test_auc": 0.699,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.003
+     },
+     "moment + cluster count": {
+      "test_auc": 0.742,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.06
+     },
+     "moment + Wait": {
+      "test_auc": 0.706,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.013
+     },
+     "moment + jumps": {
+      "test_auc": 0.698,
+      "beats_lr_same": 0.057,
+      "beats_lr_rec": 0.153
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.809,
+      "beats_lr_same": 0.107,
+      "beats_lr_rec": 0.067
+     },
+     "memory path + Wait": {
+      "test_auc": 0.735,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + jumps": {
+      "test_auc": 0.792,
+      "beats_lr_same": 0.313,
+      "beats_lr_rec": 0.087
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.795,
+      "beats_lr_same": 0.167,
+      "beats_lr_rec": 0.047
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.835,
+      "beats_lr_same": 0.13,
+      "beats_lr_rec": 0.303
+     },
+     "Wait + jumps": {
+      "test_auc": 0.778,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.113
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.754,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.718,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.723,
+      "beats_lr_same": 0.113,
+      "beats_lr_rec": 0.07
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.765,
+      "beats_lr_same": 0.067,
+      "beats_lr_rec": 0.05
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.763,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.203
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.741,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.18
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.807,
+      "beats_lr_same": 0.173,
+      "beats_lr_rec": 0.063
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.837,
+      "beats_lr_same": 0.23,
+      "beats_lr_rec": 0.26
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.771,
+      "beats_lr_same": 0.193,
+      "beats_lr_rec": 0.083
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.82,
+      "beats_lr_same": 0.123,
+      "beats_lr_rec": 0.203
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.765,
+      "beats_lr_same": 0.08,
+      "beats_lr_rec": 0.04
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.765,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.157
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.723,
+      "beats_lr_same": 0.107,
+      "beats_lr_rec": 0.063
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.763,
+      "beats_lr_same": 0.087,
+      "beats_lr_rec": 0.207
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.814,
+      "beats_lr_same": 0.18,
+      "beats_lr_rec": 0.163
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.753,
+      "beats_lr_same": 0.097,
+      "beats_lr_rec": 0.14
+     }
+    },
+    "boost depth 2": {
+     "moment": {
+      "test_auc": 0.462,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.003
+     },
+     "memory path": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count": {
+      "test_auc": 0.751,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.09
+     },
+     "Wait": {
+      "test_auc": 0.659,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.704,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.033
+     },
+     "moment + memory path": {
+      "test_auc": 0.612,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.735,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.05
+     },
+     "moment + Wait": {
+      "test_auc": 0.663,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.666,
+      "beats_lr_same": 0.053,
+      "beats_lr_rec": 0.097
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + Wait": {
+      "test_auc": 0.604,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + jumps": {
+      "test_auc": 0.724,
+      "beats_lr_same": 0.15,
+      "beats_lr_rec": 0.047
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.732,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.023
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.796,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.167
+     },
+     "Wait + jumps": {
+      "test_auc": 0.727,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.057
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.702,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.606,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.623,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.027
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.727,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.02
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.719,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.14
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.698,
+      "beats_lr_same": 0.063,
+      "beats_lr_rec": 0.103
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.737,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.01
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.814,
+      "beats_lr_same": 0.19,
+      "beats_lr_rec": 0.227
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.614,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.735,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.1
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.694,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.738,
+      "beats_lr_same": 0.063,
+      "beats_lr_rec": 0.11
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.601,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.69,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.117
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.731,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.083
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.655,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.09
+     }
+    },
+    "boost depth 3": {
+     "moment": {
+      "test_auc": 0.564,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.003
+     },
+     "memory path": {
+      "test_auc": 0.696,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count": {
+      "test_auc": 0.742,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.02
+     },
+     "Wait": {
+      "test_auc": 0.668,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.003
+     },
+     "jumps": {
+      "test_auc": 0.704,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path": {
+      "test_auc": 0.605,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.734,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.033
+     },
+     "moment + Wait": {
+      "test_auc": 0.607,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.71,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.09
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.739,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.02
+     },
+     "memory path + Wait": {
+      "test_auc": 0.633,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + jumps": {
+      "test_auc": 0.705,
+      "beats_lr_same": 0.16,
+      "beats_lr_rec": 0.057
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.715,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.01
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.782,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.167
+     },
+     "Wait + jumps": {
+      "test_auc": 0.713,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.043
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.668,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.586,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.661,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.02
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.71,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.007
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.717,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.13
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.701,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.073
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.693,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.789,
+      "beats_lr_same": 0.147,
+      "beats_lr_rec": 0.16
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.622,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.725,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.06
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.655,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.714,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.08
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.613,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.68,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.073
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.699,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.067
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.641,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.043
+     }
+    },
+    "one tree depth 2": {
+     "moment": {
+      "test_auc": 0.564,
+      "beats_lr_same": 0.18,
+      "beats_lr_rec": 0.013
+     },
+     "memory path": {
+      "test_auc": 0.699,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.017
+     },
+     "cluster count": {
+      "test_auc": 0.801,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.093
+     },
+     "Wait": {
+      "test_auc": 0.655,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.01
+     },
+     "jumps": {
+      "test_auc": 0.696,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.063
+     },
+     "moment + memory path": {
+      "test_auc": 0.604,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.613,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + Wait": {
+      "test_auc": 0.64,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.692,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.07
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.703,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + Wait": {
+      "test_auc": 0.657,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + jumps": {
+      "test_auc": 0.68,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.073
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.744,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.03
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.701,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.117
+     },
+     "Wait + jumps": {
+      "test_auc": 0.695,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.053
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.642,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.017
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.595,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.6,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.037
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.616,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.62,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.043
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.692,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.08
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.727,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.705,
+      "beats_lr_same": 0.097,
+      "beats_lr_rec": 0.11
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.601,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.686,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.629,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.017
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.674,
+      "beats_lr_same": 0.057,
+      "beats_lr_rec": 0.073
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.588,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.023
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.576,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.689,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.601,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.01
+     }
+    },
+    "boost depth 4": {
+     "moment": {
+      "test_auc": 0.467,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.003
+     },
+     "memory path": {
+      "test_auc": 0.686,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count": {
+      "test_auc": 0.742,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.02
+     },
+     "Wait": {
+      "test_auc": 0.632,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.003
+     },
+     "jumps": {
+      "test_auc": 0.704,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.03
+     },
+     "moment + memory path": {
+      "test_auc": 0.613,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.737,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.037
+     },
+     "moment + Wait": {
+      "test_auc": 0.612,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.743,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.123
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.733,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.02
+     },
+     "memory path + Wait": {
+      "test_auc": 0.623,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + jumps": {
+      "test_auc": 0.715,
+      "beats_lr_same": 0.157,
+      "beats_lr_rec": 0.057
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.699,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.773,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.16
+     },
+     "Wait + jumps": {
+      "test_auc": 0.719,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.043
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.666,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.588,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.694,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.023
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.703,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.01
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.726,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.13
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.698,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.073
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.691,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.788,
+      "beats_lr_same": 0.127,
+      "beats_lr_rec": 0.16
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.629,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.739,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.05
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.655,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.728,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.09
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.631,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.692,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.073
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.719,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.043
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.667,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.067
+     }
+    }
+   },
+   "lr_same_subset": {
+    "moment": 0.694,
+    "memory path": 0.821,
+    "cluster count": 0.86,
+    "Wait": 0.795,
+    "jumps": 0.832,
+    "moment + memory path": 0.828,
+    "moment + cluster count": 0.88,
+    "moment + Wait": 0.81,
+    "moment + jumps": 0.836,
+    "memory path + cluster count": 0.864,
+    "memory path + Wait": 0.808,
+    "memory path + jumps": 0.818,
+    "cluster count + Wait": 0.856,
+    "cluster count + jumps": 0.894,
+    "Wait + jumps": 0.842,
+    "moment + memory path + cluster count": 0.875,
+    "moment + memory path + Wait": 0.818,
+    "moment + memory path + jumps": 0.825,
+    "moment + cluster count + Wait": 0.856,
+    "moment + cluster count + jumps": 0.897,
+    "moment + Wait + jumps": 0.854,
+    "memory path + cluster count + Wait": 0.852,
+    "memory path + cluster count + jumps": 0.873,
+    "memory path + Wait + jumps": 0.818,
+    "cluster count + Wait + jumps": 0.88,
+    "moment + memory path + cluster count + Wait": 0.856,
+    "moment + memory path + cluster count + jumps": 0.88,
+    "moment + memory path + Wait + jumps": 0.828,
+    "moment + cluster count + Wait + jumps": 0.883,
+    "memory path + cluster count + Wait + jumps": 0.861,
+    "moment + memory path + cluster count + Wait + jumps": 0.873
+   }
+  },
+  "org 0.10": {
+   "n_train_pos": 7,
+   "n_test_pos": 8,
+   "lr_rec_test_auc": 0.948,
+   "models": {
+    "stumps": {
+     "moment": {
+      "test_auc": 0.805,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.889,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.033
+     },
+     "cluster count": {
+      "test_auc": 0.75,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.0
+     },
+     "Wait": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.193,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.765,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.897,
+      "beats_lr_same": 0.053,
+      "beats_lr_rec": 0.063
+     },
+     "moment + cluster count": {
+      "test_auc": 0.86,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.007
+     },
+     "moment + Wait": {
+      "test_auc": 0.881,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.013
+     },
+     "moment + jumps": {
+      "test_auc": 0.857,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.027
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.922,
+      "beats_lr_same": 0.43,
+      "beats_lr_rec": 0.05
+     },
+     "memory path + Wait": {
+      "test_auc": 0.892,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.027
+     },
+     "memory path + jumps": {
+      "test_auc": 0.905,
+      "beats_lr_same": 0.383,
+      "beats_lr_rec": 0.05
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.881,
+      "beats_lr_same": 0.353,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.826,
+      "beats_lr_same": 0.13,
+      "beats_lr_rec": 0.0
+     },
+     "Wait + jumps": {
+      "test_auc": 0.886,
+      "beats_lr_same": 0.253,
+      "beats_lr_rec": 0.023
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.907,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.902,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.073
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.89,
+      "beats_lr_same": 0.153,
+      "beats_lr_rec": 0.113
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.888,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.01
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.874,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.03
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.886,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.047
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.918,
+      "beats_lr_same": 0.407,
+      "beats_lr_rec": 0.053
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.921,
+      "beats_lr_same": 0.477,
+      "beats_lr_rec": 0.11
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.907,
+      "beats_lr_same": 0.343,
+      "beats_lr_rec": 0.06
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.892,
+      "beats_lr_same": 0.287,
+      "beats_lr_rec": 0.04
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.908,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.9,
+      "beats_lr_same": 0.173,
+      "beats_lr_rec": 0.147
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.897,
+      "beats_lr_same": 0.1,
+      "beats_lr_rec": 0.12
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.889,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.05
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.915,
+      "beats_lr_same": 0.453,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.903,
+      "beats_lr_same": 0.133,
+      "beats_lr_rec": 0.117
+     }
+    },
+    "boost depth 2": {
+     "moment": {
+      "test_auc": 0.773,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.879,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.033
+     },
+     "cluster count": {
+      "test_auc": 0.733,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.0
+     },
+     "Wait": {
+      "test_auc": 0.849,
+      "beats_lr_same": 0.147,
+      "beats_lr_rec": 0.003
+     },
+     "jumps": {
+      "test_auc": 0.752,
+      "beats_lr_same": 0.083,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.87,
+      "beats_lr_same": 0.063,
+      "beats_lr_rec": 0.083
+     },
+     "moment + cluster count": {
+      "test_auc": 0.864,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.007
+     },
+     "moment + Wait": {
+      "test_auc": 0.866,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + jumps": {
+      "test_auc": 0.838,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.023
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.911,
+      "beats_lr_same": 0.23,
+      "beats_lr_rec": 0.023
+     },
+     "memory path + Wait": {
+      "test_auc": 0.881,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.033
+     },
+     "memory path + jumps": {
+      "test_auc": 0.898,
+      "beats_lr_same": 0.323,
+      "beats_lr_rec": 0.06
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.861,
+      "beats_lr_same": 0.227,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.823,
+      "beats_lr_same": 0.097,
+      "beats_lr_rec": 0.003
+     },
+     "Wait + jumps": {
+      "test_auc": 0.863,
+      "beats_lr_same": 0.15,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.893,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.883,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.083
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.885,
+      "beats_lr_same": 0.193,
+      "beats_lr_rec": 0.16
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.883,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.003
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.881,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.033
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.874,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.06
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.9,
+      "beats_lr_same": 0.19,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.907,
+      "beats_lr_same": 0.303,
+      "beats_lr_rec": 0.097
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.889,
+      "beats_lr_same": 0.25,
+      "beats_lr_rec": 0.06
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.886,
+      "beats_lr_same": 0.283,
+      "beats_lr_rec": 0.02
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.895,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.893,
+      "beats_lr_same": 0.15,
+      "beats_lr_rec": 0.127
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.874,
+      "beats_lr_same": 0.13,
+      "beats_lr_rec": 0.133
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.89,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.043
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.895,
+      "beats_lr_same": 0.23,
+      "beats_lr_rec": 0.043
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.879,
+      "beats_lr_same": 0.143,
+      "beats_lr_rec": 0.12
+     }
+    },
+    "boost depth 3": {
+     "moment": {
+      "test_auc": 0.773,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.871,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.02
+     },
+     "cluster count": {
+      "test_auc": 0.71,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.0
+     },
+     "Wait": {
+      "test_auc": 0.842,
+      "beats_lr_same": 0.103,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.763,
+      "beats_lr_same": 0.107,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.862,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.06
+     },
+     "moment + cluster count": {
+      "test_auc": 0.846,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + Wait": {
+      "test_auc": 0.854,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + jumps": {
+      "test_auc": 0.839,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.902,
+      "beats_lr_same": 0.173,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + Wait": {
+      "test_auc": 0.877,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + jumps": {
+      "test_auc": 0.896,
+      "beats_lr_same": 0.34,
+      "beats_lr_rec": 0.093
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.173,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.818,
+      "beats_lr_same": 0.09,
+      "beats_lr_rec": 0.0
+     },
+     "Wait + jumps": {
+      "test_auc": 0.859,
+      "beats_lr_same": 0.1,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.874,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.871,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.063
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.886,
+      "beats_lr_same": 0.223,
+      "beats_lr_rec": 0.17
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.863,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.877,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.043
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.889,
+      "beats_lr_same": 0.14,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.907,
+      "beats_lr_same": 0.297,
+      "beats_lr_rec": 0.103
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.894,
+      "beats_lr_same": 0.247,
+      "beats_lr_rec": 0.053
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.88,
+      "beats_lr_same": 0.23,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.876,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.05
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.893,
+      "beats_lr_same": 0.17,
+      "beats_lr_rec": 0.163
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.872,
+      "beats_lr_same": 0.113,
+      "beats_lr_rec": 0.13
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.88,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.898,
+      "beats_lr_same": 0.237,
+      "beats_lr_rec": 0.04
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.876,
+      "beats_lr_same": 0.137,
+      "beats_lr_rec": 0.123
+     }
+    },
+    "one tree depth 2": {
+     "moment": {
+      "test_auc": 0.77,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.863,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.02
+     },
+     "cluster count": {
+      "test_auc": 0.738,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.0
+     },
+     "Wait": {
+      "test_auc": 0.842,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.746,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.862,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.013
+     },
+     "moment + cluster count": {
+      "test_auc": 0.787,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + Wait": {
+      "test_auc": 0.802,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.888,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + Wait": {
+      "test_auc": 0.846,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + jumps": {
+      "test_auc": 0.849,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.821,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.737,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.0
+     },
+     "Wait + jumps": {
+      "test_auc": 0.821,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.853,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.848,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.013
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.803,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.779,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.8,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.862,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.01
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.851,
+      "beats_lr_same": 0.103,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.842,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.806,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.849,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.845,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.841,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.01
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.795,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.843,
+      "beats_lr_same": 0.063,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.841,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.007
+     }
+    },
+    "boost depth 4": {
+     "moment": {
+      "test_auc": 0.772,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.868,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.023
+     },
+     "cluster count": {
+      "test_auc": 0.709,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.0
+     },
+     "Wait": {
+      "test_auc": 0.839,
+      "beats_lr_same": 0.087,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.76,
+      "beats_lr_same": 0.09,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.862,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.047
+     },
+     "moment + cluster count": {
+      "test_auc": 0.848,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.003
+     },
+     "moment + Wait": {
+      "test_auc": 0.851,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.007
+     },
+     "moment + jumps": {
+      "test_auc": 0.841,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.01
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.901,
+      "beats_lr_same": 0.12,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + Wait": {
+      "test_auc": 0.87,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + jumps": {
+      "test_auc": 0.899,
+      "beats_lr_same": 0.33,
+      "beats_lr_rec": 0.087
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.853,
+      "beats_lr_same": 0.15,
+      "beats_lr_rec": 0.01
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.817,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.0
+     },
+     "Wait + jumps": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.087,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.877,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.873,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.06
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.886,
+      "beats_lr_same": 0.203,
+      "beats_lr_rec": 0.163
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.864,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.879,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.057
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.856,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.033
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.889,
+      "beats_lr_same": 0.12,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.906,
+      "beats_lr_same": 0.31,
+      "beats_lr_rec": 0.1
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.888,
+      "beats_lr_same": 0.223,
+      "beats_lr_rec": 0.05
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.875,
+      "beats_lr_same": 0.197,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.88,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.033
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.893,
+      "beats_lr_same": 0.18,
+      "beats_lr_rec": 0.183
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.875,
+      "beats_lr_same": 0.103,
+      "beats_lr_rec": 0.133
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.879,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.05
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.899,
+      "beats_lr_same": 0.237,
+      "beats_lr_rec": 0.033
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.879,
+      "beats_lr_same": 0.127,
+      "beats_lr_rec": 0.13
+     }
+    }
+   },
+   "lr_same_subset": {
+    "moment": 0.863,
+    "memory path": 0.922,
+    "cluster count": 0.786,
+    "Wait": 0.887,
+    "jumps": 0.815,
+    "moment + memory path": 0.941,
+    "moment + cluster count": 0.928,
+    "moment + Wait": 0.932,
+    "moment + jumps": 0.92,
+    "memory path + cluster count": 0.925,
+    "memory path + Wait": 0.922,
+    "memory path + jumps": 0.915,
+    "cluster count + Wait": 0.897,
+    "cluster count + jumps": 0.875,
+    "Wait + jumps": 0.9,
+    "moment + memory path + cluster count": 0.948,
+    "moment + memory path + Wait": 0.943,
+    "moment + memory path + jumps": 0.94,
+    "moment + cluster count + Wait": 0.938,
+    "moment + cluster count + jumps": 0.945,
+    "moment + Wait + jumps": 0.938,
+    "memory path + cluster count + Wait": 0.918,
+    "memory path + cluster count + jumps": 0.922,
+    "memory path + Wait + jumps": 0.917,
+    "cluster count + Wait + jumps": 0.905,
+    "moment + memory path + cluster count + Wait": 0.945,
+    "moment + memory path + cluster count + jumps": 0.947,
+    "moment + memory path + Wait + jumps": 0.941,
+    "moment + cluster count + Wait + jumps": 0.945,
+    "memory path + cluster count + Wait + jumps": 0.918,
+    "moment + memory path + cluster count + Wait + jumps": 0.944
+   }
+  },
+  "org 0.20": {
+   "n_train_pos": 3,
+   "n_test_pos": 4,
+   "lr_rec_test_auc": 0.92,
+   "models": {
+    "stumps": {
+     "moment": {
+      "test_auc": 0.595,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.784,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count": {
+      "test_auc": 0.848,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.037
+     },
+     "Wait": {
+      "test_auc": 0.759,
+      "beats_lr_same": 0.113,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.753,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path": {
+      "test_auc": 0.786,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.013
+     },
+     "moment + cluster count": {
+      "test_auc": 0.8,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.04
+     },
+     "moment + Wait": {
+      "test_auc": 0.769,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.007
+     },
+     "moment + jumps": {
+      "test_auc": 0.746,
+      "beats_lr_same": 0.067,
+      "beats_lr_rec": 0.033
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.866,
+      "beats_lr_same": 0.1,
+      "beats_lr_rec": 0.04
+     },
+     "memory path + Wait": {
+      "test_auc": 0.8,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + jumps": {
+      "test_auc": 0.845,
+      "beats_lr_same": 0.42,
+      "beats_lr_rec": 0.04
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.848,
+      "beats_lr_same": 0.15,
+      "beats_lr_rec": 0.03
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.848,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.117
+     },
+     "Wait + jumps": {
+      "test_auc": 0.797,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.017
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.826,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.05
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.805,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.02
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.157,
+      "beats_lr_rec": 0.057
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.835,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.02
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.812,
+      "beats_lr_same": 0.09,
+      "beats_lr_rec": 0.163
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.781,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.063
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.873,
+      "beats_lr_same": 0.113,
+      "beats_lr_rec": 0.04
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.858,
+      "beats_lr_same": 0.273,
+      "beats_lr_rec": 0.147
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.813,
+      "beats_lr_same": 0.243,
+      "beats_lr_rec": 0.037
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.83,
+      "beats_lr_same": 0.087,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.841,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.053
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.81,
+      "beats_lr_same": 0.14,
+      "beats_lr_rec": 0.13
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.782,
+      "beats_lr_same": 0.12,
+      "beats_lr_rec": 0.06
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.8,
+      "beats_lr_same": 0.067,
+      "beats_lr_rec": 0.123
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.838,
+      "beats_lr_same": 0.22,
+      "beats_lr_rec": 0.06
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.797,
+      "beats_lr_same": 0.143,
+      "beats_lr_rec": 0.123
+     }
+    },
+    "boost depth 2": {
+     "moment": {
+      "test_auc": 0.548,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.764,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count": {
+      "test_auc": 0.829,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.05
+     },
+     "Wait": {
+      "test_auc": 0.725,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.746,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path": {
+      "test_auc": 0.709,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.007
+     },
+     "moment + cluster count": {
+      "test_auc": 0.772,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.023
+     },
+     "moment + Wait": {
+      "test_auc": 0.715,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.701,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.855,
+      "beats_lr_same": 0.107,
+      "beats_lr_rec": 0.04
+     },
+     "memory path + Wait": {
+      "test_auc": 0.737,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + jumps": {
+      "test_auc": 0.792,
+      "beats_lr_same": 0.317,
+      "beats_lr_rec": 0.053
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.823,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.01
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.82,
+      "beats_lr_same": 0.053,
+      "beats_lr_rec": 0.05
+     },
+     "Wait + jumps": {
+      "test_auc": 0.755,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.769,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.037
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.7,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.749,
+      "beats_lr_same": 0.073,
+      "beats_lr_rec": 0.033
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.78,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.01
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.783,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.05
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.739,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.834,
+      "beats_lr_same": 0.047,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.86,
+      "beats_lr_same": 0.227,
+      "beats_lr_rec": 0.167
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.726,
+      "beats_lr_same": 0.14,
+      "beats_lr_rec": 0.013
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.792,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.023
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.769,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.03
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.795,
+      "beats_lr_same": 0.08,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.717,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.017
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.751,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.027
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.813,
+      "beats_lr_same": 0.143,
+      "beats_lr_rec": 0.06
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.743,
+      "beats_lr_same": 0.067,
+      "beats_lr_rec": 0.06
+     }
+    },
+    "boost depth 3": {
+     "moment": {
+      "test_auc": 0.58,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.77,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count": {
+      "test_auc": 0.796,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.02
+     },
+     "Wait": {
+      "test_auc": 0.73,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.751,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.007
+     },
+     "moment + memory path": {
+      "test_auc": 0.695,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.756,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.003
+     },
+     "moment + Wait": {
+      "test_auc": 0.691,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.751,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.82,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + Wait": {
+      "test_auc": 0.744,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + jumps": {
+      "test_auc": 0.792,
+      "beats_lr_same": 0.26,
+      "beats_lr_rec": 0.043
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.797,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.829,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.05
+     },
+     "Wait + jumps": {
+      "test_auc": 0.76,
+      "beats_lr_same": 0.043,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.744,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.693,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.752,
+      "beats_lr_same": 0.063,
+      "beats_lr_rec": 0.023
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.741,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.003
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.77,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.05
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.728,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.823,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.845,
+      "beats_lr_same": 0.187,
+      "beats_lr_rec": 0.097
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.727,
+      "beats_lr_same": 0.09,
+      "beats_lr_rec": 0.013
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.739,
+      "beats_lr_same": 0.03,
+      "beats_lr_rec": 0.027
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.772,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.077
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.707,
+      "beats_lr_same": 0.033,
+      "beats_lr_rec": 0.017
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.73,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.03
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.787,
+      "beats_lr_same": 0.09,
+      "beats_lr_rec": 0.033
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.726,
+      "beats_lr_same": 0.057,
+      "beats_lr_rec": 0.063
+     }
+    },
+    "one tree depth 2": {
+     "moment": {
+      "test_auc": 0.572,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.766,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count": {
+      "test_auc": 0.853,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.057
+     },
+     "Wait": {
+      "test_auc": 0.728,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.003
+     },
+     "jumps": {
+      "test_auc": 0.659,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path": {
+      "test_auc": 0.734,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + cluster count": {
+      "test_auc": 0.679,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + Wait": {
+      "test_auc": 0.693,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.675,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.772,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + Wait": {
+      "test_auc": 0.701,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + jumps": {
+      "test_auc": 0.722,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.047
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.797,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.767,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.06
+     },
+     "Wait + jumps": {
+      "test_auc": 0.682,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.74,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.697,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.703,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.04
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.69,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.712,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.04
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.01
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.761,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.76,
+      "beats_lr_same": 0.077,
+      "beats_lr_rec": 0.037
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.698,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.736,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.033
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.003
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.675,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.684,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.683,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.003
+     }
+    },
+    "boost depth 4": {
+     "moment": {
+      "test_auc": 0.563,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.0
+     },
+     "memory path": {
+      "test_auc": 0.764,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "cluster count": {
+      "test_auc": 0.799,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.027
+     },
+     "Wait": {
+      "test_auc": 0.722,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.0
+     },
+     "jumps": {
+      "test_auc": 0.754,
+      "beats_lr_same": 0.057,
+      "beats_lr_rec": 0.01
+     },
+     "moment + memory path": {
+      "test_auc": 0.698,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count": {
+      "test_auc": 0.766,
+      "beats_lr_same": 0.007,
+      "beats_lr_rec": 0.007
+     },
+     "moment + Wait": {
+      "test_auc": 0.689,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + jumps": {
+      "test_auc": 0.749,
+      "beats_lr_same": 0.02,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + cluster count": {
+      "test_auc": 0.822,
+      "beats_lr_same": 0.037,
+      "beats_lr_rec": 0.013
+     },
+     "memory path + Wait": {
+      "test_auc": 0.74,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "memory path + jumps": {
+      "test_auc": 0.793,
+      "beats_lr_same": 0.27,
+      "beats_lr_rec": 0.04
+     },
+     "cluster count + Wait": {
+      "test_auc": 0.793,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.003
+     },
+     "cluster count + jumps": {
+      "test_auc": 0.83,
+      "beats_lr_same": 0.06,
+      "beats_lr_rec": 0.06
+     },
+     "Wait + jumps": {
+      "test_auc": 0.764,
+      "beats_lr_same": 0.04,
+      "beats_lr_rec": 0.017
+     },
+     "moment + memory path + cluster count": {
+      "test_auc": 0.741,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.013
+     },
+     "moment + memory path + Wait": {
+      "test_auc": 0.695,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + jumps": {
+      "test_auc": 0.754,
+      "beats_lr_same": 0.05,
+      "beats_lr_rec": 0.02
+     },
+     "moment + cluster count + Wait": {
+      "test_auc": 0.746,
+      "beats_lr_same": 0.0,
+      "beats_lr_rec": 0.0
+     },
+     "moment + cluster count + jumps": {
+      "test_auc": 0.774,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.047
+     },
+     "moment + Wait + jumps": {
+      "test_auc": 0.73,
+      "beats_lr_same": 0.003,
+      "beats_lr_rec": 0.017
+     },
+     "memory path + cluster count + Wait": {
+      "test_auc": 0.809,
+      "beats_lr_same": 0.027,
+      "beats_lr_rec": 0.007
+     },
+     "memory path + cluster count + jumps": {
+      "test_auc": 0.845,
+      "beats_lr_same": 0.213,
+      "beats_lr_rec": 0.1
+     },
+     "memory path + Wait + jumps": {
+      "test_auc": 0.738,
+      "beats_lr_same": 0.093,
+      "beats_lr_rec": 0.007
+     },
+     "cluster count + Wait + jumps": {
+      "test_auc": 0.772,
+      "beats_lr_same": 0.013,
+      "beats_lr_rec": 0.003
+     },
+     "moment + memory path + cluster count + Wait": {
+      "test_auc": 0.744,
+      "beats_lr_same": 0.023,
+      "beats_lr_rec": 0.03
+     },
+     "moment + memory path + cluster count + jumps": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.087,
+      "beats_lr_rec": 0.093
+     },
+     "moment + memory path + Wait + jumps": {
+      "test_auc": 0.71,
+      "beats_lr_same": 0.017,
+      "beats_lr_rec": 0.01
+     },
+     "moment + cluster count + Wait + jumps": {
+      "test_auc": 0.733,
+      "beats_lr_same": 0.01,
+      "beats_lr_rec": 0.02
+     },
+     "memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.777,
+      "beats_lr_same": 0.1,
+      "beats_lr_rec": 0.03
+     },
+     "moment + memory path + cluster count + Wait + jumps": {
+      "test_auc": 0.727,
+      "beats_lr_same": 0.07,
+      "beats_lr_rec": 0.08
+     }
+    }
+   },
+   "lr_same_subset": {
+    "moment": 0.746,
+    "memory path": 0.851,
+    "cluster count": 0.892,
+    "Wait": 0.843,
+    "jumps": 0.815,
+    "moment + memory path": 0.882,
+    "moment + cluster count": 0.919,
+    "moment + Wait": 0.876,
+    "moment + jumps": 0.85,
+    "memory path + cluster count": 0.894,
+    "memory path + Wait": 0.865,
+    "memory path + jumps": 0.851,
+    "cluster count + Wait": 0.892,
+    "cluster count + jumps": 0.915,
+    "Wait + jumps": 0.859,
+    "moment + memory path + cluster count": 0.92,
+    "moment + memory path + Wait": 0.885,
+    "moment + memory path + jumps": 0.876,
+    "moment + cluster count + Wait": 0.914,
+    "moment + cluster count + jumps": 0.928,
+    "moment + Wait + jumps": 0.889,
+    "memory path + cluster count + Wait": 0.888,
+    "memory path + cluster count + jumps": 0.899,
+    "memory path + Wait + jumps": 0.862,
+    "cluster count + Wait + jumps": 0.905,
+    "moment + memory path + cluster count + Wait": 0.917,
+    "moment + memory path + cluster count + jumps": 0.92,
+    "moment + memory path + Wait + jumps": 0.885,
+    "moment + cluster count + Wait + jumps": 0.92,
+    "memory path + cluster count + Wait + jumps": 0.884,
+    "moment + memory path + cluster count + Wait + jumps": 0.907
+   }
+  }
+ },
+ "seconds": 396
+}

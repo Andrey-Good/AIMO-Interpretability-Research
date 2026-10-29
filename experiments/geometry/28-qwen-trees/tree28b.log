@@ -1,0 +1,79 @@
+ours: train 3 nonrobust, test 3; LR [moment, memory path, cluster count] test AUC 0.875 (136s)
+  stumps           memory path + cluster count + jumps                test auc 0.837 (LR same 0.873) beats LR same 0.23 beats LR rec 0.26
+  stumps           cluster count + jumps                              test auc 0.835 (LR same 0.894) beats LR same 0.13 beats LR rec 0.30
+  stumps           cluster count + Wait + jumps                       test auc 0.820 (LR same 0.880) beats LR same 0.12 beats LR rec 0.20
+  stumps           cluster count                                      test auc 0.817 (LR same 0.860) beats LR same 0.01 beats LR rec 0.11
+  stumps           memory path + cluster count + Wait + jumps         test auc 0.814 (LR same 0.861) beats LR same 0.18 beats LR rec 0.16
+  boost depth 2    memory path + cluster count + jumps                test auc 0.814 (LR same 0.873) beats LR same 0.19 beats LR rec 0.23
+  boost depth 2    cluster count + jumps                              test auc 0.796 (LR same 0.894) beats LR same 0.04 beats LR rec 0.17
+  boost depth 2    memory path + cluster count                        test auc 0.777 (LR same 0.864) beats LR same 0.06 beats LR rec 0.03
+  boost depth 2    cluster count                                      test auc 0.751 (LR same 0.860) beats LR same 0.01 beats LR rec 0.09
+  boost depth 2    moment + memory path + cluster count + jumps       test auc 0.738 (LR same 0.880) beats LR same 0.06 beats LR rec 0.11
+  boost depth 3    memory path + cluster count + jumps                test auc 0.789 (LR same 0.873) beats LR same 0.15 beats LR rec 0.16
+  boost depth 3    cluster count + jumps                              test auc 0.782 (LR same 0.894) beats LR same 0.04 beats LR rec 0.17
+  boost depth 3    cluster count                                      test auc 0.742 (LR same 0.860) beats LR same 0.01 beats LR rec 0.02
+  boost depth 3    memory path + cluster count                        test auc 0.739 (LR same 0.864) beats LR same 0.03 beats LR rec 0.02
+  boost depth 3    moment + cluster count                             test auc 0.734 (LR same 0.880) beats LR same 0.00 beats LR rec 0.03
+  one tree depth 2 cluster count                                      test auc 0.801 (LR same 0.860) beats LR same 0.02 beats LR rec 0.09
+  one tree depth 2 cluster count + Wait                               test auc 0.744 (LR same 0.856) beats LR same 0.02 beats LR rec 0.03
+  one tree depth 2 memory path + cluster count + Wait                 test auc 0.727 (LR same 0.852) beats LR same 0.03 beats LR rec 0.04
+  one tree depth 2 memory path + cluster count + jumps                test auc 0.705 (LR same 0.873) beats LR same 0.10 beats LR rec 0.11
+  one tree depth 2 memory path + cluster count                        test auc 0.703 (LR same 0.864) beats LR same 0.03 beats LR rec 0.04
+  boost depth 4    memory path + cluster count + jumps                test auc 0.788 (LR same 0.873) beats LR same 0.13 beats LR rec 0.16
+  boost depth 4    cluster count + jumps                              test auc 0.773 (LR same 0.894) beats LR same 0.04 beats LR rec 0.16
+  boost depth 4    moment + jumps                                     test auc 0.743 (LR same 0.836) beats LR same 0.08 beats LR rec 0.12
+  boost depth 4    cluster count                                      test auc 0.742 (LR same 0.860) beats LR same 0.01 beats LR rec 0.02
+  boost depth 4    cluster count + Wait + jumps                       test auc 0.739 (LR same 0.880) beats LR same 0.01 beats LR rec 0.05
+org 0.10: train 7 nonrobust, test 8; LR [moment, memory path, cluster count] test AUC 0.948 (270s)
+  stumps           memory path + cluster count                        test auc 0.922 (LR same 0.925) beats LR same 0.43 beats LR rec 0.05
+  stumps           memory path + cluster count + jumps                test auc 0.921 (LR same 0.922) beats LR same 0.48 beats LR rec 0.11
+  stumps           memory path + cluster count + Wait                 test auc 0.918 (LR same 0.918) beats LR same 0.41 beats LR rec 0.05
+  stumps           memory path + cluster count + Wait + jumps         test auc 0.915 (LR same 0.918) beats LR same 0.45 beats LR rec 0.08
+  stumps           moment + memory path + cluster count + Wait        test auc 0.908 (LR same 0.945) beats LR same 0.08 beats LR rec 0.08
+  boost depth 2    memory path + cluster count                        test auc 0.911 (LR same 0.925) beats LR same 0.23 beats LR rec 0.02
+  boost depth 2    memory path + cluster count + jumps                test auc 0.907 (LR same 0.922) beats LR same 0.30 beats LR rec 0.10
+  boost depth 2    memory path + cluster count + Wait                 test auc 0.900 (LR same 0.918) beats LR same 0.19 beats LR rec 0.01
+  boost depth 2    memory path + jumps                                test auc 0.898 (LR same 0.915) beats LR same 0.32 beats LR rec 0.06
+  boost depth 2    moment + memory path + cluster count + Wait        test auc 0.895 (LR same 0.945) beats LR same 0.07 beats LR rec 0.08
+  boost depth 3    memory path + cluster count + jumps                test auc 0.907 (LR same 0.922) beats LR same 0.30 beats LR rec 0.10
+  boost depth 3    memory path + cluster count                        test auc 0.902 (LR same 0.925) beats LR same 0.17 beats LR rec 0.02
+  boost depth 3    memory path + cluster count + Wait + jumps         test auc 0.898 (LR same 0.918) beats LR same 0.24 beats LR rec 0.04
+  boost depth 3    memory path + jumps                                test auc 0.896 (LR same 0.915) beats LR same 0.34 beats LR rec 0.09
+  boost depth 3    memory path + Wait + jumps                         test auc 0.894 (LR same 0.917) beats LR same 0.25 beats LR rec 0.05
+  one tree depth 2 memory path + cluster count                        test auc 0.888 (LR same 0.925) beats LR same 0.08 beats LR rec 0.02
+  one tree depth 2 memory path                                        test auc 0.863 (LR same 0.922) beats LR same 0.04 beats LR rec 0.02
+  one tree depth 2 moment + memory path                               test auc 0.862 (LR same 0.941) beats LR same 0.00 beats LR rec 0.01
+  one tree depth 2 memory path + cluster count + Wait                 test auc 0.862 (LR same 0.918) beats LR same 0.06 beats LR rec 0.01
+  one tree depth 2 moment + memory path + cluster count               test auc 0.858 (LR same 0.948) beats LR same 0.01 beats LR rec 0.01
+  boost depth 4    memory path + cluster count + jumps                test auc 0.906 (LR same 0.922) beats LR same 0.31 beats LR rec 0.10
+  boost depth 4    memory path + cluster count                        test auc 0.901 (LR same 0.925) beats LR same 0.12 beats LR rec 0.02
+  boost depth 4    memory path + jumps                                test auc 0.899 (LR same 0.915) beats LR same 0.33 beats LR rec 0.09
+  boost depth 4    memory path + cluster count + Wait + jumps         test auc 0.899 (LR same 0.918) beats LR same 0.24 beats LR rec 0.03
+  boost depth 4    moment + memory path + cluster count + jumps       test auc 0.893 (LR same 0.947) beats LR same 0.18 beats LR rec 0.18
+org 0.20: train 3 nonrobust, test 4; LR [moment, memory path, cluster count] test AUC 0.920 (396s)
+  stumps           memory path + cluster count + Wait                 test auc 0.873 (LR same 0.888) beats LR same 0.11 beats LR rec 0.04
+  stumps           memory path + cluster count                        test auc 0.866 (LR same 0.894) beats LR same 0.10 beats LR rec 0.04
+  stumps           memory path + cluster count + jumps                test auc 0.858 (LR same 0.899) beats LR same 0.27 beats LR rec 0.15
+  stumps           cluster count                                      test auc 0.848 (LR same 0.892) beats LR same 0.00 beats LR rec 0.04
+  stumps           cluster count + Wait                               test auc 0.848 (LR same 0.892) beats LR same 0.15 beats LR rec 0.03
+  boost depth 2    memory path + cluster count + jumps                test auc 0.860 (LR same 0.899) beats LR same 0.23 beats LR rec 0.17
+  boost depth 2    memory path + cluster count                        test auc 0.855 (LR same 0.894) beats LR same 0.11 beats LR rec 0.04
+  boost depth 2    memory path + cluster count + Wait                 test auc 0.834 (LR same 0.888) beats LR same 0.05 beats LR rec 0.01
+  boost depth 2    cluster count                                      test auc 0.829 (LR same 0.892) beats LR same 0.00 beats LR rec 0.05
+  boost depth 2    cluster count + Wait                               test auc 0.823 (LR same 0.892) beats LR same 0.04 beats LR rec 0.01
+  boost depth 3    memory path + cluster count + jumps                test auc 0.845 (LR same 0.899) beats LR same 0.19 beats LR rec 0.10
+  boost depth 3    cluster count + jumps                              test auc 0.829 (LR same 0.915) beats LR same 0.05 beats LR rec 0.05
+  boost depth 3    memory path + cluster count + Wait                 test auc 0.823 (LR same 0.888) beats LR same 0.03 beats LR rec 0.01
+  boost depth 3    memory path + cluster count                        test auc 0.820 (LR same 0.894) beats LR same 0.05 beats LR rec 0.01
+  boost depth 3    cluster count + Wait                               test auc 0.797 (LR same 0.892) beats LR same 0.04 beats LR rec 0.01
+  one tree depth 2 cluster count                                      test auc 0.853 (LR same 0.892) beats LR same 0.00 beats LR rec 0.06
+  one tree depth 2 cluster count + Wait                               test auc 0.797 (LR same 0.892) beats LR same 0.02 beats LR rec 0.01
+  one tree depth 2 memory path + cluster count                        test auc 0.772 (LR same 0.894) beats LR same 0.01 beats LR rec 0.01
+  one tree depth 2 cluster count + jumps                              test auc 0.767 (LR same 0.915) beats LR same 0.01 beats LR rec 0.06
+  one tree depth 2 memory path                                        test auc 0.766 (LR same 0.851) beats LR same 0.00 beats LR rec 0.00
+  boost depth 4    memory path + cluster count + jumps                test auc 0.845 (LR same 0.899) beats LR same 0.21 beats LR rec 0.10
+  boost depth 4    cluster count + jumps                              test auc 0.830 (LR same 0.915) beats LR same 0.06 beats LR rec 0.06
+  boost depth 4    memory path + cluster count                        test auc 0.822 (LR same 0.894) beats LR same 0.04 beats LR rec 0.01
+  boost depth 4    memory path + cluster count + Wait                 test auc 0.809 (LR same 0.888) beats LR same 0.03 beats LR rec 0.01
+  boost depth 4    cluster count                                      test auc 0.799 (LR same 0.892) beats LR same 0.00 beats LR rec 0.03
+saved 396s

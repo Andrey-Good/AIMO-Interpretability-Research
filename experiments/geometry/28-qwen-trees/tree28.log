@@ -1,0 +1,76 @@
+ours: 6 nonrobust / 194 robust (209s)
+  stumps           cluster count + jumps                              ll 0.1567 auc 0.790 | test auc 0.790 (LR rec 0.848) beats LR 0.24
+  stumps           cluster count + Wait + jumps                       ll 0.1568 auc 0.777 | test auc 0.778 (LR rec 0.848) beats LR 0.11
+  stumps           moment + cluster count + jumps                     ll 0.1571 auc 0.760 | test auc 0.754 (LR rec 0.848) beats LR 0.11
+  stumps           memory path + cluster count + jumps                ll 0.1571 auc 0.764 | test auc 0.787 (LR rec 0.848) beats LR 0.23
+  stumps           memory path + cluster count + Wait + jumps         ll 0.1571 auc 0.765 | test auc 0.774 (LR rec 0.848) beats LR 0.11
+  stumps           memory path + cluster count                        ll 0.1576 auc 0.748 | test auc 0.772 (LR rec 0.848) beats LR 0.14
+  boost depth 2    cluster count                                      ll 0.1576 auc 0.700 | test auc 0.679 (LR rec 0.848) beats LR 0.06
+  boost depth 2    moment + cluster count + jumps                     ll 0.1579 auc 0.729 | test auc 0.702 (LR rec 0.848) beats LR 0.08
+  boost depth 2    cluster count + jumps                              ll 0.1588 auc 0.774 | test auc 0.770 (LR rec 0.848) beats LR 0.15
+  boost depth 2    memory path + cluster count + jumps                ll 0.1590 auc 0.794 | test auc 0.718 (LR rec 0.848) beats LR 0.15
+  boost depth 2    moment + memory path + cluster count + jumps       ll 0.1593 auc 0.735 | test auc 0.693 (LR rec 0.848) beats LR 0.07
+  boost depth 2    memory path + jumps                                ll 0.1596 auc 0.771 | test auc 0.665 (LR rec 0.848) beats LR 0.09
+  boost depth 3    moment + cluster count + jumps                     ll 0.1550 auc 0.789 | test auc 0.704 (LR rec 0.848) beats LR 0.07
+  boost depth 3    moment + memory path + cluster count + jumps       ll 0.1584 auc 0.780 | test auc 0.687 (LR rec 0.848) beats LR 0.07
+  boost depth 3    moment + cluster count + Wait + jumps              ll 0.1595 auc 0.768 | test auc 0.679 (LR rec 0.848) beats LR 0.04
+  boost depth 3    cluster count                                      ll 0.1600 auc 0.699 | test auc 0.679 (LR rec 0.848) beats LR 0.05
+  boost depth 3    moment + memory path + jumps                       ll 0.1603 auc 0.726 | test auc 0.667 (LR rec 0.848) beats LR 0.06
+  boost depth 3    memory path + cluster count + Wait + jumps         ll 0.1609 auc 0.743 | test auc 0.673 (LR rec 0.848) beats LR 0.05
+  one tree depth 2 cluster count                                      ll 0.1565 auc 0.771 | test auc 0.756 (LR rec 0.848) beats LR 0.10
+  one tree depth 2 cluster count + Wait                               ll 0.1585 auc 0.714 | test auc 0.615 (LR rec 0.848) beats LR 0.03
+  one tree depth 2 memory path + Wait                                 ll 0.1596 auc 0.689 | test auc 0.610 (LR rec 0.848) beats LR 0.00
+  one tree depth 2 memory path + cluster count + Wait                 ll 0.1598 auc 0.741 | test auc 0.612 (LR rec 0.848) beats LR 0.02
+  one tree depth 2 Wait                                               ll 0.1602 auc 0.681 | test auc 0.583 (LR rec 0.848) beats LR 0.01
+  one tree depth 2 moment + Wait + jumps                              ll 0.1608 auc 0.659 | test auc 0.613 (LR rec 0.848) beats LR 0.04
+org 0.10: 15 nonrobust / 173 robust (411s)
+  stumps           memory path + Wait                                 ll 0.4237 auc 0.822 | test auc 0.874 (LR rec 0.944) beats LR 0.02
+  stumps           memory path + cluster count + Wait                 ll 0.4237 auc 0.885 | test auc 0.879 (LR rec 0.944) beats LR 0.04
+  stumps           moment + memory path + cluster count               ll 0.4240 auc 0.868 | test auc 0.881 (LR rec 0.944) beats LR 0.04
+  stumps           memory path + Wait + jumps                         ll 0.4241 auc 0.857 | test auc 0.858 (LR rec 0.944) beats LR 0.03
+  stumps           memory path + cluster count + Wait + jumps         ll 0.4241 auc 0.874 | test auc 0.869 (LR rec 0.944) beats LR 0.02
+  stumps           moment + memory path + cluster count + jumps       ll 0.4242 auc 0.866 | test auc 0.869 (LR rec 0.944) beats LR 0.05
+  boost depth 2    memory path + Wait                                 ll 0.4157 auc 0.817 | test auc 0.857 (LR rec 0.944) beats LR 0.01
+  boost depth 2    memory path + cluster count + Wait                 ll 0.4171 auc 0.870 | test auc 0.862 (LR rec 0.944) beats LR 0.02
+  boost depth 2    memory path + Wait + jumps                         ll 0.4173 auc 0.868 | test auc 0.841 (LR rec 0.944) beats LR 0.02
+  boost depth 2    memory path + cluster count + Wait + jumps         ll 0.4187 auc 0.885 | test auc 0.853 (LR rec 0.944) beats LR 0.02
+  boost depth 2    moment + memory path + jumps                       ll 0.4191 auc 0.887 | test auc 0.850 (LR rec 0.944) beats LR 0.02
+  boost depth 2    moment + memory path + cluster count + jumps       ll 0.4192 auc 0.905 | test auc 0.850 (LR rec 0.944) beats LR 0.02
+  boost depth 3    memory path + Wait                                 ll 0.4171 auc 0.823 | test auc 0.857 (LR rec 0.944) beats LR 0.00
+  boost depth 3    moment + memory path + Wait                        ll 0.4182 auc 0.852 | test auc 0.850 (LR rec 0.944) beats LR 0.01
+  boost depth 3    moment + memory path + Wait + jumps                ll 0.4186 auc 0.877 | test auc 0.850 (LR rec 0.944) beats LR 0.02
+  boost depth 3    moment + memory path + cluster count + Wait        ll 0.4187 auc 0.873 | test auc 0.851 (LR rec 0.944) beats LR 0.01
+  boost depth 3    memory path + cluster count + Wait                 ll 0.4192 auc 0.871 | test auc 0.866 (LR rec 0.944) beats LR 0.01
+  boost depth 3    moment + memory path + cluster count + Wait + jumps ll 0.4192 auc 0.887 | test auc 0.851 (LR rec 0.944) beats LR 0.02
+  one tree depth 2 memory path + cluster count + Wait                 ll 0.4172 auc 0.875 | test auc 0.851 (LR rec 0.944) beats LR 0.01
+  one tree depth 2 memory path + Wait                                 ll 0.4173 auc 0.850 | test auc 0.842 (LR rec 0.944) beats LR 0.00
+  one tree depth 2 moment + memory path                               ll 0.4175 auc 0.795 | test auc 0.857 (LR rec 0.944) beats LR 0.01
+  one tree depth 2 moment + memory path + cluster count               ll 0.4177 auc 0.815 | test auc 0.855 (LR rec 0.944) beats LR 0.01
+  one tree depth 2 moment + memory path + jumps                       ll 0.4177 auc 0.847 | test auc 0.851 (LR rec 0.944) beats LR 0.01
+  one tree depth 2 moment + memory path + cluster count + jumps       ll 0.4179 auc 0.838 | test auc 0.850 (LR rec 0.944) beats LR 0.00
+org 0.20: 7 nonrobust / 173 robust (615s)
+  stumps           memory path + cluster count                        ll 0.2077 auc 0.823 | test auc 0.765 (LR rec 0.903) beats LR 0.07
+  stumps           memory path + cluster count + Wait                 ll 0.2078 auc 0.795 | test auc 0.768 (LR rec 0.903) beats LR 0.08
+  stumps           memory path + cluster count + Wait + jumps         ll 0.2088 auc 0.792 | test auc 0.786 (LR rec 0.903) beats LR 0.04
+  stumps           memory path + cluster count + jumps                ll 0.2089 auc 0.804 | test auc 0.793 (LR rec 0.903) beats LR 0.08
+  stumps           moment + memory path + cluster count               ll 0.2092 auc 0.818 | test auc 0.760 (LR rec 0.903) beats LR 0.03
+  stumps           moment + memory path + cluster count + jumps       ll 0.2094 auc 0.795 | test auc 0.786 (LR rec 0.903) beats LR 0.04
+  boost depth 2    cluster count                                      ll 0.2075 auc 0.751 | test auc 0.743 (LR rec 0.903) beats LR 0.02
+  boost depth 2    memory path + cluster count + Wait                 ll 0.2077 auc 0.758 | test auc 0.748 (LR rec 0.903) beats LR 0.06
+  boost depth 2    memory path + Wait                                 ll 0.2085 auc 0.628 | test auc 0.713 (LR rec 0.903) beats LR 0.02
+  boost depth 2    memory path + cluster count                        ll 0.2088 auc 0.808 | test auc 0.760 (LR rec 0.903) beats LR 0.03
+  boost depth 2    memory path + cluster count + Wait + jumps         ll 0.2092 auc 0.813 | test auc 0.748 (LR rec 0.903) beats LR 0.02
+  boost depth 2    moment + memory path + cluster count + jumps       ll 0.2095 auc 0.847 | test auc 0.752 (LR rec 0.903) beats LR 0.02
+  boost depth 3    memory path + Wait                                 ll 0.2094 auc 0.609 | test auc 0.717 (LR rec 0.903) beats LR 0.01
+  boost depth 3    memory path + cluster count + Wait                 ll 0.2098 auc 0.758 | test auc 0.749 (LR rec 0.903) beats LR 0.05
+  boost depth 3    cluster count                                      ll 0.2103 auc 0.751 | test auc 0.743 (LR rec 0.903) beats LR 0.01
+  boost depth 3    memory path + cluster count                        ll 0.2115 auc 0.789 | test auc 0.759 (LR rec 0.903) beats LR 0.02
+  boost depth 3    moment + memory path + cluster count + jumps       ll 0.2116 auc 0.842 | test auc 0.750 (LR rec 0.903) beats LR 0.02
+  boost depth 3    memory path + cluster count + Wait + jumps         ll 0.2124 auc 0.810 | test auc 0.748 (LR rec 0.903) beats LR 0.03
+  one tree depth 2 memory path + Wait                                 ll 0.2109 auc 0.634 | test auc 0.702 (LR rec 0.903) beats LR 0.01
+  one tree depth 2 memory path                                        ll 0.2113 auc 0.660 | test auc 0.749 (LR rec 0.903) beats LR 0.00
+  one tree depth 2 moment + memory path                               ll 0.2117 auc 0.647 | test auc 0.713 (LR rec 0.903) beats LR 0.00
+  one tree depth 2 cluster count                                      ll 0.2119 auc 0.802 | test auc 0.720 (LR rec 0.903) beats LR 0.02
+  one tree depth 2 memory path + cluster count                        ll 0.2132 auc 0.783 | test auc 0.749 (LR rec 0.903) beats LR 0.02
+  one tree depth 2 memory path + cluster count + Wait                 ll 0.2132 auc 0.706 | test auc 0.709 (LR rec 0.903) beats LR 0.01
+saved 615s
