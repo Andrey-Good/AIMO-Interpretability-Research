@@ -84,7 +84,7 @@ def cv(X, designs, L, reps, seed0=0, pre=False):
         for tr, te in StratifiedKFold(5, shuffle=True, random_state=seed0 + r).split(Xu, L["strat"]):
             A, B = (Xu[tr], Xu[te]) if pre else H._prep(Xu[tr], Xu[te])
             for idx in by.values():
-                cols = np.array([[pos[c] for c in designs[i]] for i in idx])
+                cols = np.array([[pos[c] for c in designs[i]] for i in idx], dtype=int)
                 P[np.ix_(idx, te)] += lr2(A[:, cols].transpose(1, 0, 2), L["s"][tr], L["w"][tr], B[:, cols].transpose(1, 0, 2)) / reps
     return P
 

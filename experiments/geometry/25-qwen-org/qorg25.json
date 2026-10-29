@@ -1,0 +1,509 @@
+{
+ "n_null": 100,
+ "reps": 20,
+ "labels": {
+  "ours": {
+   "n_pos": 6,
+   "n_neg": 194,
+   "n_excl": 7,
+   "n_new_pos": 0,
+   "ll_const": 0.1644,
+   "ll_src_len": 0.1645,
+   "sets": {
+    "moment": {
+     "ll": 0.1606,
+     "ll_base": 0.1644,
+     "gain": 0.0038,
+     "null_gain_median": -0.001,
+     "p_gain": 0.059,
+     "auc": 0.663,
+     "null_auc_median": 0.439,
+     "p_auc": 0.079
+    },
+    "memory path MSD128": {
+     "ll": 0.1548,
+     "ll_base": 0.1644,
+     "gain": 0.0096,
+     "null_gain_median": -0.0011,
+     "p_gain": 0.01,
+     "auc": 0.783,
+     "null_auc_median": 0.42,
+     "p_auc": 0.01
+    },
+    "[length] + moment (exp 19 best named model)": {
+     "ll": 0.1589,
+     "ll_base": 0.1618,
+     "gain": 0.0028,
+     "null_gain_median": -0.0011,
+     "p_gain": 0.04,
+     "auc": 0.689,
+     "null_auc_median": 0.627,
+     "p_auc": 0.069
+    },
+    "[moment] + MSD128 (start of exp 22)": {
+     "ll": 0.1529,
+     "ll_base": 0.1606,
+     "gain": 0.0077,
+     "null_gain_median": -0.0014,
+     "p_gain": 0.01,
+     "auc": 0.81,
+     "null_auc_median": 0.618,
+     "p_auc": 0.01
+    },
+    "[MSD128] + transit length (wave 2)": {
+     "ll": 0.1437,
+     "ll_base": 0.1548,
+     "gain": 0.011,
+     "null_gain_median": -0.0009,
+     "p_gain": 0.01,
+     "auc": 0.911,
+     "null_auc_median": 0.773,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + old-cluster transits (wave 2)": {
+     "ll": 0.1414,
+     "ll_base": 0.1529,
+     "gain": 0.0115,
+     "null_gain_median": -0.0011,
+     "p_gain": 0.01,
+     "auc": 0.891,
+     "null_auc_median": 0.794,
+     "p_auc": 0.02
+    },
+    "[MSD128, moment] + exp 22 best 4": {
+     "ll": 0.1291,
+     "ll_base": 0.1529,
+     "gain": 0.0238,
+     "null_gain_median": -0.0039,
+     "p_gain": 0.01,
+     "auc": 0.979,
+     "null_auc_median": 0.759,
+     "p_auc": 0.01
+    },
+    "cluster count p8_st_hd_k (confirmed on Olmo)": {
+     "ll": 0.1574,
+     "ll_base": 0.1644,
+     "gain": 0.007,
+     "null_gain_median": -0.0004,
+     "p_gain": 0.01,
+     "auc": 0.813,
+     "null_auc_median": 0.366,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + cluster count": {
+     "ll": 0.1511,
+     "ll_base": 0.1529,
+     "gain": 0.0018,
+     "null_gain_median": -0.0006,
+     "p_gain": 0.03,
+     "auc": 0.856,
+     "null_auc_median": 0.802,
+     "p_auc": 0.03
+    },
+    "jumps jtop_w16_x": {
+     "ll": 0.1554,
+     "ll_base": 0.1644,
+     "gain": 0.009,
+     "null_gain_median": -0.0008,
+     "p_gain": 0.01,
+     "auc": 0.804,
+     "null_auc_median": 0.421,
+     "p_auc": 0.01
+    },
+    "'Wait' hes_wait": {
+     "ll": 0.1559,
+     "ll_base": 0.1644,
+     "gain": 0.0084,
+     "null_gain_median": -0.0004,
+     "p_gain": 0.01,
+     "auc": 0.755,
+     "null_auc_median": 0.439,
+     "p_auc": 0.02
+    }
+   }
+  },
+  "org 0.10": {
+   "n_pos": 15,
+   "n_neg": 173,
+   "n_excl": 19,
+   "n_new_pos": 9,
+   "ll_const": 0.4545,
+   "ll_src_len": 0.4392,
+   "sets": {
+    "moment": {
+     "ll": 0.4416,
+     "ll_base": 0.4545,
+     "gain": 0.0129,
+     "null_gain_median": 0.0008,
+     "p_gain": 0.01,
+     "auc": 0.862,
+     "null_auc_median": 0.661,
+     "p_auc": 0.01,
+     "auc_new": 0.958,
+     "p_auc_new": 0.01
+    },
+    "memory path MSD128": {
+     "ll": 0.4336,
+     "ll_base": 0.4545,
+     "gain": 0.0209,
+     "null_gain_median": 0.0018,
+     "p_gain": 0.01,
+     "auc": 0.919,
+     "null_auc_median": 0.711,
+     "p_auc": 0.01,
+     "auc_new": 0.979,
+     "p_auc_new": 0.01
+    },
+    "[length] + moment (exp 19 best named model)": {
+     "ll": 0.4322,
+     "ll_base": 0.4431,
+     "gain": 0.011,
+     "null_gain_median": -0.0002,
+     "p_gain": 0.01,
+     "auc": 0.883,
+     "null_auc_median": 0.851,
+     "p_auc": 0.05,
+     "auc_new": 0.973,
+     "p_auc_new": 0.099
+    },
+    "[moment] + MSD128 (start of exp 22)": {
+     "ll": 0.4256,
+     "ll_base": 0.4416,
+     "gain": 0.016,
+     "null_gain_median": 0.0002,
+     "p_gain": 0.01,
+     "auc": 0.94,
+     "null_auc_median": 0.857,
+     "p_auc": 0.01,
+     "auc_new": 0.988,
+     "p_auc_new": 0.02
+    },
+    "[MSD128] + transit length (wave 2)": {
+     "ll": 0.4297,
+     "ll_base": 0.4336,
+     "gain": 0.0039,
+     "null_gain_median": -0.0005,
+     "p_gain": 0.01,
+     "auc": 0.946,
+     "null_auc_median": 0.916,
+     "p_auc": 0.01,
+     "auc_new": 0.965,
+     "p_auc_new": 1.0
+    },
+    "[MSD128, moment] + old-cluster transits (wave 2)": {
+     "ll": 0.4232,
+     "ll_base": 0.4256,
+     "gain": 0.0024,
+     "null_gain_median": -0.0007,
+     "p_gain": 0.01,
+     "auc": 0.953,
+     "null_auc_median": 0.936,
+     "p_auc": 0.04,
+     "auc_new": 0.988,
+     "p_auc_new": 0.188
+    },
+    "[MSD128, moment] + exp 22 best 4": {
+     "ll": 0.4176,
+     "ll_base": 0.4256,
+     "gain": 0.008,
+     "null_gain_median": -0.0024,
+     "p_gain": 0.01,
+     "auc": 0.972,
+     "null_auc_median": 0.929,
+     "p_auc": 0.01,
+     "auc_new": 0.973,
+     "p_auc_new": 0.99
+    },
+    "cluster count p8_st_hd_k (confirmed on Olmo)": {
+     "ll": 0.448,
+     "ll_base": 0.4545,
+     "gain": 0.0065,
+     "null_gain_median": -0.0,
+     "p_gain": 0.01,
+     "auc": 0.754,
+     "null_auc_median": 0.532,
+     "p_auc": 0.01,
+     "auc_new": 0.711,
+     "p_auc_new": 0.228
+    },
+    "[MSD128, moment] + cluster count": {
+     "ll": 0.425,
+     "ll_base": 0.4256,
+     "gain": 0.0006,
+     "null_gain_median": -0.0004,
+     "p_gain": 0.059,
+     "auc": 0.948,
+     "null_auc_median": 0.938,
+     "p_auc": 0.02,
+     "auc_new": 0.989,
+     "p_auc_new": 0.02
+    },
+    "jumps jtop_w16_x": {
+     "ll": 0.4431,
+     "ll_base": 0.4545,
+     "gain": 0.0114,
+     "null_gain_median": -0.0001,
+     "p_gain": 0.01,
+     "auc": 0.817,
+     "null_auc_median": 0.587,
+     "p_auc": 0.01,
+     "auc_new": 0.816,
+     "p_auc_new": 0.02
+    },
+    "'Wait' hes_wait": {
+     "ll": 0.4411,
+     "ll_base": 0.4545,
+     "gain": 0.0135,
+     "null_gain_median": 0.0011,
+     "p_gain": 0.01,
+     "auc": 0.885,
+     "null_auc_median": 0.681,
+     "p_auc": 0.01,
+     "auc_new": 0.943,
+     "p_auc_new": 0.01
+    }
+   }
+  },
+  "org 0.20": {
+   "n_pos": 7,
+   "n_neg": 173,
+   "n_excl": 27,
+   "n_new_pos": 1,
+   "ll_const": 0.217,
+   "ll_src_len": 0.219,
+   "sets": {
+    "moment": {
+     "ll": 0.2142,
+     "ll_base": 0.217,
+     "gain": 0.0028,
+     "null_gain_median": -0.0013,
+     "p_gain": 0.059,
+     "auc": 0.728,
+     "null_auc_median": 0.443,
+     "p_auc": 0.05
+    },
+    "memory path MSD128": {
+     "ll": 0.206,
+     "ll_base": 0.217,
+     "gain": 0.011,
+     "null_gain_median": -0.0013,
+     "p_gain": 0.01,
+     "auc": 0.837,
+     "null_auc_median": 0.417,
+     "p_auc": 0.01
+    },
+    "[length] + moment (exp 19 best named model)": {
+     "ll": 0.2115,
+     "ll_base": 0.215,
+     "gain": 0.0035,
+     "null_gain_median": -0.0014,
+     "p_gain": 0.02,
+     "auc": 0.754,
+     "null_auc_median": 0.683,
+     "p_auc": 0.069
+    },
+    "[moment] + MSD128 (start of exp 22)": {
+     "ll": 0.2032,
+     "ll_base": 0.2142,
+     "gain": 0.011,
+     "null_gain_median": -0.0016,
+     "p_gain": 0.01,
+     "auc": 0.865,
+     "null_auc_median": 0.675,
+     "p_auc": 0.01
+    },
+    "[MSD128] + transit length (wave 2)": {
+     "ll": 0.1975,
+     "ll_base": 0.206,
+     "gain": 0.0085,
+     "null_gain_median": -0.001,
+     "p_gain": 0.01,
+     "auc": 0.893,
+     "null_auc_median": 0.827,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + old-cluster transits (wave 2)": {
+     "ll": 0.1947,
+     "ll_base": 0.2032,
+     "gain": 0.0085,
+     "null_gain_median": -0.0011,
+     "p_gain": 0.01,
+     "auc": 0.913,
+     "null_auc_median": 0.856,
+     "p_auc": 0.04
+    },
+    "[MSD128, moment] + exp 22 best 4": {
+     "ll": 0.1885,
+     "ll_base": 0.2032,
+     "gain": 0.0148,
+     "null_gain_median": -0.0043,
+     "p_gain": 0.01,
+     "auc": 0.943,
+     "null_auc_median": 0.827,
+     "p_auc": 0.01
+    },
+    "cluster count p8_st_hd_k (confirmed on Olmo)": {
+     "ll": 0.2091,
+     "ll_base": 0.217,
+     "gain": 0.0079,
+     "null_gain_median": -0.0004,
+     "p_gain": 0.01,
+     "auc": 0.844,
+     "null_auc_median": 0.375,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + cluster count": {
+     "ll": 0.2007,
+     "ll_base": 0.2032,
+     "gain": 0.0025,
+     "null_gain_median": -0.0006,
+     "p_gain": 0.01,
+     "auc": 0.904,
+     "null_auc_median": 0.861,
+     "p_auc": 0.02
+    },
+    "jumps jtop_w16_x": {
+     "ll": 0.2084,
+     "ll_base": 0.217,
+     "gain": 0.0087,
+     "null_gain_median": -0.0009,
+     "p_gain": 0.02,
+     "auc": 0.808,
+     "null_auc_median": 0.415,
+     "p_auc": 0.02
+    },
+    "'Wait' hes_wait": {
+     "ll": 0.2075,
+     "ll_base": 0.217,
+     "gain": 0.0096,
+     "null_gain_median": -0.0005,
+     "p_gain": 0.01,
+     "auc": 0.812,
+     "null_auc_median": 0.459,
+     "p_auc": 0.01
+    }
+   }
+  },
+  "org 0.30": {
+   "n_pos": 5,
+   "n_neg": 173,
+   "n_excl": 29,
+   "n_new_pos": 0,
+   "ll_const": 0.0889,
+   "ll_src_len": 0.0946,
+   "sets": {
+    "moment": {
+     "ll": 0.0883,
+     "ll_base": 0.0889,
+     "gain": 0.0006,
+     "null_gain_median": -0.0008,
+     "p_gain": 0.158,
+     "auc": 0.639,
+     "null_auc_median": 0.479,
+     "p_auc": 0.188
+    },
+    "memory path MSD128": {
+     "ll": 0.0865,
+     "ll_base": 0.0889,
+     "gain": 0.0024,
+     "null_gain_median": -0.001,
+     "p_gain": 0.02,
+     "auc": 0.772,
+     "null_auc_median": 0.401,
+     "p_auc": 0.03
+    },
+    "[length] + moment (exp 19 best named model)": {
+     "ll": 0.0894,
+     "ll_base": 0.0902,
+     "gain": 0.0008,
+     "null_gain_median": -0.0007,
+     "p_gain": 0.129,
+     "auc": 0.629,
+     "null_auc_median": 0.55,
+     "p_auc": 0.109
+    },
+    "[moment] + MSD128 (start of exp 22)": {
+     "ll": 0.0859,
+     "ll_base": 0.0883,
+     "gain": 0.0025,
+     "null_gain_median": -0.001,
+     "p_gain": 0.02,
+     "auc": 0.805,
+     "null_auc_median": 0.534,
+     "p_auc": 0.02
+    },
+    "[MSD128] + transit length (wave 2)": {
+     "ll": 0.0793,
+     "ll_base": 0.0865,
+     "gain": 0.0071,
+     "null_gain_median": -0.0005,
+     "p_gain": 0.01,
+     "auc": 0.89,
+     "null_auc_median": 0.752,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + old-cluster transits (wave 2)": {
+     "ll": 0.0801,
+     "ll_base": 0.0859,
+     "gain": 0.0058,
+     "null_gain_median": -0.0007,
+     "p_gain": 0.02,
+     "auc": 0.861,
+     "null_auc_median": 0.776,
+     "p_auc": 0.05
+    },
+    "[MSD128, moment] + exp 22 best 4": {
+     "ll": 0.0908,
+     "ll_base": 0.0859,
+     "gain": -0.0049,
+     "null_gain_median": -0.0026,
+     "p_gain": 0.802,
+     "auc": 0.888,
+     "null_auc_median": 0.712,
+     "p_auc": 0.02
+    },
+    "cluster count p8_st_hd_k (confirmed on Olmo)": {
+     "ll": 0.0849,
+     "ll_base": 0.0889,
+     "gain": 0.004,
+     "null_gain_median": -0.0003,
+     "p_gain": 0.01,
+     "auc": 0.824,
+     "null_auc_median": 0.478,
+     "p_auc": 0.01
+    },
+    "[MSD128, moment] + cluster count": {
+     "ll": 0.0839,
+     "ll_base": 0.0859,
+     "gain": 0.002,
+     "null_gain_median": -0.0004,
+     "p_gain": 0.02,
+     "auc": 0.864,
+     "null_auc_median": 0.788,
+     "p_auc": 0.03
+    },
+    "jumps jtop_w16_x": {
+     "ll": 0.0852,
+     "ll_base": 0.0889,
+     "gain": 0.0037,
+     "null_gain_median": -0.0006,
+     "p_gain": 0.02,
+     "auc": 0.793,
+     "null_auc_median": 0.436,
+     "p_auc": 0.02
+    },
+    "'Wait' hes_wait": {
+     "ll": 0.0857,
+     "ll_base": 0.0889,
+     "gain": 0.0032,
+     "null_gain_median": -0.0005,
+     "p_gain": 0.02,
+     "auc": 0.738,
+     "null_auc_median": 0.457,
+     "p_auc": 0.079
+    }
+   }
+  }
+ },
+ "seconds": 364
+}
