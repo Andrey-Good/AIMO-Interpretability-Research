@@ -1,0 +1,703 @@
+{
+ "n_split": 500,
+ "m_neg_train": 35,
+ "labels": {
+  "org 0.10": {
+   "n_pos": 15,
+   "n_neg": 173,
+   "plans": {
+    "train 3 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.861,
+      "ci90": [
+       0.826,
+       0.903
+      ],
+      "null": 0.675,
+      "beats_null": 1.0
+     },
+     "memory path MSD128": {
+      "auc": 0.913,
+      "ci90": [
+       0.902,
+       0.962
+      ],
+      "null": 0.71,
+      "beats_null": 1.0
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.887,
+      "ci90": [
+       0.853,
+       0.937
+      ],
+      "null": 0.841,
+      "beats_null": 0.958,
+      "base": 0.846,
+      "beats_base": 0.946
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.936,
+      "ci90": [
+       0.92,
+       0.97
+      ],
+      "null": 0.853,
+      "beats_null": 0.998,
+      "base": 0.864,
+      "beats_base": 0.998
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.938,
+      "ci90": [
+       0.883,
+       0.973
+      ],
+      "null": 0.909,
+      "beats_null": 0.818,
+      "base": 0.916,
+      "beats_base": 0.716
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.935,
+      "ci90": [
+       0.796,
+       0.972
+      ],
+      "null": 0.93,
+      "beats_null": 0.542,
+      "base": 0.937,
+      "beats_base": 0.484
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.931,
+      "ci90": [
+       0.798,
+       0.981
+      ],
+      "null": 0.909,
+      "beats_null": 0.664,
+      "base": 0.936,
+      "beats_base": 0.416
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.783,
+      "ci90": [
+       0.743,
+       0.836
+      ],
+      "null": 0.569,
+      "beats_null": 0.984
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.944,
+      "ci90": [
+       0.912,
+       0.97
+      ],
+      "null": 0.931,
+      "beats_null": 0.786,
+      "base": 0.935,
+      "beats_base": 0.772
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.817,
+      "ci90": [
+       0.784,
+       0.847
+      ],
+      "null": 0.567,
+      "beats_null": 0.998
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.884,
+      "ci90": [
+       0.859,
+       0.92
+      ],
+      "null": 0.685,
+      "beats_null": 0.998
+     }
+    },
+    "train 7 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.869,
+      "ci90": [
+       0.799,
+       0.932
+      ],
+      "null": 0.682,
+      "beats_null": 0.984
+     },
+     "memory path MSD128": {
+      "auc": 0.918,
+      "ci90": [
+       0.868,
+       0.981
+      ],
+      "null": 0.718,
+      "beats_null": 0.99
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.892,
+      "ci90": [
+       0.81,
+       0.975
+      ],
+      "null": 0.851,
+      "beats_null": 0.934,
+      "base": 0.868,
+      "beats_base": 0.912
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.938,
+      "ci90": [
+       0.894,
+       0.988
+      ],
+      "null": 0.867,
+      "beats_null": 0.978,
+      "base": 0.869,
+      "beats_base": 0.982
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.939,
+      "ci90": [
+       0.879,
+       0.977
+      ],
+      "null": 0.909,
+      "beats_null": 0.76,
+      "base": 0.913,
+      "beats_base": 0.702
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.942,
+      "ci90": [
+       0.859,
+       0.989
+      ],
+      "null": 0.934,
+      "beats_null": 0.65,
+      "base": 0.94,
+      "beats_base": 0.624
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.95,
+      "ci90": [
+       0.872,
+       0.986
+      ],
+      "null": 0.917,
+      "beats_null": 0.742,
+      "base": 0.937,
+      "beats_base": 0.572
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.791,
+      "ci90": [
+       0.707,
+       0.875
+      ],
+      "null": 0.568,
+      "beats_null": 0.982
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.942,
+      "ci90": [
+       0.906,
+       0.982
+      ],
+      "null": 0.928,
+      "beats_null": 0.784,
+      "base": 0.934,
+      "beats_base": 0.77
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.817,
+      "ci90": [
+       0.768,
+       0.869
+      ],
+      "null": 0.588,
+      "beats_null": 0.986
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.886,
+      "ci90": [
+       0.824,
+       0.949
+      ],
+      "null": 0.695,
+      "beats_null": 0.996
+     }
+    }
+   }
+  },
+  "org 0.20": {
+   "n_pos": 7,
+   "n_neg": 173,
+   "plans": {
+    "train 2 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.746,
+      "ci90": [
+       0.641,
+       0.814
+      ],
+      "null": 0.499,
+      "beats_null": 0.914
+     },
+     "memory path MSD128": {
+      "auc": 0.836,
+      "ci90": [
+       0.794,
+       0.926
+      ],
+      "null": 0.5,
+      "beats_null": 0.992
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.748,
+      "ci90": [
+       0.448,
+       0.855
+      ],
+      "null": 0.659,
+      "beats_null": 0.874,
+      "base": 0.677,
+      "beats_base": 0.882
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.865,
+      "ci90": [
+       0.814,
+       0.941
+      ],
+      "null": 0.677,
+      "beats_null": 0.99,
+      "base": 0.738,
+      "beats_base": 0.992
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.893,
+      "ci90": [
+       0.738,
+       0.967
+      ],
+      "null": 0.816,
+      "beats_null": 0.792,
+      "base": 0.828,
+      "beats_base": 0.72
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.886,
+      "ci90": [
+       0.698,
+       0.955
+      ],
+      "null": 0.839,
+      "beats_null": 0.784,
+      "base": 0.867,
+      "beats_base": 0.734
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.909,
+      "ci90": [
+       0.703,
+       0.978
+      ],
+      "null": 0.792,
+      "beats_null": 0.818,
+      "base": 0.862,
+      "beats_base": 0.654
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.888,
+      "ci90": [
+       0.839,
+       0.928
+      ],
+      "null": 0.508,
+      "beats_null": 1.0
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.906,
+      "ci90": [
+       0.855,
+       0.955
+      ],
+      "null": 0.845,
+      "beats_null": 0.954,
+      "base": 0.866,
+      "beats_base": 0.934
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.816,
+      "ci90": [
+       0.771,
+       0.874
+      ],
+      "null": 0.5,
+      "beats_null": 0.996
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.845,
+      "ci90": [
+       0.756,
+       0.9
+      ],
+      "null": 0.52,
+      "beats_null": 0.98
+     }
+    },
+    "train 3 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.747,
+      "ci90": [
+       0.632,
+       0.857
+      ],
+      "null": 0.5,
+      "beats_null": 0.928
+     },
+     "memory path MSD128": {
+      "auc": 0.838,
+      "ci90": [
+       0.755,
+       0.969
+      ],
+      "null": 0.498,
+      "beats_null": 0.984
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.784,
+      "ci90": [
+       0.618,
+       0.902
+      ],
+      "null": 0.695,
+      "beats_null": 0.876,
+      "base": 0.758,
+      "beats_base": 0.892
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.868,
+      "ci90": [
+       0.801,
+       0.963
+      ],
+      "null": 0.694,
+      "beats_null": 0.974,
+      "base": 0.748,
+      "beats_base": 0.958
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.906,
+      "ci90": [
+       0.737,
+       0.98
+      ],
+      "null": 0.837,
+      "beats_null": 0.752,
+      "base": 0.844,
+      "beats_base": 0.696
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.897,
+      "ci90": [
+       0.755,
+       0.987
+      ],
+      "null": 0.85,
+      "beats_null": 0.814,
+      "base": 0.871,
+      "beats_base": 0.79
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.934,
+      "ci90": [
+       0.752,
+       0.991
+      ],
+      "null": 0.806,
+      "beats_null": 0.848,
+      "base": 0.865,
+      "beats_base": 0.696
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.885,
+      "ci90": [
+       0.813,
+       0.959
+      ],
+      "null": 0.508,
+      "beats_null": 1.0
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.906,
+      "ci90": [
+       0.849,
+       0.976
+      ],
+      "null": 0.855,
+      "beats_null": 0.922,
+      "base": 0.868,
+      "beats_base": 0.954
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.821,
+      "ci90": [
+       0.754,
+       0.895
+      ],
+      "null": 0.505,
+      "beats_null": 0.98
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.835,
+      "ci90": [
+       0.717,
+       0.947
+      ],
+      "null": 0.529,
+      "beats_null": 0.974
+     }
+    }
+   }
+  },
+  "ours": {
+   "n_pos": 6,
+   "n_neg": 194,
+   "plans": {
+    "train 2 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.68,
+      "ci90": [
+       0.22,
+       0.756
+      ],
+      "null": 0.487,
+      "beats_null": 0.844
+     },
+     "memory path MSD128": {
+      "auc": 0.802,
+      "ci90": [
+       0.711,
+       0.907
+      ],
+      "null": 0.5,
+      "beats_null": 0.972
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.632,
+      "ci90": [
+       0.224,
+       0.776
+      ],
+      "null": 0.569,
+      "beats_null": 0.746,
+      "base": 0.59,
+      "beats_base": 0.704
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.804,
+      "ci90": [
+       0.696,
+       0.897
+      ],
+      "null": 0.608,
+      "beats_null": 0.956,
+      "base": 0.68,
+      "beats_base": 0.94
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.898,
+      "ci90": [
+       0.789,
+       0.98
+      ],
+      "null": 0.753,
+      "beats_null": 0.952,
+      "base": 0.796,
+      "beats_base": 0.892
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.849,
+      "ci90": [
+       0.671,
+       0.943
+      ],
+      "null": 0.769,
+      "beats_null": 0.822,
+      "base": 0.804,
+      "beats_base": 0.778
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.945,
+      "ci90": [
+       0.819,
+       0.992
+      ],
+      "null": 0.713,
+      "beats_null": 0.958,
+      "base": 0.801,
+      "beats_base": 0.932
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.861,
+      "ci90": [
+       0.792,
+       0.935
+      ],
+      "null": 0.498,
+      "beats_null": 0.994
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.855,
+      "ci90": [
+       0.769,
+       0.921
+      ],
+      "null": 0.772,
+      "beats_null": 0.91,
+      "base": 0.805,
+      "beats_base": 0.918
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.814,
+      "ci90": [
+       0.753,
+       0.893
+      ],
+      "null": 0.5,
+      "beats_null": 0.986
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.783,
+      "ci90": [
+       0.667,
+       0.909
+      ],
+      "null": 0.493,
+      "beats_null": 0.954
+     }
+    },
+    "train 3 nonrobust + 35 robust": {
+     "moment": {
+      "auc": 0.683,
+      "ci90": [
+       0.525,
+       0.805
+      ],
+      "null": 0.476,
+      "beats_null": 0.828
+     },
+     "memory path MSD128": {
+      "auc": 0.801,
+      "ci90": [
+       0.652,
+       0.952
+      ],
+      "null": 0.476,
+      "beats_null": 0.97
+     },
+     "[length] + moment (exp 19 best named model)": {
+      "auc": 0.683,
+      "ci90": [
+       0.409,
+       0.883
+      ],
+      "null": 0.631,
+      "beats_null": 0.764,
+      "base": 0.67,
+      "beats_base": 0.764
+     },
+     "[moment] + MSD128 (start of exp 22)": {
+      "auc": 0.811,
+      "ci90": [
+       0.694,
+       0.937
+      ],
+      "null": 0.621,
+      "beats_null": 0.942,
+      "base": 0.684,
+      "beats_base": 0.894
+     },
+     "[MSD128] + transit length (wave 2)": {
+      "auc": 0.901,
+      "ci90": [
+       0.73,
+       0.983
+      ],
+      "null": 0.78,
+      "beats_null": 0.85,
+      "base": 0.819,
+      "beats_base": 0.802
+     },
+     "[MSD128, moment] + old-cluster transits (wave 2)": {
+      "auc": 0.881,
+      "ci90": [
+       0.691,
+       0.985
+      ],
+      "null": 0.797,
+      "beats_null": 0.822,
+      "base": 0.827,
+      "beats_base": 0.802
+     },
+     "[MSD128, moment] + exp 22 best 4": {
+      "auc": 0.958,
+      "ci90": [
+       0.847,
+       0.998
+      ],
+      "null": 0.725,
+      "beats_null": 0.956,
+      "base": 0.816,
+      "beats_base": 0.93
+     },
+     "cluster count p8_st_hd_k (confirmed on Olmo)": {
+      "auc": 0.851,
+      "ci90": [
+       0.746,
+       0.947
+      ],
+      "null": 0.51,
+      "beats_null": 0.982
+     },
+     "[MSD128, moment] + cluster count": {
+      "auc": 0.862,
+      "ci90": [
+       0.761,
+       0.962
+      ],
+      "null": 0.797,
+      "beats_null": 0.892,
+      "base": 0.818,
+      "beats_base": 0.92
+     },
+     "jumps jtop_w16_x": {
+      "auc": 0.821,
+      "ci90": [
+       0.719,
+       0.915
+      ],
+      "null": 0.484,
+      "beats_null": 0.962
+     },
+     "'Wait' hes_wait": {
+      "auc": 0.788,
+      "ci90": [
+       0.623,
+       0.928
+      ],
+      "null": 0.484,
+      "beats_null": 0.932
+     }
+    }
+   }
+  }
+ },
+ "seconds": 66
+}

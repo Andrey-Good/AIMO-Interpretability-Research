@@ -1,0 +1,73 @@
+org 0.10: train 3 nr + 35 r, test 12 nr + 138 r (15s)
+  moment                                             test AUC 0.86 [0.83; 0.90] null 0.68 beats null 1.00
+  memory path MSD128                                 test AUC 0.91 [0.90; 0.96] null 0.71 beats null 1.00
+  [length] + moment (exp 19 best named model)        test AUC 0.89 [0.85; 0.94] null 0.84 beats null 0.96  base 0.85 beats base 0.95
+  [moment] + MSD128 (start of exp 22)                test AUC 0.94 [0.92; 0.97] null 0.85 beats null 1.00  base 0.86 beats base 1.00
+  [MSD128] + transit length (wave 2)                 test AUC 0.94 [0.88; 0.97] null 0.91 beats null 0.82  base 0.92 beats base 0.72
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.94 [0.80; 0.97] null 0.93 beats null 0.54  base 0.94 beats base 0.48
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.93 [0.80; 0.98] null 0.91 beats null 0.66  base 0.94 beats base 0.42
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.78 [0.74; 0.84] null 0.57 beats null 0.98
+  [MSD128, moment] + cluster count                   test AUC 0.94 [0.91; 0.97] null 0.93 beats null 0.79  base 0.94 beats base 0.77
+  jumps jtop_w16_x                                   test AUC 0.82 [0.78; 0.85] null 0.57 beats null 1.00
+  'Wait' hes_wait                                    test AUC 0.88 [0.86; 0.92] null 0.69 beats null 1.00
+org 0.10: train 7 nr + 35 r, test 8 nr + 138 r (25s)
+  moment                                             test AUC 0.87 [0.80; 0.93] null 0.68 beats null 0.98
+  memory path MSD128                                 test AUC 0.92 [0.87; 0.98] null 0.72 beats null 0.99
+  [length] + moment (exp 19 best named model)        test AUC 0.89 [0.81; 0.97] null 0.85 beats null 0.93  base 0.87 beats base 0.91
+  [moment] + MSD128 (start of exp 22)                test AUC 0.94 [0.89; 0.99] null 0.87 beats null 0.98  base 0.87 beats base 0.98
+  [MSD128] + transit length (wave 2)                 test AUC 0.94 [0.88; 0.98] null 0.91 beats null 0.76  base 0.91 beats base 0.70
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.94 [0.86; 0.99] null 0.93 beats null 0.65  base 0.94 beats base 0.62
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.95 [0.87; 0.99] null 0.92 beats null 0.74  base 0.94 beats base 0.57
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.79 [0.71; 0.88] null 0.57 beats null 0.98
+  [MSD128, moment] + cluster count                   test AUC 0.94 [0.91; 0.98] null 0.93 beats null 0.78  base 0.93 beats base 0.77
+  jumps jtop_w16_x                                   test AUC 0.82 [0.77; 0.87] null 0.59 beats null 0.99
+  'Wait' hes_wait                                    test AUC 0.89 [0.82; 0.95] null 0.69 beats null 1.00
+org 0.20: train 2 nr + 35 r, test 5 nr + 138 r (35s)
+  moment                                             test AUC 0.75 [0.64; 0.81] null 0.50 beats null 0.91
+  memory path MSD128                                 test AUC 0.84 [0.79; 0.93] null 0.50 beats null 0.99
+  [length] + moment (exp 19 best named model)        test AUC 0.75 [0.45; 0.85] null 0.66 beats null 0.87  base 0.68 beats base 0.88
+  [moment] + MSD128 (start of exp 22)                test AUC 0.86 [0.81; 0.94] null 0.68 beats null 0.99  base 0.74 beats base 0.99
+  [MSD128] + transit length (wave 2)                 test AUC 0.89 [0.74; 0.97] null 0.82 beats null 0.79  base 0.83 beats base 0.72
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.89 [0.70; 0.95] null 0.84 beats null 0.78  base 0.87 beats base 0.73
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.91 [0.70; 0.98] null 0.79 beats null 0.82  base 0.86 beats base 0.65
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.89 [0.84; 0.93] null 0.51 beats null 1.00
+  [MSD128, moment] + cluster count                   test AUC 0.91 [0.85; 0.95] null 0.84 beats null 0.95  base 0.87 beats base 0.93
+  jumps jtop_w16_x                                   test AUC 0.82 [0.77; 0.87] null 0.50 beats null 1.00
+  'Wait' hes_wait                                    test AUC 0.84 [0.76; 0.90] null 0.52 beats null 0.98
+org 0.20: train 3 nr + 35 r, test 4 nr + 138 r (46s)
+  moment                                             test AUC 0.75 [0.63; 0.86] null 0.50 beats null 0.93
+  memory path MSD128                                 test AUC 0.84 [0.76; 0.97] null 0.50 beats null 0.98
+  [length] + moment (exp 19 best named model)        test AUC 0.78 [0.62; 0.90] null 0.69 beats null 0.88  base 0.76 beats base 0.89
+  [moment] + MSD128 (start of exp 22)                test AUC 0.87 [0.80; 0.96] null 0.69 beats null 0.97  base 0.75 beats base 0.96
+  [MSD128] + transit length (wave 2)                 test AUC 0.91 [0.74; 0.98] null 0.84 beats null 0.75  base 0.84 beats base 0.70
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.90 [0.76; 0.99] null 0.85 beats null 0.81  base 0.87 beats base 0.79
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.93 [0.75; 0.99] null 0.81 beats null 0.85  base 0.86 beats base 0.70
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.89 [0.81; 0.96] null 0.51 beats null 1.00
+  [MSD128, moment] + cluster count                   test AUC 0.91 [0.85; 0.98] null 0.85 beats null 0.92  base 0.87 beats base 0.95
+  jumps jtop_w16_x                                   test AUC 0.82 [0.75; 0.90] null 0.51 beats null 0.98
+  'Wait' hes_wait                                    test AUC 0.83 [0.72; 0.95] null 0.53 beats null 0.97
+ours: train 2 nr + 35 r, test 4 nr + 159 r (56s)
+  moment                                             test AUC 0.68 [0.22; 0.76] null 0.49 beats null 0.84
+  memory path MSD128                                 test AUC 0.80 [0.71; 0.91] null 0.50 beats null 0.97
+  [length] + moment (exp 19 best named model)        test AUC 0.63 [0.22; 0.78] null 0.57 beats null 0.75  base 0.59 beats base 0.70
+  [moment] + MSD128 (start of exp 22)                test AUC 0.80 [0.70; 0.90] null 0.61 beats null 0.96  base 0.68 beats base 0.94
+  [MSD128] + transit length (wave 2)                 test AUC 0.90 [0.79; 0.98] null 0.75 beats null 0.95  base 0.80 beats base 0.89
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.85 [0.67; 0.94] null 0.77 beats null 0.82  base 0.80 beats base 0.78
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.94 [0.82; 0.99] null 0.71 beats null 0.96  base 0.80 beats base 0.93
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.86 [0.79; 0.94] null 0.50 beats null 0.99
+  [MSD128, moment] + cluster count                   test AUC 0.85 [0.77; 0.92] null 0.77 beats null 0.91  base 0.81 beats base 0.92
+  jumps jtop_w16_x                                   test AUC 0.81 [0.75; 0.89] null 0.50 beats null 0.99
+  'Wait' hes_wait                                    test AUC 0.78 [0.67; 0.91] null 0.49 beats null 0.95
+ours: train 3 nr + 35 r, test 3 nr + 159 r (66s)
+  moment                                             test AUC 0.68 [0.53; 0.81] null 0.48 beats null 0.83
+  memory path MSD128                                 test AUC 0.80 [0.65; 0.95] null 0.48 beats null 0.97
+  [length] + moment (exp 19 best named model)        test AUC 0.68 [0.41; 0.88] null 0.63 beats null 0.76  base 0.67 beats base 0.76
+  [moment] + MSD128 (start of exp 22)                test AUC 0.81 [0.69; 0.94] null 0.62 beats null 0.94  base 0.68 beats base 0.89
+  [MSD128] + transit length (wave 2)                 test AUC 0.90 [0.73; 0.98] null 0.78 beats null 0.85  base 0.82 beats base 0.80
+  [MSD128, moment] + old-cluster transits (wave 2)   test AUC 0.88 [0.69; 0.98] null 0.80 beats null 0.82  base 0.83 beats base 0.80
+  [MSD128, moment] + exp 22 best 4                   test AUC 0.96 [0.85; 1.00] null 0.72 beats null 0.96  base 0.82 beats base 0.93
+  cluster count p8_st_hd_k (confirmed on Olmo)       test AUC 0.85 [0.75; 0.95] null 0.51 beats null 0.98
+  [MSD128, moment] + cluster count                   test AUC 0.86 [0.76; 0.96] null 0.80 beats null 0.89  base 0.82 beats base 0.92
+  jumps jtop_w16_x                                   test AUC 0.82 [0.72; 0.92] null 0.48 beats null 0.96
+  'Wait' hes_wait                                    test AUC 0.79 [0.62; 0.93] null 0.48 beats null 0.93
+saved 66s
