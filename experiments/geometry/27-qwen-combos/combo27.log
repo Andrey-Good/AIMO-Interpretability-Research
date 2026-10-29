@@ -1,0 +1,121 @@
+ours: 6 nonrobust / 194 robust (18s)
+  moment + cluster count + Wait + jumps              ll 0.1489 auc 0.862 | test auc 0.854 beats start 0.86
+  moment + cluster count + jumps                     ll 0.1492 auc 0.891 | test auc 0.879 beats start 0.94
+  moment + Wait + jumps                              ll 0.1493 auc 0.840 | test auc 0.821 beats start 0.62
+  moment + memory path + cluster count + jumps       ll 0.1504 auc 0.878 | test auc 0.859 beats start 0.91
+  moment + memory path + Wait + jumps                ll 0.1505 auc 0.830 | test auc 0.805 beats start 0.59
+  cluster count + Wait + jumps                       ll 0.1509 auc 0.839 | test auc 0.855 beats start 0.83
+  moment + memory path + cluster count + Wait + jumps ll 0.1509 auc 0.847 | test auc 0.841 beats start 0.84
+  Wait + jumps                                       ll 0.1511 auc 0.819 | test auc 0.818 beats start 0.50
+  moment + memory path + cluster count               ll 0.1511 auc 0.856 | test auc 0.848 beats start 0.91
+  cluster count + jumps                              ll 0.1516 auc 0.875 | test auc 0.887 beats start 0.93
+  moment + memory path + Wait                        ll 0.1517 auc 0.811 | test auc 0.788 beats start 0.43
+  moment + memory path + cluster count + Wait        ll 0.1519 auc 0.842 | test auc 0.824 beats start 0.79
+  memory path + Wait + jumps                         ll 0.1520 auc 0.795 | test auc 0.796 beats start 0.39
+  moment + cluster count + Wait                      ll 0.1524 auc 0.832 | test auc 0.831 beats start 0.76
+  moment + memory path + jumps                       ll 0.1525 auc 0.822 | test auc 0.814 beats start 0.73
+  memory path + cluster count + jumps                ll 0.1526 auc 0.854 | test auc 0.854 beats start 0.84
+  moment + cluster count                             ll 0.1528 auc 0.863 | test auc 0.861 beats start 0.85
+  moment + memory path                               ll 0.1529 auc 0.810 | test auc 0.804 beats start 0.00
+  moment + Wait                                      ll 0.1530 auc 0.800 | test auc 0.770 beats start 0.35
+  memory path + cluster count + Wait + jumps         ll 0.1530 auc 0.828 | test auc 0.835 beats start 0.76
+  memory path + Wait                                 ll 0.1533 auc 0.784 | test auc 0.780 beats start 0.28
+  memory path + cluster count                        ll 0.1535 auc 0.824 | test auc 0.836 beats start 0.82
+  memory path + jumps                                ll 0.1538 auc 0.796 | test auc 0.811 beats start 0.51
+  memory path + cluster count + Wait                 ll 0.1538 auc 0.806 | test auc 0.814 beats start 0.64
+  moment + jumps                                     ll 0.1540 auc 0.826 | test auc 0.811 beats start 0.56
+  memory path                                        ll 0.1548 auc 0.783 | test auc 0.800 beats start 0.34
+  jumps                                              ll 0.1554 auc 0.804 | test auc 0.822 beats start 0.57
+  cluster count + Wait                               ll 0.1555 auc 0.806 | test auc 0.827 beats start 0.70
+  Wait                                               ll 0.1559 auc 0.755 | test auc 0.787 beats start 0.31
+  cluster count                                      ll 0.1574 auc 0.813 | test auc 0.864 beats start 0.85
+  moment                                             ll 0.1606 auc 0.663 | test auc 0.673 beats start 0.05
+  L1 C=0.01  ll 0.6931 auc 0.500 | test auc 0.500 beats start 0.02 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.03  ll 0.3554 auc 0.210 | test auc 0.500 beats start 0.02 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.1   ll 0.1967 auc 0.239 | test auc 0.500 beats start 0.04 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.3   ll 0.1648 auc 0.779 | test auc 0.781 beats start 0.37 | {'moment': 0.029, 'memory path': 0.0, 'cluster count': 0.036, 'Wait': 0.177, 'jumps': 0.129}
+  L1 C=1.0   ll 0.1526 auc 0.841 | test auc 0.825 beats start 0.67 | {'moment': 0.257, 'memory path': -0.02, 'cluster count': 0.196, 'Wait': 0.201, 'jumps': 0.364}
+  L1 C=3.0   ll 0.1516 auc 0.848 | test auc 0.818 beats start 0.65 | {'moment': 0.337, 'memory path': -0.044, 'cluster count': 0.262, 'Wait': 0.212, 'jumps': 0.443}
+  L1 C=10.0  ll 0.1530 auc 0.845 | test auc 0.800 beats start 0.52 | {'moment': 0.368, 'memory path': -0.054, 'cluster count': 0.29, 'Wait': 0.218, 'jumps': 0.474}
+  nested choice: ll 0.1538 auc 0.837 picks {'moment + cluster count + jumps': 16, 'moment + Wait + jumps': 10, 'moment + cluster count + Wait + jumps': 10, 'moment + memory path + cluster count': 6, 'moment + memory path + Wait': 2, 'moment + cluster count': 2, 'moment + memory path + cluster count + jumps': 2, 'cluster count + Wait + jumps': 1, 'memory path + cluster count': 1}
+org 0.10: 15 nonrobust / 173 robust (36s)
+  moment + memory path + Wait                        ll 0.4242 auc 0.941 | test auc 0.938 beats start 0.60
+  moment + memory path + Wait + jumps                ll 0.4244 auc 0.943 | test auc 0.939 beats start 0.57
+  moment + memory path + cluster count               ll 0.4250 auc 0.948 | test auc 0.944 beats start 0.76
+  moment + Wait + jumps                              ll 0.4252 auc 0.939 | test auc 0.934 beats start 0.40
+  moment + memory path + cluster count + Wait        ll 0.4253 auc 0.943 | test auc 0.942 beats start 0.67
+  moment + memory path + cluster count + jumps       ll 0.4254 auc 0.951 | test auc 0.944 beats start 0.66
+  moment + memory path + cluster count + Wait + jumps ll 0.4255 auc 0.941 | test auc 0.941 beats start 0.61
+  moment + memory path                               ll 0.4256 auc 0.940 | test auc 0.936 beats start 0.00
+  moment + cluster count + Wait + jumps              ll 0.4258 auc 0.944 | test auc 0.938 beats start 0.48
+  moment + memory path + jumps                       ll 0.4260 auc 0.942 | test auc 0.936 beats start 0.49
+  moment + Wait                                      ll 0.4280 auc 0.931 | test auc 0.923 beats start 0.20
+  moment + cluster count + jumps                     ll 0.4282 auc 0.949 | test auc 0.937 beats start 0.47
+  moment + cluster count + Wait                      ll 0.4285 auc 0.932 | test auc 0.932 beats start 0.33
+  moment + cluster count                             ll 0.4325 auc 0.927 | test auc 0.924 beats start 0.13
+  moment + jumps                                     ll 0.4334 auc 0.925 | test auc 0.911 beats start 0.08
+  memory path + Wait                                 ll 0.4334 auc 0.919 | test auc 0.917 beats start 0.07
+  memory path + Wait + jumps                         ll 0.4335 auc 0.916 | test auc 0.914 beats start 0.04
+  memory path                                        ll 0.4336 auc 0.919 | test auc 0.915 beats start 0.11
+  memory path + jumps                                ll 0.4338 auc 0.916 | test auc 0.911 beats start 0.05
+  memory path + cluster count                        ll 0.4340 auc 0.922 | test auc 0.917 beats start 0.08
+  memory path + cluster count + jumps                ll 0.4342 auc 0.922 | test auc 0.915 beats start 0.06
+  memory path + cluster count + Wait                 ll 0.4350 auc 0.916 | test auc 0.916 beats start 0.05
+  memory path + cluster count + Wait + jumps         ll 0.4351 auc 0.913 | test auc 0.914 beats start 0.04
+  Wait + jumps                                       ll 0.4360 auc 0.897 | test auc 0.893 beats start 0.01
+  cluster count + Wait + jumps                       ll 0.4371 auc 0.894 | test auc 0.894 beats start 0.02
+  cluster count + jumps                              ll 0.4399 auc 0.882 | test auc 0.865 beats start 0.00
+  Wait                                               ll 0.4411 auc 0.885 | test auc 0.884 beats start 0.01
+  moment                                             ll 0.4416 auc 0.862 | test auc 0.862 beats start 0.00
+  cluster count + Wait                               ll 0.4421 auc 0.884 | test auc 0.887 beats start 0.01
+  jumps                                              ll 0.4431 auc 0.817 | test auc 0.817 beats start 0.00
+  cluster count                                      ll 0.4480 auc 0.754 | test auc 0.782 beats start 0.00
+  L1 C=0.01  ll 0.6931 auc 0.500 | test auc 0.500 beats start 0.00 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.03  ll 0.5706 auc 0.453 | test auc 0.500 beats start 0.00 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.1   ll 0.4588 auc 0.911 | test auc 0.500 beats start 0.00 | {'moment': 0.082, 'memory path': -0.053, 'cluster count': 0.0, 'Wait': 0.122, 'jumps': 0.0}
+  L1 C=0.3   ll 0.4295 auc 0.938 | test auc 0.925 beats start 0.20 | {'moment': 0.258, 'memory path': -0.194, 'cluster count': 0.008, 'Wait': 0.146, 'jumps': 0.059}
+  L1 C=1.0   ll 0.4258 auc 0.940 | test auc 0.935 beats start 0.44 | {'moment': 0.336, 'memory path': -0.227, 'cluster count': 0.045, 'Wait': 0.141, 'jumps': 0.11}
+  L1 C=3.0   ll 0.4257 auc 0.941 | test auc 0.933 beats start 0.37 | {'moment': 0.36, 'memory path': -0.237, 'cluster count': 0.057, 'Wait': 0.139, 'jumps': 0.126}
+  L1 C=10.0  ll 0.4260 auc 0.942 | test auc 0.925 beats start 0.26 | {'moment': 0.368, 'memory path': -0.241, 'cluster count': 0.062, 'Wait': 0.139, 'jumps': 0.132}
+  nested choice: ll 0.4251 auc 0.940 picks {'moment + memory path + Wait': 18, 'moment + memory path + cluster count': 9, 'moment + Wait + jumps': 8, 'moment + memory path + Wait + jumps': 7, 'moment + memory path': 4, 'moment + memory path + cluster count + jumps': 2, 'moment + memory path + jumps': 1, 'moment + cluster count + Wait + jumps': 1}
+org 0.20: 7 nonrobust / 173 robust (54s)
+  moment + Wait + jumps                              ll 0.2002 auc 0.884 | test auc 0.874 beats start 0.55
+  moment + cluster count + Wait + jumps              ll 0.2005 auc 0.909 | test auc 0.903 beats start 0.85
+  moment + memory path + cluster count               ll 0.2007 auc 0.904 | test auc 0.903 beats start 0.96
+  moment + memory path + Wait                        ll 0.2011 auc 0.868 | test auc 0.858 beats start 0.53
+  moment + cluster count + jumps                     ll 0.2012 auc 0.928 | test auc 0.916 beats start 0.89
+  moment + memory path + Wait + jumps                ll 0.2012 auc 0.874 | test auc 0.868 beats start 0.60
+  moment + memory path + cluster count + jumps       ll 0.2014 auc 0.913 | test auc 0.906 beats start 0.87
+  moment + memory path + cluster count + Wait        ll 0.2022 auc 0.897 | test auc 0.888 beats start 0.86
+  moment + memory path + cluster count + Wait + jumps ll 0.2025 auc 0.893 | test auc 0.894 beats start 0.82
+  Wait + jumps                                       ll 0.2031 auc 0.857 | test auc 0.853 beats start 0.28
+  moment + memory path                               ll 0.2032 auc 0.865 | test auc 0.864 beats start 0.00
+  cluster count + Wait + jumps                       ll 0.2033 auc 0.884 | test auc 0.886 beats start 0.67
+  moment + Wait                                      ll 0.2034 auc 0.855 | test auc 0.846 beats start 0.33
+  moment + cluster count + Wait                      ll 0.2034 auc 0.893 | test auc 0.890 beats start 0.78
+  cluster count + jumps                              ll 0.2039 auc 0.908 | test auc 0.903 beats start 0.75
+  moment + memory path + jumps                       ll 0.2039 auc 0.875 | test auc 0.864 beats start 0.60
+  memory path + cluster count                        ll 0.2041 auc 0.870 | test auc 0.872 beats start 0.71
+  memory path + cluster count + jumps                ll 0.2043 auc 0.889 | test auc 0.880 beats start 0.72
+  memory path + Wait + jumps                         ll 0.2044 auc 0.839 | test auc 0.841 beats start 0.19
+  moment + cluster count                             ll 0.2045 auc 0.908 | test auc 0.904 beats start 0.85
+  memory path + Wait                                 ll 0.2045 auc 0.842 | test auc 0.838 beats start 0.17
+  memory path + cluster count + Wait                 ll 0.2059 auc 0.855 | test auc 0.863 beats start 0.55
+  memory path                                        ll 0.2060 auc 0.837 | test auc 0.851 beats start 0.20
+  memory path + cluster count + Wait + jumps         ll 0.2060 auc 0.872 | test auc 0.871 beats start 0.61
+  memory path + jumps                                ll 0.2061 auc 0.837 | test auc 0.841 beats start 0.20
+  moment + jumps                                     ll 0.2069 auc 0.855 | test auc 0.845 beats start 0.29
+  Wait                                               ll 0.2075 auc 0.812 | test auc 0.837 beats start 0.17
+  cluster count + Wait                               ll 0.2075 auc 0.865 | test auc 0.874 beats start 0.63
+  jumps                                              ll 0.2084 auc 0.808 | test auc 0.817 beats start 0.13
+  cluster count                                      ll 0.2091 auc 0.844 | test auc 0.891 beats start 0.70
+  moment                                             ll 0.2142 auc 0.728 | test auc 0.743 beats start 0.02
+  L1 C=0.01  ll 0.6931 auc 0.500 | test auc 0.500 beats start 0.00 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.03  ll 0.3903 auc 0.347 | test auc 0.500 beats start 0.00 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.0, 'jumps': 0.0}
+  L1 C=0.1   ll 0.2433 auc 0.604 | test auc 0.500 beats start 0.02 | {'moment': 0.0, 'memory path': 0.0, 'cluster count': 0.0, 'Wait': 0.058, 'jumps': 0.0}
+  L1 C=0.3   ll 0.2131 auc 0.849 | test auc 0.841 beats start 0.28 | {'moment': 0.102, 'memory path': -0.035, 'cluster count': 0.067, 'Wait': 0.19, 'jumps': 0.13}
+  L1 C=1.0   ll 0.2037 auc 0.881 | test auc 0.875 beats start 0.61 | {'moment': 0.279, 'memory path': -0.123, 'cluster count': 0.174, 'Wait': 0.2, 'jumps': 0.236}
+  L1 C=3.0   ll 0.2031 auc 0.886 | test auc 0.877 beats start 0.65 | {'moment': 0.338, 'memory path': -0.15, 'cluster count': 0.216, 'Wait': 0.207, 'jumps': 0.269}
+  L1 C=10.0  ll 0.2045 auc 0.888 | test auc 0.868 beats start 0.51 | {'moment': 0.36, 'memory path': -0.159, 'cluster count': 0.232, 'Wait': 0.211, 'jumps': 0.282}
+  nested choice: ll 0.2064 auc 0.860 picks {'moment + Wait + jumps': 16, 'moment + memory path + cluster count': 11, 'moment + memory path + Wait': 5, 'moment + cluster count + jumps': 5, 'moment + cluster count + Wait + jumps': 3, 'memory path + cluster count + jumps': 2, 'Wait + jumps': 2, 'moment + memory path + Wait + jumps': 1, 'moment + cluster count + Wait': 1, 'moment + cluster count': 1, 'moment + memory path + cluster count + Wait + jumps': 1, 'moment + memory path + cluster count + jumps': 1, 'cluster count + Wait + jumps': 1}
+saved 54s
