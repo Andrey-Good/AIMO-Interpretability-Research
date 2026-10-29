@@ -1,0 +1,5 @@
+209 tasks, 2750 features; .10: 46 nr / 120 r, .20: 12 nr / 120 r
+screen done 112s
+org 0.10: 46 nr / 120 r; features with p < 0.01: 36 (permuted labels: median 16, 95% 94); p < 0.001: 3 (0, 5); best p_global 0.190
+org 0.20: 12 nr / 120 r; features with p < 0.01: 22 (permuted labels: median 16, 95% 109); p < 0.001: 4 (0, 6); best p_global 0.065
+saved 155s

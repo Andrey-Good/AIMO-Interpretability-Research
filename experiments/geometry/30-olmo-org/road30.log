@@ -1,0 +1,46 @@
+org 0.10: pool 32; greedy [('ent_p90', 0.754), ('p8_sp1_ans_time_after_dsur', 0.806), ('st_hd_tr_new_share', 0.845), ('sent_sp_R8_in_over_tr_dsur', 0.869), ('share_op_powsub', 0.883), ('p32_rqa10_far_share_dsur', 0.886)] (7s)
+  subsets done (41s)
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_t cv 0.883 small 0.810 half 0.869 [0.81, 0.925]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_t cv 0.886 small 0.812 half 0.868 [0.81, 0.924]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_t cv 0.869 small 0.808 half 0.853 [0.796, 0.909]
+  ent_p90 + p8_sp1_ans_time_after_dsur + sent_sp_R8_in_over_tr_dsur + share_op_pow cv 0.859 small 0.798 half 0.849 [0.785, 0.907]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_t cv 0.867 small 0.801 half 0.848 [0.788, 0.902]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + share_op_powsub      cv 0.857 small 0.795 half 0.845 [0.786, 0.901]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + share_op_powsub + p3 cv 0.855 small 0.797 half 0.845 [0.787, 0.899]
+  p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_tr_dsur + s cv 0.858 small 0.787 half 0.844 [0.783, 0.902]
+  ent_p90 + p8_sp1_ans_time_after_dsur + sent_sp_R8_in_over_tr_dsur + share_op_pow cv 0.851 small 0.793 half 0.841 [0.778, 0.9]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share                        cv 0.845 small 0.800 half 0.835 [0.779, 0.888]
+  ent_p90 + p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + p32_rqa10_far_share_ cv 0.844 small 0.788 half 0.830 [0.772, 0.884]
+  ent_p90 + p8_sp1_ans_time_after_dsur + share_op_powsub + p32_rqa10_far_share_dsu cv 0.830 small 0.787 half 0.826 [0.761, 0.885]
+  p8_sp1_ans_time_after_dsur + st_hd_tr_new_share + sent_sp_R8_in_over_tr_dsur + s cv 0.840 small 0.766 half 0.825 [0.761, 0.887]
+  ent_p90 + p8_sp1_ans_time_after_dsur + sent_sp_R8_in_over_tr_dsur + p32_rqa10_fa cv 0.834 small 0.787 half 0.822 [0.757, 0.883]
+  ent_p90 + st_hd_tr_new_share + sent_sp_R8_in_over_tr_dsur + share_op_powsub + p3 cv 0.824 small 0.774 half 0.821 [0.761, 0.88]
+  road 1 features: {'real': 0.616, 'real_ci90': [0.485, 0.763], 'null': 0.533, 'null_p95': 0.661, 'p': 0.109}
+  road 2 features: {'real': 0.605, 'real_ci90': [0.504, 0.737], 'null': 0.542, 'null_p95': 0.651, 'p': 0.178}
+  road 3 features: {'real': 0.617, 'real_ci90': [0.504, 0.728], 'null': 0.551, 'null_p95': 0.663, 'p': 0.198}
+  road 4 features: {'real': 0.613, 'real_ci90': [0.515, 0.726], 'null': 0.559, 'null_p95': 0.666, 'p': 0.208}
+  road first_pick: {'ent_p90': 22, 'K200_mv_back_share': 7, 'p32_sp_ppp_z': 5, 'ent_gt1': 4, 'p32_sp_old_z': 4, 'ent_think_mean': 4, 'sent_rqa5_Lmax_rel': 4, 'share_space': 4, 'p32_sp1_tr_new_dsur': 3, 'st4096_rqa5_Lmax_rel': 3}
+saved 69s
+org 0.20: pool 32; greedy [('gmm_wid_max_o4', 0.753), ('share_op_powsub', 0.838), ('coherence_ex', 0.9), ('Cp36_Ldiag_q0.1', 0.936), ('gmm_r8c_big_o3', 0.96), ('sent_rqa10_far_share_dsur', 0.971)] (7s)
+  subsets done (41s)
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + gmm_r8c_big_ cv 0.971 small 0.914 half 0.967 [0.894, 0.992]
+  share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + gmm_r8c_big_o3 + sent_rqa10_f cv 0.957 small 0.898 half 0.953 [0.875, 0.983]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + gmm_r8c_big_ cv 0.960 small 0.893 half 0.950 [0.864, 0.986]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + sent_rqa10_f cv 0.958 small 0.909 half 0.947 [0.889, 0.981]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + gmm_r8c_big_o3 + sent_rqa10_fa cv 0.939 small 0.899 half 0.939 [0.872, 0.989]
+  share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + sent_rqa10_far_share_dsur     cv 0.941 small 0.896 half 0.936 [0.867, 0.972]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + sent_rqa10_far_share_dsur      cv 0.924 small 0.893 half 0.931 [0.861, 0.978]
+  share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1 + gmm_r8c_big_o3                cv 0.940 small 0.884 half 0.928 [0.842, 0.972]
+  gmm_wid_max_o4 + coherence_ex + Cp36_Ldiag_q0.1 + gmm_r8c_big_o3 + sent_rqa10_fa cv 0.935 small 0.869 half 0.928 [0.856, 0.969]
+  share_op_powsub + coherence_ex + gmm_r8c_big_o3 + sent_rqa10_far_share_dsur      cv 0.915 small 0.885 half 0.925 [0.85, 0.981]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + Cp36_Ldiag_q0.1                cv 0.936 small 0.881 half 0.922 [0.85, 0.967]
+  gmm_wid_max_o4 + share_op_powsub + coherence_ex + gmm_r8c_big_o3                 cv 0.912 small 0.880 half 0.919 [0.839, 0.978]
+  gmm_wid_max_o4 + share_op_powsub + Cp36_Ldiag_q0.1 + gmm_r8c_big_o3 + sent_rqa10 cv 0.919 small 0.871 half 0.917 [0.822, 0.967]
+  share_op_powsub + coherence_ex + sent_rqa10_far_share_dsur                       cv 0.907 small 0.885 half 0.914 [0.842, 0.967]
+  gmm_wid_max_o4 + share_op_powsub + Cp36_Ldiag_q0.1 + sent_rqa10_far_share_dsur   cv 0.915 small 0.882 half 0.914 [0.839, 0.967]
+  road 1 features: {'real': 0.517, 'real_ci90': [0.266, 0.667], 'null': 0.518, 'null_p95': 0.706, 'p': 0.515}
+  road 2 features: {'real': 0.512, 'real_ci90': [0.292, 0.675], 'null': 0.506, 'null_p95': 0.684, 'p': 0.475}
+  road 3 features: {'real': 0.507, 'real_ci90': [0.222, 0.681], 'null': 0.506, 'null_p95': 0.693, 'p': 0.505}
+  road 4 features: {'real': 0.518, 'real_ci90': [0.287, 0.692], 'null': 0.511, 'null_p95': 0.698, 'p': 0.495}
+  road first_pick: {'p32_sp1_tr_new_dsur': 6, 'p32_sp1_tr_new_per1k_dsur': 6, 'Cp36_TT_q0.1': 4, 'gmm_wid_max_o4': 4, 'p32_sp1_places_per1k_dsur': 4, 'p32_sp_ret_dsur': 4, 'st_rqa5_L_dsur': 3, 'p32_sp1_n_places_dsur': 3, 'p32_sp_jitter_in_over_tr_dsur': 3, 'sent_rqa10_far_share_dsur': 2}
+saved 70s

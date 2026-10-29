@@ -1,0 +1,371 @@
+{
+ "labels": {
+  "org 0.10": {
+   "n_pos": 46,
+   "n_neg": 120,
+   "train_small": 3,
+   "sets": {
+    "moment": {
+     "cv_auc": 0.569,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.573,
+     "p": 0.535,
+     "small_test": 0.553,
+     "small_null": 0.558,
+     "small_beats_null": 0.418,
+     "half_test": 0.56,
+     "half_ci90": [
+      0.357,
+      0.629
+     ],
+     "half_null": 0.57,
+     "half_beats_null": 0.417
+    },
+    "cluster count": {
+     "cv_auc": 0.576,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.526,
+     "p": 0.208,
+     "small_test": 0.555,
+     "small_null": 0.509,
+     "small_beats_null": 0.572,
+     "half_test": 0.554,
+     "half_ci90": [
+      0.349,
+      0.622
+     ],
+     "half_null": 0.519,
+     "half_beats_null": 0.62
+    },
+    "RQA determinism": {
+     "cv_auc": 0.538,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.498,
+     "p": 0.257,
+     "small_test": 0.514,
+     "small_null": 0.506,
+     "small_beats_null": 0.458,
+     "half_test": 0.518,
+     "half_ci90": [
+      0.378,
+      0.583
+     ],
+     "half_null": 0.507,
+     "half_beats_null": 0.487
+    },
+    "SFA share": {
+     "cv_auc": 0.663,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.545,
+     "p": 0.01,
+     "small_test": 0.658,
+     "small_null": 0.529,
+     "small_beats_null": 0.836,
+     "half_test": 0.672,
+     "half_ci90": [
+      0.592,
+      0.746
+     ],
+     "half_null": 0.543,
+     "half_beats_null": 0.923
+    },
+    "[cluster count] + moment": {
+     "cv_auc": 0.572,
+     "cv_auc_base": 0.576,
+     "cv_null": 0.589,
+     "p": 0.743,
+     "small_test": 0.544,
+     "small_null": 0.557,
+     "small_beats_null": 0.384,
+     "half_test": 0.546,
+     "half_ci90": [
+      0.419,
+      0.629
+     ],
+     "half_null": 0.573,
+     "half_beats_null": 0.39
+    },
+    "[cluster count] + determinism + SFA": {
+     "cv_auc": 0.636,
+     "cv_auc_base": 0.576,
+     "cv_null": 0.574,
+     "p": 0.04,
+     "small_test": 0.61,
+     "small_null": 0.536,
+     "small_beats_null": 0.762,
+     "half_test": 0.629,
+     "half_ci90": [
+      0.538,
+      0.71
+     ],
+     "half_null": 0.541,
+     "half_beats_null": 0.88
+    },
+    "[cluster count, moment] + determinism + SFA": {
+     "cv_auc": 0.616,
+     "cv_auc_base": 0.572,
+     "cv_null": 0.568,
+     "p": 0.059,
+     "small_test": 0.589,
+     "small_null": 0.524,
+     "small_beats_null": 0.752,
+     "half_test": 0.61,
+     "half_ci90": [
+      0.521,
+      0.694
+     ],
+     "half_null": 0.532,
+     "half_beats_null": 0.887
+    },
+    "Qwen model [MSD128, moment, cluster count]": {
+     "cv_auc": 0.554,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.576,
+     "p": 0.624,
+     "small_test": 0.509,
+     "small_null": 0.539,
+     "small_beats_null": 0.368,
+     "half_test": 0.512,
+     "half_ci90": [
+      0.383,
+      0.602
+     ],
+     "half_null": 0.572,
+     "half_beats_null": 0.23
+    },
+    "entropy ent_p90 (chosen on these labels)": {
+     "cv_auc": 0.757,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.548,
+     "p": 0.01,
+     "small_test": 0.755,
+     "small_null": 0.531,
+     "small_beats_null": 0.974,
+     "half_test": 0.756,
+     "half_ci90": [
+      0.692,
+      0.819
+     ],
+     "half_null": 0.542,
+     "half_beats_null": 0.997
+    },
+    "[cluster count] + entropy": {
+     "cv_auc": 0.729,
+     "cv_auc_base": 0.576,
+     "cv_null": 0.582,
+     "p": 0.01,
+     "small_test": 0.699,
+     "small_null": 0.546,
+     "small_beats_null": 0.964,
+     "half_test": 0.747,
+     "half_ci90": [
+      0.671,
+      0.82
+     ],
+     "half_null": 0.559,
+     "half_beats_null": 1.0
+    },
+    "[source, length]": {
+     "cv_auc": 0.616,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.585,
+     "p": 0.287,
+     "small_test": 0.613,
+     "small_null": 0.56,
+     "small_beats_null": 0.622,
+     "half_test": 0.633,
+     "half_ci90": [
+      0.501,
+      0.712
+     ],
+     "half_null": 0.609,
+     "half_beats_null": 0.583
+    }
+   }
+  },
+  "org 0.20": {
+   "n_pos": 12,
+   "n_neg": 120,
+   "train_small": 2,
+   "sets": {
+    "moment": {
+     "cv_auc": 0.485,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.456,
+     "p": 0.446,
+     "small_test": 0.5,
+     "small_null": 0.498,
+     "small_beats_null": 0.47,
+     "half_test": 0.475,
+     "half_ci90": [
+      0.298,
+      0.608
+     ],
+     "half_null": 0.489,
+     "half_beats_null": 0.43
+    },
+    "cluster count": {
+     "cv_auc": 0.651,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.457,
+     "p": 0.04,
+     "small_test": 0.664,
+     "small_null": 0.498,
+     "small_beats_null": 0.836,
+     "half_test": 0.676,
+     "half_ci90": [
+      0.486,
+      0.806
+     ],
+     "half_null": 0.497,
+     "half_beats_null": 0.84
+    },
+    "RQA determinism": {
+     "cv_auc": 0.606,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.495,
+     "p": 0.119,
+     "small_test": 0.615,
+     "small_null": 0.499,
+     "small_beats_null": 0.722,
+     "half_test": 0.641,
+     "half_ci90": [
+      0.464,
+      0.759
+     ],
+     "half_null": 0.497,
+     "half_beats_null": 0.843
+    },
+    "SFA share": {
+     "cv_auc": 0.699,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.478,
+     "p": 0.02,
+     "small_test": 0.685,
+     "small_null": 0.506,
+     "small_beats_null": 0.834,
+     "half_test": 0.706,
+     "half_ci90": [
+      0.55,
+      0.845
+     ],
+     "half_null": 0.511,
+     "half_beats_null": 0.877
+    },
+    "[cluster count] + moment": {
+     "cv_auc": 0.585,
+     "cv_auc_base": 0.651,
+     "cv_null": 0.6,
+     "p": 0.574,
+     "small_test": 0.601,
+     "small_null": 0.622,
+     "small_beats_null": 0.49,
+     "half_test": 0.635,
+     "half_ci90": [
+      0.419,
+      0.814
+     ],
+     "half_null": 0.646,
+     "half_beats_null": 0.49
+    },
+    "[cluster count] + determinism + SFA": {
+     "cv_auc": 0.648,
+     "cv_auc_base": 0.651,
+     "cv_null": 0.59,
+     "p": 0.248,
+     "small_test": 0.647,
+     "small_null": 0.616,
+     "small_beats_null": 0.634,
+     "half_test": 0.669,
+     "half_ci90": [
+      0.522,
+      0.817
+     ],
+     "half_null": 0.628,
+     "half_beats_null": 0.633
+    },
+    "[cluster count, moment] + determinism + SFA": {
+     "cv_auc": 0.624,
+     "cv_auc_base": 0.585,
+     "cv_null": 0.563,
+     "p": 0.188,
+     "small_test": 0.624,
+     "small_null": 0.589,
+     "small_beats_null": 0.604,
+     "half_test": 0.64,
+     "half_ci90": [
+      0.497,
+      0.806
+     ],
+     "half_null": 0.611,
+     "half_beats_null": 0.627
+    },
+    "Qwen model [MSD128, moment, cluster count]": {
+     "cv_auc": 0.581,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.477,
+     "p": 0.208,
+     "small_test": 0.583,
+     "small_null": 0.505,
+     "small_beats_null": 0.648,
+     "half_test": 0.569,
+     "half_ci90": [
+      0.421,
+      0.725
+     ],
+     "half_null": 0.493,
+     "half_beats_null": 0.67
+    },
+    "entropy ent_p90 (chosen on these labels)": {
+     "cv_auc": 0.724,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.478,
+     "p": 0.03,
+     "small_test": 0.731,
+     "small_null": 0.49,
+     "small_beats_null": 0.948,
+     "half_test": 0.744,
+     "half_ci90": [
+      0.641,
+      0.851
+     ],
+     "half_null": 0.506,
+     "half_beats_null": 0.963
+    },
+    "[cluster count] + entropy": {
+     "cv_auc": 0.699,
+     "cv_auc_base": 0.651,
+     "cv_null": 0.603,
+     "p": 0.079,
+     "small_test": 0.707,
+     "small_null": 0.627,
+     "small_beats_null": 0.79,
+     "half_test": 0.739,
+     "half_ci90": [
+      0.6,
+      0.842
+     ],
+     "half_null": 0.637,
+     "half_beats_null": 0.817
+    },
+    "[source, length]": {
+     "cv_auc": 0.405,
+     "cv_auc_base": 0.5,
+     "cv_null": 0.499,
+     "p": 0.693,
+     "small_test": 0.449,
+     "small_null": 0.457,
+     "small_beats_null": 0.464,
+     "half_test": 0.439,
+     "half_ci90": [
+      0.236,
+      0.597
+     ],
+     "half_null": 0.506,
+     "half_beats_null": 0.277
+    }
+   }
+  }
+ },
+ "seconds": 173
+}
