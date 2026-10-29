@@ -1,0 +1,457 @@
+{
+ "features": {
+  "SFA share": "sfa_share_k1",
+  "cluster count": "p8_st_hd_k",
+  "entropy": "ent_p90"
+ },
+ "n_pos": 12,
+ "n_neg": 120,
+ "subsets": {
+  "SFA share + cluster count + entropy": {
+   "cv_auc": 0.675,
+   "train 2 nonrobust": {
+    "test_auc": 0.685,
+    "ci90": [
+     0.369,
+     0.747
+    ],
+    "null": 0.495,
+    "beats_null": 0.876,
+    "beats_alone": {
+     "SFA share": 0.59,
+     "cluster count": 0.734,
+     "entropy": 0.228
+    }
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.686,
+    "ci90": [
+     0.465,
+     0.754
+    ],
+    "null": 0.499,
+    "beats_null": 0.888,
+    "beats_alone": {
+     "SFA share": 0.532,
+     "cluster count": 0.74,
+     "entropy": 0.22
+    }
+   },
+   "train half": {
+    "test_auc": 0.696,
+    "ci90": [
+     0.567,
+     0.828
+    ],
+    "null": 0.506,
+    "beats_null": 0.894,
+    "beats_alone": {
+     "SFA share": 0.526,
+     "cluster count": 0.666,
+     "entropy": 0.3
+    }
+   }
+  },
+  "SFA share + cluster count": {
+   "cv_auc": 0.653,
+   "train 2 nonrobust": {
+    "test_auc": 0.658,
+    "ci90": [
+     0.295,
+     0.726
+    ],
+    "null": 0.492,
+    "beats_null": 0.822,
+    "beats_alone": {
+     "SFA share": 0.314,
+     "cluster count": 0.606
+    }
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.655,
+    "ci90": [
+     0.421,
+     0.742
+    ],
+    "null": 0.5,
+    "beats_null": 0.858,
+    "beats_alone": {
+     "SFA share": 0.24,
+     "cluster count": 0.6
+    }
+   },
+   "train half": {
+    "test_auc": 0.672,
+    "ci90": [
+     0.528,
+     0.825
+    ],
+    "null": 0.503,
+    "beats_null": 0.852,
+    "beats_alone": {
+     "SFA share": 0.45,
+     "cluster count": 0.558
+    }
+   }
+  },
+  "SFA share + entropy": {
+   "cv_auc": 0.717,
+   "train 2 nonrobust": {
+    "test_auc": 0.706,
+    "ci90": [
+     0.284,
+     0.768
+    ],
+    "null": 0.495,
+    "beats_null": 0.904,
+    "beats_alone": {
+     "SFA share": 0.77,
+     "entropy": 0.39
+    }
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.72,
+    "ci90": [
+     0.581,
+     0.779
+    ],
+    "null": 0.495,
+    "beats_null": 0.942,
+    "beats_alone": {
+     "SFA share": 0.824,
+     "entropy": 0.454
+    }
+   },
+   "train half": {
+    "test_auc": 0.728,
+    "ci90": [
+     0.594,
+     0.833
+    ],
+    "null": 0.503,
+    "beats_null": 0.93,
+    "beats_alone": {
+     "SFA share": 0.75,
+     "entropy": 0.472
+    }
+   }
+  },
+  "cluster count + entropy": {
+   "cv_auc": 0.699,
+   "train 2 nonrobust": {
+    "test_auc": 0.713,
+    "ci90": [
+     0.372,
+     0.766
+    ],
+    "null": 0.494,
+    "beats_null": 0.902,
+    "beats_alone": {
+     "cluster count": 0.848,
+     "entropy": 0.43
+    }
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.707,
+    "ci90": [
+     0.43,
+     0.779
+    ],
+    "null": 0.504,
+    "beats_null": 0.908,
+    "beats_alone": {
+     "cluster count": 0.84,
+     "entropy": 0.378
+    }
+   },
+   "train half": {
+    "test_auc": 0.728,
+    "ci90": [
+     0.614,
+     0.85
+    ],
+    "null": 0.503,
+    "beats_null": 0.93,
+    "beats_alone": {
+     "cluster count": 0.782,
+     "entropy": 0.462
+    }
+   }
+  },
+  "SFA share": {
+   "cv_auc": 0.699,
+   "train 2 nonrobust": {
+    "test_auc": 0.684,
+    "ci90": [
+     0.225,
+     0.744
+    ],
+    "null": 0.494,
+    "beats_null": 0.822
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.699,
+    "ci90": [
+     0.217,
+     0.767
+    ],
+    "null": 0.493,
+    "beats_null": 0.904
+   },
+   "train half": {
+    "test_auc": 0.701,
+    "ci90": [
+     0.547,
+     0.856
+    ],
+    "null": 0.496,
+    "beats_null": 0.904
+   }
+  },
+  "cluster count": {
+   "cv_auc": 0.651,
+   "train 2 nonrobust": {
+    "test_auc": 0.665,
+    "ci90": [
+     0.26,
+     0.718
+    ],
+    "null": 0.504,
+    "beats_null": 0.844
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.658,
+    "ci90": [
+     0.249,
+     0.741
+    ],
+    "null": 0.499,
+    "beats_null": 0.84
+   },
+   "train half": {
+    "test_auc": 0.669,
+    "ci90": [
+     0.528,
+     0.807
+    ],
+    "null": 0.5,
+    "beats_null": 0.862
+   }
+  },
+  "entropy": {
+   "cv_auc": 0.724,
+   "train 2 nonrobust": {
+    "test_auc": 0.734,
+    "ci90": [
+     0.672,
+     0.775
+    ],
+    "null": 0.501,
+    "beats_null": 0.952
+   },
+   "train 3 nonrobust": {
+    "test_auc": 0.732,
+    "ci90": [
+     0.664,
+     0.785
+    ],
+    "null": 0.496,
+    "beats_null": 0.956
+   },
+   "train half": {
+    "test_auc": 0.738,
+    "ci90": [
+     0.636,
+     0.836
+    ],
+    "null": 0.5,
+    "beats_null": 0.956
+   }
+  }
+ },
+ "single_counts": {
+  "0.65": {
+   "real": 129,
+   "null_median": 115.0,
+   "null_p95": 291.1,
+   "null_max": 331
+  },
+  "0.70": {
+   "real": 39,
+   "null_median": 32.5,
+   "null_p95": 61.150000000000006,
+   "null_max": 64
+  },
+  "0.75": {
+   "real": 6,
+   "null_median": 4.0,
+   "null_p95": 13.150000000000002,
+   "null_max": 16
+  }
+ },
+ "single_top": [
+  [
+   "p32_sp1_tr_new_dsur",
+   "14 кучки и переходы",
+   0.768
+  ],
+  [
+   "p32_sp1_n_places_dsur",
+   "14 кучки и переходы",
+   0.768
+  ],
+  [
+   "share_op_powsub",
+   "12б без знаков",
+   0.768
+  ],
+  [
+   "st_hd_tr_new_share",
+   "14 кучки и переходы",
+   0.765
+  ],
+  [
+   "coherence_ex",
+   "05 форма медленного пути",
+   0.764
+  ],
+  [
+   "gmm_wid_max_o4",
+   "16 R8 по кучкам, без длины",
+   0.76
+  ],
+  [
+   "D36_departures",
+   "01D приближение к ответу",
+   0.747
+  ],
+  [
+   "p32_sp1_tr_new_per1k_dsur",
+   "14 кучки и переходы",
+   0.746
+  ],
+  [
+   "p32_sp1_places_per1k_dsur",
+   "14 кучки и переходы",
+   0.746
+  ],
+  [
+   "mode2_share",
+   "14 граф рассуждения",
+   0.743
+  ],
+  [
+   "st_hd_ans_visits",
+   "14 кучки и переходы",
+   0.742
+  ],
+  [
+   "ent_p90",
+   "логиты (полный словарь)",
+   0.74
+  ],
+  [
+   "cumturns_ex",
+   "05 форма медленного пути",
+   0.739
+  ],
+  [
+   "st_hd_tr_old",
+   "14 кучки и переходы",
+   0.735
+  ],
+  [
+   "ent_gt1",
+   "логиты (полный словарь)",
+   0.728
+  ],
+  [
+   "st_hd_n_transits",
+   "14 кучки и переходы",
+   0.727
+  ],
+  [
+   "st_rqa5_LAM_dsur",
+   "14 кучки и переходы",
+   0.727
+  ],
+  [
+   "sent_rqa10_far_share_dsur",
+   "14 кучки по предложениям",
+   0.725
+  ],
+  [
+   "turns_ex",
+   "05 форма медленного пути",
+   0.722
+  ],
+  [
+   "st_hd_ans_exits",
+   "14 кучки и переходы",
+   0.721
+  ],
+  [
+   "km6_wid_max_o5",
+   "16 R8 по кучкам, без длины",
+   0.718
+  ],
+  [
+   "sent_rqa5_far_share_dsur",
+   "14 кучки по предложениям",
+   0.716
+  ],
+  [
+   "D36_q3",
+   "01D приближение к ответу",
+   0.715
+  ],
+  [
+   "st_rqa5_DET_dsur",
+   "14 кучки и переходы",
+   0.714
+  ],
+  [
+   "st_sp_tr_same_dsur",
+   "14 кучки и переходы",
+   0.714
+  ]
+ ],
+ "mild_vs_strong": {
+  "n_mild": 34,
+  "n_strong": 12,
+  "n_robust": 120,
+  "features": {
+   "SFA share": {
+    "mild": 0.35,
+    "mild_src_only": 0.446,
+    "strong": 0.291,
+    "strong_src_only": 0.349
+   },
+   "cluster count": {
+    "mild": 0.537,
+    "mild_src_only": 0.48,
+    "strong": 0.679,
+    "strong_src_only": 0.667
+   },
+   "entropy": {
+    "mild": 0.765,
+    "mild_src_only": 0.717,
+    "strong": 0.738,
+    "strong_src_only": 0.689
+   },
+   "moment": {
+    "mild": 0.575,
+    "mild_src_only": 0.449,
+    "strong": 0.558,
+    "strong_src_only": 0.592
+   },
+   "RQA determinism": {
+    "mild": 0.509,
+    "mild_src_only": 0.539,
+    "strong": 0.642,
+    "strong_src_only": 0.657
+   }
+  }
+ },
+ "seconds": 37
+}
