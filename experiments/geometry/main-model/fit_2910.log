@@ -1,0 +1,16 @@
+old stumps {'ll': np.float64(0.2054), 'auc': 0.793, 'auc_zone': 0.528, 'TP': 12, 'FN': 2, 'FP': 38, 'TN': 140, 'FP_at_TP10': 34, 'BA': 0.822} 
+previous main (all tokens) {'ll': np.float64(0.2001), 'auc': 0.883, 'auc_zone': 0.679, 'TP': 11, 'FN': 3, 'FP': 20, 'TN': 158, 'FP_at_TP10': 16, 'BA': 0.837, 'dll_vs_old': np.float64(-0.0053), 'ci': [np.float64(-0.0225), np.float64(0.0122)]} 
+offset 0 only {'ll': np.float64(0.1847), 'auc': 0.89, 'auc_zone': 0.801, 'TP': 10, 'FN': 4, 'FP': 23, 'TN': 155, 'FP_at_TP10': 13, 'BA': 0.793, 'dll_vs_old': np.float64(-0.0207), 'ci': [np.float64(-0.0445), np.float64(0.0012)]} 
+new (8 offsets) {'ll': np.float64(0.192), 'auc': 0.912, 'auc_zone': 0.76, 'TP': 12, 'FN': 2, 'FP': 28, 'TN': 150, 'FP_at_TP10': 11, 'BA': 0.85, 'dll_vs_old': np.float64(-0.0134), 'ci': [np.float64(-0.0319), np.float64(0.0042)]} 
+new vs previous main {'ll': np.float64(0.192), 'auc': 0.912, 'auc_zone': 0.76, 'TP': 12, 'FN': 2, 'FP': 28, 'TN': 150, 'FP_at_TP10': 11, 'BA': 0.85, 'dll_vs_old': np.float64(-0.0082), 'ci': [np.float64(-0.0202), np.float64(0.0033)]} 
+single offsets ll [np.float64(0.1847), np.float64(0.2032), np.float64(0.2034), np.float64(0.1991), np.float64(0.203), np.float64(0.1982), np.float64(0.1919), np.float64(0.1883)]
+{'max_iter': 40} {'ll': np.float64(0.1949), 'auc': 0.872, 'auc_zone': 0.762, 'TP': 12, 'FN': 2, 'FP': 28, 'TN': 150, 'FP_at_TP10': 16, 'BA': 0.85, 'dll_vs_old': np.float64(-0.0105), 'ci': [np.float64(-0.0271), np.float64(0.0057)]}
+{'max_iter': 160} {'ll': np.float64(0.1928), 'auc': 0.919, 'auc_zone': 0.756, 'TP': 12, 'FN': 2, 'FP': 34, 'TN': 144, 'FP_at_TP10': 12, 'BA': 0.833, 'dll_vs_old': np.float64(-0.0126), 'ci': [np.float64(-0.0327), np.float64(0.0067)]}
+{'learning_rate': 0.1} {'ll': np.float64(0.1928), 'auc': 0.919, 'auc_zone': 0.756, 'TP': 12, 'FN': 2, 'FP': 34, 'TN': 144, 'FP_at_TP10': 12, 'BA': 0.833, 'dll_vs_old': np.float64(-0.0126), 'ci': [np.float64(-0.0328), np.float64(0.0068)]}
+{'learning_rate': 0.025, 'max_iter': 160} {'ll': np.float64(0.192), 'auc': 0.912, 'auc_zone': 0.76, 'TP': 12, 'FN': 2, 'FP': 28, 'TN': 150, 'FP_at_TP10': 11, 'BA': 0.85, 'dll_vs_old': np.float64(-0.0134), 'ci': [np.float64(-0.0319), np.float64(0.0044)]}
+{'min_samples_leaf': 10} {'ll': np.float64(0.1936), 'auc': 0.909, 'auc_zone': 0.752, 'TP': 12, 'FN': 2, 'FP': 27, 'TN': 151, 'FP_at_TP10': 14, 'BA': 0.853, 'dll_vs_old': np.float64(-0.0118), 'ci': [np.float64(-0.0296), np.float64(0.0055)]}
+{'min_samples_leaf': 40} {'ll': np.float64(0.1955), 'auc': 0.909, 'auc_zone': 0.742, 'TP': 12, 'FN': 2, 'FP': 35, 'TN': 143, 'FP_at_TP10': 15, 'BA': 0.83, 'dll_vs_old': np.float64(-0.0099), 'ci': [np.float64(-0.0272), np.float64(0.0059)]}
+{'l2_regularization': 0.0} {'ll': np.float64(0.1921), 'auc': 0.917, 'auc_zone': 0.762, 'TP': 12, 'FN': 2, 'FP': 31, 'TN': 147, 'FP_at_TP10': 12, 'BA': 0.841, 'dll_vs_old': np.float64(-0.0133), 'ci': [np.float64(-0.0329), np.float64(0.0055)]}
+{'max_depth': 3} {'ll': np.float64(0.1923), 'auc': 0.914, 'auc_zone': 0.758, 'TP': 12, 'FN': 2, 'FP': 28, 'TN': 150, 'FP_at_TP10': 12, 'BA': 0.85, 'dll_vs_old': np.float64(-0.0131), 'ci': [np.float64(-0.0333), np.float64(0.006)]}
+predict path vs table: {'R8': 0.0, 'moment': 0.0}
+saved main-model  304s

@@ -14,7 +14,7 @@ F = {"f1 old/1k sent": S["sent_sp_tr_old_per1k"], "f2 same share sent": S["sent_
      "f3 same p8 dsur|r": resid(L["p8_sp1_tr_same_dsur"], B["loglen"])}
 Rn = [R["R8_noop_off%d" % s] for s in range(8)]; Rm = [R["R8_off%d" % s] for s in range(8)]
 ens = lambda Xs, reps=20, kw=None: np.mean(H.oof_many(Xs, "gb", reps, kw), 0)
-p_main = H.main_oof_ens(20); p_cand = ens([np.c_[Rn[s], mom] for s in range(8)])
+p_main = H.main_oof_ens(20, r8="R8"); p_cand = ens([np.c_[Rn[s], mom] for s in range(8)])
 out = {"main": H.report(p_main), "candidate": H.report(p_cand, p_main)}
 names = list(F); sets = [list(c) for k in (1, 2, 3) for c in itertools.combinations(names, k)]
 for c in sets:

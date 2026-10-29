@@ -147,13 +147,14 @@ def main_oof(reps):
     return p
 
 
-def main_oof_ens(reps):
-    """the main model since 28.10: mean of the 8 block-border-offset models (R8_off0..7 of f12b), out of fold (cached)"""
-    path = os.path.join(TAB, "main_oof_ens_reps%d.npy" % reps)
+def main_oof_ens(reps, r8="R8_noop"):
+    """the main model: mean of the 8 block-border-offset models, out of fold (cached). Since 29.10 (exp 24) R8 without math
+    operators (R8_noop_off0..7 of f12b); r8="R8" gives the main model of 28.10 (all tokens, R8_off0..7)"""
+    path = os.path.join(TAB, "main_oof_ens_reps%d.npy" % reps if r8 == "R8" else "main_oof_ens_%s_reps%d.npy" % (r8, reps))
     if os.path.exists(path):
         return np.load(path)
     B = base(); R = read_feats(os.path.join(TAB, "f12b.csv"), B)
-    p = np.mean(oof_many([np.c_[R["R8_off%d" % s], B["moment"]] for s in range(8)], "gb", reps), 0); np.save(path, p)
+    p = np.mean(oof_many([np.c_[R["%s_off%d" % (r8, s)], B["moment"]] for s in range(8)], "gb", reps), 0); np.save(path, p)
     return p
 
 
