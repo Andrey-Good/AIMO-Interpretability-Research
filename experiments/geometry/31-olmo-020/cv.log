@@ -1,0 +1,30 @@
+real 10 repeats (28s)
+top1           AUC 0.524 null 0.474 (95% 0.650) p 0.277 | inside source 0.573 null 0.472 (95% 0.665) p 0.188 | LL -1.7% null -0.3% (95% +4.8%) p 0.723
+sum3           AUC 0.609 null 0.482 (95% 0.704) p 0.129 | inside source 0.636 null 0.478 (95% 0.686) p 0.099 | LL +2.2% null +0.2% (95% +6.6%) p 0.168
+sum10          AUC 0.569 null 0.486 (95% 0.657) p 0.248 | inside source 0.574 null 0.484 (95% 0.661) p 0.218 | LL -0.7% null +0.3% (95% +6.7%) p 0.545
+sum30          AUC 0.467 null 0.494 (95% 0.658) p 0.634 | inside source 0.450 null 0.494 (95% 0.670) p 0.723 | LL -1.8% null -0.2% (95% +5.0%) p 0.752
+sum100         AUC 0.437 null 0.492 (95% 0.641) p 0.683 | inside source 0.421 null 0.490 (95% 0.679) p 0.703 | LL -0.4% null -0.5% (95% +5.0%) p 0.376
+prior top1     AUC 0.609 null 0.499 (95% 0.631) p 0.099 | inside source 0.616 null 0.504 (95% 0.650) p 0.109 | LL +1.2% null -1.0% (95% +3.2%) p 0.129
+prior sum3     AUC 0.625 null 0.508 (95% 0.639) p 0.109 | inside source 0.640 null 0.515 (95% 0.656) p 0.129 | LL +1.7% null -1.1% (95% +3.2%) p 0.099
+prior sum10    AUC 0.632 null 0.513 (95% 0.654) p 0.119 | inside source 0.666 null 0.518 (95% 0.688) p 0.089 | LL +1.1% null -0.9% (95% +3.0%) p 0.178
+prior sum30    AUC 0.609 null 0.505 (95% 0.683) p 0.158 | inside source 0.630 null 0.509 (95% 0.674) p 0.178 | LL -1.6% null -0.8% (95% +3.9%) p 0.574
+fam3           AUC 0.672 null 0.496 (95% 0.706) p 0.099 | inside source 0.636 null 0.491 (95% 0.711) p 0.158 | LL +5.0% null +0.3% (95% +4.5%) p 0.059
+fam10          AUC 0.564 null 0.497 (95% 0.668) p 0.317 | inside source 0.519 null 0.495 (95% 0.686) p 0.455 | LL -0.8% null +0.4% (95% +6.1%) p 0.545
+pc1            AUC 0.430 null 0.503 (95% 0.697) p 0.713 | inside source 0.409 null 0.503 (95% 0.733) p 0.772 | LL -1.0% null +0.2% (95% +5.3%) p 0.663
+pc3            AUC 0.332 null 0.524 (95% 0.691) p 0.960 | inside source 0.353 null 0.529 (95% 0.737) p 0.911 | LL +3.4% null +0.5% (95% +7.0%) p 0.168
+greedy 1       AUC 0.446 null 0.487 (95% 0.647) p 0.644 | inside source 0.439 null 0.487 (95% 0.644) p 0.703 | LL -1.2% null +0.2% (95% +6.3%) p 0.683
+greedy 2       AUC 0.527 null 0.494 (95% 0.663) p 0.406 | inside source 0.509 null 0.495 (95% 0.679) p 0.436 | LL -2.7% null +0.2% (95% +5.2%) p 0.980
+greedy 3       AUC 0.563 null 0.493 (95% 0.648) p 0.277 | inside source 0.546 null 0.492 (95% 0.653) p 0.248 | LL -2.5% null +0.1% (95% +4.5%) p 0.901
+greedy 4       AUC 0.577 null 0.492 (95% 0.675) p 0.188 | inside source 0.555 null 0.494 (95% 0.702) p 0.277 | LL -1.9% null -0.1% (95% +4.1%) p 0.792
+greedy 5       AUC 0.572 null 0.494 (95% 0.674) p 0.218 | inside source 0.552 null 0.495 (95% 0.687) p 0.307 | LL -1.9% null +0.0% (95% +4.1%) p 0.782
+base+0         AUC 0.719 null 0.481 (95% 0.661) p 0.050 | inside source 0.669 null 0.479 (95% 0.654) p 0.059 | LL +8.3% null +0.5% (95% +8.2%) p 0.059
+base+1         AUC 0.627 null 0.489 (95% 0.710) p 0.089 | inside source 0.587 null 0.489 (95% 0.695) p 0.178 | LL +1.9% null +0.3% (95% +7.1%) p 0.178
+base+2         AUC 0.606 null 0.490 (95% 0.648) p 0.129 | inside source 0.572 null 0.490 (95% 0.676) p 0.228 | LL +0.6% null +0.3% (95% +6.0%) p 0.337
+base+3         AUC 0.611 null 0.496 (95% 0.665) p 0.149 | inside source 0.571 null 0.495 (95% 0.678) p 0.248 | LL +0.0% null +0.1% (95% +4.7%) p 0.386
+others sum20   AUC 0.628 null 0.535 (95% 0.646) p 0.099 | inside source 0.579 null 0.496 (95% 0.635) p 0.149 | LL +1.6% null -1.7% (95% +1.6%) p 0.059
+others lr20    AUC 0.728 null 0.524 (95% 0.649) p 0.010 | inside source 0.714 null 0.491 (95% 0.618) p 0.020 | LL +8.1% null -1.2% (95% +3.0%) p 0.010
+others lr50    AUC 0.759 null 0.529 (95% 0.657) p 0.010 | inside source 0.736 null 0.494 (95% 0.643) p 0.010 | LL +11.8% null -1.1% (95% +2.4%) p 0.010
+all4 sum20     AUC 0.647 null 0.527 (95% 0.658) p 0.089 | inside source 0.609 null 0.491 (95% 0.643) p 0.129 | LL +1.5% null -1.5% (95% +2.4%) p 0.099
+all4 lr20      AUC 0.657 null 0.532 (95% 0.662) p 0.079 | inside source 0.634 null 0.503 (95% 0.658) p 0.099 | LL +1.3% null -1.0% (95% +2.0%) p 0.089
+all4 lr50      AUC 0.773 null 0.538 (95% 0.669) p 0.010 | inside source 0.747 null 0.511 (95% 0.656) p 0.010 | LL +10.7% null -0.7% (95% +2.2%) p 0.010
+saved 393s

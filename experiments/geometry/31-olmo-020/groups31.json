@@ -1,0 +1,3218 @@
+{
+ "groups": {
+  "group 17: p32_sp1_tr_turn_cos (+1)": [
+   "p32_sp1_tr_turn_cos",
+   "p32_sp1_tr_turn_cos_dsur"
+  ],
+  "group 25: st_sp1_tr_turn_cos (+1)": [
+   "st_sp1_tr_turn_cos",
+   "st_sp1_tr_turn_cos_dsur"
+  ],
+  "group 26: st_sp_tr_turn_cos (+1)": [
+   "st_sp_tr_turn_cos",
+   "st_sp_tr_turn_cos_dsur"
+  ],
+  "group 29: st_st_km_k (+1)": [
+   "st_st_km_k",
+   "st_st_km_k_dsur"
+  ],
+  "group 37: st_sp1_n_visits_dsur (+3)": [
+   "st_sp1_n_visits_dsur",
+   "st_sp1_visits_per1k_dsur",
+   "st_sp1_n_transits_dsur",
+   "st_sp1_transits_per1k_dsur"
+  ],
+  "group 39: st_sp1_tr_straight (+1)": [
+   "st_sp1_tr_straight",
+   "st_sp1_tr_speed"
+  ],
+  "group 40: st_sp1_tr_straight_dsur (+1)": [
+   "st_sp1_tr_straight_dsur",
+   "st_sp1_tr_speed_dsur"
+  ],
+  "group 41: st_sp1_tr_len_dsur (+1)": [
+   "st_sp1_tr_len_dsur",
+   "st_sp1_tr_tok_dsur"
+  ],
+  "group 44: p32_sp_ans_visits_dsur (+1)": [
+   "p32_sp_ans_visits_dsur",
+   "p32_sp_ans_exits_dsur"
+  ],
+  "group 45: p32_sp_ans_visits (+1)": [
+   "p32_sp_ans_visits",
+   "p32_sp_ans_exits"
+  ],
+  "group 64: sent_sp_tr_turn_cos (+1)": [
+   "sent_sp_tr_turn_cos",
+   "sent_sp_tr_turn_cos_dsur"
+  ],
+  "group 71: K100_clustering_dsur (+1)": [
+   "K100_clustering_dsur",
+   "K100_small_world_dsur"
+  ],
+  "group 72: K200_clustering_dsur (+1)": [
+   "K200_clustering_dsur",
+   "K200_small_world_dsur"
+  ],
+  "group 78: p32_sp1_mom_returns (+1)": [
+   "p32_sp1_mom_returns",
+   "p32_sp1_mom_returns_dsur"
+  ],
+  "group 90: p32_st_bc_max_dsur (+1)": [
+   "p32_st_bc_max",
+   "p32_st_bc_max_dsur"
+  ],
+  "group 91: p32_st_bc_mean (+1)": [
+   "p32_st_bc_mean",
+   "p32_st_bc_mean_dsur"
+  ],
+  "group 92: p8_st_bc_max (+1)": [
+   "p8_st_bc_max",
+   "p8_st_bc_max_dsur"
+  ],
+  "group 93: p8_st_bc_mean (+1)": [
+   "p8_st_bc_mean",
+   "p8_st_bc_mean_dsur"
+  ],
+  "group 96: p8_st_km_k (+1)": [
+   "p8_st_km_k",
+   "p8_st_km_k_dsur"
+  ],
+  "group 97: p32_st_km_k (+1)": [
+   "p32_st_km_k",
+   "p32_st_km_k_dsur"
+  ],
+  "group 98: K50_diameter_w (+1)": [
+   "K50_diameter_w",
+   "K50_diameter_hop"
+  ],
+  "group 103: K50_clustering_dsur (+1)": [
+   "K50_clustering_dsur",
+   "K50_small_world_dsur"
+  ],
+  "group 108: K200_diameter_w_dsur (+1)": [
+   "K200_diameter_w_dsur",
+   "K200_diameter_hop_dsur"
+  ],
+  "group 109: K200_diameter_hop (+2)": [
+   "K200_diameter_w",
+   "K200_diameter_hop",
+   "K200_avg_path"
+  ],
+  "group 111: K100_diameter_w_dsur (+1)": [
+   "K100_diameter_w_dsur",
+   "K100_diameter_hop_dsur"
+  ],
+  "group 112: K100_diameter_w (+1)": [
+   "K100_diameter_w",
+   "K100_diameter_hop"
+  ],
+  "group 113: K100_avg_path (+1)": [
+   "K100_avg_path",
+   "K100_avg_path_dsur"
+  ],
+  "group 116: K12_diameter_w (+1)": [
+   "K12_diameter_w",
+   "K12_diameter_hop"
+  ],
+  "group 121: K12_mv_back_share_dsur (+1)": [
+   "K12_mv_back_share_dsur",
+   "K12_mv_old_share_dsur"
+  ],
+  "group 128: R8_type (+1)": [
+   "R8_type",
+   "R8_predtype"
+  ],
+  "group 130: p8_sp_tr_straight_dsur (+1)": [
+   "p8_sp_tr_straight_dsur",
+   "p8_sp_tr_speed_dsur"
+  ],
+  "group 131: p8_sp_tr_len (+3)": [
+   "p8_sp_tr_len",
+   "p8_sp_tr_len_dsur",
+   "p8_sp_tr_tok",
+   "p8_sp_tr_tok_dsur"
+  ],
+  "group 135: p8_sp_tr_same_share_dsur (+3)": [
+   "p8_sp_tr_same_share_dsur",
+   "p8_sp_tr_old_share_dsur",
+   "p8_sp_mom_tr_same_share_dsur",
+   "p8_sp_mom_tr_old_share_dsur"
+  ],
+  "group 136: p8_sp_old_dsur (+3)": [
+   "p8_sp_same_dsur",
+   "p8_sp_same_z",
+   "p8_sp_old_dsur",
+   "p8_sp_old_z"
+  ],
+  "group 137: p8_sp_place_entropy_dsur (+1)": [
+   "p8_sp_max_place_share_dsur",
+   "p8_sp_place_entropy_dsur"
+  ],
+  "group 138: p8_sp_tr_old_dsur (+1)": [
+   "p8_sp_tr_old_dsur",
+   "p8_sp_tr_old_per1k_dsur"
+  ],
+  "group 140: p8_sp_ppp (+1)": [
+   "p8_sp_ppp",
+   "p8_sp_ppp_dsur"
+  ],
+  "group 144: p8_sp_mom_new_after (+1)": [
+   "p8_sp_mom_new_after",
+   "p8_sp_mom_tr_new_share"
+  ],
+  "group 145: p8_sp_tr_new_share_dsur (+1)": [
+   "p8_sp_tr_new_share_dsur",
+   "p8_sp_mom_tr_new_share_dsur"
+  ],
+  "group 147: p8_sp_n_places_dsur (+4)": [
+   "p8_sp_n_places_dsur",
+   "p8_sp_places_per1k_dsur",
+   "p8_sp_tr_new_dsur",
+   "p8_sp_tr_new_per1k_dsur",
+   "p8_sp_ans_others_after_dsur"
+  ],
+  "group 148: p8_sp_mom_places_after_dsur (+1)": [
+   "p8_sp_mom_places_after_dsur",
+   "p8_sp_mom_new_after_dsur"
+  ],
+  "group 152: p8_sp_visit_len_dsur (+1)": [
+   "p8_sp_visit_len_dsur",
+   "p8_sp_visit_tok_dsur"
+  ],
+  "group 153: p8_sp_tr_same_per1k (+1)": [
+   "p8_sp_tr_same_per1k",
+   "p8_sp_tr_same_per1k_dsur"
+  ],
+  "group 155: p32_sp1_ans_visits (+1)": [
+   "p32_sp1_ans_visits",
+   "p32_sp1_ans_visits_dsur"
+  ],
+  "group 162: st_rqa10_ENTR_dsur (+1)": [
+   "st_rqa10_L_dsur",
+   "st_rqa10_ENTR_dsur"
+  ],
+  "group 170: st_sp1_R8_in_dsur (+1)": [
+   "st_sp1_R8_in_dsur",
+   "st_sp1_R8_in_over_tr_dsur"
+  ],
+  "group 173: st_sp_R8_tr_dsur (+1)": [
+   "st_sp_R8_tr_dsur",
+   "st_sp_R8_in_over_tr_dsur"
+  ],
+  "group 174: st_sp_R8_tr (+1)": [
+   "st_sp_R8_tr",
+   "st_sp_R8_in_over_tr"
+  ],
+  "group 176: st_st_bc_max (+1)": [
+   "st_st_bc_max",
+   "st_st_bc_max_dsur"
+  ],
+  "group 177: st_st_bc_mean (+1)": [
+   "st_st_bc_mean",
+   "st_st_bc_mean_dsur"
+  ],
+  "group 181: st_sp_tr_same_dsur (+1)": [
+   "st_sp_tr_same_dsur",
+   "st_sp_tr_same_per1k_dsur"
+  ],
+  "group 183: st_sp_ans_visits_dsur (+1)": [
+   "st_sp_ans_visits_dsur",
+   "st_sp_ans_exits_dsur"
+  ],
+  "group 184: st_sp_ans_exits (+1)": [
+   "st_sp_ans_visits",
+   "st_sp_ans_exits"
+  ],
+  "group 186: st_sp_tr_straight_dsur (+2)": [
+   "st_sp_tr_len_dsur",
+   "st_sp_tr_straight_dsur",
+   "st_sp_tr_speed_dsur"
+  ],
+  "group 190: st_sp_visit_len_dsur (+1)": [
+   "st_sp_visit_len_dsur",
+   "st_sp_visit_tok_dsur"
+  ],
+  "group 191: st_sp_n_visits_dsur (+3)": [
+   "st_sp_n_visits_dsur",
+   "st_sp_visits_per1k_dsur",
+   "st_sp_n_transits_dsur",
+   "st_sp_transits_per1k_dsur"
+  ],
+  "group 194: st_sp_tr_old_per1k_dsur (+3)": [
+   "st_sp_tr_old_dsur",
+   "st_sp_tr_old_per1k_dsur",
+   "st_sp_tr_old_share_dsur",
+   "st_sp_mom_tr_old_share_dsur"
+  ],
+  "group 195: st_sp_mom_tr_same_share_dsur (+1)": [
+   "st_sp_tr_same_share_dsur",
+   "st_sp_mom_tr_same_share_dsur"
+  ],
+  "group 196: st_sp_max_place_share_dsur (+1)": [
+   "st_sp_max_place_share_dsur",
+   "st_sp_place_entropy_dsur"
+  ],
+  "group 209: st_sp1_separation (+1)": [
+   "st_sp1_separation",
+   "st_sp1_separation_dsur"
+  ],
+  "group 214: st_sp_tr_new_share (+1)": [
+   "st_sp_tr_new_share",
+   "st_sp_mom_tr_new_share"
+  ],
+  "group 216: C36_Ldiag_q0.1 (+1)": [
+   "C36_Ldiag_q0.1",
+   "Cp36_Ldiag_q0.1"
+  ],
+  "group 217: C36_Ldiag_q0.05 (+1)": [
+   "C36_Ldiag_q0.05",
+   "Cp36_Ldiag_q0.05"
+  ],
+  "group 218: Cp36_DET_q0.1 (+3)": [
+   "C36_DET_q0.05",
+   "C36_DET_q0.1",
+   "Cp36_DET_q0.05",
+   "Cp36_DET_q0.1"
+  ],
+  "group 219: Cp36_LAM_q0.1 (+7)": [
+   "C36_DET_q0.2",
+   "C36_LAM_q0.05",
+   "C36_LAM_q0.1",
+   "C36_LAM_q0.2",
+   "Cp36_DET_q0.2",
+   "Cp36_LAM_q0.05",
+   "Cp36_LAM_q0.1",
+   "Cp36_LAM_q0.2"
+  ],
+  "group 220: C36_TT_q0.05 (+1)": [
+   "C36_TT_q0.05",
+   "Cp36_TT_q0.05"
+  ],
+  "group 221: C36_TT_q0.2 (+5)": [
+   "C36_Ldiag_q0.2",
+   "C36_TT_q0.1",
+   "C36_TT_q0.2",
+   "Cp36_Ldiag_q0.2",
+   "Cp36_TT_q0.1",
+   "Cp36_TT_q0.2"
+  ],
+  "group 222: mode_switch_rate (+1)": [
+   "mode_switch_rate",
+   "mode_switch_after_moment"
+  ],
+  "group 223: K200_revisit_share_dsur (+1)": [
+   "K200_revisit_share_dsur",
+   "K200_mv_new_share_dsur"
+  ],
+  "group 224: K100_revisit_share_dsur (+1)": [
+   "K100_revisit_share_dsur",
+   "K100_mv_new_share_dsur"
+  ],
+  "group 225: K50_revisit_share_dsur (+1)": [
+   "K50_revisit_share_dsur",
+   "K50_mv_new_share_dsur"
+  ],
+  "group 226: K12_revisit_share_dsur (+1)": [
+   "K12_revisit_share_dsur",
+   "K12_mv_new_share_dsur"
+  ],
+  "group 229: sent_rqa5_far_share_dsur (+1)": [
+   "sent_rqa5_far_share_dsur",
+   "sent_rqa10_far_share_dsur"
+  ],
+  "group 233: lin_r2 (+1)": [
+   "lin_r2",
+   "lin_r2_ex"
+  ],
+  "group 235: sent_sp_R8_tr_dsur (+1)": [
+   "sent_sp_R8_tr_dsur",
+   "sent_sp_R8_in_over_tr_dsur"
+  ],
+  "group 238: p32_rqa10_DET_dsur (+1)": [
+   "p32_rqa10_DET_dsur",
+   "p32_rqa10_LAM_dsur"
+  ],
+  "group 241: p32_rqa5_L_dsur (+1)": [
+   "p32_rqa5_L_dsur",
+   "p32_rqa5_ENTR_dsur"
+  ],
+  "group 242: p32_rqa10_L_dsur (+1)": [
+   "p32_rqa10_L_dsur",
+   "p32_rqa10_ENTR_dsur"
+  ],
+  "group 250: op_dev_ratio (+1)": [
+   "op_dev_ratio",
+   "op_var_ratio"
+  ],
+  "group 262: sent_st_km_k (+1)": [
+   "sent_st_km_k",
+   "sent_st_km_k_dsur"
+  ],
+  "group 263: sent_st_bc_max (+1)": [
+   "sent_st_bc_max",
+   "sent_st_bc_max_dsur"
+  ],
+  "group 264: sent_st_bc_mean (+1)": [
+   "sent_st_bc_mean",
+   "sent_st_bc_mean_dsur"
+  ],
+  "group 273: st_hd_max_place_share (+1)": [
+   "st_hd_max_place_share",
+   "st_hd_place_entropy"
+  ],
+  "group 274: st_hd_places_per1k_dsur (+1)": [
+   "st_hd_places_per1k",
+   "st_hd_places_per1k_dsur"
+  ],
+  "group 276: st_hd_transits_per1k (+2)": [
+   "st_hd_visit_tok",
+   "st_hd_transits_per1k",
+   "st_hd_tr_old_per1k"
+  ],
+  "group 280: st_hd_n_places (+1)": [
+   "st_hd_n_places",
+   "st_hd_n_visits"
+  ],
+  "group 281: st_hd_visits_per1k_dsur (+2)": [
+   "st_hd_n_visits_dsur",
+   "st_hd_visits_per1k",
+   "st_hd_visits_per1k_dsur"
+  ],
+  "group 283: st_hd_tr_new (+1)": [
+   "st_hd_tr_new",
+   "st_hd_ans_others_after"
+  ],
+  "group 286: st_hd_time_in_places (+1)": [
+   "st_hd_time_in_places",
+   "st_hd_time_in_places_dsur"
+  ],
+  "group 291: st_hd_tr_straight (+3)": [
+   "st_hd_tr_len",
+   "st_hd_tr_tok",
+   "st_hd_tr_straight",
+   "st_hd_tr_speed"
+  ],
+  "group 292: st_hd_tr_same_per1k (+2)": [
+   "st_hd_tr_same",
+   "st_hd_tr_same_per1k",
+   "st_hd_tr_same_share"
+  ],
+  "group 299: coherence (+1)": [
+   "coherence",
+   "cumturns"
+  ],
+  "group 300: coherence_ex (+1)": [
+   "coherence_ex",
+   "cumturns_ex"
+  ],
+  "group 301: cl3_dwell_ent (+2)": [
+   "cl3_switch",
+   "cl3_dwell_ent",
+   "cl3_revisit"
+  ],
+  "group 302: cl_dwell_ent (+2)": [
+   "cl_switch",
+   "cl_dwell_ent",
+   "cl_revisit"
+  ],
+  "group 305: shrink (+1)": [
+   "shrink",
+   "shrink_ex"
+  ],
+  "group 308: sent_sp_ans_visits_dsur (+1)": [
+   "sent_sp_ans_visits_dsur",
+   "sent_sp_ans_exits_dsur"
+  ],
+  "group 309: sent_sp_ans_visits (+1)": [
+   "sent_sp_ans_visits",
+   "sent_sp_ans_exits"
+  ],
+  "group 310: sent_sp_tr_same_dsur (+1)": [
+   "sent_sp_tr_same_dsur",
+   "sent_sp_tr_same_per1k_dsur"
+  ],
+  "group 311: sent_sp_transits_per1k_dsur (+5)": [
+   "sent_sp_n_visits_dsur",
+   "sent_sp_visits_per1k_dsur",
+   "sent_sp_visit_len_dsur",
+   "sent_sp_visit_tok_dsur",
+   "sent_sp_n_transits_dsur",
+   "sent_sp_transits_per1k_dsur"
+  ],
+  "group 313: sent_sp_visits_per1k (+2)": [
+   "sent_sp_visits_per1k",
+   "sent_sp_visit_tok",
+   "sent_sp_transits_per1k"
+  ],
+  "group 317: sent_sp_jitter_in_rel (+1)": [
+   "sent_sp_jitter_in_rel",
+   "sent_sp_jitter_in_rel_dsur"
+  ],
+  "group 318: sent_sp_tr_straight (+1)": [
+   "sent_sp_tr_straight",
+   "sent_sp_tr_speed"
+  ],
+  "group 319: sent_sp_tr_straight_dsur (+1)": [
+   "sent_sp_tr_straight_dsur",
+   "sent_sp_tr_speed_dsur"
+  ],
+  "group 320: sent_sp_tr_len (+2)": [
+   "sent_sp_time_in_places",
+   "sent_sp_tr_len",
+   "sent_sp_tr_tok"
+  ],
+  "group 321: sent_sp_tr_len_dsur (+1)": [
+   "sent_sp_tr_len_dsur",
+   "sent_sp_tr_tok_dsur"
+  ],
+  "group 326: p32_sp1_mom_places_after_dsur (+1)": [
+   "p32_sp1_mom_places_after_dsur",
+   "p32_sp1_mom_new_after_dsur"
+  ],
+  "group 327: p32_sp1_places_per1k (+1)": [
+   "p32_sp1_places_per1k",
+   "p32_sp1_tr_new_per1k"
+  ],
+  "group 328: p32_sp1_n_places_dsur (+3)": [
+   "p32_sp1_n_places_dsur",
+   "p32_sp1_places_per1k_dsur",
+   "p32_sp1_tr_new_dsur",
+   "p32_sp1_tr_new_per1k_dsur"
+  ],
+  "group 329: p32_sp1_tr_straight_dsur (+1)": [
+   "p32_sp1_tr_straight_dsur",
+   "p32_sp1_tr_speed_dsur"
+  ],
+  "group 330: p32_sp1_tr_straight (+1)": [
+   "p32_sp1_tr_straight",
+   "p32_sp1_tr_speed"
+  ],
+  "group 333: p32_sp1_transits_per1k (+2)": [
+   "p32_sp1_visits_per1k",
+   "p32_sp1_time_in_places",
+   "p32_sp1_transits_per1k"
+  ],
+  "group 334: p32_sp1_n_visits_dsur (+1)": [
+   "p32_sp1_n_visits_dsur",
+   "p32_sp1_n_transits_dsur"
+  ],
+  "group 335: p32_sp1_transits_per1k_dsur (+2)": [
+   "p32_sp1_visits_per1k_dsur",
+   "p32_sp1_time_in_places_dsur",
+   "p32_sp1_transits_per1k_dsur"
+  ],
+  "group 336: p32_sp1_tr_len (+1)": [
+   "p32_sp1_tr_len",
+   "p32_sp1_tr_tok"
+  ],
+  "group 337: p32_sp1_tr_len_dsur (+1)": [
+   "p32_sp1_tr_len_dsur",
+   "p32_sp1_tr_tok_dsur"
+  ],
+  "group 343: p32_hd_tr_len (+3)": [
+   "p32_hd_tr_len",
+   "p32_hd_tr_tok",
+   "p32_hd_tr_straight",
+   "p32_hd_tr_speed"
+  ],
+  "group 344: p32_hd_tr_same_share (+1)": [
+   "p32_hd_tr_same_share",
+   "p32_hd_tr_old_share"
+  ],
+  "group 350: p32_hd_places_per1k (+1)": [
+   "p32_hd_places_per1k",
+   "p32_hd_places_per1k_dsur"
+  ],
+  "group 351: p32_hd_visits_per1k (+1)": [
+   "p32_hd_visits_per1k",
+   "p32_hd_visits_per1k_dsur"
+  ],
+  "group 352: p32_hd_n_places (+1)": [
+   "p32_hd_n_places",
+   "p32_hd_n_visits"
+  ],
+  "group 353: p32_hd_n_places_dsur (+1)": [
+   "p32_hd_n_places_dsur",
+   "p32_hd_n_visits_dsur"
+  ],
+  "group 356: p32_hd_visit_len (+1)": [
+   "p32_hd_visit_len",
+   "p32_hd_visit_tok"
+  ],
+  "group 357: p32_hd_transits_per1k (+1)": [
+   "p32_hd_transits_per1k",
+   "p32_hd_tr_old_per1k"
+  ],
+  "group 362: p32_st_hd_k (+1)": [
+   "p32_st_hd_k",
+   "p32_st_hd_k_dsur"
+  ],
+  "group 363: p32_hd_ans_exits (+2)": [
+   "p32_hd_tr_new_share",
+   "p32_hd_ans_visits",
+   "p32_hd_ans_exits"
+  ],
+  "group 365: p32_hd_tr_new (+1)": [
+   "p32_hd_tr_new",
+   "p32_hd_ans_others_after"
+  ],
+  "group 366: p32_hd_n_transits (+1)": [
+   "p32_hd_n_transits",
+   "p32_hd_tr_old"
+  ],
+  "group 371: Cp36_LAM_trend_q0.2 (+3)": [
+   "C36_DET_trend_q0.2",
+   "C36_LAM_trend_q0.2",
+   "Cp36_DET_trend_q0.2",
+   "Cp36_LAM_trend_q0.2"
+  ],
+  "group 372: Cp36_LAM_trend_q0.1 (+3)": [
+   "C36_LAM_trend_q0.05",
+   "C36_LAM_trend_q0.1",
+   "Cp36_LAM_trend_q0.05",
+   "Cp36_LAM_trend_q0.1"
+  ],
+  "group 373: C36_DET_trend_q0.1 (+1)": [
+   "C36_DET_trend_q0.1",
+   "Cp36_DET_trend_q0.1"
+  ],
+  "group 374: C36_DET_trend_q0.05 (+1)": [
+   "C36_DET_trend_q0.05",
+   "Cp36_DET_trend_q0.05"
+  ],
+  "group 375: Dp36_rho_time (+1)": [
+   "D36_rho_time",
+   "Dp36_rho_time"
+  ],
+  "group 382: sent_sp1_R8_in_dsur (+1)": [
+   "sent_sp1_R8_in_dsur",
+   "sent_sp1_R8_in_over_tr_dsur"
+  ],
+  "group 383: sent_sp1_R8_in (+1)": [
+   "sent_sp1_R8_in",
+   "sent_sp1_R8_in_over_tr"
+  ],
+  "group 389: sent_sp1_ans_visits_dsur (+1)": [
+   "sent_sp1_ans_visits_dsur",
+   "sent_sp1_ans_exits_dsur"
+  ],
+  "group 390: sent_sp1_ans_visits (+1)": [
+   "sent_sp1_ans_visits",
+   "sent_sp1_ans_exits"
+  ],
+  "group 393: sent_sp1_max_place_share_dsur (+1)": [
+   "sent_sp1_max_place_share_dsur",
+   "sent_sp1_place_entropy_dsur"
+  ],
+  "group 394: sent_sp1_n_places_dsur (+3)": [
+   "sent_sp1_n_places_dsur",
+   "sent_sp1_places_per1k_dsur",
+   "sent_sp1_tr_new_dsur",
+   "sent_sp1_tr_new_per1k_dsur"
+  ],
+  "group 396: sent_sp1_tr_same_share (+1)": [
+   "sent_sp1_tr_same_share",
+   "sent_sp1_same"
+  ],
+  "group 397: sent_sp1_tr_new_share (+1)": [
+   "sent_sp1_tr_new_share",
+   "sent_sp1_ret"
+  ],
+  "group 399: sent_sp1_tr_same_share_dsur (+1)": [
+   "sent_sp1_tr_same_share_dsur",
+   "sent_sp1_tr_new_share_dsur"
+  ],
+  "group 400: sent_sp1_same_dsur (+1)": [
+   "sent_sp1_same_dsur",
+   "sent_sp1_same_z"
+  ],
+  "group 401: sent_sp1_ret_dsur (+1)": [
+   "sent_sp1_ret_dsur",
+   "sent_sp1_ret_z"
+  ],
+  "group 402: sent_sp1_tr_same_dsur (+1)": [
+   "sent_sp1_tr_same_dsur",
+   "sent_sp1_tr_same_per1k_dsur"
+  ],
+  "group 403: sent_sp1_ppp_dsur (+1)": [
+   "sent_sp1_ppp_dsur",
+   "sent_sp1_ppp_z"
+  ],
+  "group 404: sent_sp1_tr_same (+1)": [
+   "sent_sp1_tr_same",
+   "sent_sp1_ppp"
+  ],
+  "group 409: sent_sp1_tr_straight (+1)": [
+   "sent_sp1_tr_straight",
+   "sent_sp1_tr_speed"
+  ],
+  "group 410: sent_sp1_tr_straight_dsur (+1)": [
+   "sent_sp1_tr_straight_dsur",
+   "sent_sp1_tr_speed_dsur"
+  ],
+  "group 411: sent_sp1_tr_len_dsur (+1)": [
+   "sent_sp1_tr_len_dsur",
+   "sent_sp1_tr_tok_dsur"
+  ],
+  "group 412: sent_sp1_tr_len (+1)": [
+   "sent_sp1_tr_len",
+   "sent_sp1_tr_tok"
+  ],
+  "group 413: sent_sp1_tr_old_share (+3)": [
+   "sent_sp1_tr_old",
+   "sent_sp1_tr_old_per1k",
+   "sent_sp1_tr_old_share",
+   "sent_sp1_old"
+  ],
+  "group 414: sent_sp1_old_dsur (+1)": [
+   "sent_sp1_old_dsur",
+   "sent_sp1_old_z"
+  ],
+  "group 415: sent_sp1_tr_old_per1k_dsur (+2)": [
+   "sent_sp1_tr_old_dsur",
+   "sent_sp1_tr_old_per1k_dsur",
+   "sent_sp1_tr_old_share_dsur"
+  ],
+  "group 416: sent_sp1_visits_per1k (+2)": [
+   "sent_sp1_visits_per1k",
+   "sent_sp1_time_in_places",
+   "sent_sp1_transits_per1k"
+  ],
+  "group 417: sent_sp1_n_visits_dsur (+1)": [
+   "sent_sp1_n_visits_dsur",
+   "sent_sp1_n_transits_dsur"
+  ],
+  "group 418: sent_sp1_visits_per1k_dsur (+2)": [
+   "sent_sp1_visits_per1k_dsur",
+   "sent_sp1_time_in_places_dsur",
+   "sent_sp1_transits_per1k_dsur"
+  ],
+  "group 421: cand_switch (+10)": [
+   "cand_distinct",
+   "cand_agree",
+   "cand_switch",
+   "other_after",
+   "other_distinct_after",
+   "other_after_per1k",
+   "switch_after",
+   "decided_share_of_check",
+   "af_cand_distinct",
+   "af_cand_agree",
+   "af_cand_switch"
+  ],
+  "group 424: conf_first_mean_logp (+5)": [
+   "conf_first_mean_logp",
+   "conf_first_min_p",
+   "conf_first_first_p",
+   "conf_first_ent",
+   "conf_first_margin",
+   "conf_boxed_minus_first"
+  ],
+  "group 425: conf_boxed_mean_logp (+4)": [
+   "conf_boxed_mean_logp",
+   "conf_boxed_min_p",
+   "conf_boxed_first_p",
+   "conf_boxed_ent",
+   "conf_boxed_margin"
+  ],
+  "group 426: ans_digits (+1)": [
+   "ans_digits",
+   "ans_log10"
+  ],
+  "group 429: moment_char (+4)": [
+   "final_first_rel",
+   "moment_char",
+   "moment_tok",
+   "log_search",
+   "af_final_first_rel"
+  ],
+  "group 433: p8_sp1_ans_exits_dsur (+1)": [
+   "p8_sp1_ans_visits_dsur",
+   "p8_sp1_ans_exits_dsur"
+  ],
+  "group 434: p8_sp1_ans_visits (+1)": [
+   "p8_sp1_ans_visits",
+   "p8_sp1_ans_exits"
+  ],
+  "group 435: p8_sp1_ret_win (+1)": [
+   "p8_sp1_ret_win",
+   "p8_sp1_same_win"
+  ],
+  "group 437: p8_sp1_max_place_share_dsur (+1)": [
+   "p8_sp1_max_place_share_dsur",
+   "p8_sp1_place_entropy_dsur"
+  ],
+  "group 439: p8_sp1_tr_new_share (+2)": [
+   "p8_sp1_tr_new_share",
+   "p8_sp1_ret",
+   "p8_sp1_ppp"
+  ],
+  "group 440: p8_sp1_tr_same (+1)": [
+   "p8_sp1_tr_same",
+   "p8_sp1_tr_same_dsur"
+  ],
+  "group 441: p8_sp1_ppp_z (+3)": [
+   "p8_sp1_ret_dsur",
+   "p8_sp1_ret_z",
+   "p8_sp1_ppp_dsur",
+   "p8_sp1_ppp_z"
+  ],
+  "group 442: p8_sp1_same_z (+1)": [
+   "p8_sp1_same_dsur",
+   "p8_sp1_same_z"
+  ],
+  "group 443: p8_sp1_tr_same_per1k (+3)": [
+   "p8_sp1_tr_same_per1k",
+   "p8_sp1_tr_same_per1k_dsur",
+   "p8_sp1_tr_same_share",
+   "p8_sp1_same"
+  ],
+  "group 446: p8_sp1_tr_speed_dsur (+3)": [
+   "p8_sp1_tr_straight",
+   "p8_sp1_tr_straight_dsur",
+   "p8_sp1_tr_speed",
+   "p8_sp1_tr_speed_dsur"
+  ],
+  "group 447: p8_sp1_places_per1k (+1)": [
+   "p8_sp1_places_per1k",
+   "p8_sp1_tr_new_per1k"
+  ],
+  "group 448: p8_sp1_n_places_dsur (+1)": [
+   "p8_sp1_n_places_dsur",
+   "p8_sp1_tr_new_dsur"
+  ],
+  "group 449: p8_sp1_places_per1k_dsur (+1)": [
+   "p8_sp1_places_per1k_dsur",
+   "p8_sp1_tr_new_per1k_dsur"
+  ],
+  "group 450: p8_sp1_tr_len_dsur (+1)": [
+   "p8_sp1_tr_len_dsur",
+   "p8_sp1_tr_tok_dsur"
+  ],
+  "group 451: p8_sp1_tr_len (+1)": [
+   "p8_sp1_tr_len",
+   "p8_sp1_tr_tok"
+  ],
+  "group 452: p8_sp1_transits_per1k (+5)": [
+   "p8_sp1_visits_per1k",
+   "p8_sp1_visits_per1k_dsur",
+   "p8_sp1_time_in_places",
+   "p8_sp1_time_in_places_dsur",
+   "p8_sp1_transits_per1k",
+   "p8_sp1_transits_per1k_dsur"
+  ],
+  "group 454: turn_deg (+1)": [
+   "turn_deg",
+   "vacf1"
+  ],
+  "group 457: K200_mv_back_share_dsur (+1)": [
+   "K200_mv_back_share_dsur",
+   "K200_mv_old_share_dsur"
+  ],
+  "group 459: K50_mv_old_share_dsur (+1)": [
+   "K50_mv_back_share_dsur",
+   "K50_mv_old_share_dsur"
+  ],
+  "group 461: K100_mv_back_share_dsur (+1)": [
+   "K100_mv_back_share_dsur",
+   "K100_mv_old_share_dsur"
+  ],
+  "group 463: st_sp1_ans_visits_dsur (+1)": [
+   "st_sp1_ans_visits_dsur",
+   "st_sp1_ans_exits_dsur"
+  ],
+  "group 464: st_sp1_ans_visits (+1)": [
+   "st_sp1_ans_visits",
+   "st_sp1_ans_exits"
+  ],
+  "group 467: st_sp1_tr_same_dsur (+1)": [
+   "st_sp1_tr_same_dsur",
+   "st_sp1_tr_same_per1k_dsur"
+  ],
+  "group 470: st_sp1_max_place_share_dsur (+1)": [
+   "st_sp1_max_place_share_dsur",
+   "st_sp1_place_entropy_dsur"
+  ],
+  "group 471: st_sp1_mom_places_after_dsur (+1)": [
+   "st_sp1_mom_places_after_dsur",
+   "st_sp1_mom_new_after_dsur"
+  ],
+  "group 472: st_sp1_tr_new_per1k_dsur (+4)": [
+   "st_sp1_n_places_dsur",
+   "st_sp1_places_per1k_dsur",
+   "st_sp1_tr_new_dsur",
+   "st_sp1_tr_new_per1k_dsur",
+   "st_sp1_tr_new_share_dsur"
+  ],
+  "group 479: sent_sp_max_place_share_dsur (+1)": [
+   "sent_sp_max_place_share_dsur",
+   "sent_sp_place_entropy_dsur"
+  ],
+  "group 480: sent_sp_mom_tr_old_share_dsur (+2)": [
+   "sent_sp_mom_returns_dsur",
+   "sent_sp_mom_tr_same_share_dsur",
+   "sent_sp_mom_tr_old_share_dsur"
+  ],
+  "group 481: sent_sp_tr_old_share_dsur (+5)": [
+   "sent_sp_tr_same_share_dsur",
+   "sent_sp_tr_old_dsur",
+   "sent_sp_tr_old_per1k_dsur",
+   "sent_sp_tr_old_share_dsur",
+   "sent_sp_same_dsur",
+   "sent_sp_old_dsur"
+  ],
+  "group 482: sent_sp_ppp_dsur (+1)": [
+   "sent_sp_ppp_dsur",
+   "sent_sp_ppp_z"
+  ],
+  "group 483: sent_sp_mom_new_after_dsur (+2)": [
+   "sent_sp_mom_places_after_dsur",
+   "sent_sp_mom_new_after_dsur",
+   "sent_sp_mom_tr_new_share_dsur"
+  ],
+  "group 484: sent_sp_tr_new_per1k_dsur (+5)": [
+   "sent_sp_n_places_dsur",
+   "sent_sp_places_per1k_dsur",
+   "sent_sp_tr_new_dsur",
+   "sent_sp_tr_new_per1k_dsur",
+   "sent_sp_tr_new_share_dsur",
+   "sent_sp_ans_others_after_dsur"
+  ],
+  "group 495: p32_sp_max_place_share_dsur (+1)": [
+   "p32_sp_max_place_share_dsur",
+   "p32_sp_place_entropy_dsur"
+  ],
+  "group 496: p32_sp_n_visits_dsur (+1)": [
+   "p32_sp_n_visits_dsur",
+   "p32_sp_n_transits_dsur"
+  ],
+  "group 497: p32_sp_transits_per1k_dsur (+4)": [
+   "p32_sp_visits_per1k_dsur",
+   "p32_sp_visit_len_dsur",
+   "p32_sp_visit_tok_dsur",
+   "p32_sp_transits_per1k_dsur",
+   "p32_sp_mom_tr_per1k_dsur"
+  ],
+  "group 498: p32_sp_time_in_places (+1)": [
+   "p32_sp_time_in_places",
+   "p32_sp_time_in_places_dsur"
+  ],
+  "group 499: p32_sp_tr_len (+5)": [
+   "p32_sp_tr_len",
+   "p32_sp_tr_len_dsur",
+   "p32_sp_tr_tok",
+   "p32_sp_tr_tok_dsur",
+   "p32_sp_tr_straight",
+   "p32_sp_tr_straight_dsur"
+  ],
+  "group 502: p32_sp_tr_same_dsur (+1)": [
+   "p32_sp_tr_same",
+   "p32_sp_tr_same_dsur"
+  ],
+  "group 504: p32_sp_tr_same_share (+3)": [
+   "p32_sp_tr_same_per1k",
+   "p32_sp_tr_same_share",
+   "p32_sp_mom_tr_same_share",
+   "p32_sp_same"
+  ],
+  "group 505: p32_sp_tr_same_share_dsur (+2)": [
+   "p32_sp_tr_same_share_dsur",
+   "p32_sp_mom_tr_same_share_dsur",
+   "p32_sp_same_dsur"
+  ],
+  "group 507: st_rqa5_far_share_dsur (+1)": [
+   "st_rqa5_far_share_dsur",
+   "st_rqa10_far_share_dsur"
+  ],
+  "group 508: p32_rqa5_far_share_dsur (+1)": [
+   "p32_rqa5_far_share_dsur",
+   "p32_rqa10_far_share_dsur"
+  ],
+  "group 509: p32_sp_tr_old_share (+3)": [
+   "p32_sp_tr_old_per1k",
+   "p32_sp_tr_old_share",
+   "p32_sp_mom_tr_old_share",
+   "p32_sp_old"
+  ],
+  "group 510: p32_sp_tr_old_dsur (+1)": [
+   "p32_sp_tr_old_dsur",
+   "p32_sp_tr_old_per1k_dsur"
+  ],
+  "group 511: p32_sp_tr_old_share_dsur (+2)": [
+   "p32_sp_tr_old_share_dsur",
+   "p32_sp_mom_tr_old_share_dsur",
+   "p32_sp_old_dsur"
+  ],
+  "group 513: p32_sp_tr_new_share (+2)": [
+   "p32_sp_tr_new_share",
+   "p32_sp_mom_tr_new_share",
+   "p32_sp_ret"
+  ],
+  "group 514: p32_sp_n_places_dsur (+5)": [
+   "p32_sp_n_places_dsur",
+   "p32_sp_places_per1k_dsur",
+   "p32_sp_tr_new_dsur",
+   "p32_sp_tr_new_per1k_dsur",
+   "p32_sp_mom_places_after_dsur",
+   "p32_sp_mom_new_after_dsur"
+  ],
+  "group 515: p32_sp_tr_new_share_dsur (+1)": [
+   "p32_sp_tr_new_share_dsur",
+   "p32_sp_ret_dsur"
+  ],
+  "group 517: p32_sp_ppp_z (+2)": [
+   "p32_sp_ret_z",
+   "p32_sp_ppp_dsur",
+   "p32_sp_ppp_z"
+  ],
+  "group 519: p8_sp_ans_visits_dsur (+1)": [
+   "p8_sp_ans_visits_dsur",
+   "p8_sp_ans_exits_dsur"
+  ],
+  "group 520: p8_sp_ans_visits (+1)": [
+   "p8_sp_ans_visits",
+   "p8_sp_ans_exits"
+  ],
+  "group 522: turn_deg_ex (+1)": [
+   "turn_deg_ex",
+   "vacf1_ex"
+  ],
+  "group 524: K12_mv_old_share (+1)": [
+   "K12_mv_back_share",
+   "K12_mv_old_share"
+  ],
+  "group 526: gmm_wid_big_o1 (+1)": [
+   "gmm_wid_big_o1",
+   "gmm_r8c_big_o1"
+  ],
+  "group 527: gmm_wid_big_o0 (+1)": [
+   "gmm_wid_big_o0",
+   "gmm_r8c_big_o0"
+  ],
+  "group 528: gmm_wid_big_o2 (+1)": [
+   "gmm_wid_big_o2",
+   "gmm_r8c_big_o2"
+  ],
+  "group 531: p8_sp_jitter_in_rel (+1)": [
+   "p8_sp_jitter_in_rel",
+   "p8_sp_jitter_in_rel_dsur"
+  ],
+  "group 532: p8_sp1_jitter_in_rel (+3)": [
+   "p8_sp1_jitter_in_rel",
+   "p8_sp1_jitter_in_rel_dsur",
+   "p8_sp1_jitter_in_over_tr",
+   "p8_sp1_jitter_in_over_tr_dsur"
+  ],
+  "group 534: sent_sp1_jitter_in_rel_dsur (+3)": [
+   "sent_sp1_jitter_in_rel",
+   "sent_sp1_jitter_in_rel_dsur",
+   "sent_sp1_jitter_in_over_tr",
+   "sent_sp1_jitter_in_over_tr_dsur"
+  ],
+  "group 539: sent_sp1_visit_len (+1)": [
+   "sent_sp1_visit_len",
+   "sent_sp1_visit_len_dsur"
+  ],
+  "group 544: sent_rqa10_L_dsur (+3)": [
+   "sent_rqa5_L_dsur",
+   "sent_rqa5_ENTR_dsur",
+   "sent_rqa10_L_dsur",
+   "sent_rqa10_ENTR_dsur"
+  ],
+  "group 545: sent_rqa10_TT_dsur (+1)": [
+   "sent_rqa5_TT_dsur",
+   "sent_rqa10_TT_dsur"
+  ],
+  "group 546: sent_rqa10_ENTR (+5)": [
+   "sent_rqa5_L",
+   "sent_rqa5_ENTR",
+   "sent_rqa5_TT",
+   "sent_rqa10_L",
+   "sent_rqa10_ENTR",
+   "sent_rqa10_TT"
+  ],
+  "group 547: sent_rqa10_DET (+3)": [
+   "sent_rqa5_DET",
+   "sent_rqa5_LAM",
+   "sent_rqa10_DET",
+   "sent_rqa10_LAM"
+  ],
+  "group 548: sent_rqa5_LAM_dsur (+1)": [
+   "sent_rqa5_LAM_dsur",
+   "sent_rqa10_LAM_dsur"
+  ],
+  "group 549: sent_rqa5_DET_dsur (+1)": [
+   "sent_rqa5_DET_dsur",
+   "sent_rqa10_DET_dsur"
+  ],
+  "group 550: p32_sp_separation (+1)": [
+   "p32_sp_separation",
+   "p32_sp_separation_dsur"
+  ],
+  "group 551: p8_sp1_visit_len (+3)": [
+   "p8_sp1_visit_len",
+   "p8_sp1_visit_len_dsur",
+   "p8_sp1_visit_tok",
+   "p8_sp1_visit_tok_dsur"
+  ],
+  "group 556: p32_sp1_jitter_in_over_tr_dsur (+3)": [
+   "p32_sp1_jitter_in_rel",
+   "p32_sp1_jitter_in_rel_dsur",
+   "p32_sp1_jitter_in_over_tr",
+   "p32_sp1_jitter_in_over_tr_dsur"
+  ],
+  "group 557: p32_sp1_radius_place_rel_dsur (+1)": [
+   "p32_sp1_radius_place_rel_dsur",
+   "p32_sp1_radius_visit_rel_dsur"
+  ],
+  "group 558: p8_st_gmm_w_entropy_dsur (+1)": [
+   "p8_st_gmm_w_entropy_dsur",
+   "p8_st_gmm_w_max_dsur"
+  ],
+  "group 559: p8_st_gmm_w_entropy (+1)": [
+   "p8_st_gmm_w_entropy",
+   "p8_st_gmm_w_max"
+  ],
+  "group 569: p8_st_hd_k (+1)": [
+   "p8_st_hd_k",
+   "p8_st_hd_k_dsur"
+  ],
+  "group 570: p8_hd_time_in_places (+1)": [
+   "p8_hd_time_in_places",
+   "p8_hd_time_in_places_dsur"
+  ],
+  "group 571: p8_hd_places_per1k_dsur (+3)": [
+   "p8_hd_places_per1k",
+   "p8_hd_places_per1k_dsur",
+   "p8_hd_visits_per1k",
+   "p8_hd_visits_per1k_dsur"
+  ],
+  "group 572: p8_st_hd_noise (+1)": [
+   "p8_st_hd_noise",
+   "p8_st_hd_noise_dsur"
+  ],
+  "group 573: p32_hd_time_in_places (+1)": [
+   "p32_hd_time_in_places",
+   "p32_hd_time_in_places_dsur"
+  ],
+  "group 576: sent_st_hd_noise (+1)": [
+   "sent_st_hd_noise",
+   "sent_st_hd_noise_dsur"
+  ],
+  "group 577: sent_hd_places_per1k_dsur (+3)": [
+   "sent_hd_places_per1k",
+   "sent_hd_places_per1k_dsur",
+   "sent_hd_visits_per1k",
+   "sent_hd_visits_per1k_dsur"
+  ],
+  "group 578: sent_hd_time_in_places (+1)": [
+   "sent_hd_time_in_places",
+   "sent_hd_time_in_places_dsur"
+  ],
+  "group 579: sent_hd_n_places (+3)": [
+   "sent_hd_n_places",
+   "sent_hd_n_places_dsur",
+   "sent_hd_n_visits",
+   "sent_hd_n_visits_dsur"
+  ],
+  "group 580: cand_first_final_rel (+1)": [
+   "cand_first_final_rel",
+   "af_cand_first_final_rel"
+  ],
+  "group 581: cand_n (+2)": [
+   "cand_n",
+   "cands_after",
+   "af_cand_n"
+  ],
+  "group 598: gmm_wid_min_o1 (+1)": [
+   "gmm_wid_min_o1",
+   "gmm_r8c_min_o1"
+  ],
+  "group 600: gmm_wid_min_o3 (+2)": [
+   "gmm_wid_min_o3",
+   "gmm_wid_cv_o3",
+   "gmm_r8c_min_o3"
+  ],
+  "group 601: gmm_wid_min_o2 (+2)": [
+   "gmm_wid_min_o2",
+   "gmm_wid_cv_o2",
+   "gmm_r8c_min_o2"
+  ],
+  "group 602: gmm_r8c_min_o5 (+1)": [
+   "gmm_wid_min_o5",
+   "gmm_r8c_min_o5"
+  ],
+  "group 603: gmm_wid_min_o4 (+2)": [
+   "gmm_wid_min_o4",
+   "gmm_wid_cv_o4",
+   "gmm_r8c_min_o4"
+  ],
+  "group 604: gmm_wid_min_o7 (+2)": [
+   "gmm_wid_min_o7",
+   "gmm_wid_cv_o7",
+   "gmm_r8c_min_o7"
+  ],
+  "group 605: gmm_wid_min_o6 (+1)": [
+   "gmm_wid_min_o6",
+   "gmm_r8c_min_o6"
+  ],
+  "group 606: gmm_wid_min_o0 (+1)": [
+   "gmm_wid_min_o0",
+   "gmm_r8c_min_o0"
+  ],
+  "group 607: km6_r8c_min_o0 (+7)": [
+   "km6_r8c_min_o0",
+   "km6_r8c_min_o1",
+   "km6_r8c_min_o2",
+   "km6_r8c_min_o3",
+   "km6_r8c_min_o4",
+   "km6_r8c_min_o5",
+   "km6_r8c_min_o6",
+   "km6_r8c_min_o7"
+  ],
+  "group 608: km8_r8c_min_o6 (+2)": [
+   "km8_r8c_min_o5",
+   "km8_r8c_min_o6",
+   "km8_r8c_min_o7"
+  ],
+  "group 609: km6_wid_min_o7 (+7)": [
+   "km6_wid_min_o0",
+   "km6_wid_min_o1",
+   "km6_wid_min_o2",
+   "km6_wid_min_o3",
+   "km6_wid_min_o4",
+   "km6_wid_min_o5",
+   "km6_wid_min_o6",
+   "km6_wid_min_o7"
+  ],
+  "group 610: km8_wid_min_o6 (+2)": [
+   "km8_wid_min_o5",
+   "km8_wid_min_o6",
+   "km8_wid_min_o7"
+  ],
+  "group 611: km8_wid_min_o1 (+1)": [
+   "km8_wid_min_o1",
+   "km8_r8c_min_o1"
+  ],
+  "group 612: km8_wid_min_o3 (+1)": [
+   "km8_wid_min_o3",
+   "km8_r8c_min_o3"
+  ],
+  "group 613: km8_wid_min_o4 (+1)": [
+   "km8_wid_min_o4",
+   "km8_r8c_min_o4"
+  ],
+  "group 614: km8_wid_min_o2 (+1)": [
+   "km8_wid_min_o2",
+   "km8_r8c_min_o2"
+  ],
+  "group 615: km8_wid_min_o0 (+1)": [
+   "km8_wid_min_o0",
+   "km8_r8c_min_o0"
+  ],
+  "group 616: km2_r8c_min_o3 (+15)": [
+   "km2_wid_min_o0",
+   "km2_r8c_min_o0",
+   "km2_wid_min_o1",
+   "km2_r8c_min_o1",
+   "km2_wid_min_o2",
+   "km2_r8c_min_o2",
+   "km2_wid_min_o3",
+   "km2_r8c_min_o3",
+   "km2_wid_min_o4",
+   "km2_r8c_min_o4",
+   "km2_wid_min_o5",
+   "km2_r8c_min_o5",
+   "km2_wid_min_o6",
+   "km2_r8c_min_o6",
+   "km2_wid_min_o7",
+   "km2_r8c_min_o7"
+  ],
+  "group 617: km3_r8c_min_o1 (+15)": [
+   "km3_wid_min_o0",
+   "km3_r8c_min_o0",
+   "km3_wid_min_o1",
+   "km3_r8c_min_o1",
+   "km3_wid_min_o2",
+   "km3_r8c_min_o2",
+   "km3_wid_min_o3",
+   "km3_r8c_min_o3",
+   "km3_wid_min_o4",
+   "km3_r8c_min_o4",
+   "km3_wid_min_o5",
+   "km3_r8c_min_o5",
+   "km3_wid_min_o6",
+   "km3_r8c_min_o6",
+   "km3_wid_min_o7",
+   "km3_r8c_min_o7"
+  ],
+  "group 618: km4n_r8c_min_o3 (+15)": [
+   "km4_r8c_min_o0",
+   "km4_r8c_min_o1",
+   "km4_r8c_min_o2",
+   "km4_r8c_min_o3",
+   "km4_r8c_min_o4",
+   "km4_r8c_min_o5",
+   "km4_r8c_min_o6",
+   "km4_r8c_min_o7",
+   "km4n_r8c_min_o0",
+   "km4n_r8c_min_o1",
+   "km4n_r8c_min_o2",
+   "km4n_r8c_min_o3",
+   "km4n_r8c_min_o4",
+   "km4n_r8c_min_o5",
+   "km4n_r8c_min_o6",
+   "km4n_r8c_min_o7"
+  ],
+  "group 619: km4n_wid_min_o3 (+15)": [
+   "km4_wid_min_o0",
+   "km4_wid_min_o1",
+   "km4_wid_min_o2",
+   "km4_wid_min_o3",
+   "km4_wid_min_o4",
+   "km4_wid_min_o5",
+   "km4_wid_min_o6",
+   "km4_wid_min_o7",
+   "km4n_wid_min_o0",
+   "km4n_wid_min_o1",
+   "km4n_wid_min_o2",
+   "km4n_wid_min_o3",
+   "km4n_wid_min_o4",
+   "km4n_wid_min_o5",
+   "km4n_wid_min_o6",
+   "km4n_wid_min_o7"
+  ],
+  "group 620: km2_wid_cv_o3 (+7)": [
+   "km2_wid_cv_o0",
+   "km2_wid_cv_o1",
+   "km2_wid_cv_o2",
+   "km2_wid_cv_o3",
+   "km2_wid_cv_o4",
+   "km2_wid_cv_o5",
+   "km2_wid_cv_o6",
+   "km2_wid_cv_o7"
+  ],
+  "group 621: km3_wid_cv_o1 (+7)": [
+   "km3_wid_cv_o0",
+   "km3_wid_cv_o1",
+   "km3_wid_cv_o2",
+   "km3_wid_cv_o3",
+   "km3_wid_cv_o4",
+   "km3_wid_cv_o5",
+   "km3_wid_cv_o6",
+   "km3_wid_cv_o7"
+  ],
+  "group 622: km4n_wid_cv_o3 (+15)": [
+   "km4_wid_cv_o0",
+   "km4_wid_cv_o1",
+   "km4_wid_cv_o2",
+   "km4_wid_cv_o3",
+   "km4_wid_cv_o4",
+   "km4_wid_cv_o5",
+   "km4_wid_cv_o6",
+   "km4_wid_cv_o7",
+   "km4n_wid_cv_o0",
+   "km4n_wid_cv_o1",
+   "km4n_wid_cv_o2",
+   "km4n_wid_cv_o3",
+   "km4n_wid_cv_o4",
+   "km4n_wid_cv_o5",
+   "km4n_wid_cv_o6",
+   "km4n_wid_cv_o7"
+  ],
+  "group 623: gmm_wid_cv_o0 (+2)": [
+   "gmm_wid_cv_o0",
+   "gmm_wid_cv_o5",
+   "gmm_wid_cv_o6"
+  ],
+  "group 624: km6_wid_cv_o7 (+7)": [
+   "km6_wid_cv_o0",
+   "km6_wid_cv_o1",
+   "km6_wid_cv_o2",
+   "km6_wid_cv_o3",
+   "km6_wid_cv_o4",
+   "km6_wid_cv_o5",
+   "km6_wid_cv_o6",
+   "km6_wid_cv_o7"
+  ],
+  "group 625: km8_wid_cv_o6 (+7)": [
+   "km8_wid_cv_o0",
+   "km8_wid_cv_o1",
+   "km8_wid_cv_o2",
+   "km8_wid_cv_o3",
+   "km8_wid_cv_o4",
+   "km8_wid_cv_o5",
+   "km8_wid_cv_o6",
+   "km8_wid_cv_o7"
+  ],
+  "group 626: p8_sp1_R8_in_dsur (+1)": [
+   "p8_sp1_R8_in_dsur",
+   "p8_sp1_R8_in_over_tr_dsur"
+  ],
+  "group 627: p8_sp1_R8_in (+1)": [
+   "p8_sp1_R8_in",
+   "p8_sp1_R8_in_over_tr"
+  ],
+  "group 629: p32_sp1_R8_in_over_tr_dsur (+2)": [
+   "p32_sp1_R8_in_dsur",
+   "p32_sp1_R8_in_over_tr",
+   "p32_sp1_R8_in_over_tr_dsur"
+  ],
+  "group 632: share_word (+1)": [
+   "share_word",
+   "share_other"
+  ],
+  "group 636: share_digit (+1)": [
+   "share_digit",
+   "math_switch_rate"
+  ],
+  "group 640: p32_sp_jitter_in_rel (+1)": [
+   "p32_sp_jitter_in_rel",
+   "p32_sp_jitter_in_rel_dsur"
+  ],
+  "group 641: p32_sp_jitter_in_over_tr (+1)": [
+   "p32_sp_jitter_in_over_tr",
+   "p32_sp_jitter_in_over_tr_dsur"
+  ],
+  "group 642: ent_top5_share64 (+1)": [
+   "ent_top5_share64",
+   "sur_top5_share64"
+  ],
+  "group 643: ent_acf1 (+1)": [
+   "ent_acf1",
+   "ent_R4"
+  ],
+  "group 644: sur_R4 (+1)": [
+   "sur_R4",
+   "sur_acf1"
+  ],
+  "group 645: nll_R64 (+2)": [
+   "ent_R64",
+   "nll_R64",
+   "sur_R64"
+  ],
+  "group 646: sur_R16 (+4)": [
+   "ent_R8",
+   "nll_R8",
+   "ent_R16",
+   "sur_R8",
+   "sur_R16"
+  ],
+  "group 648: ent_last64 (+1)": [
+   "ent_last64",
+   "sur_last64"
+  ],
+  "group 649: R8_after (+1)": [
+   "R8_after",
+   "R8_post"
+  ],
+  "group 650: R8_ta_ratio (+1)": [
+   "R8_ta_ratio",
+   "R8_ta_diff"
+  ],
+  "group 653: km6_wid_big_o5 (+1)": [
+   "km6_wid_big_o5",
+   "km6_r8c_big_o5"
+  ],
+  "group 654: km6_wid_big_o1 (+1)": [
+   "km6_wid_big_o1",
+   "km6_r8c_big_o1"
+  ],
+  "group 655: km6_wid_big_o6 (+1)": [
+   "km6_wid_big_o6",
+   "km6_r8c_big_o6"
+  ],
+  "group 656: km6_wid_big_o7 (+1)": [
+   "km6_wid_big_o7",
+   "km6_r8c_big_o7"
+  ],
+  "group 657: km6_wid_big_o4 (+1)": [
+   "km6_wid_big_o4",
+   "km6_r8c_big_o4"
+  ],
+  "group 658: km6_wid_big_o0 (+1)": [
+   "km6_wid_big_o0",
+   "km6_r8c_big_o0"
+  ],
+  "group 659: km6_wid_big_o2 (+1)": [
+   "km6_wid_big_o2",
+   "km6_r8c_big_o2"
+  ],
+  "group 660: km6_wid_big_o3 (+1)": [
+   "km6_wid_big_o3",
+   "km6_r8c_big_o3"
+  ],
+  "group 661: km8_wid_big_o7 (+1)": [
+   "km8_wid_big_o7",
+   "km8_r8c_big_o7"
+  ],
+  "group 662: km8_wid_big_o4 (+1)": [
+   "km8_wid_big_o4",
+   "km8_r8c_big_o4"
+  ],
+  "group 663: km8_wid_big_o5 (+1)": [
+   "km8_wid_big_o5",
+   "km8_r8c_big_o5"
+  ],
+  "group 664: km8_wid_big_o6 (+1)": [
+   "km8_wid_big_o6",
+   "km8_r8c_big_o6"
+  ],
+  "group 665: km8_wid_big_o0 (+1)": [
+   "km8_wid_big_o0",
+   "km8_r8c_big_o0"
+  ],
+  "group 666: km8_wid_big_o2 (+1)": [
+   "km8_wid_big_o2",
+   "km8_r8c_big_o2"
+  ],
+  "group 667: km8_wid_big_o1 (+1)": [
+   "km8_wid_big_o1",
+   "km8_r8c_big_o1"
+  ],
+  "group 668: km8_wid_big_o3 (+1)": [
+   "km8_wid_big_o3",
+   "km8_r8c_big_o3"
+  ],
+  "group 673: km3_wid_big_o5 (+1)": [
+   "km3_wid_big_o5",
+   "km3_r8c_big_o5"
+  ],
+  "group 674: km3_wid_big_o1 (+1)": [
+   "km3_wid_big_o1",
+   "km3_r8c_big_o1"
+  ],
+  "group 675: km3_r8c_big_o7 (+5)": [
+   "km3_wid_big_o0",
+   "km3_r8c_big_o0",
+   "km3_wid_big_o6",
+   "km3_r8c_big_o6",
+   "km3_wid_big_o7",
+   "km3_r8c_big_o7"
+  ],
+  "group 676: km3_wid_big_o2 (+1)": [
+   "km3_wid_big_o2",
+   "km3_r8c_big_o2"
+  ],
+  "group 677: km3_r8c_big_o3 (+3)": [
+   "km3_wid_big_o3",
+   "km3_r8c_big_o3",
+   "km3_wid_big_o4",
+   "km3_r8c_big_o4"
+  ],
+  "group 678: km4n_wid_big_o3 (+1)": [
+   "km4n_wid_big_o3",
+   "km4n_r8c_big_o3"
+  ],
+  "group 679: km4n_wid_big_o5 (+1)": [
+   "km4n_wid_big_o5",
+   "km4n_r8c_big_o5"
+  ],
+  "group 680: km4n_wid_big_o6 (+1)": [
+   "km4n_wid_big_o6",
+   "km4n_r8c_big_o6"
+  ],
+  "group 681: km4n_wid_big_o2 (+1)": [
+   "km4n_wid_big_o2",
+   "km4n_r8c_big_o2"
+  ],
+  "group 682: km4n_wid_big_o1 (+1)": [
+   "km4n_wid_big_o1",
+   "km4n_r8c_big_o1"
+  ],
+  "group 683: km4n_wid_big_o4 (+1)": [
+   "km4n_wid_big_o4",
+   "km4n_r8c_big_o4"
+  ],
+  "group 684: km4n_wid_big_o0 (+1)": [
+   "km4n_wid_big_o0",
+   "km4n_r8c_big_o0"
+  ],
+  "group 685: km4n_wid_big_o7 (+1)": [
+   "km4n_wid_big_o7",
+   "km4n_r8c_big_o7"
+  ],
+  "group 686: km4_wid_big_o1 (+1)": [
+   "km4_wid_big_o1",
+   "km4_r8c_big_o1"
+  ],
+  "group 687: km4_wid_big_o0 (+1)": [
+   "km4_wid_big_o0",
+   "km4_r8c_big_o0"
+  ],
+  "group 688: km4_wid_big_o7 (+1)": [
+   "km4_wid_big_o7",
+   "km4_r8c_big_o7"
+  ],
+  "group 689: km4_wid_big_o2 (+1)": [
+   "km4_wid_big_o2",
+   "km4_r8c_big_o2"
+  ],
+  "group 690: km4_wid_big_o4 (+1)": [
+   "km4_wid_big_o4",
+   "km4_r8c_big_o4"
+  ],
+  "group 691: km4_wid_big_o3 (+1)": [
+   "km4_wid_big_o3",
+   "km4_r8c_big_o3"
+  ],
+  "group 692: km4_wid_big_o5 (+1)": [
+   "km4_wid_big_o5",
+   "km4_r8c_big_o5"
+  ],
+  "group 693: km4_wid_big_o6 (+1)": [
+   "km4_wid_big_o6",
+   "km4_r8c_big_o6"
+  ],
+  "group 694: km2_r8c_big_o5 (+5)": [
+   "km2_wid_big_o4",
+   "km2_r8c_big_o4",
+   "km2_wid_big_o5",
+   "km2_r8c_big_o5",
+   "km2_wid_big_o6",
+   "km2_r8c_big_o6"
+  ],
+  "group 695: km2_r8c_big_o1 (+5)": [
+   "km2_wid_big_o0",
+   "km2_r8c_big_o0",
+   "km2_wid_big_o1",
+   "km2_r8c_big_o1",
+   "km2_wid_big_o7",
+   "km2_r8c_big_o7"
+  ],
+  "group 696: km2_wid_big_o2 (+1)": [
+   "km2_wid_big_o2",
+   "km2_r8c_big_o2"
+  ],
+  "group 697: km2_wid_big_o3 (+1)": [
+   "km2_wid_big_o3",
+   "km2_r8c_big_o3"
+  ],
+  "group 698: A36_Rwin_w4 (+1)": [
+   "A36_Rwin_w4",
+   "A36_Rwin_w8"
+  ],
+  "group 699: A36_Rwin_w16 (+1)": [
+   "A36_Rwin_w16",
+   "A36_Rwin_w32"
+  ],
+  "group 700: type_var_share (+1)": [
+   "type_var_share",
+   "type2_var_share"
+  ],
+  "group 702: Rn_sent (+1)": [
+   "Rn_sent",
+   "Rn_sent_rand"
+  ],
+  "group 709: R_sent (+3)": [
+   "R_sent",
+   "size_sent",
+   "R_sent_rand",
+   "R_sent_wmed"
+  ],
+  "group 710: R8_rand_pos (+11)": [
+   "R8_nojunk_pos",
+   "rand0_pos",
+   "rand1_pos",
+   "rand2_pos",
+   "rand3_pos",
+   "rand4_pos",
+   "rand5_pos",
+   "rand6_pos",
+   "rand7_pos",
+   "rand8_pos",
+   "rand9_pos",
+   "R8_rand_pos"
+  ],
+  "group 711: junk_share (+1)": [
+   "junk_share",
+   "share_space"
+  ],
+  "group 712: R8_word (+1)": [
+   "R8_word",
+   "R8_only_word"
+  ],
+  "group 713: km2_r8c_max_o2 (+15)": [
+   "km2_wid_max_o0",
+   "km2_r8c_max_o0",
+   "km2_wid_max_o1",
+   "km2_r8c_max_o1",
+   "km2_wid_max_o2",
+   "km2_r8c_max_o2",
+   "km2_wid_max_o3",
+   "km2_r8c_max_o3",
+   "km2_wid_max_o4",
+   "km2_r8c_max_o4",
+   "km2_wid_max_o5",
+   "km2_r8c_max_o5",
+   "km2_wid_max_o6",
+   "km2_r8c_max_o6",
+   "km2_wid_max_o7",
+   "km2_r8c_max_o7"
+  ],
+  "group 714: gmm_wid_mean_o2 (+2)": [
+   "gmm_wid_mean_o1",
+   "gmm_wid_mean_o2",
+   "gmm_wid_mean_o3"
+  ],
+  "group 715: gmm_wid_mean_o7 (+4)": [
+   "gmm_wid_mean_o0",
+   "gmm_wid_mean_o4",
+   "gmm_wid_mean_o5",
+   "gmm_wid_mean_o6",
+   "gmm_wid_mean_o7"
+  ],
+  "group 716: R8_dec9 (+1)": [
+   "R8_dec9",
+   "R8_last3"
+  ],
+  "group 718: R8_dec2 (+1)": [
+   "R8_dec2",
+   "R8_first3"
+  ],
+  "group 719: km4_r8c_wmean_o0 (+277)": [
+   "R8_nodigit",
+   "R8",
+   "R8_minus_type",
+   "R8_minus_type2",
+   "acf2",
+   "acf4",
+   "acf5",
+   "acf6",
+   "R8_from_acf",
+   "R8_think",
+   "sfa_R8_rest10",
+   "sfa_R8_rest30",
+   "R8_all",
+   "R8_all_pos",
+   "R8_nojunk_glue",
+   "rand0_glue",
+   "rand1_glue",
+   "rand2_glue",
+   "rand3_glue",
+   "rand4_glue",
+   "rand5_glue",
+   "rand6_glue",
+   "rand7_glue",
+   "rand8_glue",
+   "rand9_glue",
+   "R8_rand_glue",
+   "R8_without_digit",
+   "R8_without_mathop",
+   "R8_without_bracket",
+   "R8_without_latex",
+   "R8_without_mixed",
+   "R8_without_punct",
+   "R8_without_space",
+   "R8_noblank_glue",
+   "R8_noop",
+   "R8_no_eq",
+   "R8_no_pm",
+   "R8_no_muldiv",
+   "R8_no_powsub",
+   "R8_no_cmp",
+   "R8_no_other",
+   "R8_noop_noblank",
+   "R4",
+   "R4_noop",
+   "R16",
+   "R16_noop",
+   "R8_off0",
+   "R8_noop_off0",
+   "R8_off1",
+   "R8_noop_off1",
+   "R8_off2",
+   "R8_noop_off2",
+   "R8_off3",
+   "R8_noop_off3",
+   "R8_off4",
+   "R8_noop_off4",
+   "R8_off5",
+   "R8_noop_off5",
+   "R8_off6",
+   "R8_noop_off6",
+   "R8_off7",
+   "R8_noop_off7",
+   "R8_ph",
+   "R8_noop_ph",
+   "rand0_noop",
+   "rand0_noop_ph",
+   "rand1_noop",
+   "rand1_noop_ph",
+   "rand2_noop",
+   "rand2_noop_ph",
+   "rand3_noop",
+   "rand3_noop_ph",
+   "rand4_noop",
+   "rand4_noop_ph",
+   "rand5_noop",
+   "rand5_noop_ph",
+   "rand6_noop",
+   "rand6_noop_ph",
+   "rand7_noop",
+   "rand7_noop_ph",
+   "rand8_noop",
+   "rand8_noop_ph",
+   "rand9_noop",
+   "rand9_noop_ph",
+   "R8_rand_noop",
+   "R8_rand_noop_ph",
+   "p8_sp_R8_in",
+   "p8_sp1_R8_tr",
+   "p32_sp_R8_in",
+   "p32_sp1_R8_tr",
+   "st_sp_R8_in",
+   "sent_sp_R8_in",
+   "sent_sp1_R8_tr",
+   "R8_o0",
+   "km2_in_o0",
+   "km2_wid_mean_o0",
+   "km2_r8c_wmean_o0",
+   "km3_in_o0",
+   "km3_wid_mean_o0",
+   "km3_r8c_wmean_o0",
+   "km4_in_o0",
+   "km4_wid_mean_o0",
+   "km4_r8c_wmean_o0",
+   "km6_in_o0",
+   "km6_wid_mean_o0",
+   "km6_r8c_wmean_o0",
+   "km8_in_o0",
+   "km8_wid_mean_o0",
+   "km8_r8c_wmean_o0",
+   "gmm_in_o0",
+   "gmm_r8c_wmean_o0",
+   "R8_o1",
+   "km2_in_o1",
+   "km2_wid_mean_o1",
+   "km2_r8c_wmean_o1",
+   "km3_in_o1",
+   "km3_wid_mean_o1",
+   "km3_r8c_wmean_o1",
+   "km4_in_o1",
+   "km4_wid_mean_o1",
+   "km4_r8c_wmean_o1",
+   "km6_in_o1",
+   "km6_wid_mean_o1",
+   "km6_r8c_wmean_o1",
+   "km8_in_o1",
+   "km8_wid_mean_o1",
+   "km8_r8c_wmean_o1",
+   "gmm_in_o1",
+   "gmm_r8c_wmean_o1",
+   "R8_o2",
+   "km2_in_o2",
+   "km2_wid_mean_o2",
+   "km2_r8c_wmean_o2",
+   "km3_in_o2",
+   "km3_wid_mean_o2",
+   "km3_r8c_wmean_o2",
+   "km4_in_o2",
+   "km4_wid_mean_o2",
+   "km4_r8c_wmean_o2",
+   "km6_in_o2",
+   "km6_wid_mean_o2",
+   "km6_r8c_wmean_o2",
+   "km8_in_o2",
+   "km8_wid_mean_o2",
+   "km8_r8c_wmean_o2",
+   "gmm_in_o2",
+   "gmm_r8c_wmean_o2",
+   "R8_o3",
+   "km2_in_o3",
+   "km2_wid_mean_o3",
+   "km2_r8c_wmean_o3",
+   "km3_in_o3",
+   "km3_wid_mean_o3",
+   "km3_r8c_wmean_o3",
+   "km4_in_o3",
+   "km4_wid_mean_o3",
+   "km4_r8c_wmean_o3",
+   "km6_in_o3",
+   "km6_wid_mean_o3",
+   "km6_r8c_wmean_o3",
+   "km8_in_o3",
+   "km8_wid_mean_o3",
+   "km8_r8c_wmean_o3",
+   "gmm_in_o3",
+   "gmm_r8c_wmean_o3",
+   "R8_o4",
+   "km2_in_o4",
+   "km2_wid_mean_o4",
+   "km2_r8c_wmean_o4",
+   "km3_in_o4",
+   "km3_wid_mean_o4",
+   "km3_r8c_wmean_o4",
+   "km4_in_o4",
+   "km4_wid_mean_o4",
+   "km4_r8c_wmean_o4",
+   "km6_in_o4",
+   "km6_wid_mean_o4",
+   "km6_r8c_wmean_o4",
+   "km8_in_o4",
+   "km8_wid_mean_o4",
+   "km8_r8c_wmean_o4",
+   "gmm_in_o4",
+   "gmm_r8c_wmean_o4",
+   "R8_o5",
+   "km2_in_o5",
+   "km2_wid_mean_o5",
+   "km2_r8c_wmean_o5",
+   "km3_in_o5",
+   "km3_wid_mean_o5",
+   "km3_r8c_wmean_o5",
+   "km4_in_o5",
+   "km4_wid_mean_o5",
+   "km4_r8c_wmean_o5",
+   "km6_in_o5",
+   "km6_wid_mean_o5",
+   "km6_r8c_wmean_o5",
+   "km8_in_o5",
+   "km8_wid_mean_o5",
+   "km8_r8c_wmean_o5",
+   "gmm_in_o5",
+   "gmm_r8c_wmean_o5",
+   "R8_o6",
+   "km2_in_o6",
+   "km2_wid_mean_o6",
+   "km2_r8c_wmean_o6",
+   "km3_in_o6",
+   "km3_wid_mean_o6",
+   "km3_r8c_wmean_o6",
+   "km4_in_o6",
+   "km4_wid_mean_o6",
+   "km4_r8c_wmean_o6",
+   "km6_in_o6",
+   "km6_wid_mean_o6",
+   "km6_r8c_wmean_o6",
+   "km8_in_o6",
+   "km8_wid_mean_o6",
+   "km8_r8c_wmean_o6",
+   "gmm_in_o6",
+   "gmm_r8c_wmean_o6",
+   "R8_o7",
+   "km2_in_o7",
+   "km2_wid_mean_o7",
+   "km2_r8c_wmean_o7",
+   "km3_in_o7",
+   "km3_wid_mean_o7",
+   "km3_r8c_wmean_o7",
+   "km4_in_o7",
+   "km4_wid_mean_o7",
+   "km4_r8c_wmean_o7",
+   "km6_in_o7",
+   "km6_wid_mean_o7",
+   "km6_r8c_wmean_o7",
+   "km8_in_o7",
+   "km8_wid_mean_o7",
+   "km8_r8c_wmean_o7",
+   "gmm_in_o7",
+   "gmm_r8c_wmean_o7",
+   "R8n_o0",
+   "km4n_in_o0",
+   "km4n_wid_mean_o0",
+   "km4n_r8c_wmean_o0",
+   "R8n_o1",
+   "km4n_in_o1",
+   "km4n_wid_mean_o1",
+   "km4n_r8c_wmean_o1",
+   "R8n_o2",
+   "km4n_in_o2",
+   "km4n_wid_mean_o2",
+   "km4n_r8c_wmean_o2",
+   "R8n_o3",
+   "km4n_in_o3",
+   "km4n_wid_mean_o3",
+   "km4n_r8c_wmean_o3",
+   "R8n_o4",
+   "km4n_in_o4",
+   "km4n_wid_mean_o4",
+   "km4n_r8c_wmean_o4",
+   "R8n_o5",
+   "km4n_in_o5",
+   "km4n_wid_mean_o5",
+   "km4n_r8c_wmean_o5",
+   "R8n_o6",
+   "km4n_in_o6",
+   "km4n_wid_mean_o6",
+   "km4n_r8c_wmean_o6",
+   "R8n_o7",
+   "km4n_in_o7",
+   "km4n_wid_mean_o7",
+   "km4n_r8c_wmean_o7",
+   "A36_R_w16",
+   "A36_R_w32",
+   "A36_R_w4",
+   "A36_R_w8",
+   "R8_raw",
+   "R8_full",
+   "R8_full_think",
+   "R8_proj",
+   "R8_last4096"
+  ],
+  "group 736: gmm_wid_big_o3 (+1)": [
+   "gmm_wid_big_o3",
+   "gmm_r8c_big_o3"
+  ],
+  "group 737: gmm_wid_big_o4 (+1)": [
+   "gmm_wid_big_o4",
+   "gmm_r8c_big_o4"
+  ],
+  "group 738: gmm_wid_big_o7 (+1)": [
+   "gmm_wid_big_o7",
+   "gmm_r8c_big_o7"
+  ],
+  "group 739: gmm_wid_big_o5 (+1)": [
+   "gmm_wid_big_o5",
+   "gmm_r8c_big_o5"
+  ],
+  "group 740: gmm_wid_big_o6 (+1)": [
+   "gmm_wid_big_o6",
+   "gmm_r8c_big_o6"
+  ],
+  "group 741: p8_sp1_tr_old_share (+3)": [
+   "p8_sp1_tr_old",
+   "p8_sp1_tr_old_per1k",
+   "p8_sp1_tr_old_share",
+   "p8_sp1_old"
+  ],
+  "group 742: p8_sp1_tr_old_per1k_dsur (+4)": [
+   "p8_sp1_tr_old_dsur",
+   "p8_sp1_tr_old_per1k_dsur",
+   "p8_sp1_tr_old_share_dsur",
+   "p8_sp1_old_dsur",
+   "p8_sp1_old_z"
+  ],
+  "group 744: p8_sp_time_in_places (+1)": [
+   "p8_sp_time_in_places",
+   "p8_sp_time_in_places_dsur"
+  ],
+  "group 747: p8_sp_mom_tr_per1k (+1)": [
+   "p8_sp_mom_tr_per1k",
+   "p8_sp_mom_tr_per1k_dsur"
+  ],
+  "group 748: p8_sp_visits_per1k (+5)": [
+   "p8_sp_visits_per1k",
+   "p8_sp_visits_per1k_dsur",
+   "p8_sp_visit_len",
+   "p8_sp_visit_tok",
+   "p8_sp_transits_per1k",
+   "p8_sp_transits_per1k_dsur"
+  ],
+  "group 750: p8_sp_tr_straight (+1)": [
+   "p8_sp_tr_straight",
+   "p8_sp_tr_speed"
+  ],
+  "group 751: p8_sp_same_win (+2)": [
+   "p8_sp_ret_win",
+   "p8_sp_same_win",
+   "p8_sp_old_win"
+  ],
+  "group 752: p8_sp_tr_old_per1k (+14)": [
+   "p8_sp_n_places",
+   "p8_sp_max_place_share",
+   "p8_sp_place_entropy",
+   "p8_sp_tr_same_share",
+   "p8_sp_tr_new",
+   "p8_sp_tr_old",
+   "p8_sp_tr_old_per1k",
+   "p8_sp_tr_old_share",
+   "p8_sp_ans_others_after",
+   "p8_sp_mom_places_after",
+   "p8_sp_mom_returns",
+   "p8_sp_mom_tr_same_share",
+   "p8_sp_mom_tr_old_share",
+   "p8_sp_same",
+   "p8_sp_old"
+  ],
+  "group 753: p8_sp_tr_new_share (+2)": [
+   "p8_sp_tr_new_per1k",
+   "p8_sp_tr_new_share",
+   "p8_sp_ret"
+  ],
+  "group 761: A36_Rwin_w128 (+2)": [
+   "A36_Rwin_w128",
+   "A36_Rwin_w256",
+   "A36_Rwin_w64"
+  ],
+  "group 763: p8_sp1_radius_place_rel (+1)": [
+   "p8_sp1_radius_place_rel",
+   "p8_sp1_radius_visit_rel"
+  ],
+  "group 764: acf7 (+1)": [
+   "acf7",
+   "acf8"
+  ],
+  "group 765: R8_digit (+1)": [
+   "R8_digit",
+   "R8_only_digit"
+  ],
+  "group 768: after_len (+2)": [
+   "after_len",
+   "log_post",
+   "after_tok_log"
+  ],
+  "group 769: p32_sp_tr_new_per1k (+1)": [
+   "p32_sp_places_per1k",
+   "p32_sp_tr_new_per1k"
+  ],
+  "group 770: p32_sp_visits_per1k (+4)": [
+   "p32_sp_visits_per1k",
+   "p32_sp_visit_len",
+   "p32_sp_visit_tok",
+   "p32_sp_transits_per1k",
+   "p32_sp_mom_tr_per1k"
+  ],
+  "group 772: st_sp1_places_per1k (+1)": [
+   "st_sp1_places_per1k",
+   "st_sp1_tr_new_per1k"
+  ],
+  "group 773: Rn_par (+1)": [
+   "Rn_par",
+   "Rn_par_rand"
+  ],
+  "group 775: R_par (+5)": [
+   "R_par",
+   "Req_par",
+   "size_par",
+   "R_par_rand",
+   "R_par_wmed",
+   "steps_per1k"
+  ],
+  "group 776: st_sp_transits_per1k (+5)": [
+   "st_sp_visits_per1k",
+   "st_sp_visit_tok",
+   "st_sp_transits_per1k",
+   "st_sp_mom_tr_per1k",
+   "st_sp1_visits_per1k",
+   "st_sp1_transits_per1k"
+  ],
+  "group 779: st_sp_ans_gap_rel (+1)": [
+   "st_sp_ans_gap_rel",
+   "st_sp1_ans_gap_rel"
+  ],
+  "group 787: p32_sp1_visit_len (+3)": [
+   "p32_sp1_visit_len",
+   "p32_sp1_visit_len_dsur",
+   "p32_sp1_visit_tok",
+   "p32_sp1_visit_tok_dsur"
+  ],
+  "group 788: sent_sp_tr_same_share (+17)": [
+   "sent_sp_n_places",
+   "sent_sp_max_place_share",
+   "sent_sp_place_entropy",
+   "sent_sp_tr_same_share",
+   "sent_sp_tr_new",
+   "sent_sp_tr_new_per1k",
+   "sent_sp_tr_new_share",
+   "sent_sp_tr_old",
+   "sent_sp_tr_old_per1k",
+   "sent_sp_tr_old_share",
+   "sent_sp_ans_others_after",
+   "sent_sp_mom_places_after",
+   "sent_sp_mom_returns",
+   "sent_sp_mom_tr_same_share",
+   "sent_sp_mom_tr_old_share",
+   "sent_sp_ret",
+   "sent_sp_same",
+   "sent_sp_old"
+  ],
+  "group 793: st_sp_tr_straight (+1)": [
+   "st_sp_tr_straight",
+   "st_sp_tr_speed"
+  ],
+  "group 794: st_sp_mom_tr_same_share (+3)": [
+   "st_sp_tr_same_share",
+   "st_sp_tr_old_share",
+   "st_sp_mom_tr_same_share",
+   "st_sp_mom_tr_old_share"
+  ],
+  "group 796: st_rqa10_LAM (+3)": [
+   "st_rqa5_DET",
+   "st_rqa5_LAM",
+   "st_rqa10_DET",
+   "st_rqa10_LAM"
+  ],
+  "group 797: st4096_rqa5_LAM (+1)": [
+   "st4096_rqa5_LAM",
+   "st4096_rqa10_LAM"
+  ],
+  "group 798: st4096_rqa5_DET (+1)": [
+   "st4096_rqa5_DET",
+   "st4096_rqa10_DET"
+  ],
+  "group 799: st4096_rqa10_TT (+3)": [
+   "st_rqa5_TT",
+   "st_rqa10_TT",
+   "st4096_rqa5_TT",
+   "st4096_rqa10_TT"
+  ],
+  "group 800: st4096_rqa10_L (+3)": [
+   "st4096_rqa5_L",
+   "st4096_rqa5_ENTR",
+   "st4096_rqa10_L",
+   "st4096_rqa10_ENTR"
+  ],
+  "group 801: st_rqa10_ENTR (+3)": [
+   "st_rqa5_L",
+   "st_rqa5_ENTR",
+   "st_rqa10_L",
+   "st_rqa10_ENTR"
+  ],
+  "group 802: R8_blank_tok (+1)": [
+   "R4_blank_tok",
+   "R8_blank_tok"
+  ],
+  "group 803: st_sp1_radius_place_rel (+1)": [
+   "st_sp1_radius_place_rel",
+   "st_sp1_radius_visit_rel"
+  ],
+  "group 804: st_sp_mom_places_after (+1)": [
+   "st_sp_mom_places_after",
+   "st_sp_mom_new_after"
+  ],
+  "group 805: st_sp_radius_place_rel (+1)": [
+   "st_sp_radius_place_rel",
+   "st_sp_radius_visit_rel"
+  ],
+  "group 807: st_sp_n_places (+6)": [
+   "st_sp_n_places",
+   "st_sp_max_place_share",
+   "st_sp_tr_new",
+   "st_sp_tr_new_per1k",
+   "st_sp_tr_old",
+   "st_sp_tr_old_per1k",
+   "st_sp_ans_others_after"
+  ],
+  "group 813: st_sp1_mom_places_after (+1)": [
+   "st_sp1_mom_places_after",
+   "st_sp1_mom_new_after"
+  ],
+  "group 815: p32_sp_mom_places_after (+1)": [
+   "p32_sp_mom_places_after",
+   "p32_sp_mom_new_after"
+  ],
+  "group 816: p8_sp1_mom_places_after (+1)": [
+   "p8_sp1_mom_places_after",
+   "p8_sp1_mom_new_after"
+  ],
+  "group 817: p32_sp1_mom_places_after (+2)": [
+   "log_check",
+   "p32_sp1_mom_places_after",
+   "p32_sp1_mom_new_after"
+  ],
+  "group 818: p8_st_nn_clump (+1)": [
+   "p8_st_nn_clump",
+   "p8_st_nn_clump_dsur"
+  ],
+  "group 821: sent_st_gmm_k (+1)": [
+   "sent_st_gmm_k",
+   "sent_st_gmm_k_dsur"
+  ],
+  "group 825: p8_st_gmm_k (+1)": [
+   "p8_st_gmm_k",
+   "p8_st_gmm_k_dsur"
+  ],
+  "group 835: C36_RR_q0.1 (+5)": [
+   "C36_RR_q0.05",
+   "C36_RR_q0.1",
+   "C36_RR_q0.2",
+   "Cp36_RR_q0.05",
+   "Cp36_RR_q0.1",
+   "Cp36_RR_q0.2"
+  ],
+  "group 839: st_hd_ans_exits (+4)": [
+   "st_hd_n_transits",
+   "st_hd_tr_new_share",
+   "st_hd_tr_old",
+   "st_hd_ans_visits",
+   "st_hd_ans_exits"
+  ],
+  "group 840: st_sp_tr_new_share_dsur (+1)": [
+   "st_sp_tr_new_share_dsur",
+   "st_sp_mom_tr_new_share_dsur"
+  ],
+  "group 841: st_sp_n_places_dsur (+6)": [
+   "st_sp_n_places_dsur",
+   "st_sp_places_per1k_dsur",
+   "st_sp_tr_new_dsur",
+   "st_sp_tr_new_per1k_dsur",
+   "st_sp_ans_others_after_dsur",
+   "st_sp_mom_places_after_dsur",
+   "st_sp_mom_new_after_dsur"
+  ],
+  "group 842: st_st_t_new_share (+2)": [
+   "st_st_t_visits_per_cluster",
+   "st_st_t_new_share",
+   "st_st_t_old_share"
+  ],
+  "group 846: jkurt_w8 (+3)": [
+   "jkurt_w8",
+   "jkurt_w8_x",
+   "jkurt_w16",
+   "jkurt_w16_x"
+  ],
+  "group 851: km6_wid_max_o5 (+15)": [
+   "km6_wid_max_o0",
+   "km8_wid_max_o0",
+   "km6_wid_max_o1",
+   "km8_wid_max_o1",
+   "km6_wid_max_o2",
+   "km8_wid_max_o2",
+   "km6_wid_max_o3",
+   "km8_wid_max_o3",
+   "km6_wid_max_o4",
+   "km8_wid_max_o4",
+   "km6_wid_max_o5",
+   "km8_wid_max_o5",
+   "km6_wid_max_o6",
+   "km8_wid_max_o6",
+   "km6_wid_max_o7",
+   "km8_wid_max_o7"
+  ],
+  "group 852: gmm_wid_max_o0 (+1)": [
+   "gmm_wid_max_o0",
+   "gmm_r8c_max_o0"
+  ],
+  "group 853: gmm_r8c_max_o1 (+1)": [
+   "gmm_wid_max_o1",
+   "gmm_r8c_max_o1"
+  ],
+  "group 854: gmm_wid_max_o2 (+1)": [
+   "gmm_wid_max_o2",
+   "gmm_r8c_max_o2"
+  ],
+  "group 855: gmm_wid_max_o3 (+1)": [
+   "gmm_wid_max_o3",
+   "gmm_r8c_max_o3"
+  ],
+  "group 856: gmm_wid_max_o4 (+3)": [
+   "gmm_wid_max_o4",
+   "gmm_r8c_max_o4",
+   "gmm_wid_max_o5",
+   "gmm_r8c_max_o5"
+  ],
+  "group 857: gmm_wid_max_o7 (+1)": [
+   "gmm_wid_max_o7",
+   "gmm_r8c_max_o7"
+  ],
+  "group 858: gmm_wid_max_o6 (+1)": [
+   "gmm_wid_max_o6",
+   "gmm_r8c_max_o6"
+  ],
+  "group 859: km3_r8c_max_o1 (+15)": [
+   "km3_wid_max_o0",
+   "km3_r8c_max_o0",
+   "km3_wid_max_o1",
+   "km3_r8c_max_o1",
+   "km3_wid_max_o2",
+   "km3_r8c_max_o2",
+   "km3_wid_max_o3",
+   "km3_r8c_max_o3",
+   "km3_wid_max_o4",
+   "km3_r8c_max_o4",
+   "km3_wid_max_o5",
+   "km3_r8c_max_o5",
+   "km3_wid_max_o6",
+   "km3_r8c_max_o6",
+   "km3_wid_max_o7",
+   "km3_r8c_max_o7"
+  ],
+  "group 860: km6_r8c_max_o5 (+15)": [
+   "km6_r8c_max_o0",
+   "km8_r8c_max_o0",
+   "km6_r8c_max_o1",
+   "km8_r8c_max_o1",
+   "km6_r8c_max_o2",
+   "km8_r8c_max_o2",
+   "km6_r8c_max_o3",
+   "km8_r8c_max_o3",
+   "km6_r8c_max_o4",
+   "km8_r8c_max_o4",
+   "km6_r8c_max_o5",
+   "km8_r8c_max_o5",
+   "km6_r8c_max_o6",
+   "km8_r8c_max_o6",
+   "km6_r8c_max_o7",
+   "km8_r8c_max_o7"
+  ],
+  "group 861: km4_r8c_max_o4 (+15)": [
+   "km4_r8c_max_o0",
+   "km4_r8c_max_o1",
+   "km4_r8c_max_o2",
+   "km4_r8c_max_o3",
+   "km4_r8c_max_o4",
+   "km4_r8c_max_o5",
+   "km4_r8c_max_o6",
+   "km4_r8c_max_o7",
+   "km4n_r8c_max_o0",
+   "km4n_r8c_max_o1",
+   "km4n_r8c_max_o2",
+   "km4n_r8c_max_o3",
+   "km4n_r8c_max_o4",
+   "km4n_r8c_max_o5",
+   "km4n_r8c_max_o6",
+   "km4n_r8c_max_o7"
+  ],
+  "group 862: km4_wid_max_o4 (+15)": [
+   "km4_wid_max_o0",
+   "km4_wid_max_o1",
+   "km4_wid_max_o2",
+   "km4_wid_max_o3",
+   "km4_wid_max_o4",
+   "km4_wid_max_o5",
+   "km4_wid_max_o6",
+   "km4_wid_max_o7",
+   "km4n_wid_max_o0",
+   "km4n_wid_max_o1",
+   "km4n_wid_max_o2",
+   "km4n_wid_max_o3",
+   "km4n_wid_max_o4",
+   "km4n_wid_max_o5",
+   "km4n_wid_max_o6",
+   "km4n_wid_max_o7"
+  ],
+  "group 863: B36_slope_med_w1024 (+1)": [
+   "B36_slope_med_w1024",
+   "B36_slope_med_w512"
+  ],
+  "group 864: B36_pr_med_w256 (+9)": [
+   "B36_d90_med_w1024",
+   "B36_d90_med_w256",
+   "B36_d90_med_w512",
+   "B36_pr_med_w1024",
+   "B36_pr_med_w256",
+   "B36_pr_med_w512",
+   "B36_slope_med_w256",
+   "B36_top1_med_w1024",
+   "B36_top1_med_w256",
+   "B36_top1_med_w512"
+  ],
+  "group 865: D36_q2 (+2)": [
+   "D36_q1",
+   "D36_q2",
+   "D36_q3"
+  ],
+  "group 866: Dp36_q2 (+2)": [
+   "Dp36_q1",
+   "Dp36_q2",
+   "Dp36_q3"
+  ],
+  "group 867: D36_departures (+1)": [
+   "D36_departures",
+   "Dp36_departures"
+  ],
+  "group 870: st_st_gmm_bic_gain (+1)": [
+   "st_st_gmm_bic_gain",
+   "st_st_gmm_bic_gain_dsur"
+  ],
+  "group 871: st_st_gmm_k (+2)": [
+   "st_st_gmm_k",
+   "st_st_gmm_k_dsur",
+   "st_st_gmm_w_max"
+  ],
+  "group 873: p32_sp1_ans_time_after (+1)": [
+   "p32_sp1_ans_time_after",
+   "p32_sp1_ans_others_after"
+  ],
+  "group 874: p32_st_gmm_k_dsur (+3)": [
+   "p32_st_gmm_k",
+   "p32_st_gmm_k_dsur",
+   "p32_st_gmm_w_max",
+   "p32_st_gmm_w_max_dsur"
+  ],
+  "group 875: p32_st_gmm_w_entropy (+1)": [
+   "p32_st_gmm_w_entropy",
+   "p32_st_gmm_w_entropy_dsur"
+  ],
+  "group 876: sent_st_nn_clump (+1)": [
+   "sent_st_nn_clump",
+   "sent_st_nn_clump_dsur"
+  ],
+  "group 877: sent_st_gmm_bic_gain (+1)": [
+   "sent_st_gmm_bic_gain",
+   "sent_st_gmm_bic_gain_dsur"
+  ],
+  "group 878: p8_st_gmm_bic_gain (+3)": [
+   "p8_st_gmm_bic_gain",
+   "p8_st_gmm_bic_gain_dsur",
+   "p32_st_gmm_bic_gain",
+   "p32_st_gmm_bic_gain_dsur"
+  ],
+  "group 879: p8_hd_n_places (+3)": [
+   "p8_hd_n_places",
+   "p8_hd_n_places_dsur",
+   "p8_hd_n_visits",
+   "p8_hd_n_visits_dsur"
+  ],
+  "group 882: p32_rqa5_TT (+3)": [
+   "p32_rqa5_TT",
+   "p32_rqa5_TT_dsur",
+   "p32_rqa10_TT",
+   "p32_rqa10_TT_dsur"
+  ],
+  "group 883: p32_rqa10_ENTR (+7)": [
+   "p32_rqa5_DET",
+   "p32_rqa5_L",
+   "p32_rqa5_ENTR",
+   "p32_rqa5_LAM",
+   "p32_rqa10_DET",
+   "p32_rqa10_L",
+   "p32_rqa10_ENTR",
+   "p32_rqa10_LAM"
+  ],
+  "group 884: R8_junk_glue (+1)": [
+   "R8_junk_glue",
+   "R8_only_punct"
+  ],
+  "group 885: A36_mem_q90 (+1)": [
+   "A36_mem_q90",
+   "A36_msd_lag256"
+  ],
+  "group 886: p32_sp_radius_visit_rel (+15)": [
+   "acf16",
+   "acf64",
+   "p32_sp_n_places",
+   "p32_sp_max_place_share",
+   "p32_sp_tr_new",
+   "p32_sp_radius_place_rel",
+   "p32_sp_radius_visit_rel",
+   "p32_sp_ans_others_after",
+   "p32_sp1_radius_place_rel",
+   "p32_sp1_radius_visit_rel",
+   "A36_R_w128",
+   "A36_R_w256",
+   "A36_R_w512",
+   "A36_R_w64",
+   "A36_msd_lag128",
+   "A36_msd_lag64"
+  ],
+  "group 888: p8_sp_n_visits_dsur (+2)": [
+   "p8_sp_n_visits_dsur",
+   "p8_sp_n_transits_dsur",
+   "p8_sp_tr_same_dsur"
+  ],
+  "group 890: sent_sp1_n_visits (+3)": [
+   "sent_sp1_n_places",
+   "sent_sp1_n_visits",
+   "sent_sp1_n_transits",
+   "sent_sp1_tr_new"
+  ],
+  "group 891: sent_sp1_max_place_share (+1)": [
+   "sent_sp1_max_place_share",
+   "sent_sp1_ans_others_after"
+  ],
+  "group 892: p8_sp1_n_visits (+5)": [
+   "p8_sp1_n_places",
+   "p8_sp1_n_visits",
+   "p8_sp1_n_visits_dsur",
+   "p8_sp1_n_transits",
+   "p8_sp1_n_transits_dsur",
+   "p8_sp1_tr_new"
+  ],
+  "group 894: p8_st_t_new_share (+2)": [
+   "p8_st_t_visits_per_cluster",
+   "p8_st_t_new_share",
+   "p8_st_t_old_share"
+  ],
+  "group 895: sent_sp_places_per1k (+1)": [
+   "sent_sp_places_per1k",
+   "sent_sp_ppp"
+  ],
+  "group 896: think_tok_log (+29)": [
+   "nblocks",
+   "n_sent",
+   "start_dist36",
+   "own_slow_n4",
+   "own_slow_pr",
+   "sfa1_dwell_max_share",
+   "p8_sp_n_visits",
+   "p8_sp_n_transits",
+   "p8_sp_tr_same",
+   "p32_sp_n_visits",
+   "p32_sp_n_transits",
+   "p32_sp_tr_old",
+   "p32_sp1_n_places",
+   "p32_sp1_n_visits",
+   "p32_sp1_n_transits",
+   "p32_sp1_tr_new",
+   "p32_rqa5_far_share",
+   "p32_rqa5_rec_time_med_rel",
+   "p32_rqa10_far_share",
+   "p32_rqa10_rec_time_med_rel",
+   "sent_sp_n_visits",
+   "sent_sp_n_transits",
+   "sent_sp_tr_same",
+   "sent_rqa5_far_share",
+   "sent_rqa5_rec_time_med_rel",
+   "sent_rqa10_far_share",
+   "sent_rqa10_rec_time_med_rel",
+   "loglen",
+   "think_tok_log",
+   "think_share"
+  ],
+  "group 897: st_sp1_ans_time_after (+1)": [
+   "st_sp1_ans_time_after",
+   "st_sp1_ans_others_after"
+  ],
+  "group 899: st_sp1_tr_old (+1)": [
+   "st_sp1_tr_old",
+   "st_sp1_tr_old_per1k"
+  ],
+  "group 900: Cp36_winDET_std_q0.1 (+5)": [
+   "C36_winDET_std_q0.05",
+   "C36_winDET_std_q0.1",
+   "C36_winDET_std_q0.2",
+   "Cp36_winDET_std_q0.05",
+   "Cp36_winDET_std_q0.1",
+   "Cp36_winDET_std_q0.2"
+  ],
+  "group 901: n_steps (+36)": [
+   "n_par",
+   "n_blank_tok",
+   "st_sp_n_visits",
+   "st_sp_n_transits",
+   "st_sp_tr_same",
+   "st_sp1_n_places",
+   "st_sp1_n_visits",
+   "st_sp1_n_transits",
+   "st_sp1_tr_new",
+   "st_rqa5_far_share",
+   "st_rqa5_rec_time_med_rel",
+   "st_rqa10_far_share",
+   "st_rqa10_rec_time_med_rel",
+   "st4096_rqa5_far_share",
+   "st4096_rqa5_rec_time_med_rel",
+   "st4096_rqa10_far_share",
+   "st4096_rqa10_rec_time_med_rel",
+   "n_steps",
+   "K12_len_path",
+   "K12_cycle_count",
+   "K12_revisit_share",
+   "K12_mv_new_share",
+   "K50_n_nodes",
+   "K50_len_path",
+   "K50_cycle_count",
+   "K50_revisit_share",
+   "K50_mv_new_share",
+   "K100_n_nodes",
+   "K100_len_path",
+   "K100_cycle_count",
+   "K100_revisit_share",
+   "K100_mv_new_share",
+   "K200_n_nodes",
+   "K200_len_path",
+   "K200_cycle_count",
+   "K200_revisit_share",
+   "K200_mv_new_share"
+  ],
+  "group 902: K12_len_path_dsur (+1)": [
+   "K12_len_path_dsur",
+   "K12_cycle_count_dsur"
+  ],
+  "group 903: K200_len_path_dsur (+4)": [
+   "K50_len_path_dsur",
+   "K100_len_path_dsur",
+   "K100_cycle_count_dsur",
+   "K200_len_path_dsur",
+   "K200_cycle_count_dsur"
+  ],
+  "group 915: sent_rqa5_Lmax_rel (+1)": [
+   "sent_rqa5_Lmax_rel",
+   "sent_rqa10_Lmax_rel"
+  ],
+  "group 916: st_rqa5_Lmax_rel (+1)": [
+   "st_rqa5_Lmax_rel",
+   "st_rqa10_Lmax_rel"
+  ],
+  "group 917: st4096_rqa5_Lmax_rel (+1)": [
+   "st4096_rqa5_Lmax_rel",
+   "st4096_rqa10_Lmax_rel"
+  ],
+  "group 918: sent_st_t_new_share (+2)": [
+   "sent_st_t_visits_per_cluster",
+   "sent_st_t_new_share",
+   "sent_st_t_old_share"
+  ],
+  "group 920: logprompt (+2)": [
+   "logprompt",
+   "prompt_tok_log",
+   "prompt_chars_log"
+  ],
+  "group 926: gmm_dist_nn_o4 (+5)": [
+   "gmm_dist_nn_o0",
+   "gmm_dist_nn_o3",
+   "gmm_dist_nn_o4",
+   "gmm_dist_nn_o5",
+   "gmm_dist_nn_o6",
+   "gmm_dist_nn_o7"
+  ],
+  "group 927: gmm_dist_nn_o1 (+1)": [
+   "gmm_dist_nn_o1",
+   "gmm_dist_nn_o2"
+  ],
+  "group 928: km6_dist_nn_o1 (+7)": [
+   "km6_dist_nn_o0",
+   "km6_dist_nn_o1",
+   "km6_dist_nn_o2",
+   "km6_dist_nn_o3",
+   "km6_dist_nn_o4",
+   "km6_dist_nn_o5",
+   "km6_dist_nn_o6",
+   "km6_dist_nn_o7"
+  ],
+  "group 929: km8_dist_nn_o3 (+7)": [
+   "km8_dist_nn_o0",
+   "km8_dist_nn_o1",
+   "km8_dist_nn_o2",
+   "km8_dist_nn_o3",
+   "km8_dist_nn_o4",
+   "km8_dist_nn_o5",
+   "km8_dist_nn_o6",
+   "km8_dist_nn_o7"
+  ],
+  "group 930: km6_dist_min_o0 (+1)": [
+   "km6_dist_min_o0",
+   "km6_dist_min_o7"
+  ],
+  "group 931: km6_dist_min_o1 (+1)": [
+   "km6_dist_min_o1",
+   "km6_dist_min_o3"
+  ],
+  "group 952: gmm_between_o6 (+3)": [
+   "gmm_between_o4",
+   "gmm_eta2_o4",
+   "gmm_between_o6",
+   "gmm_eta2_o6"
+  ],
+  "group 953: gmm_between_o5 (+3)": [
+   "gmm_between_o5",
+   "gmm_eta2_o5",
+   "gmm_between_o7",
+   "gmm_eta2_o7"
+  ],
+  "group 954: gmm_between_o3 (+1)": [
+   "gmm_between_o3",
+   "gmm_eta2_o3"
+  ],
+  "group 955: gmm_between_o0 (+5)": [
+   "gmm_between_o0",
+   "gmm_eta2_o0",
+   "gmm_between_o1",
+   "gmm_eta2_o1",
+   "gmm_between_o2",
+   "gmm_eta2_o2"
+  ],
+  "group 956: km6_dist_max_o1 (+15)": [
+   "km6_dist_max_o0",
+   "km8_dist_max_o0",
+   "km6_dist_max_o1",
+   "km8_dist_max_o1",
+   "km6_dist_max_o2",
+   "km8_dist_max_o2",
+   "km6_dist_max_o3",
+   "km8_dist_max_o3",
+   "km6_dist_max_o4",
+   "km8_dist_max_o4",
+   "km6_dist_max_o5",
+   "km8_dist_max_o5",
+   "km6_dist_max_o6",
+   "km8_dist_max_o6",
+   "km6_dist_max_o7",
+   "km8_dist_max_o7"
+  ],
+  "group 957: gmm_dist_max_o6 (+6)": [
+   "gmm_dist_max_o0",
+   "gmm_dist_max_o2",
+   "gmm_dist_max_o3",
+   "gmm_dist_max_o4",
+   "gmm_dist_max_o5",
+   "gmm_dist_max_o6",
+   "gmm_dist_max_o7"
+  ],
+  "group 959: km3_dist_mean_o3 (+23)": [
+   "km3_dist_mean_o0",
+   "km3_dist_max_o0",
+   "km3_sep_o0",
+   "km3_dist_mean_o1",
+   "km3_dist_max_o1",
+   "km3_sep_o1",
+   "km3_dist_mean_o2",
+   "km3_dist_max_o2",
+   "km3_sep_o2",
+   "km3_dist_mean_o3",
+   "km3_dist_max_o3",
+   "km3_sep_o3",
+   "km3_dist_mean_o4",
+   "km3_dist_max_o4",
+   "km3_sep_o4",
+   "km3_dist_mean_o5",
+   "km3_dist_max_o5",
+   "km3_sep_o5",
+   "km3_dist_mean_o6",
+   "km3_dist_max_o6",
+   "km3_sep_o6",
+   "km3_dist_mean_o7",
+   "km3_dist_max_o7",
+   "km3_sep_o7"
+  ],
+  "group 960: km4_dist_mean_o4 (+47)": [
+   "km4_dist_mean_o0",
+   "km4_dist_max_o0",
+   "km4_sep_o0",
+   "km4_dist_mean_o1",
+   "km4_dist_max_o1",
+   "km4_sep_o1",
+   "km4_dist_mean_o2",
+   "km4_dist_max_o2",
+   "km4_sep_o2",
+   "km4_dist_mean_o3",
+   "km4_dist_max_o3",
+   "km4_sep_o3",
+   "km4_dist_mean_o4",
+   "km4_dist_max_o4",
+   "km4_sep_o4",
+   "km4_dist_mean_o5",
+   "km4_dist_max_o5",
+   "km4_sep_o5",
+   "km4_dist_mean_o6",
+   "km4_dist_max_o6",
+   "km4_sep_o6",
+   "km4_dist_mean_o7",
+   "km4_dist_max_o7",
+   "km4_sep_o7",
+   "km4n_dist_mean_o0",
+   "km4n_dist_max_o0",
+   "km4n_sep_o0",
+   "km4n_dist_mean_o1",
+   "km4n_dist_max_o1",
+   "km4n_sep_o1",
+   "km4n_dist_mean_o2",
+   "km4n_dist_max_o2",
+   "km4n_sep_o2",
+   "km4n_dist_mean_o3",
+   "km4n_dist_max_o3",
+   "km4n_sep_o3",
+   "km4n_dist_mean_o4",
+   "km4n_dist_max_o4",
+   "km4n_sep_o4",
+   "km4n_dist_mean_o5",
+   "km4n_dist_max_o5",
+   "km4n_sep_o5",
+   "km4n_dist_mean_o6",
+   "km4n_dist_max_o6",
+   "km4n_sep_o6",
+   "km4n_dist_mean_o7",
+   "km4n_dist_max_o7",
+   "km4n_sep_o7"
+  ],
+  "group 961: km2_dist_mean_o2 (+71)": [
+   "dir_top1_o0",
+   "dir_r8_top1_o0",
+   "km2_between_o0",
+   "km2_eta2_o0",
+   "km2_dist_mean_o0",
+   "km2_dist_min_o0",
+   "km2_dist_max_o0",
+   "km2_dist_nn_o0",
+   "km2_sep_o0",
+   "dir_top1_o1",
+   "dir_r8_top1_o1",
+   "km2_between_o1",
+   "km2_eta2_o1",
+   "km2_dist_mean_o1",
+   "km2_dist_min_o1",
+   "km2_dist_max_o1",
+   "km2_dist_nn_o1",
+   "km2_sep_o1",
+   "dir_top1_o2",
+   "dir_r8_top1_o2",
+   "km2_between_o2",
+   "km2_eta2_o2",
+   "km2_dist_mean_o2",
+   "km2_dist_min_o2",
+   "km2_dist_max_o2",
+   "km2_dist_nn_o2",
+   "km2_sep_o2",
+   "dir_top1_o3",
+   "dir_r8_top1_o3",
+   "km2_between_o3",
+   "km2_eta2_o3",
+   "km2_dist_mean_o3",
+   "km2_dist_min_o3",
+   "km2_dist_max_o3",
+   "km2_dist_nn_o3",
+   "km2_sep_o3",
+   "dir_top1_o4",
+   "dir_r8_top1_o4",
+   "km2_between_o4",
+   "km2_eta2_o4",
+   "km2_dist_mean_o4",
+   "km2_dist_min_o4",
+   "km2_dist_max_o4",
+   "km2_dist_nn_o4",
+   "km2_sep_o4",
+   "dir_top1_o5",
+   "dir_r8_top1_o5",
+   "km2_between_o5",
+   "km2_eta2_o5",
+   "km2_dist_mean_o5",
+   "km2_dist_min_o5",
+   "km2_dist_max_o5",
+   "km2_dist_nn_o5",
+   "km2_sep_o5",
+   "dir_top1_o6",
+   "dir_r8_top1_o6",
+   "km2_between_o6",
+   "km2_eta2_o6",
+   "km2_dist_mean_o6",
+   "km2_dist_min_o6",
+   "km2_dist_max_o6",
+   "km2_dist_nn_o6",
+   "km2_sep_o6",
+   "dir_top1_o7",
+   "dir_r8_top1_o7",
+   "km2_between_o7",
+   "km2_eta2_o7",
+   "km2_dist_mean_o7",
+   "km2_dist_min_o7",
+   "km2_dist_max_o7",
+   "km2_dist_nn_o7",
+   "km2_sep_o7"
+  ],
+  "group 962: gmm_sep_o1 (+1)": [
+   "gmm_dist_mean_o1",
+   "gmm_sep_o1"
+  ],
+  "group 963: gmm_dist_mean_o2 (+1)": [
+   "gmm_dist_mean_o2",
+   "gmm_sep_o2"
+  ],
+  "group 964: gmm_dist_mean_o3 (+3)": [
+   "gmm_dist_mean_o3",
+   "gmm_sep_o3",
+   "gmm_dist_mean_o4",
+   "gmm_sep_o4"
+  ],
+  "group 965: gmm_sep_o7 (+7)": [
+   "gmm_dist_mean_o0",
+   "gmm_sep_o0",
+   "gmm_dist_mean_o5",
+   "gmm_sep_o5",
+   "gmm_dist_mean_o6",
+   "gmm_sep_o6",
+   "gmm_dist_mean_o7",
+   "gmm_sep_o7"
+  ],
+  "group 966: km4n_dist_nn_o4 (+15)": [
+   "km4_dist_nn_o0",
+   "km4_dist_nn_o1",
+   "km4_dist_nn_o2",
+   "km4_dist_nn_o3",
+   "km4_dist_nn_o4",
+   "km4_dist_nn_o5",
+   "km4_dist_nn_o6",
+   "km4_dist_nn_o7",
+   "km4n_dist_nn_o0",
+   "km4n_dist_nn_o1",
+   "km4n_dist_nn_o2",
+   "km4n_dist_nn_o3",
+   "km4n_dist_nn_o4",
+   "km4n_dist_nn_o5",
+   "km4n_dist_nn_o6",
+   "km4n_dist_nn_o7"
+  ],
+  "group 967: km3_dist_nn_o3 (+7)": [
+   "km3_dist_nn_o0",
+   "km3_dist_nn_o1",
+   "km3_dist_nn_o2",
+   "km3_dist_nn_o3",
+   "km3_dist_nn_o4",
+   "km3_dist_nn_o5",
+   "km3_dist_nn_o6",
+   "km3_dist_nn_o7"
+  ],
+  "group 968: km8_sep_o5 (+31)": [
+   "km6_dist_mean_o0",
+   "km6_sep_o0",
+   "km8_dist_mean_o0",
+   "km8_sep_o0",
+   "km6_dist_mean_o1",
+   "km6_sep_o1",
+   "km8_dist_mean_o1",
+   "km8_sep_o1",
+   "km6_dist_mean_o2",
+   "km6_sep_o2",
+   "km8_dist_mean_o2",
+   "km8_sep_o2",
+   "km6_dist_mean_o3",
+   "km6_sep_o3",
+   "km8_dist_mean_o3",
+   "km8_sep_o3",
+   "km6_dist_mean_o4",
+   "km6_sep_o4",
+   "km8_dist_mean_o4",
+   "km8_sep_o4",
+   "km6_dist_mean_o5",
+   "km6_sep_o5",
+   "km8_dist_mean_o5",
+   "km8_sep_o5",
+   "km6_dist_mean_o6",
+   "km6_sep_o6",
+   "km8_dist_mean_o6",
+   "km8_sep_o6",
+   "km6_dist_mean_o7",
+   "km6_sep_o7",
+   "km8_dist_mean_o7",
+   "km8_sep_o7"
+  ],
+  "group 969: dir_n50_o4 (+7)": [
+   "dir_n50_o0",
+   "dir_n50_o1",
+   "dir_n50_o2",
+   "dir_n50_o3",
+   "dir_n50_o4",
+   "dir_n50_o5",
+   "dir_n50_o6",
+   "dir_n50_o7"
+  ],
+  "group 970: km4_eta2_o1 (+95)": [
+   "dir_top3_o0",
+   "dir_pr_o0",
+   "km3_between_o0",
+   "km3_eta2_o0",
+   "km4_between_o0",
+   "km4_eta2_o0",
+   "km6_between_o0",
+   "km6_eta2_o0",
+   "km8_between_o0",
+   "km8_eta2_o0",
+   "dir_top3_o1",
+   "dir_pr_o1",
+   "km3_between_o1",
+   "km3_eta2_o1",
+   "km4_between_o1",
+   "km4_eta2_o1",
+   "km6_between_o1",
+   "km6_eta2_o1",
+   "km8_between_o1",
+   "km8_eta2_o1",
+   "dir_top3_o2",
+   "dir_pr_o2",
+   "km3_between_o2",
+   "km3_eta2_o2",
+   "km4_between_o2",
+   "km4_eta2_o2",
+   "km6_between_o2",
+   "km6_eta2_o2",
+   "km8_between_o2",
+   "km8_eta2_o2",
+   "dir_top3_o3",
+   "dir_pr_o3",
+   "km3_between_o3",
+   "km3_eta2_o3",
+   "km4_between_o3",
+   "km4_eta2_o3",
+   "km6_between_o3",
+   "km6_eta2_o3",
+   "km8_between_o3",
+   "km8_eta2_o3",
+   "dir_top3_o4",
+   "dir_pr_o4",
+   "km3_between_o4",
+   "km3_eta2_o4",
+   "km4_between_o4",
+   "km4_eta2_o4",
+   "km6_between_o4",
+   "km6_eta2_o4",
+   "km8_between_o4",
+   "km8_eta2_o4",
+   "dir_top3_o5",
+   "dir_pr_o5",
+   "km3_between_o5",
+   "km3_eta2_o5",
+   "km4_between_o5",
+   "km4_eta2_o5",
+   "km6_between_o5",
+   "km6_eta2_o5",
+   "km8_between_o5",
+   "km8_eta2_o5",
+   "dir_top3_o6",
+   "dir_pr_o6",
+   "km3_between_o6",
+   "km3_eta2_o6",
+   "km4_between_o6",
+   "km4_eta2_o6",
+   "km6_between_o6",
+   "km6_eta2_o6",
+   "km8_between_o6",
+   "km8_eta2_o6",
+   "dir_top3_o7",
+   "dir_pr_o7",
+   "km3_between_o7",
+   "km3_eta2_o7",
+   "km4_between_o7",
+   "km4_eta2_o7",
+   "km6_between_o7",
+   "km6_eta2_o7",
+   "km8_between_o7",
+   "km8_eta2_o7",
+   "km4n_between_o0",
+   "km4n_eta2_o0",
+   "km4n_between_o1",
+   "km4n_eta2_o1",
+   "km4n_between_o2",
+   "km4n_eta2_o2",
+   "km4n_between_o3",
+   "km4n_eta2_o3",
+   "km4n_between_o4",
+   "km4n_eta2_o4",
+   "km4n_between_o5",
+   "km4n_eta2_o5",
+   "km4n_between_o6",
+   "km4n_eta2_o6",
+   "km4n_between_o7",
+   "km4n_eta2_o7"
+  ],
+  "group 972: D36_auc (+1)": [
+   "D36_auc",
+   "Dp36_auc"
+  ],
+  "group 973: ent_mean (+11)": [
+   "ent_mean",
+   "ent_median",
+   "ent_p90",
+   "ent_gt1",
+   "sur_mean",
+   "sur_median",
+   "sur_p90",
+   "sur_gt1",
+   "ent_think_mean",
+   "margin_mean",
+   "margin_median",
+   "margin_lt1"
+  ],
+  "group 974: p32_rqa5_Lmax_rel (+1)": [
+   "p32_rqa5_Lmax_rel",
+   "p32_rqa10_Lmax_rel"
+  ],
+  "group 977: dims (+1)": [
+   "dims",
+   "pc1"
+  ],
+  "group 978: straight (+1)": [
+   "straight",
+   "dims_ex"
+  ],
+  "group 979: jkurt_w1 (+2)": [
+   "jkurt_w1",
+   "jtop_w1",
+   "jkurt_w1_x"
+  ],
+  "group 980: sfa_R8_k1 (+3)": [
+   "sfa_R8_k1",
+   "sfa_share_k1",
+   "sfa_R8_k3",
+   "sfa_share_k3"
+  ],
+  "group 981: sfa_R8_k10 (+3)": [
+   "sfa_R8_k10",
+   "sfa_share_k10",
+   "sfa_R8_k30",
+   "sfa_share_k30"
+  ],
+  "group 987: km3_dist_min_o3 (+7)": [
+   "km3_dist_min_o0",
+   "km3_dist_min_o1",
+   "km3_dist_min_o2",
+   "km3_dist_min_o3",
+   "km3_dist_min_o4",
+   "km3_dist_min_o5",
+   "km3_dist_min_o6",
+   "km3_dist_min_o7"
+  ],
+  "group 988: km4_dist_min_o6 (+15)": [
+   "km4_dist_min_o0",
+   "km4_dist_min_o1",
+   "km4_dist_min_o2",
+   "km4_dist_min_o3",
+   "km4_dist_min_o4",
+   "km4_dist_min_o5",
+   "km4_dist_min_o6",
+   "km4_dist_min_o7",
+   "km4n_dist_min_o0",
+   "km4n_dist_min_o1",
+   "km4n_dist_min_o2",
+   "km4n_dist_min_o3",
+   "km4n_dist_min_o4",
+   "km4n_dist_min_o5",
+   "km4n_dist_min_o6",
+   "km4n_dist_min_o7"
+  ],
+  "group 989: p32_sp1_mom_tr_same_share (+1)": [
+   "p32_sp1_mom_tr_same_share",
+   "p32_sp1_mom_tr_same_share_dsur"
+  ],
+  "group 990: p32_sp1_tr_same_share (+5)": [
+   "p32_sp1_tr_same_per1k",
+   "p32_sp1_tr_same_per1k_dsur",
+   "p32_sp1_tr_same_share",
+   "p32_sp1_tr_same_share_dsur",
+   "p32_sp1_same",
+   "p32_sp1_same_dsur"
+  ],
+  "group 991: p32_sp1_tr_same_dsur (+1)": [
+   "p32_sp1_tr_same",
+   "p32_sp1_tr_same_dsur"
+  ],
+  "group 993: p32_sp1_place_entropy (+1)": [
+   "p32_sp1_place_entropy",
+   "p32_sp1_place_entropy_dsur"
+  ],
+  "group 995: p32_sp1_mom_tr_new_share (+1)": [
+   "p32_sp1_mom_tr_new_share",
+   "p32_sp1_mom_tr_new_share_dsur"
+  ],
+  "group 996: p32_sp1_mom_tr_old_share (+1)": [
+   "p32_sp1_mom_tr_old_share",
+   "p32_sp1_mom_tr_old_share_dsur"
+  ],
+  "group 997: p32_sp1_ret_z (+2)": [
+   "p32_sp1_ret_z",
+   "p32_sp1_old_z",
+   "p32_sp1_ppp_z"
+  ],
+  "group 998: p32_sp1_ret_dsur (+5)": [
+   "p32_sp1_tr_new_share",
+   "p32_sp1_tr_new_share_dsur",
+   "p32_sp1_ret",
+   "p32_sp1_ret_dsur",
+   "p32_sp1_ppp",
+   "p32_sp1_ppp_dsur"
+  ],
+  "group 999: p32_sp1_tr_old_per1k_dsur (+7)": [
+   "p32_sp1_tr_old",
+   "p32_sp1_tr_old_dsur",
+   "p32_sp1_tr_old_per1k",
+   "p32_sp1_tr_old_per1k_dsur",
+   "p32_sp1_tr_old_share",
+   "p32_sp1_tr_old_share_dsur",
+   "p32_sp1_old",
+   "p32_sp1_old_dsur"
+  ],
+  "group 1000: p32_sp1_ret_win (+1)": [
+   "p32_sp1_ret_win",
+   "p32_sp1_ppp_win"
+  ],
+  "group 1003: st_sp1_tr_old_share (+1)": [
+   "st_sp1_tr_old_share",
+   "st_sp1_mom_tr_old_share"
+  ],
+  "group 1004: st_sp1_tr_old_per1k_dsur (+2)": [
+   "st_sp1_tr_old_dsur",
+   "st_sp1_tr_old_per1k_dsur",
+   "st_sp1_tr_old_share_dsur"
+  ]
+ }
+}

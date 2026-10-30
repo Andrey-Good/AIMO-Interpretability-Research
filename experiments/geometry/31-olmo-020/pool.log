@@ -1,0 +1,29 @@
+real runs 100 (13s)
+olmo sum5      test AUC 0.528 [0.28; 0.68] null 0.514 (95% 0.614) p 0.344 | inside source 0.530 null 0.502 (95% 0.607) p 0.262 | LL -2.9% null -2.9% (95% -0.7%) p 0.475
+olmo lr5       test AUC 0.517 [0.37; 0.67] null 0.513 (95% 0.610) p 0.410 | inside source 0.506 null 0.501 (95% 0.605) p 0.393 | LL -2.9% null -3.3% (95% -1.0%) p 0.426
+olmo sum10     test AUC 0.532 [0.34; 0.72] null 0.517 (95% 0.646) p 0.377 | inside source 0.536 null 0.506 (95% 0.638) p 0.311 | LL -2.8% null -3.1% (95% -0.5%) p 0.410
+olmo lr10      test AUC 0.524 [0.32; 0.68] null 0.517 (95% 0.629) p 0.426 | inside source 0.507 null 0.505 (95% 0.625) p 0.475 | LL -3.1% null -3.5% (95% -0.1%) p 0.443
+olmo sum20     test AUC 0.533 [0.33; 0.70] null 0.519 (95% 0.675) p 0.377 | inside source 0.541 null 0.507 (95% 0.669) p 0.279 | LL -2.6% null -3.1% (95% +0.1%) p 0.328
+olmo lr20      test AUC 0.548 [0.32; 0.70] null 0.518 (95% 0.649) p 0.344 | inside source 0.526 null 0.505 (95% 0.643) p 0.344 | LL -3.1% null -3.8% (95% -0.2%) p 0.295
+olmo sum50     test AUC 0.521 [0.35; 0.69] null 0.521 (95% 0.674) p 0.492 | inside source 0.526 null 0.510 (95% 0.676) p 0.377 | LL -3.8% null -3.2% (95% +0.3%) p 0.623
+olmo lr50      test AUC 0.565 [0.41; 0.70] null 0.523 (95% 0.654) p 0.328 | inside source 0.531 null 0.508 (95% 0.652) p 0.344 | LL -5.4% null -4.0% (95% -0.1%) p 0.754
+others sum5    test AUC 0.591 [0.42; 0.74] null 0.554 (95% 0.659) p 0.311 | inside source 0.534 null 0.522 (95% 0.615) p 0.410 | LL +1.5% null -0.9% (95% +2.6%) p 0.131
+others lr5     test AUC 0.592 [0.39; 0.77] null 0.554 (95% 0.653) p 0.344 | inside source 0.539 null 0.522 (95% 0.615) p 0.393 | LL +1.6% null -0.8% (95% +2.8%) p 0.131
+others sum10   test AUC 0.595 [0.41; 0.78] null 0.561 (95% 0.656) p 0.344 | inside source 0.536 null 0.527 (95% 0.626) p 0.426 | LL +1.8% null -0.8% (95% +3.5%) p 0.148
+others lr10    test AUC 0.609 [0.42; 0.78] null 0.558 (95% 0.663) p 0.279 | inside source 0.559 null 0.524 (95% 0.633) p 0.311 | LL +2.0% null -0.8% (95% +3.2%) p 0.131
+others sum20   test AUC 0.605 [0.42; 0.79] null 0.565 (95% 0.681) p 0.328 | inside source 0.547 null 0.529 (95% 0.654) p 0.377 | LL +2.2% null -0.6% (95% +3.7%) p 0.148
+others lr20    test AUC 0.634 [0.46; 0.81] null 0.559 (95% 0.674) p 0.164 | inside source 0.587 null 0.523 (95% 0.645) p 0.197 | LL +2.8% null -0.8% (95% +3.0%) p 0.082
+others sum50   test AUC 0.617 [0.46; 0.77] null 0.568 (95% 0.677) p 0.295 | inside source 0.561 null 0.529 (95% 0.669) p 0.328 | LL +3.5% null -0.4% (95% +4.4%) p 0.148
+others lr50    test AUC 0.677 [0.50; 0.85] null 0.559 (95% 0.661) p 0.049 | inside source 0.638 null 0.523 (95% 0.641) p 0.098 | LL +4.8% null -0.8% (95% +3.1%) p 0.016
+all4 sum5      test AUC 0.628 [0.46; 0.83] null 0.554 (95% 0.681) p 0.180 | inside source 0.582 null 0.524 (95% 0.677) p 0.246 | LL +1.2% null -1.1% (95% +2.4%) p 0.131
+all4 lr5       test AUC 0.622 [0.42; 0.82] null 0.557 (95% 0.697) p 0.230 | inside source 0.578 null 0.527 (95% 0.676) p 0.230 | LL +1.1% null -0.9% (95% +2.9%) p 0.164
+all4 sum10     test AUC 0.621 [0.43; 0.79] null 0.561 (95% 0.691) p 0.246 | inside source 0.573 null 0.528 (95% 0.678) p 0.246 | LL +1.7% null -0.9% (95% +2.9%) p 0.148
+all4 lr10      test AUC 0.616 [0.39; 0.79] null 0.562 (95% 0.699) p 0.262 | inside source 0.575 null 0.528 (95% 0.667) p 0.230 | LL +0.9% null -0.8% (95% +3.1%) p 0.213
+all4 sum20     test AUC 0.620 [0.44; 0.80] null 0.564 (95% 0.687) p 0.279 | inside source 0.569 null 0.529 (95% 0.680) p 0.344 | LL +2.4% null -0.7% (95% +3.7%) p 0.115
+all4 lr20      test AUC 0.639 [0.44; 0.81] null 0.560 (95% 0.679) p 0.180 | inside source 0.598 null 0.526 (95% 0.680) p 0.197 | LL +2.3% null -0.8% (95% +2.6%) p 0.115
+all4 sum50     test AUC 0.621 [0.46; 0.78] null 0.566 (95% 0.689) p 0.311 | inside source 0.567 null 0.528 (95% 0.677) p 0.328 | LL +2.9% null -0.5% (95% +4.0%) p 0.148
+all4 lr50      test AUC 0.677 [0.52; 0.84] null 0.556 (95% 0.685) p 0.082 | inside source 0.637 null 0.523 (95% 0.663) p 0.115 | LL +4.2% null -1.1% (95% +3.0%) p 0.049
+olmo most often in the top 10: [['st_hd_visit_tok', 46], ['st_st_hd_prob', 27], ['st_hd_tr_old_per1k', 26], ['st_hd_tr_turn_cos', 22], ['share_op_powsub', 21], ['st_hd_radius_visit_rel', 20], ['p32_hd_jitter_in_rel', 17], ['st_hd_tr_new_share', 16], ['p32_sp1_mom_places_after_dsur', 16], ['st_hd_tr_same', 15], ['st_rqa5_L_dsur', 14], ['p32_rqa5_TT', 14]]
+others most often in the top 10: [['sent_sp1_tr_same', 44], ['p8_hd_n_visits', 37], ['sent_sp1_n_visits', 35], ['straight', 33], ['st_hd_tr_same', 32], ['K100_mv_back_share', 26], ['st_hd_ans_exits', 23], ['sent_st_t_visits_per_cluster', 22], ['A36_msd_lag512', 22], ['R8_search', 21], ['sent_rqa10_DET', 20], ['p32_sp1_n_places_dsur', 19]]
+all4 most often in the top 10: [['st_hd_ans_visits', 61], ['st_hd_tr_same', 48], ['sent_sp1_tr_same', 38], ['p32_sp1_n_places_dsur', 31], ['p32_sp1_tr_new_per1k_dsur', 28], ['straight', 26], ['turns_ex', 26], ['st_sp1_ans_others_after_dsur', 23], ['sent_rqa5_far_share', 23], ['sent_rqa10_DET', 20], ['p8_hd_n_visits', 20], ['p32_sp1_places_per1k', 19]]
+saved 137s

@@ -1,0 +1,639 @@
+{
+ "ll_const": 0.3055,
+ "ranked_by_other_models": [
+  [
+   "K100_mv_back_share",
+   3.65
+  ],
+  [
+   "p8_hd_n_places",
+   3.52
+  ],
+  [
+   "sent_sp1_tr_same",
+   3.41
+  ],
+  [
+   "moment_char",
+   3.37
+  ],
+  [
+   "p8_st_hd_k",
+   3.29
+  ],
+  [
+   "other_before",
+   3.29
+  ],
+  [
+   "sent_st_t_new_share",
+   -3.26
+  ],
+  [
+   "K50_mv_new_share",
+   -3.22
+  ],
+  [
+   "p32_sp1_visits_per1k_dsur",
+   -3.2
+  ],
+  [
+   "km8_r8c_max_o7",
+   3.17
+  ],
+  [
+   "p32_sp1_tr_new_per1k_dsur",
+   -3.15
+  ],
+  [
+   "share_punct",
+   3.09
+  ],
+  [
+   "K50_mv_back_share",
+   3.09
+  ],
+  [
+   "km4n_r8c_max_o1",
+   3.07
+  ],
+  [
+   "sent_rqa10_DET",
+   3.06
+  ],
+  [
+   "K50_clustering",
+   2.99
+  ],
+  [
+   "sent_sp1_n_visits",
+   2.98
+  ],
+  [
+   "sent_rqa5_far_share",
+   2.97
+  ],
+  [
+   "km8_wid_max_o5",
+   2.96
+  ],
+  [
+   "st_sp1_tr_old_share",
+   2.94
+  ],
+  [
+   "R8_check_minus_think",
+   -2.94
+  ],
+  [
+   "gmm_wid_max_o6",
+   2.94
+  ],
+  [
+   "p8_sp1_R8_in",
+   2.93
+  ],
+  [
+   "p32_sp1_places_per1k",
+   -2.88
+  ],
+  [
+   "st_sp1_tr_old",
+   2.88
+  ],
+  [
+   "modes_new_after_moment",
+   -2.88
+  ],
+  [
+   "D36_q3",
+   -2.86
+  ],
+  [
+   "p32_sp1_visits_per1k",
+   -2.85
+  ],
+  [
+   "km3_r8c_max_o2",
+   2.84
+  ],
+  [
+   "sent_hd_n_visits",
+   2.83
+  ],
+  [
+   "R8_start512_36",
+   2.83
+  ],
+  [
+   "sent_sp_tr_same_dsur",
+   2.82
+  ],
+  [
+   "gmm_wid_max_o0",
+   2.82
+  ],
+  [
+   "cos_ta36",
+   -2.82
+  ],
+  [
+   "R8_search",
+   2.81
+  ],
+  [
+   "C36_DET_q0.1",
+   2.81
+  ],
+  [
+   "verbal_run_share100",
+   2.81
+  ],
+  [
+   "km8_wid_big_o0",
+   2.79
+  ],
+  [
+   "st_sp_R8_in_dsur",
+   2.74
+  ],
+  [
+   "p8_st_t_new_share",
+   -2.72
+  ],
+  [
+   "sfa_R8_k1",
+   -2.71
+  ],
+  [
+   "p8_hd_time_in_places",
+   2.71
+  ],
+  [
+   "R8_dec0",
+   2.66
+  ],
+  [
+   "jtop_w8",
+   2.64
+  ],
+  [
+   "p32_hd_n_places",
+   2.64
+  ],
+  [
+   "km4n_wid_max_o1",
+   2.63
+  ],
+  [
+   "st_sp_R8_in",
+   2.62
+  ],
+  [
+   "sent_sp1_tr_new_dsur",
+   -2.59
+  ],
+  [
+   "sent_sp_n_places",
+   2.54
+  ],
+  [
+   "sent_sp_ppp_dsur",
+   2.53
+  ]
+ ],
+ "K": {
+  "1": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ]
+   ],
+   "sum_auc": 0.621,
+   "sum_auc_in_source": 0.592,
+   "sum_p_perm": 0.1709,
+   "sum_ll_gain_pct": 0.6,
+   "lr_auc": 0.589,
+   "lr_ll_gain_pct": 0.6,
+   "base_plus_auc": 0.729,
+   "base_plus_ll_gain_pct": 11.2
+  },
+  "3": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ],
+    [
+     "p8_hd_n_places",
+     3.52
+    ],
+    [
+     "sent_sp1_tr_same",
+     3.41
+    ]
+   ],
+   "sum_auc": 0.65,
+   "sum_auc_in_source": 0.591,
+   "sum_p_perm": 0.1749,
+   "sum_ll_gain_pct": 5.1,
+   "lr_auc": 0.562,
+   "lr_ll_gain_pct": -0.0,
+   "base_plus_auc": 0.686,
+   "base_plus_ll_gain_pct": 7.6
+  },
+  "5": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ],
+    [
+     "p8_hd_n_places",
+     3.52
+    ],
+    [
+     "sent_sp1_tr_same",
+     3.41
+    ],
+    [
+     "moment_char",
+     3.37
+    ],
+    [
+     "p8_st_hd_k",
+     3.29
+    ]
+   ],
+   "sum_auc": 0.69,
+   "sum_auc_in_source": 0.647,
+   "sum_p_perm": 0.0665,
+   "sum_ll_gain_pct": 9.2,
+   "lr_auc": 0.604,
+   "lr_ll_gain_pct": 0.2,
+   "base_plus_auc": 0.683,
+   "base_plus_ll_gain_pct": 7.1
+  },
+  "10": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ],
+    [
+     "p8_hd_n_places",
+     3.52
+    ],
+    [
+     "sent_sp1_tr_same",
+     3.41
+    ],
+    [
+     "moment_char",
+     3.37
+    ],
+    [
+     "p8_st_hd_k",
+     3.29
+    ],
+    [
+     "other_before",
+     3.29
+    ],
+    [
+     "sent_st_t_new_share",
+     -3.26
+    ],
+    [
+     "K50_mv_new_share",
+     -3.22
+    ],
+    [
+     "p32_sp1_visits_per1k_dsur",
+     -3.2
+    ],
+    [
+     "km8_r8c_max_o7",
+     3.17
+    ]
+   ],
+   "sum_auc": 0.721,
+   "sum_auc_in_source": 0.683,
+   "sum_p_perm": 0.027,
+   "sum_ll_gain_pct": 11.8,
+   "lr_auc": 0.674,
+   "lr_ll_gain_pct": 1.4,
+   "base_plus_auc": 0.728,
+   "base_plus_ll_gain_pct": 9.3
+  },
+  "20": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ],
+    [
+     "p8_hd_n_places",
+     3.52
+    ],
+    [
+     "sent_sp1_tr_same",
+     3.41
+    ],
+    [
+     "moment_char",
+     3.37
+    ],
+    [
+     "p8_st_hd_k",
+     3.29
+    ],
+    [
+     "other_before",
+     3.29
+    ],
+    [
+     "sent_st_t_new_share",
+     -3.26
+    ],
+    [
+     "K50_mv_new_share",
+     -3.22
+    ],
+    [
+     "p32_sp1_visits_per1k_dsur",
+     -3.2
+    ],
+    [
+     "km8_r8c_max_o7",
+     3.17
+    ],
+    [
+     "p32_sp1_tr_new_per1k_dsur",
+     -3.15
+    ],
+    [
+     "share_punct",
+     3.09
+    ],
+    [
+     "K50_mv_back_share",
+     3.09
+    ],
+    [
+     "km4n_r8c_max_o1",
+     3.07
+    ],
+    [
+     "sent_rqa10_DET",
+     3.06
+    ],
+    [
+     "K50_clustering",
+     2.99
+    ],
+    [
+     "sent_sp1_n_visits",
+     2.98
+    ],
+    [
+     "sent_rqa5_far_share",
+     2.97
+    ],
+    [
+     "km8_wid_max_o5",
+     2.96
+    ],
+    [
+     "st_sp1_tr_old_share",
+     2.94
+    ]
+   ],
+   "sum_auc": 0.741,
+   "sum_auc_in_source": 0.707,
+   "sum_p_perm": 0.015,
+   "sum_ll_gain_pct": 13.7,
+   "lr_auc": 0.709,
+   "lr_ll_gain_pct": 2.0,
+   "base_plus_auc": 0.748,
+   "base_plus_ll_gain_pct": 6.2
+  },
+  "50": {
+   "features": [
+    [
+     "K100_mv_back_share",
+     3.65
+    ],
+    [
+     "p8_hd_n_places",
+     3.52
+    ],
+    [
+     "sent_sp1_tr_same",
+     3.41
+    ],
+    [
+     "moment_char",
+     3.37
+    ],
+    [
+     "p8_st_hd_k",
+     3.29
+    ],
+    [
+     "other_before",
+     3.29
+    ],
+    [
+     "sent_st_t_new_share",
+     -3.26
+    ],
+    [
+     "K50_mv_new_share",
+     -3.22
+    ],
+    [
+     "p32_sp1_visits_per1k_dsur",
+     -3.2
+    ],
+    [
+     "km8_r8c_max_o7",
+     3.17
+    ],
+    [
+     "p32_sp1_tr_new_per1k_dsur",
+     -3.15
+    ],
+    [
+     "share_punct",
+     3.09
+    ],
+    [
+     "K50_mv_back_share",
+     3.09
+    ],
+    [
+     "km4n_r8c_max_o1",
+     3.07
+    ],
+    [
+     "sent_rqa10_DET",
+     3.06
+    ],
+    [
+     "K50_clustering",
+     2.99
+    ],
+    [
+     "sent_sp1_n_visits",
+     2.98
+    ],
+    [
+     "sent_rqa5_far_share",
+     2.97
+    ],
+    [
+     "km8_wid_max_o5",
+     2.96
+    ],
+    [
+     "st_sp1_tr_old_share",
+     2.94
+    ],
+    [
+     "R8_check_minus_think",
+     -2.94
+    ],
+    [
+     "gmm_wid_max_o6",
+     2.94
+    ],
+    [
+     "p8_sp1_R8_in",
+     2.93
+    ],
+    [
+     "p32_sp1_places_per1k",
+     -2.88
+    ],
+    [
+     "st_sp1_tr_old",
+     2.88
+    ],
+    [
+     "modes_new_after_moment",
+     -2.88
+    ],
+    [
+     "D36_q3",
+     -2.86
+    ],
+    [
+     "p32_sp1_visits_per1k",
+     -2.85
+    ],
+    [
+     "km3_r8c_max_o2",
+     2.84
+    ],
+    [
+     "sent_hd_n_visits",
+     2.83
+    ],
+    [
+     "R8_start512_36",
+     2.83
+    ],
+    [
+     "sent_sp_tr_same_dsur",
+     2.82
+    ],
+    [
+     "gmm_wid_max_o0",
+     2.82
+    ],
+    [
+     "cos_ta36",
+     -2.82
+    ],
+    [
+     "R8_search",
+     2.81
+    ],
+    [
+     "C36_DET_q0.1",
+     2.81
+    ],
+    [
+     "verbal_run_share100",
+     2.81
+    ],
+    [
+     "km8_wid_big_o0",
+     2.79
+    ],
+    [
+     "st_sp_R8_in_dsur",
+     2.74
+    ],
+    [
+     "p8_st_t_new_share",
+     -2.72
+    ],
+    [
+     "sfa_R8_k1",
+     -2.71
+    ],
+    [
+     "p8_hd_time_in_places",
+     2.71
+    ],
+    [
+     "R8_dec0",
+     2.66
+    ],
+    [
+     "jtop_w8",
+     2.64
+    ],
+    [
+     "p32_hd_n_places",
+     2.64
+    ],
+    [
+     "km4n_wid_max_o1",
+     2.63
+    ],
+    [
+     "st_sp_R8_in",
+     2.62
+    ],
+    [
+     "sent_sp1_tr_new_dsur",
+     -2.59
+    ],
+    [
+     "sent_sp_n_places",
+     2.54
+    ],
+    [
+     "sent_sp_ppp_dsur",
+     2.53
+    ]
+   ],
+   "sum_auc": 0.681,
+   "sum_auc_in_source": 0.635,
+   "sum_p_perm": 0.0788,
+   "sum_ll_gain_pct": 9.8,
+   "lr_auc": 0.601,
+   "lr_ll_gain_pct": -21.9,
+   "base_plus_auc": 0.641,
+   "base_plus_ll_gain_pct": -17.8
+  }
+ },
+ "base_alone": {
+  "auc": 0.725,
+  "ll_gain_pct": 12.1
+ }
+}

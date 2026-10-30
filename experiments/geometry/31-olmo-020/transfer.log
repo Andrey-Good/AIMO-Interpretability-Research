@@ -1,0 +1,8 @@
+K=1   sum: AUC 0.621 (inside source 0.592, p 0.1709) LL +0.6% | lr: AUC 0.589 LL +0.6% | base+: AUC 0.729 LL +11.2% | ['K100_mv_back_share']
+K=3   sum: AUC 0.650 (inside source 0.591, p 0.1749) LL +5.1% | lr: AUC 0.562 LL -0.0% | base+: AUC 0.686 LL +7.6% | ['K100_mv_back_share', 'p8_hd_n_places', 'sent_sp1_tr_same']
+K=5   sum: AUC 0.690 (inside source 0.647, p 0.0665) LL +9.2% | lr: AUC 0.604 LL +0.2% | base+: AUC 0.683 LL +7.1% | ['K100_mv_back_share', 'p8_hd_n_places', 'sent_sp1_tr_same', 'moment_char', 'p8_st_hd_k']
+K=10  sum: AUC 0.721 (inside source 0.683, p 0.0270) LL +11.8% | lr: AUC 0.674 LL +1.4% | base+: AUC 0.728 LL +9.3% | ['K100_mv_back_share', 'p8_hd_n_places', 'sent_sp1_tr_same', 'moment_char', 'p8_st_hd_k']
+K=20  sum: AUC 0.741 (inside source 0.707, p 0.0150) LL +13.7% | lr: AUC 0.709 LL +2.0% | base+: AUC 0.748 LL +6.2% | ['K100_mv_back_share', 'p8_hd_n_places', 'sent_sp1_tr_same', 'moment_char', 'p8_st_hd_k']
+K=50  sum: AUC 0.681 (inside source 0.635, p 0.0788) LL +9.8% | lr: AUC 0.601 LL -21.9% | base+: AUC 0.641 LL -17.8% | ['K100_mv_back_share', 'p8_hd_n_places', 'sent_sp1_tr_same', 'moment_char', 'p8_st_hd_k']
+base alone [entropy, SFA]: AUC 0.725 LL +12.1% (const LL 0.3055)
+saved 8s

@@ -1,0 +1,35 @@
+prepared 2s: 2750 features, 491 groups of >= 2 (2232 features in them), 518 singles; 12 nonrobust / 120 robust
+real runs 80 (13s)
+top1           test AUC 0.503 (median 0.506 [0.33; 0.70]) null 0.513 (95% 0.577) p 0.574 | LL gain -2.8% (median -0.7%) null -2.5% (95% -1.1%) p 0.653
+sum3           test AUC 0.504 (median 0.512 [0.30; 0.70]) null 0.513 (95% 0.608) p 0.525 | LL gain -3.8% (median -0.8%) null -2.5% (95% -1.0%) p 0.881
+sum10          test AUC 0.508 (median 0.519 [0.31; 0.73]) null 0.516 (95% 0.652) p 0.505 | LL gain -3.0% (median -1.5%) null -2.7% (95% +0.1%) p 0.564
+sum30          test AUC 0.512 (median 0.529 [0.30; 0.68]) null 0.520 (95% 0.669) p 0.495 | LL gain -4.0% (median -0.7%) null -2.7% (95% +0.3%) p 0.812
+sum100         test AUC 0.485 (median 0.486 [0.31; 0.66]) null 0.522 (95% 0.659) p 0.604 | LL gain -4.6% (median -1.1%) null -2.7% (95% -0.1%) p 0.861
+prior top1     test AUC 0.581 (median 0.594 [0.37; 0.75]) null 0.507 (95% 0.568) p 0.050 | LL gain -0.7% (median -0.0%) null -2.1% (95% -1.0%) p 0.020
+prior sum3     test AUC 0.599 (median 0.611 [0.39; 0.77]) null 0.508 (95% 0.580) p 0.050 | LL gain -0.6% (median +0.1%) null -2.1% (95% -0.8%) p 0.050
+prior sum10    test AUC 0.588 (median 0.594 [0.41; 0.73]) null 0.509 (95% 0.610) p 0.099 | LL gain -1.3% (median -0.0%) null -2.1% (95% -0.6%) p 0.158
+prior sum30    test AUC 0.572 (median 0.576 [0.37; 0.73]) null 0.513 (95% 0.630) p 0.158 | LL gain -1.1% (median -0.1%) null -2.0% (95% -0.2%) p 0.158
+fam3           test AUC 0.541 (median 0.558 [0.31; 0.70]) null 0.517 (95% 0.621) p 0.307 | LL gain -3.3% (median -0.8%) null -2.6% (95% -0.9%) p 0.703
+fam10          test AUC 0.523 (median 0.539 [0.33; 0.70]) null 0.522 (95% 0.666) p 0.446 | LL gain -3.6% (median -1.5%) null -2.7% (95% -0.1%) p 0.743
+pc1            test AUC 0.455 (median 0.443 [0.23; 0.67]) null 0.499 (95% 0.578) p 0.871 | LL gain -3.6% (median -1.5%) null -2.8% (95% -1.1%) p 0.802
+pc3            test AUC 0.436 (median 0.433 [0.26; 0.57]) null 0.502 (95% 0.626) p 0.871 | LL gain -3.1% (median -1.1%) null -3.0% (95% -0.8%) p 0.515
+greedy 1       test AUC 0.502 (median 0.494 [0.34; 0.66]) null 0.512 (95% 0.608) p 0.564 | LL gain -2.2% (median -0.3%) null -2.8% (95% -1.3%) p 0.317
+greedy 2       test AUC 0.511 (median 0.526 [0.32; 0.69]) null 0.513 (95% 0.617) p 0.436 | LL gain -2.9% (median -0.9%) null -3.0% (95% -1.3%) p 0.515
+greedy 3       test AUC 0.517 (median 0.524 [0.33; 0.70]) null 0.514 (95% 0.636) p 0.416 | LL gain -3.2% (median -1.8%) null -3.0% (95% -1.1%) p 0.525
+greedy 4       test AUC 0.518 (median 0.524 [0.33; 0.69]) null 0.515 (95% 0.646) p 0.416 | LL gain -3.7% (median -2.4%) null -3.1% (95% -0.3%) p 0.663
+greedy 5       test AUC 0.528 (median 0.535 [0.32; 0.72]) null 0.516 (95% 0.648) p 0.376 | LL gain -4.1% (median -2.1%) null -3.2% (95% -0.0%) p 0.723
+base+0         test AUC 0.734 (median 0.738 [0.63; 0.84]) null 0.508 (95% 0.649) p 0.020 | LL gain +7.8% (median +9.3%) null -2.3% (95% -0.4%) p 0.020
+base+1         test AUC 0.630 (median 0.642 [0.49; 0.77]) null 0.512 (95% 0.598) p 0.040 | LL gain -0.2% (median +1.4%) null -3.0% (95% -1.3%) p 0.020
+base+2         test AUC 0.609 (median 0.603 [0.46; 0.76]) null 0.512 (95% 0.610) p 0.069 | LL gain -1.9% (median +0.6%) null -3.2% (95% -1.3%) p 0.089
+base+3         test AUC 0.597 (median 0.588 [0.46; 0.77]) null 0.515 (95% 0.620) p 0.109 | LL gain -2.5% (median -0.5%) null -3.3% (95% -1.6%) p 0.198
+inner path greedy [0.892, 0.953, 0.976, 0.984, 0.987] base+ [0.912, 0.959, 0.977, nan, nan]
+top1 [['st_hd_visit_tok', 8], ['st_hd_tr_turn_cos', 7], ['st_hd_tr_old_per1k', 6], ['st_hd_ans_visits', 4], ['st_hd_R8_in', 4], ['p32_sp1_mom_tr_new_share_dsur', 4], ['st_hd_tr_old', 3], ['straight_ex', 3], ['p32_sp_R8_tr', 2], ['p32_sp_mom_tr_new_share_dsur', 2]]
+sum3 [['st_hd_visit_tok', 22], ['st_hd_tr_turn_cos', 11], ['st_hd_tr_old_per1k', 10], ['p32_hd_jitter_in_rel', 9], ['p32_sp1_mom_tr_new_share_dsur', 9], ['st_hd_tr_new_share', 9], ['st_hd_R8_in', 8], ['st_hd_ans_visits', 7], ['st_hd_tr_old', 5], ['shrink', 5]]
+sum10 [['st_hd_visit_tok', 29], ['st_hd_tr_old_per1k', 25], ['st_hd_tr_turn_cos', 17], ['share_op_powsub', 17], ['st_hd_tr_new_share', 17], ['p32_hd_jitter_in_rel', 14], ['st_hd_radius_visit_rel', 14], ['st_st_hd_prob', 14], ['st_hd_R8_in', 12], ['p32_sp1_mom_tr_new_share_dsur', 11]]
+prior sum3 [['share_mixed', 16], ['share_op_powsub', 14], ['st_hd_n_transits', 13], ['st_hd_radius_visit_rel', 12], ['turns_ex', 10], ['st_hd_tr_same_per1k', 10], ['pc1_ex', 9], ['st_hd_visit_tok', 8], ['share_punct', 7], ['st_hd_tr_new_share', 6]]
+prior sum10 [['share_mixed', 24], ['st_hd_visit_tok', 24], ['share_op_powsub', 23], ['turns_ex', 23], ['st_hd_tr_same_per1k', 19], ['st_hd_radius_visit_rel', 18], ['st_hd_n_transits', 18], ['st_hd_visit_len', 17], ['share_punct', 16], ['st_hd_tr_new_share', 14]]
+greedy [['share_op_powsub', 13], ['st_hd_tr_new_share', 12], ['p32_hd_jitter_in_rel', 10], ['turns_ex', 7], ['st_hd_tr_turn_cos', 7], ['p32_sp_mom_tr_new_share_dsur', 7], ['K200_diameter_hop_dsur', 7], ['K200_diameter_hop', 7], ['p32_sp1_places_per1k_dsur', 6], ['st_hd_visit_tok', 6]]
+base+ [['share_op_powsub', 11], ['p32_hd_jitter_in_rel', 7], ['K200_diameter_hop_dsur', 7], ['p32_sp_mom_tr_new_share_dsur', 7], ['coherence_ex', 6], ['st_sp_tr_same_per1k', 5], ['p32_sp1_places_per1k_dsur', 5], ['gmm_wid_max_o4', 4], ['st_rqa5_L_dsur', 4], ['p32_sp_jitter_in_over_tr_dsur', 4]]
+fam3 [['group 276: st_hd_transits_per1k (+2)', 33], ['group 839: st_hd_ans_exits (+4)', 30], ['group 328: p32_sp1_n_places_dsur (+3)', 13], ['group 26: st_sp_tr_turn_cos (+1)', 11], ['group 305: shrink (+1)', 9], ['group 300: coherence_ex (+1)', 8], ['group 580: cand_first_final_rel (+1)', 6], ['group 283: st_hd_tr_new (+1)', 6], ['group 326: p32_sp1_mom_places_after_dsur (+1)', 5], ['group 736: gmm_wid_big_o3 (+1)', 5]]
+pc1 [['PC5 (2.5%): +p32_sp_places_per1k, -Cp36_RR_q0.05, -Cp36_RR_q0.1, +p32_sp_tr_new_per1k', 21], ['PC14 (0.9%): +km4n_r8c_min_o1, +km4n_r8c_min_o2, -sent_sp1_old_dsur, -sent_sp1_tr_old_per1k', 7], ['PC7 (1.7%): +p32_st_km_sil, +km4_dist_nn_o6, +km4_dist_min_o4, +km4n_dist_nn_o1', 7], ['PC12 (1.1%): +p32_hd_tr_len, +p32_hd_tr_tok, -p32_hd_tr_straight, -p32_hd_tr_speed', 6], ['PC18 (0.8%): -sent_sp1_radius_place_rel_dsur, +st_sp_visit_tok_dsur, -st_sp_tr_straight_dsur, -st_sp_exit_cos_dsur', 6], ['PC25 (0.6%): -st_hd_radius_place_rel, +p32_sp1_tr_new_share_dsur, +p32_sp1_tr_new_share, -p32_sp1_ret', 4], ['PC10 (1.2%): -p8_sp_places_per1k_dsur, -p8_sp_tr_new_per1k_dsur, +p8_sp_tr_same_share_dsur, +p8_sp_max_place_share_dsur', 4], ['PC30 (0.5%): -p32_sp_visit_tok_dsur, -p32_sp_visit_len_dsur, -K200_diameter_w_dsur, -st_rqa10_TT_dsur', 3], ['PC15 (0.9%): -p32_sp_tr_same_share, -p32_sp_same, +sent_sp_mom_returns_dsur, -sent_sp_mom_tr_same_share_dsur', 3], ['PC17 (0.8%): +st_sp1_visit_tok_dsur, -st_sp_mom_tr_new_share, +st_sp1_visit_len_dsur, +sent_sp1_ret', 3]]
+saved 919s

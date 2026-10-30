@@ -1,0 +1,1213 @@
+{
+ "n_real_runs": 80,
+ "n_null": 100,
+ "learners": {
+  "top1": {
+   "auc_mean": 0.503,
+   "auc_median": 0.506,
+   "auc_ci90": [
+    0.327,
+    0.703
+   ],
+   "auc_null_mean": 0.513,
+   "auc_null_p95": 0.577,
+   "auc_p": 0.574,
+   "ll_gain_pct_mean": -2.75,
+   "ll_gain_pct_median": -0.7,
+   "ll_null_mean": -2.48,
+   "ll_null_p95": -1.09,
+   "ll_p": 0.653
+  },
+  "sum3": {
+   "auc_mean": 0.504,
+   "auc_median": 0.512,
+   "auc_ci90": [
+    0.302,
+    0.698
+   ],
+   "auc_null_mean": 0.513,
+   "auc_null_p95": 0.608,
+   "auc_p": 0.525,
+   "ll_gain_pct_mean": -3.75,
+   "ll_gain_pct_median": -0.77,
+   "ll_null_mean": -2.55,
+   "ll_null_p95": -0.98,
+   "ll_p": 0.881
+  },
+  "sum10": {
+   "auc_mean": 0.508,
+   "auc_median": 0.519,
+   "auc_ci90": [
+    0.31,
+    0.731
+   ],
+   "auc_null_mean": 0.516,
+   "auc_null_p95": 0.652,
+   "auc_p": 0.505,
+   "ll_gain_pct_mean": -2.99,
+   "ll_gain_pct_median": -1.52,
+   "ll_null_mean": -2.66,
+   "ll_null_p95": 0.12,
+   "ll_p": 0.564
+  },
+  "sum30": {
+   "auc_mean": 0.512,
+   "auc_median": 0.529,
+   "auc_ci90": [
+    0.302,
+    0.681
+   ],
+   "auc_null_mean": 0.52,
+   "auc_null_p95": 0.669,
+   "auc_p": 0.495,
+   "ll_gain_pct_mean": -3.95,
+   "ll_gain_pct_median": -0.68,
+   "ll_null_mean": -2.68,
+   "ll_null_p95": 0.27,
+   "ll_p": 0.812
+  },
+  "sum100": {
+   "auc_mean": 0.485,
+   "auc_median": 0.486,
+   "auc_ci90": [
+    0.311,
+    0.659
+   ],
+   "auc_null_mean": 0.522,
+   "auc_null_p95": 0.659,
+   "auc_p": 0.604,
+   "ll_gain_pct_mean": -4.56,
+   "ll_gain_pct_median": -1.08,
+   "ll_null_mean": -2.68,
+   "ll_null_p95": -0.11,
+   "ll_p": 0.861
+  },
+  "prior top1": {
+   "auc_mean": 0.581,
+   "auc_median": 0.594,
+   "auc_ci90": [
+    0.369,
+    0.748
+   ],
+   "auc_null_mean": 0.507,
+   "auc_null_p95": 0.568,
+   "auc_p": 0.05,
+   "ll_gain_pct_mean": -0.68,
+   "ll_gain_pct_median": -0.02,
+   "ll_null_mean": -2.09,
+   "ll_null_p95": -1.03,
+   "ll_p": 0.02
+  },
+  "prior sum3": {
+   "auc_mean": 0.599,
+   "auc_median": 0.611,
+   "auc_ci90": [
+    0.39,
+    0.772
+   ],
+   "auc_null_mean": 0.508,
+   "auc_null_p95": 0.58,
+   "auc_p": 0.05,
+   "ll_gain_pct_mean": -0.55,
+   "ll_gain_pct_median": 0.11,
+   "ll_null_mean": -2.11,
+   "ll_null_p95": -0.77,
+   "ll_p": 0.05
+  },
+  "prior sum10": {
+   "auc_mean": 0.588,
+   "auc_median": 0.594,
+   "auc_ci90": [
+    0.413,
+    0.734
+   ],
+   "auc_null_mean": 0.509,
+   "auc_null_p95": 0.61,
+   "auc_p": 0.099,
+   "ll_gain_pct_mean": -1.31,
+   "ll_gain_pct_median": -0.03,
+   "ll_null_mean": -2.13,
+   "ll_null_p95": -0.55,
+   "ll_p": 0.158
+  },
+  "prior sum30": {
+   "auc_mean": 0.572,
+   "auc_median": 0.576,
+   "auc_ci90": [
+    0.367,
+    0.728
+   ],
+   "auc_null_mean": 0.513,
+   "auc_null_p95": 0.63,
+   "auc_p": 0.158,
+   "ll_gain_pct_mean": -1.15,
+   "ll_gain_pct_median": -0.08,
+   "ll_null_mean": -2.01,
+   "ll_null_p95": -0.21,
+   "ll_p": 0.158
+  },
+  "fam3": {
+   "auc_mean": 0.541,
+   "auc_median": 0.558,
+   "auc_ci90": [
+    0.312,
+    0.7
+   ],
+   "auc_null_mean": 0.517,
+   "auc_null_p95": 0.621,
+   "auc_p": 0.307,
+   "ll_gain_pct_mean": -3.31,
+   "ll_gain_pct_median": -0.78,
+   "ll_null_mean": -2.62,
+   "ll_null_p95": -0.92,
+   "ll_p": 0.703
+  },
+  "fam10": {
+   "auc_mean": 0.523,
+   "auc_median": 0.539,
+   "auc_ci90": [
+    0.329,
+    0.7
+   ],
+   "auc_null_mean": 0.522,
+   "auc_null_p95": 0.666,
+   "auc_p": 0.446,
+   "ll_gain_pct_mean": -3.61,
+   "ll_gain_pct_median": -1.46,
+   "ll_null_mean": -2.72,
+   "ll_null_p95": -0.11,
+   "ll_p": 0.743
+  },
+  "pc1": {
+   "auc_mean": 0.455,
+   "auc_median": 0.443,
+   "auc_ci90": [
+    0.23,
+    0.67
+   ],
+   "auc_null_mean": 0.499,
+   "auc_null_p95": 0.578,
+   "auc_p": 0.871,
+   "ll_gain_pct_mean": -3.65,
+   "ll_gain_pct_median": -1.53,
+   "ll_null_mean": -2.76,
+   "ll_null_p95": -1.15,
+   "ll_p": 0.802
+  },
+  "pc3": {
+   "auc_mean": 0.436,
+   "auc_median": 0.433,
+   "auc_ci90": [
+    0.264,
+    0.575
+   ],
+   "auc_null_mean": 0.502,
+   "auc_null_p95": 0.626,
+   "auc_p": 0.871,
+   "ll_gain_pct_mean": -3.09,
+   "ll_gain_pct_median": -1.09,
+   "ll_null_mean": -3.02,
+   "ll_null_p95": -0.82,
+   "ll_p": 0.515
+  },
+  "greedy 1": {
+   "auc_mean": 0.502,
+   "auc_median": 0.494,
+   "auc_ci90": [
+    0.336,
+    0.664
+   ],
+   "auc_null_mean": 0.512,
+   "auc_null_p95": 0.608,
+   "auc_p": 0.564,
+   "ll_gain_pct_mean": -2.21,
+   "ll_gain_pct_median": -0.3,
+   "ll_null_mean": -2.82,
+   "ll_null_p95": -1.31,
+   "ll_p": 0.317
+  },
+  "greedy 2": {
+   "auc_mean": 0.511,
+   "auc_median": 0.526,
+   "auc_ci90": [
+    0.323,
+    0.686
+   ],
+   "auc_null_mean": 0.513,
+   "auc_null_p95": 0.617,
+   "auc_p": 0.436,
+   "ll_gain_pct_mean": -2.94,
+   "ll_gain_pct_median": -0.9,
+   "ll_null_mean": -2.97,
+   "ll_null_p95": -1.31,
+   "ll_p": 0.515
+  },
+  "greedy 3": {
+   "auc_mean": 0.517,
+   "auc_median": 0.524,
+   "auc_ci90": [
+    0.333,
+    0.7
+   ],
+   "auc_null_mean": 0.514,
+   "auc_null_p95": 0.636,
+   "auc_p": 0.416,
+   "ll_gain_pct_mean": -3.2,
+   "ll_gain_pct_median": -1.78,
+   "ll_null_mean": -3.03,
+   "ll_null_p95": -1.09,
+   "ll_p": 0.525
+  },
+  "greedy 4": {
+   "auc_mean": 0.518,
+   "auc_median": 0.524,
+   "auc_ci90": [
+    0.331,
+    0.695
+   ],
+   "auc_null_mean": 0.515,
+   "auc_null_p95": 0.646,
+   "auc_p": 0.416,
+   "ll_gain_pct_mean": -3.67,
+   "ll_gain_pct_median": -2.36,
+   "ll_null_mean": -3.15,
+   "ll_null_p95": -0.26,
+   "ll_p": 0.663
+  },
+  "greedy 5": {
+   "auc_mean": 0.528,
+   "auc_median": 0.535,
+   "auc_ci90": [
+    0.322,
+    0.725
+   ],
+   "auc_null_mean": 0.516,
+   "auc_null_p95": 0.648,
+   "auc_p": 0.376,
+   "ll_gain_pct_mean": -4.12,
+   "ll_gain_pct_median": -2.11,
+   "ll_null_mean": -3.24,
+   "ll_null_p95": -0.04,
+   "ll_p": 0.723
+  },
+  "base+0": {
+   "auc_mean": 0.734,
+   "auc_median": 0.738,
+   "auc_ci90": [
+    0.63,
+    0.836
+   ],
+   "auc_null_mean": 0.508,
+   "auc_null_p95": 0.649,
+   "auc_p": 0.02,
+   "ll_gain_pct_mean": 7.84,
+   "ll_gain_pct_median": 9.28,
+   "ll_null_mean": -2.32,
+   "ll_null_p95": -0.41,
+   "ll_p": 0.02
+  },
+  "base+1": {
+   "auc_mean": 0.63,
+   "auc_median": 0.642,
+   "auc_ci90": [
+    0.493,
+    0.77
+   ],
+   "auc_null_mean": 0.512,
+   "auc_null_p95": 0.598,
+   "auc_p": 0.04,
+   "ll_gain_pct_mean": -0.23,
+   "ll_gain_pct_median": 1.36,
+   "ll_null_mean": -2.96,
+   "ll_null_p95": -1.3,
+   "ll_p": 0.02
+  },
+  "base+2": {
+   "auc_mean": 0.609,
+   "auc_median": 0.603,
+   "auc_ci90": [
+    0.46,
+    0.756
+   ],
+   "auc_null_mean": 0.512,
+   "auc_null_p95": 0.61,
+   "auc_p": 0.069,
+   "ll_gain_pct_mean": -1.89,
+   "ll_gain_pct_median": 0.59,
+   "ll_null_mean": -3.16,
+   "ll_null_p95": -1.31,
+   "ll_p": 0.089
+  },
+  "base+3": {
+   "auc_mean": 0.597,
+   "auc_median": 0.588,
+   "auc_ci90": [
+    0.46,
+    0.767
+   ],
+   "auc_null_mean": 0.515,
+   "auc_null_p95": 0.62,
+   "auc_p": 0.109,
+   "ll_gain_pct_mean": -2.45,
+   "ll_gain_pct_median": -0.48,
+   "ll_null_mean": -3.27,
+   "ll_null_p95": -1.55,
+   "ll_p": 0.198
+  }
+ },
+ "inner path greedy": [
+  0.892,
+  0.953,
+  0.976,
+  0.984,
+  0.987
+ ],
+ "inner path base+": [
+  0.912,
+  0.959,
+  0.977,
+  NaN,
+  NaN
+ ],
+ "picked_how_often": {
+  "top1": [
+   [
+    "st_hd_visit_tok",
+    8
+   ],
+   [
+    "st_hd_tr_turn_cos",
+    7
+   ],
+   [
+    "st_hd_tr_old_per1k",
+    6
+   ],
+   [
+    "st_hd_ans_visits",
+    4
+   ],
+   [
+    "st_hd_R8_in",
+    4
+   ],
+   [
+    "p32_sp1_mom_tr_new_share_dsur",
+    4
+   ],
+   [
+    "st_hd_tr_old",
+    3
+   ],
+   [
+    "straight_ex",
+    3
+   ],
+   [
+    "p32_sp_R8_tr",
+    2
+   ],
+   [
+    "p32_sp_mom_tr_new_share_dsur",
+    2
+   ],
+   [
+    "shrink",
+    2
+   ],
+   [
+    "p8_sp1_mom_returns",
+    2
+   ],
+   [
+    "shrink_ex",
+    2
+   ],
+   [
+    "gmm_r8c_big_o3",
+    2
+   ],
+   [
+    "st_hd_n_transits",
+    2
+   ],
+   [
+    "st_hd_tr_old_share",
+    2
+   ],
+   [
+    "st_hd_ans_first_rel",
+    1
+   ],
+   [
+    "Cp36_TT_q0.1",
+    1
+   ],
+   [
+    "p8_sp_same_z",
+    1
+   ],
+   [
+    "st_hd_tr_same_per1k",
+    1
+   ],
+   [
+    "p32_sp1_mom_places_after_dsur",
+    1
+   ],
+   [
+    "share_op_powsub",
+    1
+   ],
+   [
+    "st_hd_tr_new_share",
+    1
+   ],
+   [
+    "km6_wid_max_o1",
+    1
+   ],
+   [
+    "sent_st_gmm_db",
+    1
+   ]
+  ],
+  "sum3": [
+   [
+    "st_hd_visit_tok",
+    22
+   ],
+   [
+    "st_hd_tr_turn_cos",
+    11
+   ],
+   [
+    "st_hd_tr_old_per1k",
+    10
+   ],
+   [
+    "p32_hd_jitter_in_rel",
+    9
+   ],
+   [
+    "p32_sp1_mom_tr_new_share_dsur",
+    9
+   ],
+   [
+    "st_hd_tr_new_share",
+    9
+   ],
+   [
+    "st_hd_R8_in",
+    8
+   ],
+   [
+    "st_hd_ans_visits",
+    7
+   ],
+   [
+    "st_hd_tr_old",
+    5
+   ],
+   [
+    "shrink",
+    5
+   ],
+   [
+    "share_op_powsub",
+    4
+   ],
+   [
+    "st_hd_n_transits",
+    3
+   ],
+   [
+    "p32_sp1_places_per1k_dsur",
+    3
+   ],
+   [
+    "straight_ex",
+    3
+   ],
+   [
+    "p32_sp_mom_tr_new_share_dsur",
+    3
+   ],
+   [
+    "p32_rqa5_TT",
+    3
+   ],
+   [
+    "p8_sp1_mom_returns",
+    3
+   ],
+   [
+    "coherence_ex",
+    3
+   ],
+   [
+    "st_hd_tr_old_share",
+    3
+   ],
+   [
+    "p32_sp_R8_tr",
+    2
+   ],
+   [
+    "p32_sp1_mom_tr_same_share_dsur",
+    2
+   ],
+   [
+    "st_hd_ans_first_rel",
+    2
+   ],
+   [
+    "Cp36_TT_q0.1",
+    2
+   ],
+   [
+    "p32_sp1_mom_time_after_dsur",
+    2
+   ],
+   [
+    "pc1_ex",
+    2
+   ]
+  ],
+  "sum10": [
+   [
+    "st_hd_visit_tok",
+    29
+   ],
+   [
+    "st_hd_tr_old_per1k",
+    25
+   ],
+   [
+    "st_hd_tr_turn_cos",
+    17
+   ],
+   [
+    "share_op_powsub",
+    17
+   ],
+   [
+    "st_hd_tr_new_share",
+    17
+   ],
+   [
+    "p32_hd_jitter_in_rel",
+    14
+   ],
+   [
+    "st_hd_radius_visit_rel",
+    14
+   ],
+   [
+    "st_st_hd_prob",
+    14
+   ],
+   [
+    "st_hd_R8_in",
+    12
+   ],
+   [
+    "p32_sp1_mom_tr_new_share_dsur",
+    11
+   ],
+   [
+    "p32_sp1_mom_places_after_dsur",
+    11
+   ],
+   [
+    "coherence_ex",
+    10
+   ],
+   [
+    "st_hd_ans_visits",
+    9
+   ],
+   [
+    "st_rqa5_DET_dsur",
+    9
+   ],
+   [
+    "p32_rqa5_TT",
+    9
+   ],
+   [
+    "st_hd_jitter_in_over_tr",
+    8
+   ],
+   [
+    "st_hd_ans_others_after",
+    7
+   ],
+   [
+    "turns_ex",
+    7
+   ],
+   [
+    "shrink",
+    7
+   ],
+   [
+    "gmm_wid_max_o4",
+    7
+   ],
+   [
+    "st_sp_R8_in_over_tr",
+    7
+   ],
+   [
+    "km2_wid_max_o4",
+    7
+   ],
+   [
+    "K200_diameter_hop",
+    7
+   ],
+   [
+    "p32_sp1_mom_tr_same_share_dsur",
+    6
+   ],
+   [
+    "p32_sp1_places_per1k_dsur",
+    6
+   ]
+  ],
+  "prior sum3": [
+   [
+    "share_mixed",
+    16
+   ],
+   [
+    "share_op_powsub",
+    14
+   ],
+   [
+    "st_hd_n_transits",
+    13
+   ],
+   [
+    "st_hd_radius_visit_rel",
+    12
+   ],
+   [
+    "turns_ex",
+    10
+   ],
+   [
+    "st_hd_tr_same_per1k",
+    10
+   ],
+   [
+    "pc1_ex",
+    9
+   ],
+   [
+    "st_hd_visit_tok",
+    8
+   ],
+   [
+    "share_punct",
+    7
+   ],
+   [
+    "st_hd_tr_new_share",
+    6
+   ],
+   [
+    "km8_dist_min_o4",
+    6
+   ],
+   [
+    "st_hd_visit_len",
+    4
+   ],
+   [
+    "st_hd_tr_old",
+    4
+   ],
+   [
+    "Cp36_DET_q0.2",
+    4
+   ],
+   [
+    "pc1",
+    4
+   ],
+   [
+    "st_hd_transits_per1k",
+    4
+   ],
+   [
+    "p32_sp1_places_per1k",
+    3
+   ],
+   [
+    "p32_hd_place_entropy",
+    3
+   ],
+   [
+    "p32_hd_tr_old",
+    3
+   ],
+   [
+    "p8_st_hd_k",
+    3
+   ],
+   [
+    "junk_share",
+    3
+   ],
+   [
+    "p32_rqa5_TT",
+    3
+   ],
+   [
+    "K200_clustering",
+    3
+   ],
+   [
+    "st_hd_ans_visits",
+    2
+   ],
+   [
+    "p8_sp_tr_speed_dsur",
+    2
+   ]
+  ],
+  "prior sum10": [
+   [
+    "share_mixed",
+    24
+   ],
+   [
+    "st_hd_visit_tok",
+    24
+   ],
+   [
+    "share_op_powsub",
+    23
+   ],
+   [
+    "turns_ex",
+    23
+   ],
+   [
+    "st_hd_tr_same_per1k",
+    19
+   ],
+   [
+    "st_hd_radius_visit_rel",
+    18
+   ],
+   [
+    "st_hd_n_transits",
+    18
+   ],
+   [
+    "st_hd_visit_len",
+    17
+   ],
+   [
+    "share_punct",
+    16
+   ],
+   [
+    "st_hd_tr_new_share",
+    14
+   ],
+   [
+    "pc1_ex",
+    12
+   ],
+   [
+    "Cp36_DET_q0.2",
+    11
+   ],
+   [
+    "km8_dist_min_o4",
+    10
+   ],
+   [
+    "p32_rqa5_TT",
+    10
+   ],
+   [
+    "p32_sp1_places_per1k",
+    9
+   ],
+   [
+    "K100_mv_back_share",
+    9
+   ],
+   [
+    "st_hd_transits_per1k",
+    9
+   ],
+   [
+    "st_rqa10_rec_time_med_rel_dsur",
+    9
+   ],
+   [
+    "lin_r2_ex",
+    8
+   ],
+   [
+    "R8_only_mixed",
+    8
+   ],
+   [
+    "junk_share",
+    7
+   ],
+   [
+    "st_sp1_tr_same_per1k",
+    7
+   ],
+   [
+    "straight",
+    7
+   ],
+   [
+    "K200_clustering",
+    7
+   ],
+   [
+    "pc1",
+    7
+   ]
+  ],
+  "greedy": [
+   [
+    "share_op_powsub",
+    13
+   ],
+   [
+    "st_hd_tr_new_share",
+    12
+   ],
+   [
+    "p32_hd_jitter_in_rel",
+    10
+   ],
+   [
+    "turns_ex",
+    7
+   ],
+   [
+    "st_hd_tr_turn_cos",
+    7
+   ],
+   [
+    "p32_sp_mom_tr_new_share_dsur",
+    7
+   ],
+   [
+    "K200_diameter_hop_dsur",
+    7
+   ],
+   [
+    "K200_diameter_hop",
+    7
+   ],
+   [
+    "p32_sp1_places_per1k_dsur",
+    6
+   ],
+   [
+    "st_hd_visit_tok",
+    6
+   ],
+   [
+    "p32_hd_R8_in",
+    6
+   ],
+   [
+    "km2_wid_max_o4",
+    6
+   ],
+   [
+    "p32_sp_ret_dsur",
+    5
+   ],
+   [
+    "gmm_wid_max_o4",
+    5
+   ],
+   [
+    "st_st_hd_prob",
+    5
+   ],
+   [
+    "D36_departures",
+    5
+   ],
+   [
+    "p32_sp1_tr_new_per1k_dsur",
+    5
+   ],
+   [
+    "st_sp_tr_same_per1k_dsur",
+    5
+   ],
+   [
+    "p32_hd_jitter_in_over_tr",
+    5
+   ],
+   [
+    "mode2_share",
+    5
+   ],
+   [
+    "p32_hd_tr_turn_cos",
+    4
+   ],
+   [
+    "st_hd_tr_old",
+    4
+   ],
+   [
+    "p8_sp_R8_tr",
+    4
+   ],
+   [
+    "Cp36_TT_q0.1",
+    4
+   ],
+   [
+    "Cp36_Ldiag_q0.1",
+    4
+   ]
+  ],
+  "base+": [
+   [
+    "share_op_powsub",
+    11
+   ],
+   [
+    "p32_hd_jitter_in_rel",
+    7
+   ],
+   [
+    "K200_diameter_hop_dsur",
+    7
+   ],
+   [
+    "p32_sp_mom_tr_new_share_dsur",
+    7
+   ],
+   [
+    "coherence_ex",
+    6
+   ],
+   [
+    "st_sp_tr_same_per1k",
+    5
+   ],
+   [
+    "p32_sp1_places_per1k_dsur",
+    5
+   ],
+   [
+    "gmm_wid_max_o4",
+    4
+   ],
+   [
+    "st_rqa5_L_dsur",
+    4
+   ],
+   [
+    "p32_sp_jitter_in_over_tr_dsur",
+    4
+   ],
+   [
+    "km2_wid_max_o4",
+    4
+   ],
+   [
+    "p8_sp1_mom_time_after",
+    4
+   ],
+   [
+    "sent_sp_tr_turn_cos",
+    4
+   ],
+   [
+    "st_sp_R8_in_over_tr",
+    4
+   ],
+   [
+    "Cp36_Ldiag_q0.1",
+    4
+   ],
+   [
+    "K12_small_world",
+    3
+   ],
+   [
+    "km6_wid_max_o0",
+    3
+   ],
+   [
+    "st_st_hd_prob",
+    3
+   ],
+   [
+    "p32_sp1_tr_new_per1k_dsur",
+    3
+   ],
+   [
+    "mode2_share",
+    3
+   ],
+   [
+    "gmm_wid_big_o5",
+    3
+   ],
+   [
+    "st_sp_tr_same_per1k_dsur",
+    3
+   ],
+   [
+    "st_rqa10_DET_dsur",
+    3
+   ],
+   [
+    "p32_sp_ret_dsur",
+    2
+   ],
+   [
+    "p32_sp_ppp_z",
+    2
+   ]
+  ],
+  "fam3": [
+   [
+    "group 276: st_hd_transits_per1k (+2)",
+    33
+   ],
+   [
+    "group 839: st_hd_ans_exits (+4)",
+    30
+   ],
+   [
+    "group 328: p32_sp1_n_places_dsur (+3)",
+    13
+   ],
+   [
+    "group 26: st_sp_tr_turn_cos (+1)",
+    11
+   ],
+   [
+    "group 305: shrink (+1)",
+    9
+   ],
+   [
+    "group 300: coherence_ex (+1)",
+    8
+   ],
+   [
+    "group 580: cand_first_final_rel (+1)",
+    6
+   ],
+   [
+    "group 283: st_hd_tr_new (+1)",
+    6
+   ],
+   [
+    "group 326: p32_sp1_mom_places_after_dsur (+1)",
+    5
+   ],
+   [
+    "group 736: gmm_wid_big_o3 (+1)",
+    5
+   ],
+   [
+    "group 327: p32_sp1_places_per1k (+1)",
+    4
+   ],
+   [
+    "group 273: st_hd_max_place_share (+1)",
+    4
+   ],
+   [
+    "group 221: C36_TT_q0.2 (+5)",
+    4
+   ],
+   [
+    "group 882: p32_rqa5_TT (+3)",
+    4
+   ],
+   [
+    "group 174: st_sp_R8_tr (+1)",
+    4
+   ]
+  ],
+  "pc1": [
+   [
+    "PC5 (2.5%): +p32_sp_places_per1k, -Cp36_RR_q0.05, -Cp36_RR_q0.1, +p32_sp_tr_new_per1k",
+    21
+   ],
+   [
+    "PC14 (0.9%): +km4n_r8c_min_o1, +km4n_r8c_min_o2, -sent_sp1_old_dsur, -sent_sp1_tr_old_per1k",
+    7
+   ],
+   [
+    "PC7 (1.7%): +p32_st_km_sil, +km4_dist_nn_o6, +km4_dist_min_o4, +km4n_dist_nn_o1",
+    7
+   ],
+   [
+    "PC12 (1.1%): +p32_hd_tr_len, +p32_hd_tr_tok, -p32_hd_tr_straight, -p32_hd_tr_speed",
+    6
+   ],
+   [
+    "PC18 (0.8%): -sent_sp1_radius_place_rel_dsur, +st_sp_visit_tok_dsur, -st_sp_tr_straight_dsur, -st_sp_exit_cos_dsur",
+    6
+   ],
+   [
+    "PC25 (0.6%): -st_hd_radius_place_rel, +p32_sp1_tr_new_share_dsur, +p32_sp1_tr_new_share, -p32_sp1_ret",
+    4
+   ],
+   [
+    "PC10 (1.2%): -p8_sp_places_per1k_dsur, -p8_sp_tr_new_per1k_dsur, +p8_sp_tr_same_share_dsur, +p8_sp_max_place_share_dsur",
+    4
+   ],
+   [
+    "PC30 (0.5%): -p32_sp_visit_tok_dsur, -p32_sp_visit_len_dsur, -K200_diameter_w_dsur, -st_rqa10_TT_dsur",
+    3
+   ],
+   [
+    "PC15 (0.9%): -p32_sp_tr_same_share, -p32_sp_same, +sent_sp_mom_returns_dsur, -sent_sp_mom_tr_same_share_dsur",
+    3
+   ],
+   [
+    "PC17 (0.8%): +st_sp1_visit_tok_dsur, -st_sp_mom_tr_new_share, +st_sp1_visit_len_dsur, +sent_sp1_ret",
+    3
+   ],
+   [
+    "PC20 (0.7%): +p32_sp_transits_per1k_dsur, +p32_sp_visits_per1k_dsur, +p32_sp_n_transits_dsur, +p32_sp_n_visits_dsur",
+    2
+   ],
+   [
+    "PC16 (0.8%): +p8_sp1_same_dsur, +p8_sp1_ret_dsur, +p8_sp1_ret, -p8_sp1_tr_new_share",
+    2
+   ],
+   [
+    "PC26 (0.6%): +sent_sp1_tr_old_per1k_dsur, +sent_sp1_tr_old_dsur, +sent_sp1_tr_old_share_dsur, -p32_sp1_tr_len",
+    2
+   ],
+   [
+    "PC21 (0.7%): -p8_sp1_visits_per1k_dsur, -p8_sp1_transits_per1k_dsur, -p8_sp1_visits_per1k, -p8_sp1_time_in_places_dsur",
+    2
+   ],
+   [
+    "PC6 (2.0%): +p8_sp_places_per1k, -p8_sp_ppp, +km4_wid_cv_o7, +km6_dist_min_o6",
+    2
+   ]
+  ]
+ },
+ "seconds": 919
+}

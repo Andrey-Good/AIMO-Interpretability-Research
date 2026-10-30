@@ -1,0 +1,44 @@
+family R: LL p_global < 0.05: 2, < 0.10: 4; largest null z median 5.38, 95% 6.76 (310s)
+   share_op_powsub                                              LL +12.2% (null -1.8%) z 7.57 p_glob 0.040 | AUC rep 0.8353 z 4.221 p_glob 0.0697
+   D36_departures                                               LL +11.2% (null -1.6%) z 7.32 p_glob 0.040 | AUC rep 0.7256 z 3.35 p_glob 0.8458
+   p32_sp1_n_places_dsur                                        LL +13.3% (null -2.1%) z 6.70 p_glob 0.079 | AUC rep 0.7437 z 2.881 p_glob 1.0
+   p32_sp1_tr_new_dsur                                          LL +13.3% (null -2.1%) z 6.70 p_glob 0.079 | AUC rep 0.7437 z 2.881 p_glob 1.0
+   ent_p90                                                      LL +11.4% (null -2.1%) z 5.66 p_glob 0.356 | AUC rep 0.693 z 2.411 p_glob 1.0
+   p32_sp1_tr_new_per1k_dsur                                    LL +8.1% (null -2.0%) z 5.61 p_glob 0.386 | AUC rep 0.7474 z 2.828 p_glob 1.0
+   mode2_share                                                  LL +7.6% (null -2.4%) z 5.60 p_glob 0.386 | AUC rep 0.6961 z 2.249 p_glob 1.0
+   p32_sp1_places_per1k_dsur                                    LL +8.1% (null -2.0%) z 5.58 p_glob 0.396 | AUC rep 0.7474 z 2.83 p_glob 1.0
+   st_hd_tr_old                                                 LL +10.4% (null -1.6%) z 5.56 p_glob 0.406 | AUC rep 0.8156 z 3.207 p_glob 0.9303
+   st_rqa5_LAM_dsur                                             LL +6.9% (null -1.9%) z 5.50 p_glob 0.455 | AUC rep 0.7097 z 2.664 p_glob 1.0
+family C: LL p_global < 0.05: 1, < 0.10: 1; largest null z median 4.56, 95% 6.18 (319s)
+   group 328: p32_sp1_n_places_dsur (+3)                        LL +11.7% (null -2.1%) z 6.83 p_glob 0.020 | AUC rep 0.7537 z 2.952 p_glob 0.8557
+   group 839: st_hd_ans_exits (+4)                              LL +11.9% (null -1.5%) z 5.55 p_glob 0.158 | AUC rep 0.8185 z 3.071 p_glob 0.7711
+   group 867: D36_departures (+1)                               LL +7.3% (null -1.5%) z 4.68 p_glob 0.416 | AUC rep 0.6839 z 2.641 p_glob 0.995
+   group 978: straight (+1)                                     LL +8.1% (null -1.1%) z 3.98 p_glob 0.733 | AUC rep 0.6076 z 1.195 p_glob 1.0
+   group 300: coherence_ex (+1)                                 LL +9.2% (null -1.7%) z 3.87 p_glob 0.782 | AUC rep 0.7939 z 3.274 p_glob 0.5672
+   group 229: sent_rqa5_far_share_dsur (+1)                     LL +6.7% (null -1.8%) z 3.83 p_glob 0.802 | AUC rep 0.7178 z 2.595 p_glob 1.0
+   group 980: sfa_R8_k1 (+3)                                    LL +5.1% (null -1.8%) z 3.43 p_glob 0.891 | AUC rep 0.5685 z 0.893 p_glob 1.0
+   group 842: st_st_t_new_share (+2)                            LL +6.6% (null -1.1%) z 3.23 p_glob 0.931 | AUC rep 0.6693 z 1.675 p_glob 1.0
+   group 327: p32_sp1_places_per1k (+1)                         LL +4.1% (null -2.1%) z 3.08 p_glob 0.941 | AUC rep 0.7248 z 2.8 p_glob 0.9552
+   group 788: sent_sp_tr_same_share (+17)                       LL +3.7% (null -1.7%) z 3.03 p_glob 0.951 | AUC rep 0.5741 z 1.203 p_glob 1.0
+family P: LL p_global < 0.05: 0, < 0.10: 0; largest null z median 2.40, 95% 4.74 (321s)
+   PC5 (2.5%): +p32_sp_places_per1k, -Cp36_RR_q0.05, -Cp36_RR_q LL +4.4% (null -2.4%) z 3.82 p_glob 0.198 | AUC rep 0.6339 z 1.743 p_glob 0.9204
+   PC21 (0.7%): -p8_sp1_visits_per1k_dsur, -p8_sp1_transits_per LL -0.3% (null -1.9%) z 0.87 p_glob 0.951 | AUC rep 0.6057 z 1.235 p_glob 1.0
+   PC17 (0.8%): +st_sp1_visit_tok_dsur, -st_sp_mom_tr_new_share LL -0.3% (null -2.1%) z 0.87 p_glob 0.951 | AUC rep 0.6176 z 1.72 p_glob 0.9254
+   PC11 (1.1%): +R_par_wmed, +R_par_rand, +R_par, -steps_per1k  LL -0.8% (null -2.0%) z 0.63 p_glob 0.990 | AUC rep 0.5505 z 0.505 p_glob 1.0
+   PC27 (0.6%): -sent_sp_tr_speed, -sent_sp_transits_per1k_dsur LL -0.8% (null -2.1%) z 0.63 p_glob 1.000 | AUC rep 0.4859 z -0.264 p_glob 1.0
+   PC26 (0.6%): +sent_sp1_tr_old_per1k_dsur, +sent_sp1_tr_old_d LL -0.5% (null -1.8%) z 0.52 p_glob 1.000 | AUC rep 0.6186 z 1.264 p_glob 1.0
+   PC28 (0.5%): -p32_sp1_R8_in_dsur, -p32_sp1_R8_in_over_tr_dsu LL -0.9% (null -1.8%) z 0.45 p_glob 1.000 | AUC rep 0.4446 z -0.645 p_glob 1.0
+   PC4 (3.7%): +C36_DET_q0.05, +C36_DET_q0.1, +Cp36_DET_q0.05,  LL -1.5% (null -2.1%) z 0.31 p_glob 1.000 | AUC rep 0.5293 z 0.364 p_glob 1.0
+   PC25 (0.6%): -st_hd_radius_place_rel, +p32_sp1_tr_new_share_ LL -1.5% (null -2.0%) z 0.25 p_glob 1.000 | AUC rep 0.6246 z 1.513 p_glob 0.9751
+   PC30 (0.5%): -p32_sp_visit_tok_dsur, -p32_sp_visit_len_dsur, LL -1.6% (null -1.9%) z 0.15 p_glob 1.000 | AUC rep 0.5444 z 0.596 p_glob 1.0
+family E: LL p_global < 0.05: 3, < 0.10: 3; largest null z median 5.76, 95% 7.26 (617s)
+   U: st_rqa10_rec_time_med_rel                                 LL +10.1% (null -2.0%) z 7.86 p_glob 0.030 | AUC rep 0.7365 z 2.744 p_glob 1.0
+   U: p32_rqa5_TT                                               LL +17.0% (null -1.8%) z 7.81 p_glob 0.030 | AUC rep 0.8147 z 3.803 p_glob 0.5771
+   U: gmm_r8c_min_o2                                            LL +12.5% (null -1.9%) z 7.38 p_glob 0.030 | AUC rep 0.7737 z 3.404 p_glob 0.9353
+   U: K50_n_nodes                                               LL +11.6% (null -2.3%) z 6.76 p_glob 0.178 | AUC rep 0.7156 z 2.659 p_glob 1.0
+   U: st4096_rqa10_rec_time_med_rel                             LL +9.0% (null -1.9%) z 6.53 p_glob 0.247 | AUC rep 0.7283 z 2.593 p_glob 1.0
+   U: st_rqa5_rec_time_med_rel                                  LL +10.4% (null -1.8%) z 6.19 p_glob 0.356 | AUC rep 0.7204 z 2.418 p_glob 1.0
+   U: st4096_rqa5_rec_time_med_rel                              LL +9.4% (null -2.0%) z 5.85 p_glob 0.465 | AUC rep 0.7425 z 2.633 p_glob 1.0
+   U: km2_wid_big_o4                                            LL +10.5% (null -2.3%) z 5.78 p_glob 0.485 | AUC rep 0.7489 z 3.229 p_glob 0.995
+   U: p32_sp1_ppp                                               LL +8.7% (null -1.5%) z 5.63 p_glob 0.584 | AUC rep 0.7232 z 2.757 p_glob 1.0
+   U: st_hd_visits_per1k_dsur                                   LL +7.5% (null -2.3%) z 5.53 p_glob 0.644 | AUC rep 0.741 z 3.379 p_glob 0.9502

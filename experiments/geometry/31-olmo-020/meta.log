@@ -1,0 +1,31 @@
+olmo: 12 nonrobust / 120 robust, 2750 features (15s)
+deepseek: 18 nonrobust / 155 robust, 2674 features (28s)
+qwen: 7 nonrobust / 174 robust, 2510 features (40s)
+skywork: 14 nonrobust / 149 robust, 2625 features (52s)
+largest |Z| on permuted labels: median 3.71, 95% 4.87; features with p_global < 0.05: 0, < 0.10: 0
+  other_before                       Z +4.20 p_glob 0.177 | olmo 0.589 deepseek 0.583 qwen 0.603 skywork 0.49
+  p32_sp1_tr_new_per1k_dsur          Z -4.05 p_glob 0.247 | olmo 0.252 deepseek 0.303 qwen 0.251 skywork 0.366
+  p32_sp1_places_per1k_dsur          Z -3.95 p_glob 0.310 | olmo 0.252 deepseek 0.317 qwen 0.269 skywork 0.359
+  p32_sp1_n_places_dsur              Z -3.85 p_glob 0.376 | olmo 0.255 deepseek 0.315 qwen 0.244 skywork 0.398
+  p32_sp1_tr_new_dsur                Z -3.82 p_glob 0.407 | olmo 0.255 deepseek 0.316 qwen 0.24 skywork 0.402
+  p32_sp1_visits_per1k_dsur          Z -3.80 p_glob 0.423 | olmo 0.301 deepseek 0.271 qwen 0.302 skywork 0.362
+  p8_st_hd_k                         Z +3.80 p_glob 0.430 | olmo 0.668 deepseek 0.55 qwen 0.864 skywork 0.689
+  p32_sp1_transits_per1k_dsur        Z -3.77 p_glob 0.454 | olmo 0.306 deepseek 0.255 qwen 0.289 skywork 0.387
+  prompt_latex_share                 Z -3.75 p_glob 0.470 | olmo 0.299 deepseek  qwen 0.348 skywork 0.16
+  K100_mv_back_share                 Z +3.70 p_glob 0.504 | olmo 0.592 deepseek 0.772 qwen 0.612 skywork 0.743
+  share_punct                        Z +3.63 p_glob 0.564 | olmo 0.696 deepseek 0.66 qwen 0.599 skywork 0.773
+  p32_sp1_places_per1k               Z -3.56 p_glob 0.624 | olmo 0.281 deepseek 0.322 qwen 0.341 skywork 0.319
+  sent_rqa5_far_share                Z +3.55 p_glob 0.633 | olmo 0.661 deepseek 0.612 qwen 0.639 skywork 0.79
+  D36_q3                             Z -3.54 p_glob 0.634 | olmo 0.312 deepseek 0.384 qwen 0.259 skywork 0.317
+  K50_clustering                     Z +3.49 p_glob 0.669 | olmo 0.663 deepseek 0.613 qwen 0.843 skywork 0.621
+  share_op_powsub                    Z -3.46 p_glob 0.701 | olmo 0.165 deepseek 0.432 qwen 0.491 skywork 0.242
+  moment_char                        Z +3.42 p_glob 0.731 | olmo 0.591 deepseek 0.691 qwen 0.816 skywork 0.641
+  final_first_rel                    Z +3.41 p_glob 0.734 | olmo 0.591 deepseek 0.69 qwen 0.816 skywork 0.641
+  D36_departures                     Z +3.40 p_glob 0.751 | olmo 0.724 deepseek 0.663 qwen 0.499 skywork 0.746
+  p32_sp1_tr_new_per1k               Z -3.39 p_glob 0.753 | olmo 0.271 deepseek 0.302 qwen 0.34 skywork 0.384
+  p8_hd_n_visits_dsur                Z +3.38 p_glob 0.764 | olmo 0.544 deepseek 0.601 qwen 0.665 skywork 0.803
+  p8_hd_n_visits                     Z +3.35 p_glob 0.782 | olmo 0.538 deepseek 0.601 qwen 0.668 skywork 0.802
+  share_mixed                        Z -3.28 p_glob 0.839 | olmo 0.263 deepseek 0.377 qwen 0.535 skywork 0.191
+  C36_DET_q0.1                       Z +3.27 p_glob 0.840 | olmo 0.658 deepseek 0.633 qwen 0.739 skywork 0.647
+  sent_sp1_tr_same                   Z +3.26 p_glob 0.849 | olmo 0.554 deepseek 0.642 qwen 0.734 skywork 0.746
+saved 53s

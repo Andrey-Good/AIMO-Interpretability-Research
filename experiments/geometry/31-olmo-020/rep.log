@@ -1,0 +1,54 @@
+prepared 2s: 2750 features, 491 groups of >= 2 (2232 features in them), 518 singles; 12 nonrobust / 120 robust
+family R: 2750 candidates; p_global < 0.05: 0, < 0.10: 1; q < 0.05/0.1/0.2: {0.05: 1, 0.1: 1, 0.2: 8}; largest null z median 3.67, 95% 4.26 (393s)
+   share_op_powsub                                              full 0.165 rep 0.835 conf 1.00 z 4.22 p 1.2e-05 q 0.034 p_glob 0.070 | LL +12.2% (null -1.9%, p 5.1e-16)  stab 0.05 (p 1.00) other [0.432, 0.491, 0.242]
+   st_hd_tr_old_per1k                                           full 0.876 rep 0.864 conf 0.71 z 3.72 p 9.9e-05 q 0.116 p_glob 0.448 | LL +2.7% (null -2.0%, p 0.024)  stab 0.00 (p 1.00) other [0.422, 0.219, 0.576]
+   st_hd_visit_tok                                              full 0.149 rep 0.836 conf 0.62 z 3.58 p 0.00017 q 0.116 p_glob 0.582 | LL +0.9% (null -1.7%, p 0.066)  stab 0.00 (p 1.00) other [0.49, 0.21, 0.376]
+   st_hd_tr_new_share                                           full 0.160 rep 0.847 conf 0.78 z 3.55 p 0.00019 q 0.116 p_glob 0.597 | LL +10.6% (null -1.7%, p 4.4e-09)  stab 0.00 (p 1.00) other [0.455, 0.729, 0.138]
+   st_hd_transits_per1k                                         full 0.851 rep 0.839 conf 0.70 z 3.52 p 0.00021 q 0.116 p_glob 0.642 | LL +1.4% (null -1.9%, p 0.039)  stab 0.00 (p 1.00) other [0.471, 0.21, 0.676]
+   st_st_hd_prob                                                full 0.185 rep 0.814 conf 0.97 z 3.48 p 0.00025 q 0.116 p_glob 0.697 | LL +3.2% (null -1.6%, p 0.0046)  stab 0.00 (p 1.00) other [0.453, 0.538, 0.635]
+   D36_departures                                               full 0.724 rep 0.726 conf 0.81 z 3.35 p 0.0004 q 0.159 p_glob 0.846 | LL +11.2% (null -1.4%, p 6.2e-14)  stab 0.00 (p 1.00) other [0.663, 0.499, 0.746]
+   st_rqa5_Lmax_rel_dsur                                        full 0.763 rep 0.763 conf 0.97 z 3.26 p 0.00056 q 0.191 p_glob 0.910 | LL +4.9% (null -2.1%, p 0.00018)  stab 0.00 (p 1.00) other [0.382, 0.729, 0.552]
+   st_hd_tr_old                                                 full 0.817 rep 0.816 conf 0.67 z 3.21 p 0.00067 q 0.205 p_glob 0.930 | LL +10.4% (null -1.8%, p 1.4e-09)  stab 0.00 (p 1.00) other [0.481, 0.229, 0.674]
+   coherence_ex                                                 full 0.772 rep 0.775 conf 0.93 z 3.11 p 0.00093 q 0.238 p_glob 0.955 | LL +10.9% (null -2.0%, p 4.8e-05)  stab 0.02 (p 1.00) other [0.442, 0.713, 0.707]
+   st_rqa5_DET_dsur                                             full 0.751 rep 0.750 conf 0.82 z 3.10 p 0.00095 q 0.238 p_glob 0.955 | LL +4.7% (null -1.8%, p 8.3e-05)  stab 0.01 (p 1.00) other [0.533, 0.58, 0.568]
+   st_hd_n_transits                                             full 0.805 rep 0.806 conf 0.57 z 3.08 p 0.001 q 0.239 p_glob 0.970 | LL +10.0% (null -1.7%, p 1.1e-09)  stab 0.00 (p 1.00) other [0.561, 0.262, 0.902]
+family C: 491 candidates; p_global < 0.05: 0, < 0.10: 0; q < 0.05/0.1/0.2: {0.05: 0, 0.1: 1, 0.2: 4}; largest null z median 3.34, 95% 4.01 (424s)
+   group 276: st_hd_transits_per1k (+2)                         full 0.867 rep 0.855 conf 0.71 z 3.68 p 0.00012 q 0.057 p_glob 0.179 | LL +1.9% (null -1.8%, p 0.028)
+   group 300: coherence_ex (+1)                                 full 0.792 rep 0.794 conf 0.94 z 3.27 p 0.00053 q 0.130 p_glob 0.567 | LL +9.2% (null -1.7%, p 9.8e-05)
+   group 839: st_hd_ans_exits (+4)                              full 0.816 rep 0.819 conf 0.58 z 3.07 p 0.0011 q 0.174 p_glob 0.771 | LL +11.9% (null -1.9%, p 2.2e-11)
+   group 328: p32_sp1_n_places_dsur (+3)                        full 0.245 rep 0.754 conf 0.71 z 2.95 p 0.0016 q 0.194 p_glob 0.856 | LL +11.7% (null -1.8%, p 2.5e-12)
+   group 327: p32_sp1_places_per1k (+1)                         full 0.276 rep 0.725 conf 0.60 z 2.80 p 0.0026 q 0.211 p_glob 0.955 | LL +4.1% (null -1.8%, p 0.00087)
+   group 181: st_sp_tr_same_dsur (+1)                           full 0.688 rep 0.680 conf 0.58 z 2.71 p 0.0034 q 0.211 p_glob 0.985 | LL +3.2% (null -2.2%, p 0.0015)
+   group 642: ent_top5_share64 (+1)                             full 0.307 rep 0.694 conf 0.70 z 2.65 p 0.004 q 0.211 p_glob 0.995 | LL +2.5% (null -2.0%, p 0.015)
+   group 736: gmm_wid_big_o3 (+1)                               full 0.250 rep 0.750 conf 0.96 z 2.64 p 0.0041 q 0.211 p_glob 0.995 | LL +1.3% (null -1.6%, p 0.17)
+   group 867: D36_departures (+1)                               full 0.686 rep 0.684 conf 0.50 z 2.64 p 0.0041 q 0.211 p_glob 0.995 | LL +7.3% (null -1.3%, p 6.9e-06)
+   group 299: coherence (+1)                                    full 0.744 rep 0.741 conf 0.81 z 2.60 p 0.0046 q 0.211 p_glob 1.000 | LL +0.5% (null -1.8%, p 0.13)
+   group 229: sent_rqa5_far_share_dsur (+1)                     full 0.718 rep 0.718 conf 0.80 z 2.60 p 0.0047 q 0.211 p_glob 1.000 | LL +6.7% (null -1.9%, p 3e-06)
+   group 580: cand_first_final_rel (+1)                         full 0.300 rep 0.687 conf 0.56 z 2.38 p 0.0088 q 0.359 p_glob 1.000 | LL +1.5% (null -1.7%, p 0.055)
+family P: 30 candidates; p_global < 0.05: 0, < 0.10: 0; q < 0.05/0.1/0.2: {0.05: 0, 0.1: 0, 0.2: 0}; largest null z median 2.52, 95% 3.48 (433s)
+   PC5 (2.5%): +p32_sp_places_per1k, -Cp36_RR_q0.05, -Cp36_RR_q full 0.304 rep 0.634 conf 0.47 z 1.74 p 0.041 q 0.640 p_glob 0.920 | LL +4.4% (null -2.1%, p 0.00023)
+   PC17 (0.8%): +st_sp1_visit_tok_dsur, -st_sp_mom_tr_new_share full 0.635 rep 0.618 conf 0.35 z 1.72 p 0.043 q 0.640 p_glob 0.925 | LL -0.3% (null -1.7%, p 0.26)
+   PC25 (0.6%): -st_hd_radius_place_rel, +p32_sp1_tr_new_share_ full 0.637 rep 0.625 conf 0.43 z 1.51 p 0.065 q 0.650 p_glob 0.975 | LL -1.5% (null -1.9%, p 0.41)
+   PC26 (0.6%): +sent_sp1_tr_old_per1k_dsur, +sent_sp1_tr_old_d full 0.360 rep 0.619 conf 0.45 z 1.26 p 0.1 q 0.650 p_glob 1.000 | LL -0.5% (null -1.7%, p 0.33)
+   PC21 (0.7%): -p8_sp1_visits_per1k_dsur, -p8_sp1_transits_per full 0.357 rep 0.606 conf 0.33 z 1.24 p 0.11 q 0.650 p_glob 1.000 | LL -0.3% (null -1.8%, p 0.18)
+   PC12 (1.1%): +p32_hd_tr_len, +p32_hd_tr_tok, -p32_hd_tr_stra full 0.355 rep 0.579 conf 0.28 z 0.89 p 0.19 q 0.836 p_glob 1.000 | LL -2.8% (null -1.7%, p 0.71)
+   PC18 (0.8%): -sent_sp1_radius_place_rel_dsur, +st_sp_visit_t full 0.633 rep 0.581 conf 0.20 z 0.74 p 0.23 q 0.836 p_glob 1.000 | LL -4.1% (null -1.6%, p 0.87)
+   PC30 (0.5%): -p32_sp_visit_tok_dsur, -p32_sp_visit_len_dsur, full 0.379 rep 0.544 conf 0.11 z 0.60 p 0.28 q 0.836 p_glob 1.000 | LL -1.6% (null -2.3%, p 0.32)
+   PC23 (0.6%): -conf_first_first_p, +sent_sp_visit_len, -conf_ full 0.601 rep 0.546 conf 0.12 z 0.58 p 0.28 q 0.836 p_glob 1.000 | LL -2.4% (null -1.9%, p 0.61)
+   PC10 (1.2%): -p8_sp_places_per1k_dsur, -p8_sp_tr_new_per1k_d full 0.610 rep 0.559 conf 0.19 z 0.52 p 0.3 q 0.836 p_glob 1.000 | LL -4.4% (null -1.8%, p 0.86)
+   PC11 (1.1%): +R_par_wmed, +R_par_rand, +R_par, -steps_per1k  full 0.405 rep 0.550 conf 0.07 z 0.51 p 0.31 q 0.836 p_glob 1.000 | LL -0.8% (null -2.1%, p 0.23)
+   PC4 (3.7%): +C36_DET_q0.05, +C36_DET_q0.1, +Cp36_DET_q0.05,  full 0.613 rep 0.529 conf 0.13 z 0.36 p 0.36 q 0.874 p_glob 1.000 | LL -1.5% (null -2.4%, p 0.33)
+family E: 2750 candidates; p_global < 0.05: 0, < 0.10: 1; q < 0.05/0.1/0.2: {0.05: 2, 0.1: 10, 0.2: 114}; largest null z median 3.86, 95% 4.46 (823s)
+   U: trace_correct                                             full 0.505 rep 0.505 conf 0.00 z 4.46 p 4e-06 q 0.011 p_glob 0.090 | LL +7.7% (null +0.3%, p 5.4e-05)
+   U: shrink                                                    full 0.861 rep 0.861 conf 0.97 z 4.27 p 9.9e-06 q 0.014 p_glob 0.119 | LL +7.5% (null -1.6%, p 3.4e-07)
+   U: p32_rqa5_TT                                               full 0.815 rep 0.815 conf 0.97 z 3.80 p 7.1e-05 q 0.061 p_glob 0.577 | LL +17.0% (null -1.9%, p 8.2e-23)
+   U: st_hd_visits_per1k                                        full 0.780 rep 0.781 conf 0.96 z 3.70 p 0.00011 q 0.061 p_glob 0.667 | LL +5.6% (null -2.2%, p 6e-07)
+   U: shrink_ex                                                 full 0.805 rep 0.805 conf 0.91 z 3.69 p 0.00011 q 0.061 p_glob 0.677 | LL +6.2% (null -1.6%, p 5.1e-07)
+   U: gmm_wid_cv_o3                                             full 0.727 rep 0.728 conf 0.69 z 3.60 p 0.00016 q 0.071 p_glob 0.786 | LL +3.5% (null -2.0%, p 0.0043)
+   U: R8_junk_glue                                              full 0.761 rep 0.761 conf 0.96 z 3.51 p 0.00022 q 0.088 p_glob 0.836 | LL +7.8% (null -1.4%, p 3.5e-05)
+   U: gmm_r8c_min_o1                                            full 0.776 rep 0.776 conf 0.98 z 3.42 p 0.00031 q 0.100 p_glob 0.930 | LL +10.9% (null -1.9%, p 0.00022)
+   U: gmm_r8c_min_o2                                            full 0.773 rep 0.774 conf 0.99 z 3.40 p 0.00033 q 0.100 p_glob 0.935 | LL +12.5% (null -2.1%, p 7.7e-12)
+   U: st_hd_visits_per1k_dsur                                   full 0.741 rep 0.741 conf 0.98 z 3.38 p 0.00036 q 0.100 p_glob 0.950 | LL +7.5% (null -2.4%, p 1.2e-08)
+   U: gmm_dist_mean_o7                                          full 0.196 rep 0.803 conf 0.98 z 3.33 p 0.00043 q 0.105 p_glob 0.975 | LL +4.1% (null -1.5%, p 0.0068)
+   U: K50_mv_old_share_dsur                                     full 0.775 rep 0.774 conf 0.92 z 3.31 p 0.00046 q 0.105 p_glob 0.980 | LL +7.8% (null -1.5%, p 5.5e-07)
+saved 823s

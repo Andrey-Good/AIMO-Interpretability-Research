@@ -1,0 +1,747 @@
+{
+ "n_real_runs": 100,
+ "n_null": 60,
+ "learners": {
+  "olmo sum5": {
+   "auc": 0.528,
+   "auc_in_source": 0.53,
+   "ll_gain_pct": -2.85,
+   "auc_ci90": [
+    0.277,
+    0.678
+   ],
+   "auc_null": 0.514,
+   "auc_null_p95": 0.614,
+   "auc_p": 0.344,
+   "auc_in_source_null": 0.502,
+   "auc_in_source_null_p95": 0.607,
+   "auc_in_source_p": 0.262,
+   "ll_null": -2.94,
+   "ll_null_p95": -0.7,
+   "ll_p": 0.475
+  },
+  "olmo lr5": {
+   "auc": 0.517,
+   "auc_in_source": 0.506,
+   "ll_gain_pct": -2.88,
+   "auc_ci90": [
+    0.368,
+    0.67
+   ],
+   "auc_null": 0.513,
+   "auc_null_p95": 0.61,
+   "auc_p": 0.41,
+   "auc_in_source_null": 0.501,
+   "auc_in_source_null_p95": 0.605,
+   "auc_in_source_p": 0.393,
+   "ll_null": -3.31,
+   "ll_null_p95": -0.99,
+   "ll_p": 0.426
+  },
+  "olmo sum10": {
+   "auc": 0.532,
+   "auc_in_source": 0.536,
+   "ll_gain_pct": -2.83,
+   "auc_ci90": [
+    0.338,
+    0.717
+   ],
+   "auc_null": 0.517,
+   "auc_null_p95": 0.646,
+   "auc_p": 0.377,
+   "auc_in_source_null": 0.506,
+   "auc_in_source_null_p95": 0.638,
+   "auc_in_source_p": 0.311,
+   "ll_null": -3.09,
+   "ll_null_p95": -0.45,
+   "ll_p": 0.41
+  },
+  "olmo lr10": {
+   "auc": 0.524,
+   "auc_in_source": 0.507,
+   "ll_gain_pct": -3.07,
+   "auc_ci90": [
+    0.318,
+    0.681
+   ],
+   "auc_null": 0.517,
+   "auc_null_p95": 0.629,
+   "auc_p": 0.426,
+   "auc_in_source_null": 0.505,
+   "auc_in_source_null_p95": 0.625,
+   "auc_in_source_p": 0.475,
+   "ll_null": -3.52,
+   "ll_null_p95": -0.11,
+   "ll_p": 0.443
+  },
+  "olmo sum20": {
+   "auc": 0.533,
+   "auc_in_source": 0.541,
+   "ll_gain_pct": -2.59,
+   "auc_ci90": [
+    0.332,
+    0.7
+   ],
+   "auc_null": 0.519,
+   "auc_null_p95": 0.675,
+   "auc_p": 0.377,
+   "auc_in_source_null": 0.507,
+   "auc_in_source_null_p95": 0.669,
+   "auc_in_source_p": 0.279,
+   "ll_null": -3.08,
+   "ll_null_p95": 0.06,
+   "ll_p": 0.328
+  },
+  "olmo lr20": {
+   "auc": 0.548,
+   "auc_in_source": 0.526,
+   "ll_gain_pct": -3.06,
+   "auc_ci90": [
+    0.322,
+    0.696
+   ],
+   "auc_null": 0.518,
+   "auc_null_p95": 0.649,
+   "auc_p": 0.344,
+   "auc_in_source_null": 0.505,
+   "auc_in_source_null_p95": 0.643,
+   "auc_in_source_p": 0.344,
+   "ll_null": -3.8,
+   "ll_null_p95": -0.2,
+   "ll_p": 0.295
+  },
+  "olmo sum50": {
+   "auc": 0.521,
+   "auc_in_source": 0.526,
+   "ll_gain_pct": -3.77,
+   "auc_ci90": [
+    0.35,
+    0.692
+   ],
+   "auc_null": 0.521,
+   "auc_null_p95": 0.674,
+   "auc_p": 0.492,
+   "auc_in_source_null": 0.51,
+   "auc_in_source_null_p95": 0.676,
+   "auc_in_source_p": 0.377,
+   "ll_null": -3.24,
+   "ll_null_p95": 0.3,
+   "ll_p": 0.623
+  },
+  "olmo lr50": {
+   "auc": 0.565,
+   "auc_in_source": 0.531,
+   "ll_gain_pct": -5.41,
+   "auc_ci90": [
+    0.415,
+    0.703
+   ],
+   "auc_null": 0.523,
+   "auc_null_p95": 0.654,
+   "auc_p": 0.328,
+   "auc_in_source_null": 0.508,
+   "auc_in_source_null_p95": 0.652,
+   "auc_in_source_p": 0.344,
+   "ll_null": -3.95,
+   "ll_null_p95": -0.07,
+   "ll_p": 0.754
+  },
+  "others sum5": {
+   "auc": 0.591,
+   "auc_in_source": 0.534,
+   "ll_gain_pct": 1.49,
+   "auc_ci90": [
+    0.425,
+    0.745
+   ],
+   "auc_null": 0.554,
+   "auc_null_p95": 0.659,
+   "auc_p": 0.311,
+   "auc_in_source_null": 0.522,
+   "auc_in_source_null_p95": 0.615,
+   "auc_in_source_p": 0.41,
+   "ll_null": -0.94,
+   "ll_null_p95": 2.61,
+   "ll_p": 0.131
+  },
+  "others lr5": {
+   "auc": 0.592,
+   "auc_in_source": 0.539,
+   "ll_gain_pct": 1.58,
+   "auc_ci90": [
+    0.394,
+    0.767
+   ],
+   "auc_null": 0.554,
+   "auc_null_p95": 0.653,
+   "auc_p": 0.344,
+   "auc_in_source_null": 0.522,
+   "auc_in_source_null_p95": 0.615,
+   "auc_in_source_p": 0.393,
+   "ll_null": -0.82,
+   "ll_null_p95": 2.78,
+   "ll_p": 0.131
+  },
+  "others sum10": {
+   "auc": 0.595,
+   "auc_in_source": 0.536,
+   "ll_gain_pct": 1.76,
+   "auc_ci90": [
+    0.414,
+    0.781
+   ],
+   "auc_null": 0.561,
+   "auc_null_p95": 0.656,
+   "auc_p": 0.344,
+   "auc_in_source_null": 0.527,
+   "auc_in_source_null_p95": 0.626,
+   "auc_in_source_p": 0.426,
+   "ll_null": -0.81,
+   "ll_null_p95": 3.5,
+   "ll_p": 0.148
+  },
+  "others lr10": {
+   "auc": 0.609,
+   "auc_in_source": 0.559,
+   "ll_gain_pct": 2.0,
+   "auc_ci90": [
+    0.425,
+    0.778
+   ],
+   "auc_null": 0.558,
+   "auc_null_p95": 0.663,
+   "auc_p": 0.279,
+   "auc_in_source_null": 0.524,
+   "auc_in_source_null_p95": 0.633,
+   "auc_in_source_p": 0.311,
+   "ll_null": -0.84,
+   "ll_null_p95": 3.18,
+   "ll_p": 0.131
+  },
+  "others sum20": {
+   "auc": 0.605,
+   "auc_in_source": 0.547,
+   "ll_gain_pct": 2.22,
+   "auc_ci90": [
+    0.424,
+    0.792
+   ],
+   "auc_null": 0.565,
+   "auc_null_p95": 0.681,
+   "auc_p": 0.328,
+   "auc_in_source_null": 0.529,
+   "auc_in_source_null_p95": 0.654,
+   "auc_in_source_p": 0.377,
+   "ll_null": -0.55,
+   "ll_null_p95": 3.72,
+   "ll_p": 0.148
+  },
+  "others lr20": {
+   "auc": 0.634,
+   "auc_in_source": 0.587,
+   "ll_gain_pct": 2.8,
+   "auc_ci90": [
+    0.464,
+    0.807
+   ],
+   "auc_null": 0.559,
+   "auc_null_p95": 0.674,
+   "auc_p": 0.164,
+   "auc_in_source_null": 0.523,
+   "auc_in_source_null_p95": 0.645,
+   "auc_in_source_p": 0.197,
+   "ll_null": -0.83,
+   "ll_null_p95": 3.02,
+   "ll_p": 0.082
+  },
+  "others sum50": {
+   "auc": 0.617,
+   "auc_in_source": 0.561,
+   "ll_gain_pct": 3.54,
+   "auc_ci90": [
+    0.458,
+    0.767
+   ],
+   "auc_null": 0.568,
+   "auc_null_p95": 0.677,
+   "auc_p": 0.295,
+   "auc_in_source_null": 0.529,
+   "auc_in_source_null_p95": 0.669,
+   "auc_in_source_p": 0.328,
+   "ll_null": -0.4,
+   "ll_null_p95": 4.43,
+   "ll_p": 0.148
+  },
+  "others lr50": {
+   "auc": 0.677,
+   "auc_in_source": 0.638,
+   "ll_gain_pct": 4.81,
+   "auc_ci90": [
+    0.497,
+    0.847
+   ],
+   "auc_null": 0.559,
+   "auc_null_p95": 0.661,
+   "auc_p": 0.049,
+   "auc_in_source_null": 0.523,
+   "auc_in_source_null_p95": 0.641,
+   "auc_in_source_p": 0.098,
+   "ll_null": -0.81,
+   "ll_null_p95": 3.07,
+   "ll_p": 0.016
+  },
+  "all4 sum5": {
+   "auc": 0.628,
+   "auc_in_source": 0.582,
+   "ll_gain_pct": 1.21,
+   "auc_ci90": [
+    0.458,
+    0.828
+   ],
+   "auc_null": 0.554,
+   "auc_null_p95": 0.681,
+   "auc_p": 0.18,
+   "auc_in_source_null": 0.524,
+   "auc_in_source_null_p95": 0.677,
+   "auc_in_source_p": 0.246,
+   "ll_null": -1.11,
+   "ll_null_p95": 2.36,
+   "ll_p": 0.131
+  },
+  "all4 lr5": {
+   "auc": 0.622,
+   "auc_in_source": 0.578,
+   "ll_gain_pct": 1.14,
+   "auc_ci90": [
+    0.419,
+    0.82
+   ],
+   "auc_null": 0.557,
+   "auc_null_p95": 0.697,
+   "auc_p": 0.23,
+   "auc_in_source_null": 0.527,
+   "auc_in_source_null_p95": 0.676,
+   "auc_in_source_p": 0.23,
+   "ll_null": -0.88,
+   "ll_null_p95": 2.88,
+   "ll_p": 0.164
+  },
+  "all4 sum10": {
+   "auc": 0.621,
+   "auc_in_source": 0.573,
+   "ll_gain_pct": 1.69,
+   "auc_ci90": [
+    0.427,
+    0.786
+   ],
+   "auc_null": 0.561,
+   "auc_null_p95": 0.691,
+   "auc_p": 0.246,
+   "auc_in_source_null": 0.528,
+   "auc_in_source_null_p95": 0.678,
+   "auc_in_source_p": 0.246,
+   "ll_null": -0.91,
+   "ll_null_p95": 2.89,
+   "ll_p": 0.148
+  },
+  "all4 lr10": {
+   "auc": 0.616,
+   "auc_in_source": 0.575,
+   "ll_gain_pct": 0.91,
+   "auc_ci90": [
+    0.391,
+    0.792
+   ],
+   "auc_null": 0.562,
+   "auc_null_p95": 0.699,
+   "auc_p": 0.262,
+   "auc_in_source_null": 0.528,
+   "auc_in_source_null_p95": 0.667,
+   "auc_in_source_p": 0.23,
+   "ll_null": -0.83,
+   "ll_null_p95": 3.11,
+   "ll_p": 0.213
+  },
+  "all4 sum20": {
+   "auc": 0.62,
+   "auc_in_source": 0.569,
+   "ll_gain_pct": 2.37,
+   "auc_ci90": [
+    0.443,
+    0.795
+   ],
+   "auc_null": 0.564,
+   "auc_null_p95": 0.687,
+   "auc_p": 0.279,
+   "auc_in_source_null": 0.529,
+   "auc_in_source_null_p95": 0.68,
+   "auc_in_source_p": 0.344,
+   "ll_null": -0.68,
+   "ll_null_p95": 3.67,
+   "ll_p": 0.115
+  },
+  "all4 lr20": {
+   "auc": 0.639,
+   "auc_in_source": 0.598,
+   "ll_gain_pct": 2.26,
+   "auc_ci90": [
+    0.439,
+    0.806
+   ],
+   "auc_null": 0.56,
+   "auc_null_p95": 0.679,
+   "auc_p": 0.18,
+   "auc_in_source_null": 0.526,
+   "auc_in_source_null_p95": 0.68,
+   "auc_in_source_p": 0.197,
+   "ll_null": -0.82,
+   "ll_null_p95": 2.6,
+   "ll_p": 0.115
+  },
+  "all4 sum50": {
+   "auc": 0.621,
+   "auc_in_source": 0.567,
+   "ll_gain_pct": 2.94,
+   "auc_ci90": [
+    0.461,
+    0.778
+   ],
+   "auc_null": 0.566,
+   "auc_null_p95": 0.689,
+   "auc_p": 0.311,
+   "auc_in_source_null": 0.528,
+   "auc_in_source_null_p95": 0.677,
+   "auc_in_source_p": 0.328,
+   "ll_null": -0.48,
+   "ll_null_p95": 4.0,
+   "ll_p": 0.148
+  },
+  "all4 lr50": {
+   "auc": 0.677,
+   "auc_in_source": 0.637,
+   "ll_gain_pct": 4.2,
+   "auc_ci90": [
+    0.519,
+    0.845
+   ],
+   "auc_null": 0.556,
+   "auc_null_p95": 0.685,
+   "auc_p": 0.082,
+   "auc_in_source_null": 0.523,
+   "auc_in_source_null_p95": 0.663,
+   "auc_in_source_p": 0.115,
+   "ll_null": -1.12,
+   "ll_null_p95": 3.03,
+   "ll_p": 0.049
+  }
+ },
+ "picked_top10_how_often": {
+  "olmo": [
+   [
+    "st_hd_visit_tok",
+    46
+   ],
+   [
+    "st_st_hd_prob",
+    27
+   ],
+   [
+    "st_hd_tr_old_per1k",
+    26
+   ],
+   [
+    "st_hd_tr_turn_cos",
+    22
+   ],
+   [
+    "share_op_powsub",
+    21
+   ],
+   [
+    "st_hd_radius_visit_rel",
+    20
+   ],
+   [
+    "p32_hd_jitter_in_rel",
+    17
+   ],
+   [
+    "st_hd_tr_new_share",
+    16
+   ],
+   [
+    "p32_sp1_mom_places_after_dsur",
+    16
+   ],
+   [
+    "st_hd_tr_same",
+    15
+   ],
+   [
+    "st_rqa5_L_dsur",
+    14
+   ],
+   [
+    "p32_rqa5_TT",
+    14
+   ],
+   [
+    "gmm_wid_max_o4",
+    13
+   ],
+   [
+    "st_hd_ans_visits",
+    12
+   ],
+   [
+    "st_hd_ans_others_after",
+    12
+   ],
+   [
+    "st_hd_jitter_in_over_tr",
+    11
+   ],
+   [
+    "st_hd_tr_old_share",
+    11
+   ],
+   [
+    "st_hd_R8_in",
+    11
+   ],
+   [
+    "p32_sp1_mom_tr_new_share_dsur",
+    10
+   ],
+   [
+    "p32_sp1_places_per1k_dsur",
+    10
+   ],
+   [
+    "share_punct",
+    10
+   ],
+   [
+    "shrink",
+    9
+   ],
+   [
+    "st_hd_tr_old",
+    8
+   ],
+   [
+    "st_hd_tr_new",
+    8
+   ],
+   [
+    "K200_diameter_hop",
+    8
+   ]
+  ],
+  "others": [
+   [
+    "sent_sp1_tr_same",
+    44
+   ],
+   [
+    "p8_hd_n_visits",
+    37
+   ],
+   [
+    "sent_sp1_n_visits",
+    35
+   ],
+   [
+    "straight",
+    33
+   ],
+   [
+    "st_hd_tr_same",
+    32
+   ],
+   [
+    "K100_mv_back_share",
+    26
+   ],
+   [
+    "st_hd_ans_exits",
+    23
+   ],
+   [
+    "sent_st_t_visits_per_cluster",
+    22
+   ],
+   [
+    "A36_msd_lag512",
+    22
+   ],
+   [
+    "R8_search",
+    21
+   ],
+   [
+    "sent_rqa10_DET",
+    20
+   ],
+   [
+    "p32_sp1_n_places_dsur",
+    19
+   ],
+   [
+    "lin_r2_ex",
+    18
+   ],
+   [
+    "st_hd_R8_in",
+    18
+   ],
+   [
+    "K50_mv_new_share",
+    18
+   ],
+   [
+    "A36_msd_lag1024",
+    18
+   ],
+   [
+    "sent_sp1_ppp_dsur",
+    17
+   ],
+   [
+    "sent_sp1_same_z",
+    17
+   ],
+   [
+    "p32_hd_tr_old",
+    17
+   ],
+   [
+    "st_sp1_ans_others_after_dsur",
+    16
+   ],
+   [
+    "sent_sp1_ret_z",
+    16
+   ],
+   [
+    "sent_st_t_new_share",
+    16
+   ],
+   [
+    "sent_rqa5_DET",
+    15
+   ],
+   [
+    "p32_sp1_tr_new_per1k_dsur",
+    15
+   ],
+   [
+    "km8_r8c_max_o7",
+    15
+   ]
+  ],
+  "all4": [
+   [
+    "st_hd_ans_visits",
+    61
+   ],
+   [
+    "st_hd_tr_same",
+    48
+   ],
+   [
+    "sent_sp1_tr_same",
+    38
+   ],
+   [
+    "p32_sp1_n_places_dsur",
+    31
+   ],
+   [
+    "p32_sp1_tr_new_per1k_dsur",
+    28
+   ],
+   [
+    "straight",
+    26
+   ],
+   [
+    "turns_ex",
+    26
+   ],
+   [
+    "st_sp1_ans_others_after_dsur",
+    23
+   ],
+   [
+    "sent_rqa5_far_share",
+    23
+   ],
+   [
+    "sent_rqa10_DET",
+    20
+   ],
+   [
+    "p8_hd_n_visits",
+    20
+   ],
+   [
+    "p32_sp1_places_per1k",
+    19
+   ],
+   [
+    "R8_search",
+    19
+   ],
+   [
+    "gmm_wid_max_o1",
+    17
+   ],
+   [
+    "B36_d90_med_w1024",
+    17
+   ],
+   [
+    "share_punct",
+    16
+   ],
+   [
+    "D36_q3",
+    15
+   ],
+   [
+    "sent_rqa5_DET",
+    13
+   ],
+   [
+    "sent_sp1_same_z",
+    13
+   ],
+   [
+    "p32_hd_tr_old",
+    13
+   ],
+   [
+    "p32_sp_places_per1k",
+    12
+   ],
+   [
+    "p32_sp1_visits_per1k_dsur",
+    12
+   ],
+   [
+    "pc1_ex",
+    12
+   ],
+   [
+    "turns",
+    12
+   ],
+   [
+    "sent_sp1_ret_z",
+    11
+   ]
+  ]
+ },
+ "seconds": 137
+}
