@@ -1,0 +1,342 @@
+target deepseek: org .20 18 nonrobust / 155 robust; org .30 9 / 155; leave-one-out tasks 173
+top 50 of the lens: shared features olmo & deepseek 14, olmo & qwen 13, deepseek & qwen 14
+L of deepseek on all tasks, largest weights: p8_st_hd_k +0.71; U: p8_sp1_mom_new_after_dsur +0.66; p32_sp_mom_tr_new_share_dsur -0.63; U: A36_msd_lag512 +0.54; p32_sp1_tr_new_per1k_dsur -0.49; U: sfa1_dwell_mean +0.47; U: km2_wid_max_o4 +0.44; T: pq_sent +0.42; U: A36_mem_q90 +0.42; T: pq_words +0.41; U: sent_sp1_tr_same +0.39; share_op_powsub -0.37
+text inputs among its 50: 2
+done 339s: 200 splits, 173 leave-one-out folds
+
+score                                          | third: AUC  sd   FA70 | leave-one-out 0.20: AUC  LL   FA70 | leave-one-out 0.30: AUC  LL   FA70
+L k=10                                         | 0.575 0.143  28.1 | 0.590   +8.2%   69 | 0.605   +6.0%   83
+L k=20                                         | 0.567 0.138  29.2 | 0.553   +9.6%   76 | 0.531   +6.0%   76
+L k=30                                         | 0.569 0.131  29.1 | 0.613   +9.7%   75 | 0.555   +3.9%   75
+L k=40                                         | 0.566 0.130  29.6 | 0.565   +7.2%   63 | 0.522   +2.5%   82
+L k=50                                         | 0.567 0.131  29.4 | 0.513   +4.9%   84 | 0.428   -0.5%  121
+L k=100                                        | 0.567 0.138  29.2 | 0.561   +7.2%   90 | 0.508   +5.3%   99
+L L1 10                                        | 0.553 0.149  29.6 | 0.749  +12.9%   29 | 0.626   +7.7%   49
+L L1 20                                        | 0.567 0.150  29.6 | 0.650  +12.4%   53 | 0.581   +6.5%   85
+L L1 30                                        | 0.556 0.136  29.7 | 0.515   +4.4%   84 | 0.454   -0.2%  106
+L L1 40                                        | 0.552 0.138  30.0 | 0.447   +1.0%   98 | 0.424   -1.9%   98
+L PCA 5                                        | 0.596 0.146  28.4 | 0.572   +7.6%   75 | 0.504   +0.9%  108
+L PCA 10                                       | 0.598 0.146  27.6 | 0.576  +12.3%   56 | 0.479   +5.5%  123
+L PCA 20                                       | 0.586 0.140  28.2 | 0.563   +7.6%   63 | 0.462   +1.4%  128
+L PCA 30                                       | 0.573 0.135  28.9 | 0.470   +3.9%   98 | 0.382   -1.5%  120
+L chosen: other models                         | 0.592 0.151  27.4 | 0.562   +5.0%   89 | 0.531   +1.4%   89
+L chosen: target                               | 0.583 0.137  28.0 | 0.629  +13.2%   68 | 0.588   +8.1%   76
+L target in lens                               | 0.643 0.139  24.5 | 0.739  +24.7%   34 | 0.694  +21.1%   34
+L target rows                                  | 0.642 0.133  24.0 | 0.597  +11.2%   64 | 0.459   +2.9%  102
+L thr .10/.20/.30                              | 0.561 0.145  30.1 | 0.431   +1.6%  107 | 0.378   -2.9%  141
+L text + rest                                  | 0.588 0.138  28.1 | 0.562   +3.8%   61 | 0.459   -0.3%  100
+L PLS 2                                        | 0.579 0.142  29.4 | 0.533   +7.9%   68 | 0.425   +1.5%  138
+L PLS 3                                        | 0.589 0.150  28.2 | 0.505   +5.8%  108 | 0.373   -0.8%  119
+L per model                                    | 0.557 0.150  30.4 | 0.502   +5.0%  103 | 0.488   +2.9%  103
+DeepSeek ours                                  | 0.907 0.052   6.0 | 0.898  +42.1%   11 | 0.918   -4.7%    4
+DeepSeek ours z                                | 0.907 0.052   6.0 | 0.910  +44.8%   11 | 0.928   -1.8%    4
+DeepSeek ours + L k=10 sum 0.5                 | 0.855 0.092   8.1 | 0.845  +40.5%    8 | 0.884  +45.6%    2
+DeepSeek ours + L k=10 sum 1                   | 0.805 0.109  11.4 | 0.792  +34.3%   11 | 0.864  +37.6%    6
+DeepSeek ours + L k=20 sum 0.5                 | 0.852 0.095   7.9 | 0.848  +40.7%    6 | 0.876  +44.5%    4
+DeepSeek ours + L k=20 sum 1                   | 0.802 0.110  11.4 | 0.783  +34.4%   10 | 0.834  +36.1%    9
+DeepSeek ours + L k=30 sum 0.5                 | 0.854 0.091   7.6 | 0.879  +41.9%    7 | 0.897  +43.5%    6
+DeepSeek ours + L k=30 sum 1                   | 0.801 0.108  11.7 | 0.837  +36.0%   20 | 0.860  +35.0%   17
+DeepSeek ours + L k=40 sum 0.5                 | 0.855 0.091   7.8 | 0.881  +40.8%    6 | 0.894  +42.2%    5
+DeepSeek ours + L k=40 sum 1                   | 0.803 0.106  11.6 | 0.836  +34.1%   18 | 0.856  +33.3%   13
+DeepSeek ours + L k=50 sum 0.5                 | 0.856 0.092   7.8 | 0.872  +40.0%    9 | 0.877  +40.8%    5
+DeepSeek ours + L k=50 sum 1                   | 0.801 0.107  12.0 | 0.821  +32.8%   19 | 0.832  +31.2%   18
+DeepSeek ours + L k=100 sum 0.5                | 0.857 0.091   7.6 | 0.884  +41.6%   10 | 0.897  +45.3%    3
+DeepSeek ours + L k=100 sum 1                  | 0.806 0.109  11.2 | 0.837  +35.0%   21 | 0.855  +37.4%   10
+DeepSeek ours + L L1 10 sum 0.5                | 0.851 0.094   8.5 | 0.907  +43.9%    8 | 0.942  +47.7%    3
+DeepSeek ours + L L1 10 sum 1                  | 0.796 0.115  12.3 | 0.877  +37.9%   16 | 0.929  +38.9%   11
+DeepSeek ours + L L1 20 sum 0.5                | 0.852 0.092   8.0 | 0.859  +41.2%    6 | 0.878  +43.6%    5
+DeepSeek ours + L L1 20 sum 1                  | 0.796 0.112  12.3 | 0.811  +35.4%   13 | 0.844  +35.3%   13
+DeepSeek ours + L L1 30 sum 0.5                | 0.855 0.091   7.9 | 0.877  +40.5%    7 | 0.877  +41.4%    5
+DeepSeek ours + L L1 30 sum 1                  | 0.798 0.108  12.3 | 0.828  +33.6%   14 | 0.835  +31.8%   14
+DeepSeek ours + L L1 40 sum 0.5                | 0.858 0.087   7.6 | 0.878  +40.2%    7 | 0.884  +40.6%    6
+DeepSeek ours + L L1 40 sum 1                  | 0.802 0.103  11.6 | 0.831  +32.7%   21 | 0.834  +30.4%   14
+DeepSeek ours + L PCA 5 sum 0.5                | 0.855 0.100   7.6 | 0.849  +41.4%    9 | 0.835  +44.5%    4
+DeepSeek ours + L PCA 5 sum 1                  | 0.809 0.117  11.0 | 0.804  +35.6%   13 | 0.798  +36.7%    8
+DeepSeek ours + L PCA 10 sum 0.5               | 0.853 0.097   7.9 | 0.859  +41.7%    7 | 0.863  +44.3%    4
+DeepSeek ours + L PCA 10 sum 1                 | 0.806 0.115  11.4 | 0.806  +36.5%   16 | 0.814  +37.5%   16
+DeepSeek ours + L PCA 20 sum 0.5               | 0.854 0.098   7.9 | 0.851  +41.4%    7 | 0.873  +44.5%    7
+DeepSeek ours + L PCA 20 sum 1                 | 0.803 0.114  11.8 | 0.811  +35.2%   21 | 0.835  +36.3%   21
+DeepSeek ours + L PCA 30 sum 0.5               | 0.855 0.096   7.8 | 0.854  +40.1%    8 | 0.866  +42.3%    6
+DeepSeek ours + L PCA 30 sum 1                 | 0.800 0.113  11.9 | 0.800  +32.9%   22 | 0.813  +33.0%   18
+DeepSeek ours + L chosen: other models sum 0.5 | 0.859 0.094   7.8 | 0.907  +43.8%    9 | 0.941  +49.2%    4
+DeepSeek ours + L chosen: other models sum 1   | 0.811 0.112  11.2 | 0.869  +38.4%   14 | 0.921  +42.8%   13
+DeepSeek ours + L chosen: target sum 0.5       | 0.855 0.096   8.1 | 0.863  +42.4%    6 | 0.887  +45.2%    4
+DeepSeek ours + L chosen: target sum 1         | 0.808 0.111  11.8 | 0.816  +36.8%    9 | 0.857  +37.1%    9
+DeepSeek ours + L target in lens sum 0.5       | 0.872 0.086   7.0 | 0.892  +46.8%    4 | 0.899  +50.6%    2
+DeepSeek ours + L target in lens sum 1         | 0.835 0.104   9.4 | 0.864  +44.6%    5 | 0.877  +47.0%    5
+DeepSeek ours + L target rows sum 0.5          | 0.876 0.079   6.8 | 0.887  +42.7%    6 | 0.895  +43.3%    3
+DeepSeek ours + L target rows sum 1            | 0.837 0.097   9.4 | 0.846  +37.5%   12 | 0.846  +35.2%   12
+DeepSeek ours + L k=50 input                   | 0.893 0.063   6.5 | 0.892  +41.0%   11 | 0.898   -5.8%    4
+DeepSeek ours + L chosen: other models input   | 0.889 0.064   6.8 | 0.887  +41.1%   11 | 0.903   +8.2%    4
+DeepSeek ours + L chosen: target input         | 0.887 0.064   7.0 | 0.881  +40.9%   11 | 0.895  +42.7%    6
+DeepSeek ours + L target in lens input         | 0.864 0.077   8.7 | 0.869  +36.7%   13 | 0.863  +34.9%   13
+DeepSeek ours + L target rows input            | 0.841 0.070  10.7 | 0.814  +27.8%   25 | 0.808  +26.2%   25
+DeepSeek ours + L thr .10/.20/.30 input        | 0.883 0.073   7.1 | 0.875  +40.2%   11 | 0.891   -6.8%    4
+DeepSeek ours + L text + rest input            | 0.888 0.070   6.7 | 0.887  +40.9%   12 | 0.885   -5.9%    4
+DeepSeek ours + L PLS 2 input                  | 0.889 0.070   6.4 | 0.907  +38.9%   12 | 0.923  +38.4%   10
+DeepSeek ours + L PLS 3 input                  | 0.879 0.078   6.9 | 0.915  +38.7%   11 | 0.931  +37.7%    9
+DeepSeek ours + L per model input              | 0.877 0.073   7.2 | 0.864  +39.2%   10 | 0.876  -24.4%    6
+DeepSeek 0.20                                  | 0.899 0.075   7.2 | 0.869  +41.0%   12 | 0.857 -130.7%    3
+DeepSeek 0.20 z                                | 0.899 0.075   7.2 | 0.898  +43.9%   11 | 0.916 -130.7%    3
+DeepSeek 0.20 + L k=10 sum 0.5                 | 0.854 0.100   8.7 | 0.817  +39.5%   14 | 0.851  +25.0%    6
+DeepSeek 0.20 + L k=10 sum 1                   | 0.803 0.112  12.1 | 0.781  +33.6%   17 | 0.836  +37.4%    8
+DeepSeek 0.20 + L k=20 sum 0.5                 | 0.853 0.102   8.7 | 0.830  +39.7%   12 | 0.839   -2.5%    6
+DeepSeek 0.20 + L k=20 sum 1                   | 0.800 0.118  12.3 | 0.787  +33.8%   16 | 0.814  +36.0%   14
+DeepSeek 0.20 + L k=30 sum 0.5                 | 0.853 0.098   8.8 | 0.858  +40.9%   12 | 0.870  +46.7%   12
+DeepSeek 0.20 + L k=30 sum 1                   | 0.800 0.112  12.9 | 0.818  +35.4%   22 | 0.838  +35.8%   22
+DeepSeek 0.20 + L k=40 sum 0.5                 | 0.853 0.098   9.0 | 0.861  +40.2%   12 | 0.877  +43.7%    9
+DeepSeek 0.20 + L k=40 sum 1                   | 0.800 0.109  13.1 | 0.823  +33.9%   15 | 0.855  +34.8%   15
+DeepSeek 0.20 + L k=50 sum 0.5                 | 0.853 0.101   9.0 | 0.859  +39.5%   12 | 0.856  +42.3%   11
+DeepSeek 0.20 + L k=50 sum 1                   | 0.798 0.113  13.2 | 0.809  +32.6%   22 | 0.815  +32.5%   22
+DeepSeek 0.20 + L k=100 sum 0.5                | 0.858 0.100   8.7 | 0.865  +40.9%   14 | 0.868  +45.9%    6
+DeepSeek 0.20 + L k=100 sum 1                  | 0.806 0.112  12.2 | 0.819  +34.6%   19 | 0.827  +38.0%   16
+DeepSeek 0.20 + L L1 10 sum 0.5                | 0.847 0.100   9.2 | 0.887  +42.3%    9 | 0.921  +19.1%    9
+DeepSeek 0.20 + L L1 10 sum 1                  | 0.790 0.116  13.1 | 0.854  +36.7%   21 | 0.901  +38.0%   21
+DeepSeek 0.20 + L L1 20 sum 0.5                | 0.851 0.100   9.0 | 0.836  +40.2%   10 | 0.848   +2.1%   10
+DeepSeek 0.20 + L L1 20 sum 1                  | 0.792 0.116  13.6 | 0.790  +34.7%   11 | 0.798  +35.6%   22
+DeepSeek 0.20 + L L1 30 sum 0.5                | 0.851 0.101   9.2 | 0.858  +39.7%   12 | 0.859  +42.4%   10
+DeepSeek 0.20 + L L1 30 sum 1                  | 0.793 0.113  13.9 | 0.813  +33.3%   19 | 0.825  +32.9%   19
+DeepSeek 0.20 + L L1 40 sum 0.5                | 0.855 0.097   8.8 | 0.866  +39.7%   12 | 0.866  +42.2%   11
+DeepSeek 0.20 + L L1 40 sum 1                  | 0.798 0.110  12.9 | 0.821  +32.6%   16 | 0.836  +31.9%   16
+DeepSeek 0.20 + L PCA 5 sum 0.5                | 0.851 0.109   8.6 | 0.828  +39.9%   11 | 0.809   -0.6%    8
+DeepSeek 0.20 + L PCA 5 sum 1                  | 0.803 0.120  12.1 | 0.783  +34.5%   17 | 0.762  +35.7%   16
+DeepSeek 0.20 + L PCA 10 sum 0.5               | 0.850 0.104   9.2 | 0.831  +40.8%   11 | 0.839   +0.6%    8
+DeepSeek 0.20 + L PCA 10 sum 1                 | 0.800 0.115  12.9 | 0.786  +36.0%   16 | 0.780  +37.6%   24
+DeepSeek 0.20 + L PCA 20 sum 0.5               | 0.851 0.104   9.1 | 0.833  +40.3%   11 | 0.851   -0.3%   11
+DeepSeek 0.20 + L PCA 20 sum 1                 | 0.800 0.117  12.8 | 0.797  +34.5%   19 | 0.796  +35.9%   31
+DeepSeek 0.20 + L PCA 30 sum 0.5               | 0.851 0.104   9.1 | 0.835  +39.2%   16 | 0.843  +42.7%   10
+DeepSeek 0.20 + L PCA 30 sum 1                 | 0.798 0.117  13.2 | 0.783  +32.4%   26 | 0.781  +33.3%   26
+DeepSeek 0.20 + L chosen: other models sum 0.5 | 0.855 0.101   8.7 | 0.887  +43.0%   15 | 0.924  +49.5%    8
+DeepSeek 0.20 + L chosen: other models sum 1   | 0.806 0.114  12.1 | 0.854  +38.0%   20 | 0.901  +43.0%   17
+DeepSeek 0.20 + L chosen: target sum 0.5       | 0.853 0.102   9.1 | 0.846  +41.2%    8 | 0.866  +15.1%    6
+DeepSeek 0.20 + L chosen: target sum 1         | 0.804 0.113  12.8 | 0.813  +36.1%   14 | 0.834  +37.0%   14
+DeepSeek 0.20 + L target in lens sum 0.5       | 0.868 0.097   8.0 | 0.875  +45.3%   10 | 0.869  +49.8%    7
+DeepSeek 0.20 + L target in lens sum 1         | 0.833 0.109  10.4 | 0.862  +43.4%   11 | 0.853  +46.1%   11
+DeepSeek 0.20 + L target rows sum 0.5          | 0.872 0.087   7.7 | 0.870  +41.5%   11 | 0.869  +43.4%    7
+DeepSeek 0.20 + L target rows sum 1            | 0.833 0.098  10.3 | 0.839  +36.7%   11 | 0.821  +35.6%   10
+DeepSeek 0.20 + L k=50 input                   | 0.870 0.084   8.1 | 0.841  +39.4%   11 | 0.846 -130.7%    3
+DeepSeek 0.20 + L chosen: other models input   | 0.873 0.088   8.4 | 0.823  +38.7%   12 | 0.818 -283.5%    4
+DeepSeek 0.20 + L chosen: target input         | 0.865 0.084   8.7 | 0.804  +38.5%   11 | 0.793   -0.0%    6
+DeepSeek 0.20 + L target in lens input         | 0.836 0.092  11.5 | 0.780  +34.6%   20 | 0.702  +31.7%   24
+DeepSeek 0.20 + L target rows input            | 0.823 0.084  12.9 | 0.762  +25.0%   31 | 0.763  +24.9%   31
+DeepSeek 0.20 + L thr .10/.20/.30 input        | 0.859 0.092   8.0 | 0.812  +39.0%   12 | 0.823 -463.8%    5
+DeepSeek 0.20 + L text + rest input            | 0.865 0.092   8.1 | 0.828  +38.7%   14 | 0.796 -130.7%    4
+DeepSeek 0.20 + L PLS 2 input                  | 0.869 0.086   7.7 | 0.868  +40.6%   13 | 0.874 -1151.0%    5
+DeepSeek 0.20 + L PLS 3 input                  | 0.865 0.084   7.3 | 0.858  +39.4%   15 | 0.846   +7.5%    7
+DeepSeek 0.20 + L per model input              | 0.854 0.094   8.4 | 0.787  +38.0%   12 | 0.809 -323.3%    5
+DeepSeek 0.30                                  | 0.880 0.092   8.0 | 0.861  +47.1%    8 | 0.796  +26.3%    5
+DeepSeek 0.30 z                                | 0.880 0.092   8.0 | 0.899  +50.1%    7 | 0.874   +3.1%    4
+DeepSeek 0.30 + L k=10 sum 0.5                 | 0.832 0.109   9.8 | 0.824  +43.2%    8 | 0.835  +47.3%    8
+DeepSeek 0.30 + L k=10 sum 1                   | 0.783 0.119  13.7 | 0.780  +35.9%   14 | 0.815  +38.8%   14
+DeepSeek 0.30 + L k=20 sum 0.5                 | 0.828 0.114  10.2 | 0.833  +43.4%    7 | 0.819  +27.0%    5
+DeepSeek 0.30 + L k=20 sum 1                   | 0.777 0.125  14.5 | 0.780  +36.1%   12 | 0.792  +37.3%   12
+DeepSeek 0.30 + L k=30 sum 0.5                 | 0.830 0.112  10.4 | 0.859  +44.6%   12 | 0.856  +45.7%    8
+DeepSeek 0.30 + L k=30 sum 1                   | 0.777 0.123  14.8 | 0.809  +37.9%   17 | 0.783  +36.7%   17
+DeepSeek 0.30 + L k=40 sum 0.5                 | 0.830 0.112  10.4 | 0.864  +43.9%   14 | 0.853  +45.4%    5
+DeepSeek 0.30 + L k=40 sum 1                   | 0.777 0.119  14.6 | 0.820  +36.3%   15 | 0.822  +35.7%   11
+DeepSeek 0.30 + L k=50 sum 0.5                 | 0.830 0.114  10.4 | 0.860  +43.1%   16 | 0.836  +43.7%    8
+DeepSeek 0.30 + L k=50 sum 1                   | 0.775 0.121  15.0 | 0.805  +34.9%   18 | 0.787  +33.2%   17
+DeepSeek 0.30 + L k=100 sum 0.5                | 0.834 0.112  10.2 | 0.872  +44.3%   11 | 0.848  +11.4%   11
+DeepSeek 0.30 + L k=100 sum 1                  | 0.779 0.122  14.7 | 0.828  +36.7%   23 | 0.817  +38.0%   23
+DeepSeek 0.30 + L L1 10 sum 0.5                | 0.823 0.116  10.7 | 0.899  +45.8%   10 | 0.912  +13.2%    6
+DeepSeek 0.30 + L L1 10 sum 1                  | 0.772 0.127  14.7 | 0.865  +39.0%   17 | 0.893  +39.1%   18
+DeepSeek 0.30 + L L1 20 sum 0.5                | 0.825 0.114  10.7 | 0.833  +43.6%    9 | 0.822   +3.1%    9
+DeepSeek 0.30 + L L1 20 sum 1                  | 0.770 0.125  15.6 | 0.783  +36.9%   11 | 0.768  +36.5%   20
+DeepSeek 0.30 + L L1 30 sum 0.5                | 0.827 0.114  10.6 | 0.854  +43.5%   13 | 0.827  +44.2%    7
+DeepSeek 0.30 + L L1 30 sum 1                  | 0.771 0.124  15.4 | 0.805  +35.7%   14 | 0.775  +33.8%   14
+DeepSeek 0.30 + L L1 40 sum 0.5                | 0.833 0.107  10.1 | 0.869  +43.5%   14 | 0.846  +43.9%    6
+DeepSeek 0.30 + L L1 40 sum 1                  | 0.777 0.116  14.7 | 0.820  +35.0%   12 | 0.805  +32.7%   10
+DeepSeek 0.30 + L PCA 5 sum 0.5                | 0.826 0.124  10.2 | 0.836  +43.8%   10 | 0.793   +2.9%   10
+DeepSeek 0.30 + L PCA 5 sum 1                  | 0.780 0.133  14.2 | 0.796  +37.2%   16 | 0.764  +37.3%   16
+DeepSeek 0.30 + L PCA 10 sum 0.5               | 0.828 0.118  10.3 | 0.832  +44.2%   13 | 0.815   +5.0%   13
+DeepSeek 0.30 + L PCA 10 sum 1                 | 0.780 0.127  14.5 | 0.782  +38.2%   19 | 0.750  +38.3%   38
+DeepSeek 0.30 + L PCA 20 sum 0.5               | 0.829 0.120  10.4 | 0.831  +43.7%   10 | 0.817  +24.2%   10
+DeepSeek 0.30 + L PCA 20 sum 1                 | 0.779 0.129  14.5 | 0.780  +36.8%   19 | 0.743  +36.7%   22
+DeepSeek 0.30 + L PCA 30 sum 0.5               | 0.828 0.118  10.4 | 0.833  +42.8%   12 | 0.808  +13.2%    9
+DeepSeek 0.30 + L PCA 30 sum 1                 | 0.774 0.127  14.9 | 0.777  +34.7%   25 | 0.742  +34.0%   15
+DeepSeek 0.30 + L chosen: other models sum 0.5 | 0.834 0.118   9.9 | 0.895  +46.9%   12 | 0.910  +32.2%    6
+DeepSeek 0.30 + L chosen: other models sum 1   | 0.786 0.126  13.9 | 0.863  +40.7%   20 | 0.898  +44.3%   12
+DeepSeek 0.30 + L chosen: target sum 0.5       | 0.833 0.111  10.3 | 0.845  +45.1%    6 | 0.838  +27.8%    6
+DeepSeek 0.30 + L chosen: target sum 1         | 0.784 0.119  14.5 | 0.808  +38.5%   12 | 0.813  +38.3%   12
+DeepSeek 0.30 + L target in lens sum 0.5       | 0.844 0.109   9.0 | 0.880  +48.9%    3 | 0.848  +13.9%    3
+DeepSeek 0.30 + L target in lens sum 1         | 0.811 0.120  11.6 | 0.858  +45.7%    6 | 0.839  +46.8%    6
+DeepSeek 0.30 + L target rows sum 0.5          | 0.854 0.100   8.8 | 0.876  +45.9%   14 | 0.852  +46.0%   14
+DeepSeek 0.30 + L target rows sum 1            | 0.813 0.113  12.0 | 0.838  +39.8%   15 | 0.814  +37.3%   24
+DeepSeek 0.30 + L k=50 input                   | 0.865 0.100   8.9 | 0.855  +45.8%    6 | 0.797   +7.3%    5
+DeepSeek 0.30 + L chosen: other models input   | 0.865 0.096   8.7 | 0.860  +45.8%    7 | 0.795   +3.8%    7
+DeepSeek 0.30 + L chosen: target input         | 0.865 0.097   8.6 | 0.855  +46.6%    6 | 0.797  -19.3%    6
+DeepSeek 0.30 + L target in lens input         | 0.843 0.102  10.3 | 0.833  +40.3%    8 | 0.772  -35.7%    9
+DeepSeek 0.30 + L target rows input            | 0.818 0.100  12.5 | 0.780  +31.5%   29 | 0.746  +31.1%   17
+DeepSeek 0.30 + L thr .10/.20/.30 input        | 0.862 0.100   8.6 | 0.846  +45.3%    6 | 0.791 -228.3%    5
+DeepSeek 0.30 + L text + rest input            | 0.862 0.100   8.7 | 0.866  +47.2%    6 | 0.796   +7.4%    4
+DeepSeek 0.30 + L PLS 2 input                  | 0.873 0.092   8.3 | 0.877  +47.3%    9 | 0.836  +49.0%    4
+DeepSeek 0.30 + L PLS 3 input                  | 0.869 0.095   8.4 | 0.887  +49.1%    7 | 0.840  +10.8%    3
+DeepSeek 0.30 + L per model input              | 0.860 0.098   9.1 | 0.842  +44.7%    6 | 0.792  -21.2%    6
+
+paired on the splits: mean dAUC on the third, share of splits A better / worse
+   L k=10                                         vs L k=50                 +0.009  better 0.51, worse 0.48
+   L k=20                                         vs L k=50                 +0.001  better 0.48, worse 0.49
+   L k=30                                         vs L k=50                 +0.003  better 0.48, worse 0.50
+   L k=40                                         vs L k=50                 -0.000  better 0.49, worse 0.48
+   L k=100                                        vs L k=50                 +0.001  better 0.48, worse 0.49
+   L L1 10                                        vs L k=50                 -0.014  better 0.47, worse 0.49
+   L L1 20                                        vs L k=50                 +0.000  better 0.47, worse 0.48
+   L L1 30                                        vs L k=50                 -0.011  better 0.41, worse 0.57
+   L L1 40                                        vs L k=50                 -0.014  better 0.38, worse 0.59
+   L PCA 5                                        vs L k=50                 +0.029  better 0.58, worse 0.41
+   L PCA 10                                       vs L k=50                 +0.031  better 0.62, worse 0.36
+   L PCA 20                                       vs L k=50                 +0.019  better 0.57, worse 0.39
+   L PCA 30                                       vs L k=50                 +0.006  better 0.49, worse 0.43
+   L chosen: other models                         vs L k=50                 +0.025  better 0.56, worse 0.36
+   L chosen: target                               vs L k=50                 +0.017  better 0.52, worse 0.43
+   L target in lens                               vs L k=50                 +0.076  better 0.74, worse 0.23
+   L target rows                                  vs L k=50                 +0.075  better 0.81, worse 0.15
+   L thr .10/.20/.30                              vs L k=50                 -0.005  better 0.53, worse 0.45
+   L text + rest                                  vs L k=50                 +0.022  better 0.55, worse 0.33
+   L PLS 2                                        vs L k=50                 +0.012  better 0.51, worse 0.48
+   L PLS 3                                        vs L k=50                 +0.023  better 0.51, worse 0.45
+   L per model                                    vs L k=50                 -0.009  better 0.38, worse 0.58
+   DeepSeek ours + L k=10 sum 0.5                 vs DeepSeek ours z        -0.053  better 0.18, worse 0.79
+   DeepSeek ours + L k=10 sum 1                   vs DeepSeek ours z        -0.102  better 0.10, worse 0.89
+   DeepSeek ours + L k=20 sum 0.5                 vs DeepSeek ours z        -0.055  better 0.16, worse 0.80
+   DeepSeek ours + L k=20 sum 1                   vs DeepSeek ours z        -0.105  better 0.09, worse 0.87
+   DeepSeek ours + L k=30 sum 0.5                 vs DeepSeek ours z        -0.053  better 0.15, worse 0.79
+   DeepSeek ours + L k=30 sum 1                   vs DeepSeek ours z        -0.106  better 0.07, worse 0.92
+   DeepSeek ours + L k=40 sum 0.5                 vs DeepSeek ours z        -0.052  better 0.14, worse 0.81
+   DeepSeek ours + L k=40 sum 1                   vs DeepSeek ours z        -0.104  better 0.04, worse 0.94
+   DeepSeek ours + L k=50 sum 0.5                 vs DeepSeek ours z        -0.052  better 0.14, worse 0.80
+   DeepSeek ours + L k=50 sum 1                   vs DeepSeek ours z        -0.106  better 0.04, worse 0.94
+   DeepSeek ours + L k=100 sum 0.5                vs DeepSeek ours z        -0.050  better 0.14, worse 0.82
+   DeepSeek ours + L k=100 sum 1                  vs DeepSeek ours z        -0.101  better 0.06, worse 0.94
+   DeepSeek ours + L L1 10 sum 0.5                vs DeepSeek ours z        -0.056  better 0.15, worse 0.80
+   DeepSeek ours + L L1 10 sum 1                  vs DeepSeek ours z        -0.112  better 0.07, worse 0.92
+   DeepSeek ours + L L1 20 sum 0.5                vs DeepSeek ours z        -0.056  better 0.14, worse 0.83
+   DeepSeek ours + L L1 20 sum 1                  vs DeepSeek ours z        -0.112  better 0.06, worse 0.93
+   DeepSeek ours + L L1 30 sum 0.5                vs DeepSeek ours z        -0.053  better 0.13, worse 0.83
+   DeepSeek ours + L L1 30 sum 1                  vs DeepSeek ours z        -0.109  better 0.04, worse 0.94
+   DeepSeek ours + L L1 40 sum 0.5                vs DeepSeek ours z        -0.049  better 0.14, worse 0.81
+   DeepSeek ours + L L1 40 sum 1                  vs DeepSeek ours z        -0.105  better 0.07, worse 0.91
+   DeepSeek ours + L PCA 5 sum 0.5                vs DeepSeek ours z        -0.052  better 0.21, worse 0.76
+   DeepSeek ours + L PCA 5 sum 1                  vs DeepSeek ours z        -0.098  better 0.10, worse 0.87
+   DeepSeek ours + L PCA 10 sum 0.5               vs DeepSeek ours z        -0.054  better 0.17, worse 0.80
+   DeepSeek ours + L PCA 10 sum 1                 vs DeepSeek ours z        -0.102  better 0.09, worse 0.90
+   DeepSeek ours + L PCA 20 sum 0.5               vs DeepSeek ours z        -0.053  better 0.16, worse 0.79
+   DeepSeek ours + L PCA 20 sum 1                 vs DeepSeek ours z        -0.104  better 0.06, worse 0.92
+   DeepSeek ours + L PCA 30 sum 0.5               vs DeepSeek ours z        -0.053  better 0.14, worse 0.81
+   DeepSeek ours + L PCA 30 sum 1                 vs DeepSeek ours z        -0.107  better 0.05, worse 0.94
+   DeepSeek ours + L chosen: other models sum 0.5 vs DeepSeek ours z        -0.049  better 0.17, worse 0.78
+   DeepSeek ours + L chosen: other models sum 1   vs DeepSeek ours z        -0.096  better 0.11, worse 0.86
+   DeepSeek ours + L chosen: target sum 0.5       vs DeepSeek ours z        -0.052  better 0.15, worse 0.79
+   DeepSeek ours + L chosen: target sum 1         vs DeepSeek ours z        -0.100  better 0.09, worse 0.90
+   DeepSeek ours + L target in lens sum 0.5       vs DeepSeek ours z        -0.035  better 0.26, worse 0.71
+   DeepSeek ours + L target in lens sum 1         vs DeepSeek ours z        -0.072  better 0.14, worse 0.83
+   DeepSeek ours + L target rows sum 0.5          vs DeepSeek ours z        -0.031  better 0.24, worse 0.70
+   DeepSeek ours + L target rows sum 1            vs DeepSeek ours z        -0.070  better 0.14, worse 0.83
+   DeepSeek ours + L k=50 input                   vs DeepSeek ours          -0.014  better 0.24, worse 0.66
+   DeepSeek ours + L chosen: other models input   vs DeepSeek ours          -0.018  better 0.28, worse 0.61
+   DeepSeek ours + L chosen: target input         vs DeepSeek ours          -0.020  better 0.26, worse 0.67
+   DeepSeek ours + L target in lens input         vs DeepSeek ours          -0.043  better 0.20, worse 0.76
+   DeepSeek ours + L target rows input            vs DeepSeek ours          -0.066  better 0.07, worse 0.91
+   DeepSeek ours + L thr .10/.20/.30 input        vs DeepSeek ours          -0.024  better 0.27, worse 0.68
+   DeepSeek ours + L text + rest input            vs DeepSeek ours          -0.020  better 0.28, worse 0.66
+   DeepSeek ours + L PLS 2 input                  vs DeepSeek ours          -0.018  better 0.32, worse 0.60
+   DeepSeek ours + L PLS 3 input                  vs DeepSeek ours          -0.028  better 0.30, worse 0.65
+   DeepSeek ours + L per model input              vs DeepSeek ours          -0.030  better 0.26, worse 0.68
+   DeepSeek ours z                                vs DeepSeek ours          +0.000  better 0.00, worse 0.00
+   DeepSeek 0.20 + L k=10 sum 0.5                 vs DeepSeek 0.20 z        -0.045  better 0.19, worse 0.79
+   DeepSeek 0.20 + L k=10 sum 1                   vs DeepSeek 0.20 z        -0.096  better 0.11, worse 0.88
+   DeepSeek 0.20 + L k=20 sum 0.5                 vs DeepSeek 0.20 z        -0.046  better 0.17, worse 0.79
+   DeepSeek 0.20 + L k=20 sum 1                   vs DeepSeek 0.20 z        -0.099  better 0.10, worse 0.88
+   DeepSeek 0.20 + L k=30 sum 0.5                 vs DeepSeek 0.20 z        -0.046  better 0.15, worse 0.80
+   DeepSeek 0.20 + L k=30 sum 1                   vs DeepSeek 0.20 z        -0.099  better 0.09, worse 0.90
+   DeepSeek 0.20 + L k=40 sum 0.5                 vs DeepSeek 0.20 z        -0.046  better 0.12, worse 0.84
+   DeepSeek 0.20 + L k=40 sum 1                   vs DeepSeek 0.20 z        -0.099  better 0.06, worse 0.92
+   DeepSeek 0.20 + L k=50 sum 0.5                 vs DeepSeek 0.20 z        -0.046  better 0.13, worse 0.83
+   DeepSeek 0.20 + L k=50 sum 1                   vs DeepSeek 0.20 z        -0.101  better 0.07, worse 0.93
+   DeepSeek 0.20 + L k=100 sum 0.5                vs DeepSeek 0.20 z        -0.041  better 0.18, worse 0.79
+   DeepSeek 0.20 + L k=100 sum 1                  vs DeepSeek 0.20 z        -0.093  better 0.09, worse 0.91
+   DeepSeek 0.20 + L L1 10 sum 0.5                vs DeepSeek 0.20 z        -0.052  better 0.13, worse 0.83
+   DeepSeek 0.20 + L L1 10 sum 1                  vs DeepSeek 0.20 z        -0.109  better 0.06, worse 0.94
+   DeepSeek 0.20 + L L1 20 sum 0.5                vs DeepSeek 0.20 z        -0.048  better 0.14, worse 0.81
+   DeepSeek 0.20 + L L1 20 sum 1                  vs DeepSeek 0.20 z        -0.107  better 0.07, worse 0.92
+   DeepSeek 0.20 + L L1 30 sum 0.5                vs DeepSeek 0.20 z        -0.048  better 0.14, worse 0.83
+   DeepSeek 0.20 + L L1 30 sum 1                  vs DeepSeek 0.20 z        -0.106  better 0.06, worse 0.94
+   DeepSeek 0.20 + L L1 40 sum 0.5                vs DeepSeek 0.20 z        -0.044  better 0.15, worse 0.79
+   DeepSeek 0.20 + L L1 40 sum 1                  vs DeepSeek 0.20 z        -0.101  better 0.07, worse 0.93
+   DeepSeek 0.20 + L PCA 5 sum 0.5                vs DeepSeek 0.20 z        -0.048  better 0.14, worse 0.82
+   DeepSeek 0.20 + L PCA 5 sum 1                  vs DeepSeek 0.20 z        -0.096  better 0.07, worse 0.91
+   DeepSeek 0.20 + L PCA 10 sum 0.5               vs DeepSeek 0.20 z        -0.049  better 0.12, worse 0.83
+   DeepSeek 0.20 + L PCA 10 sum 1                 vs DeepSeek 0.20 z        -0.099  better 0.07, worse 0.92
+   DeepSeek 0.20 + L PCA 20 sum 0.5               vs DeepSeek 0.20 z        -0.048  better 0.15, worse 0.82
+   DeepSeek 0.20 + L PCA 20 sum 1                 vs DeepSeek 0.20 z        -0.099  better 0.07, worse 0.91
+   DeepSeek 0.20 + L PCA 30 sum 0.5               vs DeepSeek 0.20 z        -0.048  better 0.13, worse 0.82
+   DeepSeek 0.20 + L PCA 30 sum 1                 vs DeepSeek 0.20 z        -0.101  better 0.07, worse 0.92
+   DeepSeek 0.20 + L chosen: other models sum 0.5 vs DeepSeek 0.20 z        -0.044  better 0.14, worse 0.83
+   DeepSeek 0.20 + L chosen: other models sum 1   vs DeepSeek 0.20 z        -0.093  better 0.09, worse 0.90
+   DeepSeek 0.20 + L chosen: target sum 0.5       vs DeepSeek 0.20 z        -0.046  better 0.14, worse 0.84
+   DeepSeek 0.20 + L chosen: target sum 1         vs DeepSeek 0.20 z        -0.095  better 0.08, worse 0.91
+   DeepSeek 0.20 + L target in lens sum 0.5       vs DeepSeek 0.20 z        -0.031  better 0.23, worse 0.72
+   DeepSeek 0.20 + L target in lens sum 1         vs DeepSeek 0.20 z        -0.066  better 0.13, worse 0.85
+   DeepSeek 0.20 + L target rows sum 0.5          vs DeepSeek 0.20 z        -0.027  better 0.23, worse 0.70
+   DeepSeek 0.20 + L target rows sum 1            vs DeepSeek 0.20 z        -0.066  better 0.14, worse 0.82
+   DeepSeek 0.20 + L k=50 input                   vs DeepSeek 0.20          -0.029  better 0.20, worse 0.72
+   DeepSeek 0.20 + L chosen: other models input   vs DeepSeek 0.20          -0.026  better 0.22, worse 0.69
+   DeepSeek 0.20 + L chosen: target input         vs DeepSeek 0.20          -0.034  better 0.20, worse 0.73
+   DeepSeek 0.20 + L target in lens input         vs DeepSeek 0.20          -0.063  better 0.15, worse 0.83
+   DeepSeek 0.20 + L target rows input            vs DeepSeek 0.20          -0.076  better 0.10, worse 0.88
+   DeepSeek 0.20 + L thr .10/.20/.30 input        vs DeepSeek 0.20          -0.040  better 0.18, worse 0.77
+   DeepSeek 0.20 + L text + rest input            vs DeepSeek 0.20          -0.034  better 0.21, worse 0.74
+   DeepSeek 0.20 + L PLS 2 input                  vs DeepSeek 0.20          -0.030  better 0.23, worse 0.73
+   DeepSeek 0.20 + L PLS 3 input                  vs DeepSeek 0.20          -0.034  better 0.20, worse 0.74
+   DeepSeek 0.20 + L per model input              vs DeepSeek 0.20          -0.045  better 0.23, worse 0.73
+   DeepSeek 0.20 z                                vs DeepSeek 0.20          +0.000  better 0.00, worse 0.00
+   DeepSeek 0.30 + L k=10 sum 0.5                 vs DeepSeek 0.30 z        -0.049  better 0.18, worse 0.78
+   DeepSeek 0.30 + L k=10 sum 1                   vs DeepSeek 0.30 z        -0.097  better 0.12, worse 0.84
+   DeepSeek 0.30 + L k=20 sum 0.5                 vs DeepSeek 0.30 z        -0.052  better 0.20, worse 0.76
+   DeepSeek 0.30 + L k=20 sum 1                   vs DeepSeek 0.30 z        -0.103  better 0.12, worse 0.86
+   DeepSeek 0.30 + L k=30 sum 0.5                 vs DeepSeek 0.30 z        -0.050  better 0.18, worse 0.79
+   DeepSeek 0.30 + L k=30 sum 1                   vs DeepSeek 0.30 z        -0.103  better 0.10, worse 0.89
+   DeepSeek 0.30 + L k=40 sum 0.5                 vs DeepSeek 0.30 z        -0.050  better 0.15, worse 0.79
+   DeepSeek 0.30 + L k=40 sum 1                   vs DeepSeek 0.30 z        -0.103  better 0.06, worse 0.92
+   DeepSeek 0.30 + L k=50 sum 0.5                 vs DeepSeek 0.30 z        -0.050  better 0.14, worse 0.82
+   DeepSeek 0.30 + L k=50 sum 1                   vs DeepSeek 0.30 z        -0.105  better 0.06, worse 0.91
+   DeepSeek 0.30 + L k=100 sum 0.5                vs DeepSeek 0.30 z        -0.046  better 0.18, worse 0.79
+   DeepSeek 0.30 + L k=100 sum 1                  vs DeepSeek 0.30 z        -0.101  better 0.08, worse 0.91
+   DeepSeek 0.30 + L L1 10 sum 0.5                vs DeepSeek 0.30 z        -0.057  better 0.11, worse 0.85
+   DeepSeek 0.30 + L L1 10 sum 1                  vs DeepSeek 0.30 z        -0.108  better 0.05, worse 0.93
+   DeepSeek 0.30 + L L1 20 sum 0.5                vs DeepSeek 0.30 z        -0.055  better 0.14, worse 0.82
+   DeepSeek 0.30 + L L1 20 sum 1                  vs DeepSeek 0.30 z        -0.111  better 0.06, worse 0.93
+   DeepSeek 0.30 + L L1 30 sum 0.5                vs DeepSeek 0.30 z        -0.053  better 0.17, worse 0.80
+   DeepSeek 0.30 + L L1 30 sum 1                  vs DeepSeek 0.30 z        -0.109  better 0.06, worse 0.93
+   DeepSeek 0.30 + L L1 40 sum 0.5                vs DeepSeek 0.30 z        -0.047  better 0.19, worse 0.77
+   DeepSeek 0.30 + L L1 40 sum 1                  vs DeepSeek 0.30 z        -0.103  better 0.10, worse 0.88
+   DeepSeek 0.30 + L PCA 5 sum 0.5                vs DeepSeek 0.30 z        -0.055  better 0.17, worse 0.79
+   DeepSeek 0.30 + L PCA 5 sum 1                  vs DeepSeek 0.30 z        -0.100  better 0.10, worse 0.89
+   DeepSeek 0.30 + L PCA 10 sum 0.5               vs DeepSeek 0.30 z        -0.053  better 0.15, worse 0.81
+   DeepSeek 0.30 + L PCA 10 sum 1                 vs DeepSeek 0.30 z        -0.100  better 0.09, worse 0.90
+   DeepSeek 0.30 + L PCA 20 sum 0.5               vs DeepSeek 0.30 z        -0.052  better 0.17, worse 0.80
+   DeepSeek 0.30 + L PCA 20 sum 1                 vs DeepSeek 0.30 z        -0.101  better 0.08, worse 0.91
+   DeepSeek 0.30 + L PCA 30 sum 0.5               vs DeepSeek 0.30 z        -0.053  better 0.14, worse 0.82
+   DeepSeek 0.30 + L PCA 30 sum 1                 vs DeepSeek 0.30 z        -0.106  better 0.09, worse 0.92
+   DeepSeek 0.30 + L chosen: other models sum 0.5 vs DeepSeek 0.30 z        -0.047  better 0.21, worse 0.76
+   DeepSeek 0.30 + L chosen: other models sum 1   vs DeepSeek 0.30 z        -0.095  better 0.13, worse 0.86
+   DeepSeek 0.30 + L chosen: target sum 0.5       vs DeepSeek 0.30 z        -0.047  better 0.17, worse 0.78
+   DeepSeek 0.30 + L chosen: target sum 1         vs DeepSeek 0.30 z        -0.096  better 0.10, worse 0.88
+   DeepSeek 0.30 + L target in lens sum 0.5       vs DeepSeek 0.30 z        -0.036  better 0.22, worse 0.73
+   DeepSeek 0.30 + L target in lens sum 1         vs DeepSeek 0.30 z        -0.069  better 0.17, worse 0.80
+   DeepSeek 0.30 + L target rows sum 0.5          vs DeepSeek 0.30 z        -0.026  better 0.27, worse 0.66
+   DeepSeek 0.30 + L target rows sum 1            vs DeepSeek 0.30 z        -0.067  better 0.14, worse 0.83
+   DeepSeek 0.30 + L k=50 input                   vs DeepSeek 0.30          -0.015  better 0.28, worse 0.62
+   DeepSeek 0.30 + L chosen: other models input   vs DeepSeek 0.30          -0.015  better 0.28, worse 0.60
+   DeepSeek 0.30 + L chosen: target input         vs DeepSeek 0.30          -0.015  better 0.30, worse 0.61
+   DeepSeek 0.30 + L target in lens input         vs DeepSeek 0.30          -0.037  better 0.18, worse 0.79
+   DeepSeek 0.30 + L target rows input            vs DeepSeek 0.30          -0.062  better 0.12, worse 0.86
+   DeepSeek 0.30 + L thr .10/.20/.30 input        vs DeepSeek 0.30          -0.018  better 0.28, worse 0.65
+   DeepSeek 0.30 + L text + rest input            vs DeepSeek 0.30          -0.018  better 0.28, worse 0.64
+   DeepSeek 0.30 + L PLS 2 input                  vs DeepSeek 0.30          -0.007  better 0.40, worse 0.53
+   DeepSeek 0.30 + L PLS 3 input                  vs DeepSeek 0.30          -0.011  better 0.34, worse 0.57
+   DeepSeek 0.30 + L per model input              vs DeepSeek 0.30          -0.020  better 0.27, worse 0.68
+   DeepSeek 0.30 z                                vs DeepSeek 0.30          +0.000  better 0.00, worse 0.00
+chosen by other models: splits [('k=100', 45), ('k=10', 25), ('PCA 10', 18), ('PCA 5', 18), ('L1 10', 15), ('k=30', 13), ('L1 20', 12), ('k=20', 10), ('k=50', 10), ('k=40', 10), ('PCA 20', 9), ('L1 30', 8), ('PCA 30', 6), ('L1 40', 1)]; leave-one-out [('k=100', 43), ('L1 20', 17), ('k=30', 15), ('L1 30', 13), ('PCA 5', 13), ('PCA 20', 11), ('L1 10', 11), ('k=20', 9), ('PCA 10', 9), ('k=50', 9), ('k=40', 8), ('PCA 30', 7), ('k=10', 6), ('L1 40', 2)]
+chosen by target: splits [('k=10', 27), ('PCA 5', 26), ('PCA 10', 24), ('PCA 20', 24), ('k=100', 19), ('L1 10', 15), ('L1 20', 11), ('k=20', 10), ('k=40', 10), ('k=30', 9), ('PCA 30', 8), ('L1 30', 8), ('L1 40', 6), ('k=50', 3)]; leave-one-out [('k=20', 158), ('k=10', 12), ('PCA 10', 2), ('PCA 20', 1)]
+saved 351s

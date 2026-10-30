@@ -1,0 +1,78 @@
+== olmo, leave-one-out on org 0.20 (12 nonrobust / 120 robust)
+   final + L k=50                               vs final            dAUC -0.003 [-0.026; +0.016], A > B in 35% | FA70 6 vs 4
+   final + L PCA 30                             vs final + L k=50   dAUC +0.008 [-0.003; +0.024], A > B in 88% | FA70 5 vs 6
+   final + L k=100                              vs final + L k=50   dAUC -0.009 [-0.036; +0.020], A > B in 23% | FA70 11 vs 6
+== deepseek, leave-one-out on org 0.20 (18 nonrobust / 155 robust)
+   DeepSeek ours z                              vs DeepSeek ours    dAUC +0.012 [+0.000; +0.029], A > B in 97% | FA70 11 vs 11
+   DeepSeek ours + L k=50 sum 0.5               vs DeepSeek ours z  dAUC -0.039 [-0.090; +0.001], A > B in 3% | FA70 9 vs 11
+   DeepSeek ours + L k=50 sum 1                 vs DeepSeek ours z  dAUC -0.090 [-0.167; -0.027], A > B in 0% | FA70 19 vs 11
+   DeepSeek ours + L k=50 input                 vs DeepSeek ours    dAUC -0.007 [-0.032; +0.013], A > B in 26% | FA70 11 vs 11
+   DeepSeek ours + L L1 30 sum 0.5              vs DeepSeek ours z  dAUC -0.033 [-0.085; +0.009], A > B in 6% | FA70 7 vs 11
+   DeepSeek ours + L chosen: other models sum 0.5 vs DeepSeek ours z  dAUC -0.004 [-0.038; +0.033], A > B in 39% | FA70 9 vs 11
+   DeepSeek ours + L target in lens sum 0.5     vs DeepSeek ours z  dAUC -0.018 [-0.054; +0.010], A > B in 12% | FA70 4 vs 11
+   DeepSeek 0.20 z                              vs DeepSeek 0.20    dAUC +0.029 [+0.000; +0.088], A > B in 97% | FA70 11 vs 12
+   DeepSeek 0.20 + L k=50 sum 0.5               vs DeepSeek 0.20 z  dAUC -0.040 [-0.100; +0.006], A > B in 5% | FA70 12 vs 11
+   DeepSeek 0.20 + L k=50 sum 1                 vs DeepSeek 0.20 z  dAUC -0.089 [-0.167; -0.026], A > B in 0% | FA70 22 vs 11
+   DeepSeek 0.20 + L k=50 input                 vs DeepSeek 0.20    dAUC -0.028 [-0.070; +0.000], A > B in 2% | FA70 11 vs 12
+   DeepSeek 0.20 + L L1 30 sum 0.5              vs DeepSeek 0.20 z  dAUC -0.040 [-0.103; +0.006], A > B in 6% | FA70 12 vs 11
+   DeepSeek 0.20 + L chosen: other models sum 0.5 vs DeepSeek 0.20 z  dAUC -0.011 [-0.050; +0.026], A > B in 26% | FA70 15 vs 11
+   DeepSeek 0.20 + L target in lens sum 0.5     vs DeepSeek 0.20 z  dAUC -0.023 [-0.075; +0.012], A > B in 13% | FA70 10 vs 11
+   DeepSeek 0.30 z                              vs DeepSeek 0.30    dAUC +0.039 [+0.001; +0.116], A > B in 98% | FA70 7 vs 8
+   DeepSeek 0.30 + L k=50 sum 0.5               vs DeepSeek 0.30 z  dAUC -0.040 [-0.083; -0.005], A > B in 1% | FA70 16 vs 7
+   DeepSeek 0.30 + L k=50 sum 1                 vs DeepSeek 0.30 z  dAUC -0.095 [-0.175; -0.025], A > B in 0% | FA70 18 vs 7
+   DeepSeek 0.30 + L k=50 input                 vs DeepSeek 0.30    dAUC -0.006 [-0.039; +0.017], A > B in 40% | FA70 6 vs 8
+   DeepSeek 0.30 + L L1 30 sum 0.5              vs DeepSeek 0.30 z  dAUC -0.045 [-0.098; -0.002], A > B in 2% | FA70 13 vs 7
+   DeepSeek 0.30 + L chosen: other models sum 0.5 vs DeepSeek 0.30 z  dAUC -0.004 [-0.054; +0.057], A > B in 40% | FA70 12 vs 7
+   DeepSeek 0.30 + L target in lens sum 0.5     vs DeepSeek 0.30 z  dAUC -0.019 [-0.051; +0.008], A > B in 8% | FA70 3 vs 7
+== deepseek, leave-one-out on org 0.30 (9 nonrobust / 155 robust)
+   DeepSeek ours z                              vs DeepSeek ours    dAUC +0.010 [+0.000; +0.031], A > B in 85% | FA70 4 vs 4
+   DeepSeek ours + L k=50 sum 0.5               vs DeepSeek ours z  dAUC -0.051 [-0.128; -0.004], A > B in 0% | FA70 5 vs 4
+   DeepSeek ours + L k=50 sum 1                 vs DeepSeek ours z  dAUC -0.096 [-0.171; -0.033], A > B in 0% | FA70 18 vs 4
+   DeepSeek ours + L k=50 input                 vs DeepSeek ours    dAUC -0.020 [-0.065; +0.000], A > B in 0% | FA70 4 vs 4
+   DeepSeek ours + L L1 30 sum 0.5              vs DeepSeek ours z  dAUC -0.051 [-0.136; -0.002], A > B in 0% | FA70 5 vs 4
+   DeepSeek ours + L chosen: other models sum 0.5 vs DeepSeek ours z  dAUC +0.013 [-0.031; +0.073], A > B in 59% | FA70 4 vs 4
+   DeepSeek ours + L target in lens sum 0.5     vs DeepSeek ours z  dAUC -0.029 [-0.095; +0.003], A > B in 6% | FA70 2 vs 4
+   DeepSeek 0.20 z                              vs DeepSeek 0.20    dAUC +0.059 [+0.000; +0.178], A > B in 92% | FA70 3 vs 3
+   DeepSeek 0.20 + L k=50 sum 0.5               vs DeepSeek 0.20 z  dAUC -0.060 [-0.157; -0.002], A > B in 0% | FA70 11 vs 3
+   DeepSeek 0.20 + L k=50 sum 1                 vs DeepSeek 0.20 z  dAUC -0.101 [-0.194; -0.025], A > B in 0% | FA70 22 vs 3
+   DeepSeek 0.20 + L k=50 input                 vs DeepSeek 0.20    dAUC -0.012 [-0.045; +0.006], A > B in 16% | FA70 3 vs 3
+   DeepSeek 0.20 + L L1 30 sum 0.5              vs DeepSeek 0.20 z  dAUC -0.058 [-0.158; +0.003], A > B in 3% | FA70 10 vs 3
+   DeepSeek 0.20 + L chosen: other models sum 0.5 vs DeepSeek 0.20 z  dAUC +0.008 [-0.025; +0.058], A > B in 56% | FA70 8 vs 3
+   DeepSeek 0.20 + L target in lens sum 0.5     vs DeepSeek 0.20 z  dAUC -0.047 [-0.142; +0.004], A > B in 6% | FA70 7 vs 3
+   DeepSeek 0.30 z                              vs DeepSeek 0.30    dAUC +0.079 [+0.000; +0.241], A > B in 89% | FA70 4 vs 5
+   DeepSeek 0.30 + L k=50 sum 0.5               vs DeepSeek 0.30 z  dAUC -0.038 [-0.081; +0.000], A > B in 2% | FA70 8 vs 4
+   DeepSeek 0.30 + L k=50 sum 1                 vs DeepSeek 0.30 z  dAUC -0.088 [-0.182; -0.012], A > B in 0% | FA70 17 vs 4
+   DeepSeek 0.30 + L k=50 input                 vs DeepSeek 0.30    dAUC +0.001 [+0.000; +0.007], A > B in 40% | FA70 5 vs 5
+   DeepSeek 0.30 + L L1 30 sum 0.5              vs DeepSeek 0.30 z  dAUC -0.047 [-0.106; +0.000], A > B in 2% | FA70 7 vs 4
+   DeepSeek 0.30 + L chosen: other models sum 0.5 vs DeepSeek 0.30 z  dAUC +0.035 [-0.032; +0.144], A > B in 68% | FA70 6 vs 4
+   DeepSeek 0.30 + L target in lens sum 0.5     vs DeepSeek 0.30 z  dAUC -0.026 [-0.070; +0.006], A > B in 9% | FA70 3 vs 4
+== qwen, leave-one-out on org 0.20 (7 nonrobust / 173 robust)
+   Qwen 0.20 z                                  vs Qwen 0.20        dAUC +0.039 [+0.000; +0.096], A > B in 97% | FA70 14 vs 17
+   Qwen 0.20 + L k=50 sum 0.5                   vs Qwen 0.20 z      dAUC +0.009 [-0.041; +0.070], A > B in 63% | FA70 10 vs 14
+   Qwen 0.20 + L k=50 sum 1                     vs Qwen 0.20 z      dAUC +0.000 [-0.077; +0.081], A > B in 50% | FA70 11 vs 14
+   Qwen 0.20 + L k=50 input                     vs Qwen 0.20        dAUC -0.012 [-0.043; +0.012], A > B in 17% | FA70 14 vs 17
+   Qwen 0.20 + L L1 30 sum 0.5                  vs Qwen 0.20 z      dAUC +0.027 [-0.022; +0.095], A > B in 79% | FA70 11 vs 14
+   Qwen 0.20 + L chosen: other models sum 0.5   vs Qwen 0.20 z      dAUC -0.004 [-0.085; +0.082], A > B in 47% | FA70 7 vs 14
+   Qwen 0.20 + L target in lens sum 0.5         vs Qwen 0.20 z      dAUC -0.007 [-0.053; +0.038], A > B in 40% | FA70 10 vs 14
+   Qwen 0.30 z                                  vs Qwen 0.30        dAUC +0.050 [+0.000; +0.135], A > B in 95% | FA70 12 vs 17
+   Qwen 0.30 + L k=50 sum 0.5                   vs Qwen 0.30 z      dAUC +0.016 [-0.029; +0.078], A > B in 72% | FA70 8 vs 12
+   Qwen 0.30 + L k=50 sum 1                     vs Qwen 0.30 z      dAUC +0.006 [-0.073; +0.094], A > B in 57% | FA70 10 vs 12
+   Qwen 0.30 + L k=50 input                     vs Qwen 0.30        dAUC -0.009 [-0.090; +0.076], A > B in 40% | FA70 16 vs 17
+   Qwen 0.30 + L L1 30 sum 0.5                  vs Qwen 0.30 z      dAUC +0.035 [-0.015; +0.115], A > B in 83% | FA70 7 vs 12
+   Qwen 0.30 + L chosen: other models sum 0.5   vs Qwen 0.30 z      dAUC -0.005 [-0.095; +0.086], A > B in 46% | FA70 7 vs 12
+   Qwen 0.30 + L target in lens sum 0.5         vs Qwen 0.30 z      dAUC -0.004 [-0.049; +0.043], A > B in 46% | FA70 9 vs 12
+== qwen, leave-one-out on org 0.30 (5 nonrobust / 173 robust)
+   Qwen 0.20 z                                  vs Qwen 0.20        dAUC +0.048 [+0.000; +0.126], A > B in 96% | FA70 26 vs 33
+   Qwen 0.20 + L k=50 sum 0.5                   vs Qwen 0.20 z      dAUC +0.016 [-0.045; +0.089], A > B in 69% | FA70 30 vs 26
+   Qwen 0.20 + L k=50 sum 1                     vs Qwen 0.20 z      dAUC +0.006 [-0.091; +0.110], A > B in 56% | FA70 24 vs 26
+   Qwen 0.20 + L k=50 input                     vs Qwen 0.20        dAUC -0.014 [-0.054; +0.017], A > B in 20% | FA70 42 vs 33
+   Qwen 0.20 + L L1 30 sum 0.5                  vs Qwen 0.20 z      dAUC +0.037 [-0.021; +0.119], A > B in 84% | FA70 19 vs 26
+   Qwen 0.20 + L chosen: other models sum 0.5   vs Qwen 0.20 z      dAUC +0.002 [-0.099; +0.110], A > B in 52% | FA70 26 vs 26
+   Qwen 0.20 + L target in lens sum 0.5         vs Qwen 0.20 z      dAUC -0.006 [-0.061; +0.050], A > B in 44% | FA70 40 vs 26
+   Qwen 0.30 z                                  vs Qwen 0.30        dAUC +0.064 [+0.000; +0.176], A > B in 96% | FA70 28 vs 37
+   Qwen 0.30 + L k=50 sum 0.5                   vs Qwen 0.30 z      dAUC +0.022 [-0.035; +0.100], A > B in 74% | FA70 34 vs 28
+   Qwen 0.30 + L k=50 sum 1                     vs Qwen 0.30 z      dAUC +0.011 [-0.092; +0.123], A > B in 59% | FA70 25 vs 28
+   Qwen 0.30 + L k=50 input                     vs Qwen 0.30        dAUC -0.008 [-0.111; +0.100], A > B in 43% | FA70 60 vs 37
+   Qwen 0.30 + L L1 30 sum 0.5                  vs Qwen 0.30 z      dAUC +0.048 [-0.012; +0.146], A > B in 89% | FA70 20 vs 28
+   Qwen 0.30 + L chosen: other models sum 0.5   vs Qwen 0.30 z      dAUC -0.003 [-0.116; +0.113], A > B in 49% | FA70 29 vs 28
+   Qwen 0.30 + L target in lens sum 0.5         vs Qwen 0.30 z      dAUC -0.003 [-0.060; +0.058], A > B in 47% | FA70 43 vs 28
