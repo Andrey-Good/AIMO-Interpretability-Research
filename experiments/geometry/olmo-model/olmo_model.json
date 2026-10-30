@@ -1,0 +1,317 @@
+{
+ "labels": "organizer-style Olmo, threshold 0.20",
+ "n_train": 132,
+ "n_nonrobust": 12,
+ "trio": [
+  [
+   "U: p8_sp1_mom_tr_per1k_dsur",
+   -1.0
+  ],
+  [
+   "share_op_powsub",
+   -1.0
+  ],
+  [
+   "U: p32_rqa5_TT",
+   1.0
+  ]
+ ],
+ "fixed": [
+  [
+   "P",
+   "p32_sp1_n_places_dsur",
+   -1.0
+  ],
+  [
+   "coh",
+   "coherence_ex",
+   1.0
+  ],
+  [
+   "far",
+   "sent_rqa5_far_share_dsur",
+   1.0
+  ]
+ ],
+ "trio_same_in_loo_folds": 124,
+ "L_inputs": [
+  [
+   "p32_sp1_transits_per1k_dsur",
+   -0.911
+  ],
+  [
+   "prompt_chars_log",
+   0.748
+  ],
+  [
+   "prompt_latex_share",
+   -0.56
+  ],
+  [
+   "K100_mv_back_share",
+   0.546
+  ],
+  [
+   "U: sent_sp1_tr_same",
+   0.539
+  ],
+  [
+   "p8_st_hd_k",
+   0.538
+  ],
+  [
+   "U: logprompt",
+   0.537
+  ],
+  [
+   "U: p8_sp1_same_z",
+   0.492
+  ],
+  [
+   "moment_char",
+   0.437
+  ],
+  [
+   "K50_mv_back_share",
+   0.429
+  ],
+  [
+   "U: p256_sp_place_entropy_dsur",
+   -0.386
+  ],
+  [
+   "km4n_r8c_max_o1",
+   0.358
+  ],
+  [
+   "U: R8_only_mixed",
+   0.345
+  ],
+  [
+   "group: gmm_wid_max_o6 (+1)",
+   0.337
+  ],
+  [
+   "U: A36_mem_q90",
+   0.329
+  ],
+  [
+   "U: p256_sp1_n_transits",
+   0.303
+  ],
+  [
+   "U: p32_rqa10_Lmax_rel",
+   0.262
+  ],
+  [
+   "U: p32_sp1_n_visits_dsur",
+   -0.254
+  ],
+  [
+   "share_punct",
+   0.243
+  ],
+  [
+   "U: p32_hd_tr_same",
+   0.239
+  ],
+  [
+   "U: A36_msd_lag2048",
+   -0.233
+  ],
+  [
+   "U: p8_st_t_visits_per_cluster",
+   -0.225
+  ],
+  [
+   "group: gmm_wid_max_o0 (+1)",
+   0.204
+  ],
+  [
+   "U: p32_sp1_n_transits",
+   0.203
+  ],
+  [
+   "U: st_rqa5_far_share",
+   -0.19
+  ],
+  [
+   "sent_sp1_n_visits",
+   -0.188
+  ],
+  [
+   "U: p8_sp1_tr_same",
+   0.178
+  ],
+  [
+   "U: sent_sp1_visit_tok_dsur",
+   -0.166
+  ],
+  [
+   "U: acf64",
+   0.159
+  ],
+  [
+   "T: pq_words",
+   0.145
+  ],
+  [
+   "T: pq_sent",
+   0.14
+  ],
+  [
+   "km8_r8c_max_o7",
+   0.135
+  ],
+  [
+   "U: A36_Rwin_w256",
+   -0.118
+  ],
+  [
+   "U: p32_hd_tr_new",
+   0.115
+  ],
+  [
+   "U: p32_sp1_tr_old_dsur",
+   -0.113
+  ],
+  [
+   "U: p256_sp_tr_new",
+   -0.111
+  ],
+  [
+   "group: p32_sp1_n_places_dsur (+3)",
+   -0.098
+  ],
+  [
+   "U: p8_hd_n_transits",
+   0.097
+  ],
+  [
+   "U: p8_sp1_n_transits",
+   0.087
+  ],
+  [
+   "sent_rqa5_far_share",
+   0.08
+  ],
+  [
+   "sent_rqa10_DET",
+   0.078
+  ],
+  [
+   "U: A36_msd_lag512",
+   0.076
+  ],
+  [
+   "K50_mv_new_share",
+   -0.067
+  ],
+  [
+   "U: A36_msd_lag1024",
+   -0.036
+  ],
+  [
+   "U: sent_rqa10_Lmax_rel",
+   0.034
+  ],
+  [
+   "group: sent_st_t_new_share (+2)",
+   0.017
+  ],
+  [
+   "p8_hd_n_visits",
+   -0.017
+  ],
+  [
+   "group: sent_sp1_tr_same (+1)",
+   0.011
+  ],
+  [
+   "p32_sp1_places_per1k",
+   -0.007
+  ],
+  [
+   "U: p32_hd_n_visits",
+   -0.006
+  ]
+ ],
+ "L_intercept": -1.878,
+ "std": {
+  "T": [
+   -0.1019,
+   0.9502
+  ],
+  "P": [
+   -0.2117,
+   0.907
+  ],
+  "coh": [
+   -0.1059,
+   0.8431
+  ],
+  "far": [
+   -0.0929,
+   1.0044
+  ],
+  "L": [
+   -2.8325,
+   2.4766
+  ]
+ },
+ "versions": {
+  "L": {
+   "parts": [
+    "T",
+    "P",
+    "L",
+    "coh",
+    "far"
+   ],
+   "calibration": [
+    -3.599,
+    0.8456
+   ],
+   "threshold": 0.0909,
+   "loo": {
+    "auc": 0.886,
+    "ll_gain_pct": 35.9,
+    "fp_at_9_of_12": 6,
+    "fp_at_10_of_12": 7,
+    "at_threshold": {
+     "caught": 10,
+     "false_alarms": 18
+    }
+   }
+  },
+  "noL": {
+   "parts": [
+    "T",
+    "P",
+    "coh",
+    "far"
+   ],
+   "calibration": [
+    -3.9229,
+    1.3952
+   ],
+   "threshold": 0.0909,
+   "loo": {
+    "auc": 0.89,
+    "ll_gain_pct": 37.7,
+    "fp_at_9_of_12": 4,
+    "fp_at_10_of_12": 4,
+    "at_threshold": {
+     "caught": 10,
+     "false_alarms": 19
+    }
+   }
+  }
+ },
+ "round_trip_max_diff": 0.0,
+ "in_sample_auc": {
+  "L": 0.943,
+  "noL": 0.957
+ },
+ "seconds": 19
+}
