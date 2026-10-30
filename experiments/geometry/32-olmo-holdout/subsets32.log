@@ -1,0 +1,52 @@
+DeepSeek labelled at .20:  18 nonrobust, 155 robust
+Qwen     labelled at .20:   7 nonrobust, 174 robust
+Skywork  labelled at .20:  14 nonrobust, 149 robust
+check: L of all three = own32.x_part, max |diff| 0.00e+00
+rho of L_S with L of all three over the 132 labelled tasks: DeepSeek 0.55, Qwen 0.34, Skywork 0.62, DeepSeek+Qwen 0.72, DeepSeek+Skywork 0.84, Qwen+Skywork 0.64
+done 30s: 200 splits, 132 leave-one-out folds
+
+model                              | third: AUC mean  sd  FA(3 of 4)/40 | leave-one-out: AUC  LL   FA9 FA10
+F5P                                | 0.778 0.119  7.8 | 0.890  +37.7%   4   4
+L DeepSeek                         | 0.560 0.145 19.0 | 0.571   -0.5%  61  80
+F5PL DeepSeek                      | 0.747 0.125  9.5 | 0.852  +26.0%  26  30
+L Qwen                             | 0.572 0.159 19.2 | 0.555   -0.9%  71  84
+F5PL Qwen                          | 0.749 0.126  9.4 | 0.836  +28.1%  21  29
+L Skywork                          | 0.538 0.124 20.7 | 0.570   +1.9%  59  59
+F5PL Skywork                       | 0.738 0.121 10.8 | 0.837  +26.3%  13  32
+L DeepSeek+Qwen                    | 0.629 0.147 15.0 | 0.702   +9.2%  45  47
+F5PL DeepSeek+Qwen                 | 0.765 0.122  8.5 | 0.873  +30.1%   4  21
+L DeepSeek+Skywork                 | 0.655 0.137 14.5 | 0.660   +8.4%  36  83
+F5PL DeepSeek+Skywork              | 0.774 0.121  7.8 | 0.867  +31.0%  12  19
+L Qwen+Skywork                     | 0.681 0.137 13.9 | 0.630   +5.3%  63  67
+F5PL Qwen+Skywork                  | 0.791 0.115  7.8 | 0.855  +31.2%   9  26
+L DeepSeek+Qwen+Skywork            | 0.713 0.142 11.6 | 0.814  +20.0%  26  28
+F5PL DeepSeek+Qwen+Skywork         | 0.802 0.122  6.5 | 0.886  +35.9%   6   7
+F5PL chosen by L                   | 0.785 0.119  7.5 | 0.868  +33.4%   7  20
+F5PL chosen by sum                 | 0.754 0.118  9.0 | 0.819  +23.0%  27  31
+
+paired on the splits: mean dAUC on the third, share of splits A better / worse
+   L DeepSeek                     vs L DeepSeek+Qwen+Skywork        -0.154  better 0.19, worse 0.79
+   L Qwen                         vs L DeepSeek+Qwen+Skywork        -0.142  better 0.20, worse 0.79
+   L Skywork                      vs L DeepSeek+Qwen+Skywork        -0.175  better 0.11, worse 0.87
+   L DeepSeek+Qwen                vs L DeepSeek+Qwen+Skywork        -0.085  better 0.27, worse 0.72
+   L DeepSeek+Skywork             vs L DeepSeek+Qwen+Skywork        -0.058  better 0.30, worse 0.69
+   L Qwen+Skywork                 vs L DeepSeek+Qwen+Skywork        -0.033  better 0.40, worse 0.57
+   F5PL DeepSeek                  vs F5PL DeepSeek+Qwen+Skywork     -0.055  better 0.26, worse 0.71
+   F5PL DeepSeek                  vs F5P                            -0.030  better 0.34, worse 0.62
+   F5PL Qwen                      vs F5PL DeepSeek+Qwen+Skywork     -0.053  better 0.23, worse 0.75
+   F5PL Qwen                      vs F5P                            -0.029  better 0.28, worse 0.66
+   F5PL Skywork                   vs F5PL DeepSeek+Qwen+Skywork     -0.064  better 0.13, worse 0.83
+   F5PL Skywork                   vs F5P                            -0.040  better 0.23, worse 0.74
+   F5PL DeepSeek+Qwen             vs F5PL DeepSeek+Qwen+Skywork     -0.037  better 0.23, worse 0.69
+   F5PL DeepSeek+Qwen             vs F5P                            -0.013  better 0.42, worse 0.56
+   F5PL DeepSeek+Skywork          vs F5PL DeepSeek+Qwen+Skywork     -0.028  better 0.23, worse 0.68
+   F5PL DeepSeek+Skywork          vs F5P                            -0.003  better 0.45, worse 0.48
+   F5PL Qwen+Skywork              vs F5PL DeepSeek+Qwen+Skywork     -0.011  better 0.38, worse 0.56
+   F5PL Qwen+Skywork              vs F5P                            +0.014  better 0.55, worse 0.40
+   F5PL chosen by L               vs F5PL DeepSeek+Qwen+Skywork     -0.017  better 0.10, worse 0.35
+   F5PL chosen by L               vs F5P                            +0.007  better 0.49, worse 0.45
+   F5PL chosen by sum             vs F5PL DeepSeek+Qwen+Skywork     -0.048  better 0.14, worse 0.61
+   F5PL chosen by sum             vs F5P                            -0.024  better 0.34, worse 0.60
+chosen by L: splits [('DeepSeek+Qwen+Skywork', 102), ('Qwen+Skywork', 53), ('DeepSeek+Skywork', 15), ('DeepSeek+Qwen', 14), ('DeepSeek', 8), ('Qwen', 8)]; leave-one-out [('DeepSeek+Qwen+Skywork', 131), ('DeepSeek+Qwen', 1)]
+chosen by sum: splits [('Qwen+Skywork', 46), ('DeepSeek+Qwen+Skywork', 42), ('DeepSeek', 37), ('DeepSeek+Skywork', 24), ('Qwen', 22), ('Skywork', 15), ('DeepSeek+Qwen', 14)]; leave-one-out [('DeepSeek+Qwen', 103), ('DeepSeek+Qwen+Skywork', 22), ('Qwen+Skywork', 2), ('Qwen', 2), ('DeepSeek', 2), ('DeepSeek+Skywork', 1)]
+saved 30s

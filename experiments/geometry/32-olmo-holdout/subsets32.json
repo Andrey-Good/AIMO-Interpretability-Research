@@ -1,0 +1,372 @@
+{
+ "models": {
+  "F5P": {
+   "third_auc": [
+    0.7775612522686026,
+    0.11850150851719032
+   ],
+   "third_fa": 7.8,
+   "loo": [
+    0.8897569444444444,
+    37.74045291936258,
+    4,
+    4
+   ]
+  },
+  "L DeepSeek": {
+   "third_auc": [
+    0.5595315335753176,
+    0.14508466759417096
+   ],
+   "third_fa": 18.985,
+   "loo": [
+    0.5711805555555556,
+    -0.5102979846645517,
+    61,
+    80
+   ]
+  },
+  "F5PL DeepSeek": {
+   "third_auc": [
+    0.7474534936479128,
+    0.12495913055294379
+   ],
+   "third_fa": 9.515,
+   "loo": [
+    0.8524305555555556,
+    26.032181604766667,
+    26,
+    30
+   ]
+  },
+  "L Qwen": {
+   "third_auc": [
+    0.571703720508167,
+    0.1594082105206307
+   ],
+   "third_fa": 19.165,
+   "loo": [
+    0.5546875,
+    -0.8978220502215818,
+    71,
+    84
+   ]
+  },
+  "F5PL Qwen": {
+   "third_auc": [
+    0.7485220054446461,
+    0.12631030318564185
+   ],
+   "third_fa": 9.37,
+   "loo": [
+    0.8359375,
+    28.106026007219153,
+    21,
+    29
+   ]
+  },
+  "L Skywork": {
+   "third_auc": [
+    0.5377767695099819,
+    0.12415808845215492
+   ],
+   "third_fa": 20.735,
+   "loo": [
+    0.5703125,
+    1.9170853244959636,
+    59,
+    59
+   ]
+  },
+  "F5PL Skywork": {
+   "third_auc": [
+    0.7376622050816697,
+    0.1207412285876155
+   ],
+   "third_fa": 10.84,
+   "loo": [
+    0.8368055555555556,
+    26.25337633767756,
+    13,
+    32
+   ]
+  },
+  "L DeepSeek+Qwen": {
+   "third_auc": [
+    0.6286932849364791,
+    0.1473676512763415
+   ],
+   "third_fa": 15.0,
+   "loo": [
+    0.7022569444444444,
+    9.213396000912702,
+    45,
+    47
+   ]
+  },
+  "F5PL DeepSeek+Qwen": {
+   "third_auc": [
+    0.7650260889292195,
+    0.12228727915500787
+   ],
+   "third_fa": 8.525,
+   "loo": [
+    0.8732638888888888,
+    30.062151747928603,
+    4,
+    21
+   ]
+  },
+  "L DeepSeek+Skywork": {
+   "third_auc": [
+    0.6554004083484574,
+    0.13747987173932985
+   ],
+   "third_fa": 14.485,
+   "loo": [
+    0.6597222222222222,
+    8.355341324591283,
+    36,
+    83
+   ]
+  },
+  "F5PL DeepSeek+Skywork": {
+   "third_auc": [
+    0.7742490925589837,
+    0.12065091169118337
+   ],
+   "third_fa": 7.795,
+   "loo": [
+    0.8671875,
+    30.975211273931503,
+    12,
+    19
+   ]
+  },
+  "L Qwen+Skywork": {
+   "third_auc": [
+    0.6805546733212341,
+    0.13717293032208444
+   ],
+   "third_fa": 13.935,
+   "loo": [
+    0.6302083333333334,
+    5.314924358386968,
+    63,
+    67
+   ]
+  },
+  "F5PL Qwen+Skywork": {
+   "third_auc": [
+    0.7913055807622504,
+    0.1149720290805789
+   ],
+   "third_fa": 7.835,
+   "loo": [
+    0.8550347222222222,
+    31.181281928224106,
+    9,
+    26
+   ]
+  },
+  "L DeepSeek+Qwen+Skywork": {
+   "third_auc": [
+    0.7132758620689655,
+    0.14170818200840177
+   ],
+   "third_fa": 11.565,
+   "loo": [
+    0.8142361111111112,
+    19.990460412170012,
+    26,
+    28
+   ]
+  },
+  "F5PL DeepSeek+Qwen+Skywork": {
+   "third_auc": [
+    0.801970281306715,
+    0.12217351209731486
+   ],
+   "third_fa": 6.45,
+   "loo": [
+    0.8862847222222222,
+    35.89226188060899,
+    6,
+    7
+   ]
+  },
+  "F5PL chosen by L": {
+   "third_auc": [
+    0.7846608439201452,
+    0.11896871391529941
+   ],
+   "third_fa": 7.505,
+   "loo": [
+    0.8680555555555556,
+    33.38227419551735,
+    7,
+    20
+   ]
+  },
+  "F5PL chosen by sum": {
+   "third_auc": [
+    0.7538883847549909,
+    0.1184328145343419
+   ],
+   "third_fa": 9.035,
+   "loo": [
+    0.8194444444444444,
+    23.030468082438624,
+    27,
+    31
+   ]
+  }
+ },
+ "paired": {
+  "L DeepSeek vs L DeepSeek+Qwen+Skywork": [
+   -0.1537443284936479,
+   0.19,
+   0.79
+  ],
+  "L Qwen vs L DeepSeek+Qwen+Skywork": [
+   -0.14157214156079856,
+   0.205,
+   0.785
+  ],
+  "L Skywork vs L DeepSeek+Qwen+Skywork": [
+   -0.17549909255898366,
+   0.11,
+   0.87
+  ],
+  "L DeepSeek+Qwen vs L DeepSeek+Qwen+Skywork": [
+   -0.08458257713248639,
+   0.265,
+   0.725
+  ],
+  "L DeepSeek+Skywork vs L DeepSeek+Qwen+Skywork": [
+   -0.05787545372050815,
+   0.3,
+   0.69
+  ],
+  "L Qwen+Skywork vs L DeepSeek+Qwen+Skywork": [
+   -0.03272118874773139,
+   0.4,
+   0.575
+  ],
+  "F5PL DeepSeek vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.054516787658802184,
+   0.26,
+   0.71
+  ],
+  "F5PL DeepSeek vs F5P": [
+   -0.030107758620689654,
+   0.335,
+   0.62
+  ],
+  "F5PL Qwen vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.05344827586206897,
+   0.235,
+   0.75
+  ],
+  "F5PL Qwen vs F5P": [
+   -0.02903924682395645,
+   0.285,
+   0.655
+  ],
+  "F5PL Skywork vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.06430807622504538,
+   0.13,
+   0.83
+  ],
+  "F5PL Skywork vs F5P": [
+   -0.03989904718693286,
+   0.23,
+   0.745
+  ],
+  "F5PL DeepSeek+Qwen vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.03694419237749546,
+   0.23,
+   0.695
+  ],
+  "F5PL DeepSeek+Qwen vs F5P": [
+   -0.012535163339382937,
+   0.425,
+   0.56
+  ],
+  "F5PL DeepSeek+Skywork vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.0277211887477314,
+   0.235,
+   0.68
+  ],
+  "F5PL DeepSeek+Skywork vs F5P": [
+   -0.0033121597096188744,
+   0.45,
+   0.48
+  ],
+  "F5PL Qwen+Skywork vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.01066470054446461,
+   0.375,
+   0.565
+  ],
+  "F5PL Qwen+Skywork vs F5P": [
+   0.013744328493647914,
+   0.55,
+   0.395
+  ],
+  "F5PL chosen by L vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.017309437386569874,
+   0.105,
+   0.35
+  ],
+  "F5PL chosen by L vs F5P": [
+   0.007099591651542652,
+   0.495,
+   0.45
+  ],
+  "F5PL chosen by sum vs F5PL DeepSeek+Qwen+Skywork": [
+   -0.048081896551724145,
+   0.14,
+   0.61
+  ],
+  "F5PL chosen by sum vs F5P": [
+   -0.023672867513611612,
+   0.34,
+   0.605
+  ]
+ },
+ "chosen": {
+  "by L": {
+   "splits": {
+    "Qwen+Skywork": 53,
+    "DeepSeek+Skywork": 15,
+    "DeepSeek+Qwen+Skywork": 102,
+    "DeepSeek+Qwen": 14,
+    "DeepSeek": 8,
+    "Qwen": 8
+   },
+   "loo": {
+    "DeepSeek+Qwen+Skywork": 131,
+    "DeepSeek+Qwen": 1
+   }
+  },
+  "by sum": {
+   "splits": {
+    "DeepSeek+Qwen+Skywork": 42,
+    "DeepSeek+Skywork": 24,
+    "DeepSeek": 37,
+    "Qwen+Skywork": 46,
+    "DeepSeek+Qwen": 14,
+    "Skywork": 15,
+    "Qwen": 22
+   },
+   "loo": {
+    "DeepSeek+Qwen": 103,
+    "DeepSeek+Qwen+Skywork": 22,
+    "Qwen+Skywork": 2,
+    "DeepSeek+Skywork": 1,
+    "Qwen": 2,
+    "DeepSeek": 2
+   }
+  }
+ }
+}
