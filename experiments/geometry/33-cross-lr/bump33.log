@@ -1,0 +1,51 @@
+leave-one-out done 18s; now: AUC 0.886, false alarms at 9 of 12: 6
+
+== the AUC difference by nonrobust task: robust tasks of its source it passes (+) or falls behind (-) against now; 1152 pairs ==
+nonrobust task                      src  rank | m=10  m=12  m=15  m=20  m=22  m=25  m=30  m=40 
+text_d9e9c4d93e197d6c4013bff2         1     1 |  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+src_eab8ba700d516d97f53f6e88          0     2 |  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+text_a2e1c2f1ef6f929ba9ea6b54         1     3 |  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+src_47c9f80ae45a042993ca8f35          0     5 |  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+src_b84d9dc71b190f8686e6129c          0     7 |  -1.0  -2.0  +0.0  +0.0  +0.0  +0.0  +0.0  +0.0
+src_675f9510cb98ba1efe7a6432          0     8 |  +0.0  +1.0  +1.0  +1.0  +1.0  +1.0  +0.0  +0.0
+src_ed70d461f2a8504c4c773fd6          0    10 |  +1.0  +1.0  +1.0  +1.0  +1.0  +1.0  +0.0  +1.0
+src_edffe53a94674668aff02c43          0    11 |  +0.0  +1.0  +0.0  +0.0  +1.0  +0.0  -2.0  -2.0
+src_f869d965cea78493efc16a15          0    15 |  +3.0  +4.0  +4.0  +4.0  +4.0  +3.0  +3.0  +1.0
+src_3b6d64432fd66fd74a8625b3          0    17 |  -1.0  +2.0  +2.0  +1.0  +0.0  +0.0  +1.0  +2.0
+src_ff9708f0e0facbd9a31ec188          0    31 |  -1.0  +0.0  -1.0  -3.0  +1.0  +1.0  +5.0  +1.0
+src_bf2ecfc7aa8c592a1d24a20c          0   113 |  -1.0  -1.0  +0.0  -1.0  -1.0  +0.0  +2.0  -2.0
+sum = dAUC x 1152                             |  +0.0  +6.0  +7.0  +3.0  +7.0  +6.0  +9.0  +1.0
+dAUC                                          | +0.000 +0.005 +0.006 +0.003 +0.006 +0.005 +0.008 +0.001
+at m = 12 ... 25 the largest single nonrobust task makes 27% ... 50% of the |changes|
+
+false alarms of 120 at k of 12 nonrobust caught, against now (now: 6 of 12: 2, 7 of 12: 3, 8 of 12: 3, 9 of 12: 6, 10 of 12: 7, 11 of 12: 20, 12 of 12: 101)
+   m |     6     7     8     9    10    11    12
+  10 |    +0    +0    +0    -3    +1    +1    +1
+  12 |    +0    -1    -1    -2    -2    +0    +1
+  15 |    +0    -1    -1    -3    -2    +1    +0
+  20 |    +0    -1    -1    -3    -1    +3    +1
+  22 |    +0    -1    -1    -4    +0    -1    +1
+  25 |    +0    -1    +0    -3    +0    -1    +0
+  30 |    +0    +0    +0    -1    -1    -5    -3
+  40 |    +0    -1    +2    -1    -2    -1    +2
+the 9th nonrobust task (sets the threshold at 9 of 12): now src_f869d965cea78493efc16a15; at m = 10, 12, 15, 20, 22, 25, 30, 40: src_f869d965cea78493efc16a15, src_b84d9dc71b190f8686e6129c, src_edffe53a94674668aff02c43, src_edffe53a94674668aff02c43, src_edffe53a94674668aff02c43, src_edffe53a94674668aff02c43, src_edffe53a94674668aff02c43, src_3b6d64432fd66fd74a8625b3
+
+== the curve: 2000 paired bootstrap resamples of the tasks ==
+AUC: correlation of the differences at m = 15 and 16 0.93, 15 and 20 0.88, 15 and 25 0.75, 15 and 35 0.51, 15 and 45 0.44; m = 12 ... 45 hold 2.9 independent points of 34
+false alarms: correlation of the differences at m = 15 and 16 0.91, 15 and 20 0.87, 15 and 25 0.66, 15 and 35 0.52, 15 and 45 0.40; m = 12 ... 45 hold 3.1 independent points of 34
+mean difference over the range, 95% bootstrap: AUC at 12 ... 25 +0.0040 [-0.0094; +0.0184]; false alarms at 10 ... 25 -0.98 [-5.4; +3.8]
+observed: AUC above now at 13 of the 14 m in 12 ... 25 (mean +0.0040), longest run above now 17; false alarms below now at 16 of 16 in 10 ... 25 (mean -3.00), longest run below 16
+null curves (the two scores of every task swapped at random, 2000) that do as well: AUC - as many m above zero 0.18, as long a run anywhere 0.33, as high a mean 0.18; false alarms - 0.28 / 0.38 / 0.17; both means at once 0.09
+null curves: mean |difference| at m = 15 - AUC 0.0045, false alarms 2.46; null correlation of m = 15 and 25: AUC 0.50, false alarms 0.95
+
+== honest: m chosen from the chart without the task (nested leave-one-out, 8646 inner folds, 534s) ==
+                                             | AUC    LL      FA70 | dAUC vs now [95%]        | dFA70 [95%] | m on the full chart | m chosen without the task
+now: L on 50 inputs                          | 0.886  +35.9%    6 |                          |             |                     | 
+best AUC                                     | 0.891  +36.9%    2 | +0.004 [-0.011; +0.020]  | -4 [-7; +3] | 32                  | 22 x22, 30 x17, 23 x16, 21 x11
+best AUC, smoothed +-3                       | 0.892  +37.6%    2 | +0.006 [-0.007; +0.021]  | -4 [-7; +1] | 31                  | 29 x16, 24 x14, 23 x13, 31 x13
+fewest false alarms, smoothed +-3            | 0.891  +36.5%    6 | +0.005 [-0.012; +0.024]  | +0 [-7; +6] | 16                  | 15 x23, 22 x14, 21 x13, 13 x11
+both: rank sum                               | 0.893  +37.3%    4 | +0.007 [-0.004; +0.022]  | -2 [-7; +2] | 16                  | 24 x18, 22 x18, 23 x13, 21 x11
+smallest m within 0.005 of the best          | 0.892  +37.3%    3 | +0.006 [-0.008; +0.022]  | -3 [-6; +2] | 12                  | 12 x24, 13 x19, 18 x15, 20 x13
+fixed 15 (chosen after seeing the chart)     | 0.892  +37.1%    3 | +0.006 [-0.009; +0.022]  | -3 [-6; +4] |                     | 
+fixed 25 (chosen after seeing the chart)     | 0.891  +37.8%    3 | +0.005 [-0.006; +0.017]  | -3 [-6; +2] |                     | 
+saved 537s
