@@ -1,0 +1,76 @@
+near copies (|rho| >= 0.6):
+   sfa_share_k1                 ~ ent_p90                      rho -0.72
+
+single: H AUC (direction from D) and share of splits where the H direction agrees with D
+   share_op_powsub                0.834  agree 1.00
+   U: p32_rqa5_TT                 0.807  agree 1.00
+   U: gmm_r8c_min_o2              0.770  agree 1.00
+   U: shrink                      0.762  agree 0.99
+   st_st_hd_prob                  0.757  agree 1.00
+   p32_sp1_n_places_dsur          0.733  agree 0.91
+   U: st_rqa10_rec_time_med_rel   0.727  agree 0.90
+   D36_departures                 0.723  agree 0.96
+   coherence_ex                   0.719  agree 1.00
+   share_punct                    0.718  agree 0.88
+   sent_rqa5_far_share_dsur       0.717  agree 0.96
+   Cp36_DET_q0.2                  0.693  agree 0.93
+   ent_p90                        0.688  agree 0.99
+   prompt_latex_share             0.685  agree 0.96
+   K50_clustering                 0.670  agree 0.90
+   p8_st_hd_k                     0.663  agree 0.82
+   turns_ex                       0.661  agree 0.90
+   T: pq_sent                     0.655  agree 0.90
+   st_hd_tr_same                  0.653  agree 0.97
+   sfa_share_k1                   0.644  agree 0.82
+   T: pa_len                      0.643  agree 0.82
+
+pairs that beat both of their singles in >= 50% of the splits (H AUC of the pair):
+   coherence_ex                 + share_op_powsub              pair 0.898 (singles 0.719 / 0.834), beats both in 91%
+   U: p32_rqa5_TT               + D36_departures               pair 0.911 (singles 0.807 / 0.723), beats both in 81%
+   share_op_powsub              + U: gmm_r8c_min_o2            pair 0.887 (singles 0.834 / 0.770), beats both in 81%
+   U: p32_rqa5_TT               + U: shrink                    pair 0.903 (singles 0.807 / 0.762), beats both in 81%
+   st_hd_tr_same                + ent_p90                      pair 0.766 (singles 0.653 / 0.688), beats both in 80%
+   coherence_ex                 + U: shrink                    pair 0.823 (singles 0.719 / 0.762), beats both in 80%
+   st_hd_tr_same                + U: p32_rqa5_TT               pair 0.843 (singles 0.653 / 0.807), beats both in 80%
+   sent_rqa5_far_share_dsur     + prompt_latex_share           pair 0.837 (singles 0.717 / 0.685), beats both in 80%
+   K50_clustering               + ent_p90                      pair 0.758 (singles 0.670 / 0.688), beats both in 80%
+   U: p32_rqa5_TT               + st_st_hd_prob                pair 0.885 (singles 0.807 / 0.757), beats both in 80%
+   share_op_powsub              + D36_departures               pair 0.893 (singles 0.834 / 0.723), beats both in 79%
+   share_op_powsub              + st_st_hd_prob                pair 0.902 (singles 0.834 / 0.757), beats both in 79%
+   coherence_ex                 + st_st_hd_prob                pair 0.825 (singles 0.719 / 0.757), beats both in 79%
+   st_hd_tr_same                + U: shrink                    pair 0.809 (singles 0.653 / 0.762), beats both in 78%
+   turns_ex                     + st_hd_tr_same                pair 0.779 (singles 0.661 / 0.653), beats both in 78%
+   coherence_ex                 + U: gmm_r8c_min_o2            pair 0.840 (singles 0.719 / 0.770), beats both in 78%
+   ent_p90                      + st_st_hd_prob                pair 0.832 (singles 0.688 / 0.757), beats both in 78%
+   prompt_latex_share           + D36_departures               pair 0.785 (singles 0.685 / 0.723), beats both in 78%
+   U: shrink                    + st_st_hd_prob                pair 0.856 (singles 0.762 / 0.757), beats both in 76%
+   st_hd_tr_same                + T: pq_sent                   pair 0.750 (singles 0.653 / 0.655), beats both in 75%
+   D36_departures               + U: st_rqa10_rec_time_med_rel pair 0.844 (singles 0.723 / 0.727), beats both in 75%
+   coherence_ex                 + U: p32_rqa5_TT               pair 0.862 (singles 0.719 / 0.807), beats both in 75%
+   sent_rqa5_far_share_dsur     + st_st_hd_prob                pair 0.857 (singles 0.717 / 0.757), beats both in 74%
+   share_op_powsub              + U: p32_rqa5_TT               pair 0.903 (singles 0.834 / 0.807), beats both in 74%
+   st_hd_tr_same                + st_st_hd_prob                pair 0.809 (singles 0.653 / 0.757), beats both in 74%
+
+forward 'clean_first' (sum: H AUC / LL; LR C=0.3: H AUC / LL; null 95% of sum AUC / LR LL):
+   +p8_st_hd_k                   sum 0.663 /  +4.6%   LR 0.663 /  +4.6%   (null95 sum 0.681, LR LL +3.3%)
+   +coherence_ex                 sum 0.752 / +16.8%   LR 0.738 / +13.5%   (null95 sum 0.708, LR LL +4.3%)
+   +sfa_share_k1                 sum 0.730 / +19.1%   LR 0.714 / +15.7%   (null95 sum 0.703, LR LL +6.0%)
+   +sent_rqa5_far_share_dsur     sum 0.826 / +27.8%   LR 0.798 / +21.8%   (null95 sum 0.705, LR LL +4.8%)
+   +Cp36_DET_q0.2                sum 0.820 / +29.6%   LR 0.807 / +24.7%   (null95 sum 0.712, LR LL +5.6%)
+   +turns_ex                     sum 0.835 / +31.0%   LR 0.807 / +25.5%   (null95 sum 0.692, LR LL +4.9%)
+   +T: pq_sent                   sum 0.837 / +32.0%   LR 0.811 / +26.4%   (null95 sum 0.700, LR LL +3.7%)
+   +prompt_latex_share           sum 0.858 / +33.9%   LR 0.830 / +28.2%   (null95 sum 0.690, LR LL +3.3%)
+   +st_hd_tr_same                sum 0.861 / +37.4%   LR 0.843 / +30.5%   (null95 sum 0.676, LR LL +2.5%)
+   +T: pa_len                    sum 0.862 / +37.9%   LR 0.841 / +30.3%   (null95 sum 0.672, LR LL +2.1%)
+
+forward 'olmo31_first' (sum: H AUC / LL; LR C=0.3: H AUC / LL; null 95% of sum AUC / LR LL):
+   +share_op_powsub              sum 0.834 / +11.7%   LR 0.834 / +10.6%   (null95 sum 0.703, LR LL +2.1%)
+   +U: p32_rqa5_TT               sum 0.903 / +26.3%   LR 0.885 / +22.5%   (null95 sum 0.689, LR LL +5.2%)
+   +p32_sp1_n_places_dsur        sum 0.942 / +43.5%   LR 0.920 / +34.6%   (null95 sum 0.709, LR LL +4.3%)
+   +D36_departures               sum 0.959 / +48.7%   LR 0.946 / +40.1%   (null95 sum 0.672, LR LL +3.9%)
+   +U: gmm_r8c_min_o2            sum 0.961 / +55.0%   LR 0.949 / +45.5%   (null95 sum 0.663, LR LL +4.5%)
+   +ent_p90                      sum 0.958 / +54.0%   LR 0.955 / +47.0%   (null95 sum 0.697, LR LL +3.5%)
+   +p8_st_hd_k                   sum 0.936 / +51.0%   LR 0.942 / +46.2%   (null95 sum 0.705, LR LL +4.4%)
+   +coherence_ex                 sum 0.950 / +52.6%   LR 0.956 / +48.4%   (null95 sum 0.702, LR LL +4.3%)
+   +sfa_share_k1                 sum 0.934 / +48.8%   LR 0.945 / +47.8%   (null95 sum 0.702, LR LL +5.2%)
+   +T: pq_sent                   sum 0.927 / +47.5%   LR 0.943 / +47.7%   (null95 sum 0.681, LR LL +4.8%)

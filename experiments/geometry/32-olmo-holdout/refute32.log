@@ -1,0 +1,98 @@
+feature                                   dir | full AUC | thirds: mean, share>0.5, 5%% | without best 1 / 2 / 3 nonrobust | length out | others (indep. tasks) D / Q / S, z
+share_op_powsub                           -1 | 0.835 | 0.835 1.00 0.733 | 0.829 0.820 0.810 | 0.819 | 0.46 / 0.59 / 0.74 z 1.2
+U: p32_rqa5_TT                            +1 | 0.815 | 0.819 1.00 0.638 | 0.794 0.772 0.745 | 0.823 | 0.68 / 0.95 / 0.49 z 2.6
+U: p8_sp1_mom_tr_per1k_dsur               -1 | 0.845 | 0.848 1.00 0.704 | 0.829 0.811 0.788 | 0.803 | 0.50 / 0.30 / 0.81 z 0.7
+p32_sp1_n_places_dsur                     -1 | 0.745 | 0.740 0.96 0.517 | 0.718 0.686 0.651 | 0.766 | 0.74 / 0.97 / 0.82 z 4.6
+p8_st_hd_k                                +1 | 0.668 | 0.666 0.88 0.444 | 0.631 0.587 0.535 | 0.733 | 0.48 / 0.94 / 0.51 z 1.4
+coherence_ex                              +1 | 0.728 | 0.728 0.99 0.579 | 0.703 0.683 0.657 | 0.743 | 0.53 / 0.85 / 0.75 z 2.6
+sent_rqa5_far_share_dsur                  +1 | 0.707 | 0.706 0.94 0.500 | 0.675 0.641 0.609 | 0.706 | 0.58 / 0.76 / 0.90 z 3.4
+share_punct                               +1 | 0.696 | 0.703 0.91 0.460 | 0.664 0.623 0.578 | 0.718 | 0.61 / 0.55 / 0.66 z 1.6
+L (other models' regression)              +1 | 0.814 | 0.815 1.00 0.644 | 0.795 0.773 0.748 | 0.803 | nan / nan / nan z -
+   (other models, tasks without Olmo's nonrobust and copies: nonrobust / robust {'deepseek': (11, 152), 'qwen': (3, 167), 'skywork': (6, 146)})
+
+ablation of the final model (LOO, 132 tasks): AUC, LL, FA at 9 (10) of 12 | dAUC [95%%], dFA9 [95%%], share of bootstraps with higher AUC than final
+   final: T + L + 1/2 coh + 1/2 far             0.900  +37.3%   7 (  7) | +0.000 [+0.000; +0.000] |  +0 [+0; +0] | 0.00
+   same, trio fixed by name (not nested)        0.962  +53.8%   4 (  5) | +0.062 [+0.008; +0.152] |  -3 [-10; +0] | 1.00
+   - trio                                       0.887  +33.5%  10 ( 12) | -0.013 [-0.072; +0.057] |  +3 [-4; +24] | 0.32
+   - L                                          0.904  +32.6%   6 (  8) | +0.003 [-0.030; +0.039] |  -1 [-6; +5] | 0.55
+   - coherence_ex                               0.878  +31.2%  10 ( 10) | -0.022 [-0.045; -0.003] |  +3 [-1; +7] | 0.00
+   - far repeats                                0.872  +31.6%   9 ( 12) | -0.029 [-0.071; +0.003] |  +2 [-2; +23] | 0.04
+   - both weak                                  0.847  +25.8%  16 ( 16) | -0.053 [-0.104; -0.010] |  +9 [+0; +26] | 0.00
+   - share_op_powsub, next one instead          0.863  +30.8%   7 ( 13) | -0.037 [-0.089; +0.006] |  +0 [-7; +23] | 0.05
+   - share_op_powsub, trio of 2                 0.863  +30.4%  11 ( 12) | -0.037 [-0.071; -0.007] |  +4 [-3; +16] | 0.01
+   - U: p32_rqa5_TT, next one instead           0.891  +34.4%   9 ( 10) | -0.010 [-0.032; +0.011] |  +2 [-3; +6] | 0.18
+   - U: p32_rqa5_TT, trio of 2                  0.895  +36.1%   6 ( 11) | -0.005 [-0.026; +0.013] |  -1 [-4; +7] | 0.28
+   - U: p8_sp1_mom_tr_per1k_dsur, next one instead 0.861  +30.4%   7 ( 18) | -0.039 [-0.086; +0.000] |  +0 [-3; +22] | 0.02
+   - U: p8_sp1_mom_tr_per1k_dsur, trio of 2     0.864  +29.5%   7 ( 17) | -0.036 [-0.073; -0.008] |  +0 [-2; +23] | 0.00
+   + places                                     0.890  +36.5%   5 (  8) | -0.010 [-0.055; +0.028] |  -2 [-7; +14] | 0.32
+   + clusters                                   0.879  +38.6%   9 ( 19) | -0.021 [-0.076; +0.016] |  +2 [-5; +24] | 0.18
+   + places + clusters                          0.874  +37.7%  12 ( 16) | -0.026 [-0.076; +0.016] |  +5 [-6; +18] | 0.14
+   no L: T + 1/2 coh + 1/2 far + places         0.892  +38.8%   4 (  4) | -0.008 [-0.056; +0.036] |  -3 [-10; +17] | 0.36
+
+found again on 2/3 (200 splits, 6739 candidates): place by |z| of the O lens - median, share in top 3 / 10 / 50; on all 132
+   share_op_powsub                               11  0.20 0.47 0.92  | 2
+   U: p32_rqa5_TT                                22  0.23 0.38 0.69  | 3
+   U: p8_sp1_mom_tr_per1k_dsur                    8  0.29 0.56 0.90  | 1
+   p32_sp1_n_places_dsur                        182  0.01 0.07 0.23  | 29
+   p8_st_hd_k                                  1182  0.00 0.01 0.03  | 445
+   coherence_ex                                 245  0.01 0.02 0.10  | 56
+   sent_rqa5_far_share_dsur                     398  0.00 0.02 0.11  | 145
+   share_punct                                  616  0.00 0.01 0.10  | 202
+
+inside L (lens X top 50 on all tasks; weight = pooled regression on normal scores; Olmo AUC in the X direction; folds = LOO folds with it in the top 50)
+   p32_sp1_transits_per1k_dsur                places / clusters, 32 tok   w -0.911  zX -3.92  Olmo AUC 0.69  folds 131  |rho| max 0.61 (p32_sp1_n_places_dsur)
+   prompt_chars_log                           problem text                w +0.748  zX +3.82  Olmo AUC 0.60  folds 129  |rho| max 0.38 (p32_sp1_n_places_dsur)
+   prompt_latex_share                         problem text                w -0.560  zX -3.95  Olmo AUC 0.70  folds 131  |rho| max 0.31 (share_op_powsub)
+   K100_mv_back_share                         graph                       w +0.546  zX +4.48  Olmo AUC 0.59  folds 132  |rho| max 0.28 (p32_sp1_n_places_dsur)
+   U: sent_sp1_tr_same                        places / repeats, sentences w +0.539  zX +4.16  Olmo AUC 0.66  folds 131  |rho| max 0.34 (p32_sp1_n_places_dsur)
+   p8_st_hd_k                                 places / clusters, 8 tok    w +0.538  zX +3.61  Olmo AUC 0.67  folds 124  |rho| max 1.00 (p8_st_hd_k)
+   U: logprompt                               other                       w +0.537  zX +3.93  Olmo AUC 0.62  folds 131  |rho| max 0.28 (p32_sp1_n_places_dsur)
+   U: p8_sp1_same_z                           places / clusters, 8 tok    w +0.492  zX +3.78  Olmo AUC 0.46  folds 130  |rho| max 0.26 (U: p32_rqa5_TT)
+   moment_char                                other                       w +0.437  zX +3.96  Olmo AUC 0.59  folds 130  |rho| max 0.32 (U: p32_rqa5_TT)
+   K50_mv_back_share                          graph                       w +0.429  zX +3.68  Olmo AUC 0.57  folds 126  |rho| max 0.28 (share_punct)
+   U: p256_sp_place_entropy_dsur              places / clusters, 256 tok  w -0.386  zX -3.89  Olmo AUC 0.53  folds 130  |rho| max 0.19 (p32_sp1_n_places_dsur)
+   km4n_r8c_max_o1                            clusters (k-means)          w +0.358  zX +3.73  Olmo AUC 0.56  folds 126  |rho| max 0.32 (p8_st_hd_k)
+   U: R8_only_mixed                           other                       w +0.345  zX +4.14  Olmo AUC 0.50  folds 131  |rho| max 0.17 (U: p32_rqa5_TT)
+   group: gmm_wid_max_o6 (+1)                 clusters (GMM)              w +0.337  zX +3.55  Olmo AUC 0.57  folds  67  |rho| max 0.30 (coherence_ex)
+   U: A36_mem_q90                             path memory                 w +0.329  zX +4.45  Olmo AUC 0.54  folds 132  |rho| max 0.44 (U: p32_rqa5_TT)
+   U: p256_sp1_n_transits                     places / clusters, 256 tok  w +0.303  zX +4.63  Olmo AUC 0.52  folds  69  |rho| max 0.31 (U: p32_rqa5_TT)
+   U: p32_rqa10_Lmax_rel                      places / clusters, 32 tok   w +0.262  zX +4.14  Olmo AUC 0.49  folds 131  |rho| max 0.25 (coherence_ex)
+   U: p32_sp1_n_visits_dsur                   places / clusters, 32 tok   w -0.254  zX +3.75  Olmo AUC 0.49  folds 128  |rho| max 0.33 (p32_sp1_n_places_dsur)
+   share_punct                                trace text                  w +0.243  zX +3.74  Olmo AUC 0.70  folds 128  |rho| max 1.00 (share_punct)
+   U: p32_hd_tr_same                          places / clusters, 32 tok   w +0.239  zX +4.54  Olmo AUC 0.48  folds 132  |rho| max 0.32 (p32_sp1_n_places_dsur)
+   U: A36_msd_lag2048                         path memory                 w -0.233  zX +3.59  Olmo AUC 0.54  folds 126  |rho| max 0.24 (coherence_ex)
+   U: p8_st_t_visits_per_cluster              places / clusters, 8 tok    w -0.225  zX +3.75  Olmo AUC 0.56  folds 128  |rho| max 0.46 (p32_sp1_n_places_dsur)
+   group: gmm_wid_max_o0 (+1)                 clusters (GMM)              w +0.204  zX +3.58  Olmo AUC 0.55  folds 124  |rho| max 0.31 (coherence_ex)
+   U: p32_sp1_n_transits                      places / clusters, 32 tok   w +0.203  zX +4.53  Olmo AUC 0.71  folds 131  |rho| max 0.49 (p32_sp1_n_places_dsur)
+   U: st_rqa5_far_share                       clusters, steps             w -0.190  zX +3.56  Olmo AUC 0.68  folds  85  |rho| max 0.36 (p32_sp1_n_places_dsur)
+   sent_sp1_n_visits                          places / repeats, sentences w -0.188  zX +3.61  Olmo AUC 0.45  folds 126  |rho| max 0.49 (p8_st_hd_k)
+   U: p8_sp1_tr_same                          places / clusters, 8 tok    w +0.178  zX +3.99  Olmo AUC 0.58  folds 130  |rho| max 0.30 (U: p32_rqa5_TT)
+   U: sent_sp1_visit_tok_dsur                 places / repeats, sentences w -0.166  zX -3.79  Olmo AUC 0.40  folds 128  |rho| max 0.15 (sent_rqa5_far_share_dsur)
+   U: acf64                                   autocorrelation             w +0.159  zX +4.42  Olmo AUC 0.65  folds 132  |rho| max 0.57 (U: p32_rqa5_TT)
+   T: pq_words                                problem text                w +0.145  zX +4.15  Olmo AUC 0.66  folds 131  |rho| max 0.35 (share_op_powsub)
+   T: pq_sent                                 problem text                w +0.140  zX +4.69  Olmo AUC 0.67  folds 132  |rho| max 0.29 (share_op_powsub)
+   km8_r8c_max_o7                             clusters (k-means)          w +0.135  zX +3.86  Olmo AUC 0.53  folds 127  |rho| max 0.34 (p32_sp1_n_places_dsur)
+   U: A36_Rwin_w256                           path memory                 w -0.118  zX +3.62  Olmo AUC 0.58  folds 124  |rho| max 0.25 (U: p32_rqa5_TT)
+   U: p32_hd_tr_new                           places / clusters, 32 tok   w +0.115  zX +4.19  Olmo AUC 0.54  folds 132  |rho| max 0.27 (U: p32_rqa5_TT)
+   U: p32_sp1_tr_old_dsur                     places / clusters, 32 tok   w -0.113  zX +4.47  Olmo AUC 0.62  folds 132  |rho| max 0.35 (coherence_ex)
+   U: p256_sp_tr_new                          places / clusters, 256 tok  w -0.111  zX +4.16  Olmo AUC 0.49  folds  62  |rho| max 0.33 (U: p32_rqa5_TT)
+   group: p32_sp1_n_places_dsur (+3)          places / clusters, 32 tok   w -0.098  zX -3.81  Olmo AUC 0.76  folds 127  |rho| max 0.98 (p32_sp1_n_places_dsur)
+   U: p8_hd_n_transits                        places / clusters, 8 tok    w +0.097  zX +3.99  Olmo AUC 0.56  folds 132  |rho| max 0.26 (coherence_ex)
+   U: p8_sp1_n_transits                       places / clusters, 8 tok    w +0.087  zX +3.94  Olmo AUC 0.59  folds 131  |rho| max 0.39 (p32_sp1_n_places_dsur)
+   sent_rqa5_far_share                        places / repeats, sentences w +0.080  zX +3.67  Olmo AUC 0.66  folds 128  |rho| max 0.53 (sent_rqa5_far_share_dsur)
+   sent_rqa10_DET                             places / repeats, sentences w +0.078  zX +3.66  Olmo AUC 0.55  folds 128  |rho| max 0.42 (p8_st_hd_k)
+   U: A36_msd_lag512                          path memory                 w +0.076  zX +4.14  Olmo AUC 0.56  folds 131  |rho| max 0.34 (U: p32_rqa5_TT)
+   K50_mv_new_share                           graph                       w -0.067  zX -3.78  Olmo AUC 0.56  folds 130  |rho| max 0.41 (p32_sp1_n_places_dsur)
+   U: A36_msd_lag1024                         path memory                 w -0.036  zX +3.58  Olmo AUC 0.55  folds 121  |rho| max 0.32 (p32_sp1_n_places_dsur)
+   U: sent_rqa10_Lmax_rel                     places / repeats, sentences w +0.034  zX +3.70  Olmo AUC 0.51  folds 129  |rho| max 0.35 (p8_st_hd_k)
+   group: sent_st_t_new_share (+2)            places / repeats, sentences w +0.017  zX -3.96  Olmo AUC 0.47  folds 129  |rho| max 0.47 (p32_sp1_n_places_dsur)
+   p8_hd_n_visits                             places / clusters, 8 tok    w -0.017  zX +3.83  Olmo AUC 0.54  folds 130  |rho| max 0.66 (p8_st_hd_k)
+   group: sent_sp1_tr_same (+1)               places / repeats, sentences w +0.011  zX +4.01  Olmo AUC 0.52  folds 127  |rho| max 0.42 (p32_sp1_n_places_dsur)
+   p32_sp1_places_per1k                       places / clusters, 32 tok   w -0.007  zX -3.55  Olmo AUC 0.72  folds  78  |rho| max 0.70 (p32_sp1_n_places_dsur)
+   U: p32_hd_n_visits                         places / clusters, 32 tok   w -0.006  zX +3.94  Olmo AUC 0.46  folds 131  |rho| max 0.32 (p32_sp1_n_places_dsur)
+   kinds: [('places / clusters, 32 tok', 10), ('places / repeats, sentences', 8), ('places / clusters, 8 tok', 7), ('path memory', 5), ('problem text', 4), ('graph', 3), ('other', 3), ('places / clusters, 256 tok', 3), ('clusters (k-means)', 2), ('clusters (GMM)', 2), ('trace text', 1), ('clusters, steps', 1), ('autocorrelation', 1)]
+   sum |w| by kind: [('places / clusters, 32 tok', 2.21), ('places / clusters, 8 tok', 1.63), ('problem text', 1.59), ('other', 1.32), ('places / repeats, sentences', 1.11), ('graph', 1.04), ('places / clusters, 256 tok', 0.8), ('path memory', 0.79), ('clusters (GMM)', 0.54), ('clusters (k-means)', 0.49), ('trace text', 0.24), ('clusters, steps', 0.19), ('autocorrelation', 0.16)]
+   with |rho| >= 0.5 to a named feature: [('p32_sp1_transits_per1k_dsur', 'p32_sp1_n_places_dsur', 0.61), ('p8_st_hd_k', 'p8_st_hd_k', 1.0), ('share_punct', 'share_punct', 1.0), ('U: acf64', 'U: p32_rqa5_TT', 0.57), ('group: p32_sp1_n_places_dsur (+3)', 'p32_sp1_n_places_dsur', 0.98), ('sent_rqa5_far_share', 'sent_rqa5_far_share_dsur', 0.53), ('p8_hd_n_visits', 'p8_st_hd_k', 0.66), ('p32_sp1_places_per1k', 'p32_sp1_n_places_dsur', 0.7)]
+   Spearman of L with T / places / clusters / coh / far over the 132 tasks: [0.39 0.51 0.23 0.07 0.02]
+   L as is: AUC 0.814 LL +20.0% FA9 26; L without problem / answer text inputs: AUC 0.778 LL +18.0% FA9 30; final model with it: AUC 0.902 LL +39.4% FA9 9
+done 69s

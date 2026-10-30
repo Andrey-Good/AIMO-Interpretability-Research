@@ -1,0 +1,617 @@
+[
+ {
+  "name": "R8_noop",
+  "origin": "other",
+  "meaning": "DeepSeek R8 without math signs",
+  "h_auc_dirD": 0.38,
+  "p_dirD": 0.9401,
+  "h_auc_dirX": 0.507,
+  "p_dirX": 0.491,
+  "h_ll": -3.56,
+  "p_ll": 0.9182,
+  "null_dirD": [
+   0.479,
+   0.682
+  ]
+ },
+ {
+  "name": "R8",
+  "origin": "other",
+  "meaning": "DeepSeek R8",
+  "h_auc_dirD": 0.444,
+  "p_dirD": 0.5948,
+  "h_auc_dirX": 0.57,
+  "p_dirX": 0.2156,
+  "h_ll": -3.74,
+  "p_ll": 0.9381,
+  "null_dirD": [
+   0.473,
+   0.688
+  ]
+ },
+ {
+  "name": "moment_char",
+  "origin": "other",
+  "meaning": "moment of the answer (DeepSeek)",
+  "h_auc_dirD": 0.561,
+  "p_dirD": 0.3194,
+  "h_auc_dirX": 0.604,
+  "p_dirX": 0.1497,
+  "h_ll": -4.17,
+  "p_ll": 0.9202,
+  "null_dirD": [
+   0.488,
+   0.687
+  ]
+ },
+ {
+  "name": "A36_msd_lag128",
+  "origin": "other",
+  "meaning": "path memory MSD lag 128 (Qwen)",
+  "h_auc_dirD": 0.629,
+  "p_dirD": 0.1717,
+  "h_auc_dirX": 0.348,
+  "p_dirX": 0.9421,
+  "h_ll": -2.89,
+  "p_ll": 0.8483,
+  "null_dirD": [
+   0.471,
+   0.69
+  ]
+ },
+ {
+  "name": "p8_st_hd_k",
+  "origin": "other",
+  "meaning": "number of clusters (Qwen+Skywork, exp 21)",
+  "h_auc_dirD": 0.663,
+  "p_dirD": 0.0419,
+  "h_auc_dirX": 0.663,
+  "p_dirX": 0.024,
+  "h_ll": 4.6,
+  "p_ll": 0.016,
+  "null_dirD": [
+   0.48,
+   0.658
+  ]
+ },
+ {
+  "name": "hes_wait",
+  "origin": "other",
+  "meaning": "'Wait' per 1000 words (Qwen)",
+  "h_auc_dirD": 0.452,
+  "p_dirD": 0.5609,
+  "h_auc_dirX": 0.566,
+  "p_dirX": 0.2515,
+  "h_ll": -2.4,
+  "p_ll": 0.7465,
+  "null_dirD": [
+   0.472,
+   0.679
+  ]
+ },
+ {
+  "name": "st_hd_tr_old_per1k",
+  "origin": "other",
+  "meaning": "returns to old clusters (DeepSeek idea)",
+  "h_auc_dirD": 0.725,
+  "p_dirD": 0.014,
+  "h_auc_dirX": 0.275,
+  "p_dirX": 0.996,
+  "h_ll": 2.17,
+  "p_ll": 0.0639,
+  "null_dirD": [
+   0.482,
+   0.684
+  ]
+ },
+ {
+  "name": "Cp36_DET_q0.2",
+  "origin": "other",
+  "meaning": "RQA determinism (3-model meta)",
+  "h_auc_dirD": 0.693,
+  "p_dirD": 0.0499,
+  "h_auc_dirX": 0.693,
+  "p_dirX": 0.0279,
+  "h_ll": 4.85,
+  "p_ll": 0.024,
+  "null_dirD": [
+   0.476,
+   0.689
+  ]
+ },
+ {
+  "name": "sfa_share_k1",
+  "origin": "other",
+  "meaning": "share of the first slow SFA axis (3-model meta)",
+  "h_auc_dirD": 0.644,
+  "p_dirD": 0.0978,
+  "h_auc_dirX": 0.664,
+  "p_dirX": 0.0259,
+  "h_ll": 8.72,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.474,
+   0.671
+  ]
+ },
+ {
+  "name": "K50_mv_back_share",
+  "origin": "other",
+  "meaning": "back steps in the reasoning graph (exp 31 pool)",
+  "h_auc_dirD": 0.468,
+  "p_dirD": 0.507,
+  "h_auc_dirX": 0.557,
+  "p_dirX": 0.2874,
+  "h_ll": -0.66,
+  "p_ll": 0.2375,
+  "null_dirD": [
+   0.47,
+   0.691
+  ]
+ },
+ {
+  "name": "prompt_latex_share",
+  "origin": "other",
+  "meaning": "LaTeX share of the problem",
+  "h_auc_dirD": 0.685,
+  "p_dirD": 0.0319,
+  "h_auc_dirX": 0.685,
+  "p_dirX": 0.018,
+  "h_ll": 0.75,
+  "p_ll": 0.0758,
+  "null_dirD": [
+   0.47,
+   0.667
+  ]
+ },
+ {
+  "name": "prompt_chars_log",
+  "origin": "other",
+  "meaning": "problem length",
+  "h_auc_dirD": 0.528,
+  "p_dirD": 0.3593,
+  "h_auc_dirX": 0.588,
+  "p_dirX": 0.1717,
+  "h_ll": 1.64,
+  "p_ll": 0.0998,
+  "null_dirD": [
+   0.474,
+   0.684
+  ]
+ },
+ {
+  "name": "loglen",
+  "origin": "other",
+  "meaning": "trace length",
+  "h_auc_dirD": 0.394,
+  "p_dirD": 0.8463,
+  "h_auc_dirX": 0.459,
+  "p_dirX": 0.6487,
+  "h_ll": -1.99,
+  "p_ll": 0.6407,
+  "null_dirD": [
+   0.482,
+   0.693
+  ]
+ },
+ {
+  "name": "turns_ex",
+  "origin": "other",
+  "meaning": "turns of the slow path",
+  "h_auc_dirD": 0.661,
+  "p_dirD": 0.0719,
+  "h_auc_dirX": 0.661,
+  "p_dirX": 0.0279,
+  "h_ll": 8.11,
+  "p_ll": 0.008,
+  "null_dirD": [
+   0.467,
+   0.67
+  ]
+ },
+ {
+  "name": "K50_clustering",
+  "origin": "other",
+  "meaning": "graph clustering",
+  "h_auc_dirD": 0.67,
+  "p_dirD": 0.0898,
+  "h_auc_dirX": 0.67,
+  "p_dirX": 0.0519,
+  "h_ll": 1.03,
+  "p_ll": 0.1098,
+  "null_dirD": [
+   0.472,
+   0.687
+  ]
+ },
+ {
+  "name": "sent_rqa5_far_share_dsur",
+  "origin": "other",
+  "meaning": "far repeats by sentences",
+  "h_auc_dirD": 0.717,
+  "p_dirD": 0.0259,
+  "h_auc_dirX": 0.717,
+  "p_dirX": 0.008,
+  "h_ll": 4.7,
+  "p_ll": 0.018,
+  "null_dirD": [
+   0.47,
+   0.69
+  ]
+ },
+ {
+  "name": "p32_sp1_visits_per1k",
+  "origin": "other",
+  "meaning": "visits of places per 1000 tokens",
+  "h_auc_dirD": 0.631,
+  "p_dirD": 0.1497,
+  "h_auc_dirX": 0.639,
+  "p_dirX": 0.0798,
+  "h_ll": -0.2,
+  "p_ll": 0.1876,
+  "null_dirD": [
+   0.481,
+   0.688
+  ]
+ },
+ {
+  "name": "coherence_ex",
+  "origin": "other",
+  "meaning": "coherence of the slow path",
+  "h_auc_dirD": 0.719,
+  "p_dirD": 0.016,
+  "h_auc_dirX": 0.719,
+  "p_dirX": 0.008,
+  "h_ll": 11.15,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.475,
+   0.681
+  ]
+ },
+ {
+  "name": "st_hd_tr_same",
+  "origin": "other",
+  "meaning": "returns to the same cluster",
+  "h_auc_dirD": 0.653,
+  "p_dirD": 0.0938,
+  "h_auc_dirX": 0.653,
+  "p_dirX": 0.0339,
+  "h_ll": 3.66,
+  "p_ll": 0.0439,
+  "null_dirD": [
+   0.472,
+   0.673
+  ]
+ },
+ {
+  "name": "share_punct",
+  "origin": "other",
+  "meaning": "punctuation share",
+  "h_auc_dirD": 0.718,
+  "p_dirD": 0.0259,
+  "h_auc_dirX": 0.718,
+  "p_dirX": 0.016,
+  "h_ll": -2.52,
+  "p_ll": 0.6287,
+  "null_dirD": [
+   0.48,
+   0.681
+  ]
+ },
+ {
+  "name": "ent_p90",
+  "origin": "olmo",
+  "meaning": "logit entropy p90 (exp 30 search)",
+  "h_auc_dirD": 0.688,
+  "p_dirD": 0.0299,
+  "h_auc_dirX": 0.434,
+  "p_dirX": 0.986,
+  "h_ll": 12.39,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.479,
+   0.673
+  ]
+ },
+ {
+  "name": "share_op_powsub",
+  "origin": "olmo",
+  "meaning": "share of ^ _ (exp 31)",
+  "h_auc_dirD": 0.834,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.834,
+  "p_dirX": 0.002,
+  "h_ll": 11.71,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.46,
+   0.676
+  ]
+ },
+ {
+  "name": "D36_departures",
+  "origin": "olmo",
+  "meaning": "departures from the answer state (exp 31)",
+  "h_auc_dirD": 0.723,
+  "p_dirD": 0.016,
+  "h_auc_dirX": 0.723,
+  "p_dirX": 0.008,
+  "h_ll": 11.69,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.475,
+   0.687
+  ]
+ },
+ {
+  "name": "p32_sp1_n_places_dsur",
+  "origin": "olmo",
+  "meaning": "new places (exp 31)",
+  "h_auc_dirD": 0.733,
+  "p_dirD": 0.02,
+  "h_auc_dirX": 0.733,
+  "p_dirX": 0.016,
+  "h_ll": 13.84,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.491,
+   0.699
+  ]
+ },
+ {
+  "name": "st_st_hd_prob",
+  "origin": "olmo",
+  "meaning": "HDBSCAN confidence (exp 31)",
+  "h_auc_dirD": 0.757,
+  "p_dirD": 0.004,
+  "h_auc_dirX": 0.289,
+  "p_dirX": 0.996,
+  "h_ll": 2.58,
+  "p_ll": 0.0339,
+  "null_dirD": [
+   0.464,
+   0.692
+  ]
+ },
+ {
+  "name": "st_hd_visit_tok",
+  "origin": "olmo",
+  "meaning": "visit length (exp 31)",
+  "h_auc_dirD": 0.711,
+  "p_dirD": 0.022,
+  "h_auc_dirX": 0.674,
+  "p_dirX": 0.002,
+  "h_ll": 0.68,
+  "p_ll": 0.1238,
+  "null_dirD": [
+   0.467,
+   0.68
+  ]
+ },
+ {
+  "name": "U: p32_rqa5_TT",
+  "origin": "olmo",
+  "meaning": "U: RQA trapping time (exp 31)",
+  "h_auc_dirD": 0.807,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.807,
+  "p_dirX": 0.002,
+  "h_ll": 16.96,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.48,
+   0.678
+  ]
+ },
+ {
+  "name": "U: gmm_r8c_min_o2",
+  "origin": "olmo",
+  "meaning": "U: cluster R8 (exp 31)",
+  "h_auc_dirD": 0.77,
+  "p_dirD": 0.006,
+  "h_auc_dirX": 0.738,
+  "p_dirX": 0.004,
+  "h_ll": 12.77,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.472,
+   0.702
+  ]
+ },
+ {
+  "name": "U: st_rqa10_rec_time_med_rel",
+  "origin": "olmo",
+  "meaning": "U: recurrence time (exp 31)",
+  "h_auc_dirD": 0.727,
+  "p_dirD": 0.024,
+  "h_auc_dirX": 0.688,
+  "p_dirX": 0.006,
+  "h_ll": 11.1,
+  "p_ll": 0.006,
+  "null_dirD": [
+   0.468,
+   0.686
+  ]
+ },
+ {
+  "name": "U: shrink",
+  "origin": "olmo",
+  "meaning": "U: shrink of the slow path (exp 31)",
+  "h_auc_dirD": 0.762,
+  "p_dirD": 0.008,
+  "h_auc_dirX": 0.762,
+  "p_dirX": 0.002,
+  "h_ll": 7.08,
+  "p_ll": 0.016,
+  "null_dirD": [
+   0.473,
+   0.67
+  ]
+ },
+ {
+  "name": "U: p8_sp1_mom_tr_per1k_dsur",
+  "origin": "olmo",
+  "meaning": "U: transits after the moment (LOO O-lens top)",
+  "h_auc_dirD": 0.851,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.178,
+  "p_dirX": 1.0,
+  "h_ll": 8.66,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.468,
+   0.667
+  ]
+ },
+ {
+  "name": "T: pq_sent",
+  "origin": "new",
+  "meaning": "problem / answer: pq_sent",
+  "h_auc_dirD": 0.655,
+  "p_dirD": 0.0679,
+  "h_auc_dirX": 0.655,
+  "p_dirX": 0.0299,
+  "h_ll": 4.3,
+  "p_ll": 0.024,
+  "null_dirD": [
+   0.467,
+   0.667
+  ]
+ },
+ {
+  "name": "T: pq_words",
+  "origin": "new",
+  "meaning": "problem / answer: pq_words",
+  "h_auc_dirD": 0.635,
+  "p_dirD": 0.1377,
+  "h_auc_dirX": 0.635,
+  "p_dirX": 0.0938,
+  "h_ll": -0.96,
+  "p_ll": 0.2615,
+  "null_dirD": [
+   0.478,
+   0.691
+  ]
+ },
+ {
+  "name": "T: pq_howmany",
+  "origin": "new",
+  "meaning": "problem / answer: pq_howmany",
+  "h_auc_dirD": 0.577,
+  "p_dirD": 0.2814,
+  "h_auc_dirX": 0.517,
+  "p_dirX": 0.3553,
+  "h_ll": 0.07,
+  "p_ll": 0.1756,
+  "null_dirD": [
+   0.485,
+   0.651
+  ]
+ },
+ {
+  "name": "T: pa_len",
+  "origin": "new",
+  "meaning": "problem / answer: pa_len",
+  "h_auc_dirD": 0.643,
+  "p_dirD": 0.0998,
+  "h_auc_dirX": 0.663,
+  "p_dirX": 0.0259,
+  "h_ll": 2.36,
+  "p_ll": 0.0419,
+  "null_dirD": [
+   0.473,
+   0.681
+  ]
+ },
+ {
+  "name": "T: pa_nboxed",
+  "origin": "new",
+  "meaning": "problem / answer: pa_nboxed",
+  "h_auc_dirD": 0.432,
+  "p_dirD": 0.9102,
+  "h_auc_dirX": 0.505,
+  "p_dirX": 0.4112,
+  "h_ll": -1.94,
+  "p_ll": 0.5948,
+  "null_dirD": [
+   0.509,
+   0.591
+  ]
+ },
+ {
+  "name": "T: pq_fraction",
+  "origin": "new",
+  "meaning": "problem / answer: pq_fraction",
+  "h_auc_dirD": 0.441,
+  "p_dirD": 0.7126,
+  "h_auc_dirX": 0.488,
+  "p_dirX": 0.511,
+  "h_ll": -2.04,
+  "p_ll": 0.6148,
+  "null_dirD": [
+   0.499,
+   0.609
+  ]
+ },
+ {
+  "name": "T: pq_express",
+  "origin": "seen",
+  "meaning": "problem / answer: pq_express",
+  "h_auc_dirD": 0.717,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.717,
+  "p_dirX": 0.002,
+  "h_ll": 22.28,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.516,
+   0.52
+  ]
+ },
+ {
+  "name": "T: pq_has_decimal",
+  "origin": "seen",
+  "meaning": "problem / answer: pq_has_decimal",
+  "h_auc_dirD": 0.69,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.675,
+  "p_dirX": 0.002,
+  "h_ll": 8.59,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.535,
+   0.54
+  ]
+ },
+ {
+  "name": "T: pa_dot",
+  "origin": "seen",
+  "meaning": "problem / answer: pa_dot",
+  "h_auc_dirD": 0.662,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.662,
+  "p_dirX": 0.002,
+  "h_ll": 15.58,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.51,
+   0.513
+  ]
+ },
+ {
+  "name": "T: pa_int",
+  "origin": "seen",
+  "meaning": "problem / answer: pa_int",
+  "h_auc_dirD": 0.662,
+  "p_dirD": 0.002,
+  "h_auc_dirX": 0.662,
+  "p_dirX": 0.002,
+  "h_ll": 15.37,
+  "p_ll": 0.002,
+  "null_dirD": [
+   0.514,
+   0.516
+  ]
+ }
+]

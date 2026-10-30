@@ -1,0 +1,206 @@
+exp 32: 80 real D/H splits (D = 2/3: 8 nonrobust + 80 robust; H = 1/3: 4 + 40), 40 null copies x 80 splits
+baselines on H: constant AUC 0.500, LL +0.0%; length (loglen, direction from D) AUC 0.395, LL -2.2%; plain AUC of length 0.453
+
+## funnel: what passes in D and how it does on H (mean over splits)
+O   passed    819 (null 954) | top-30 H AUC 0.500 (null 0.504, 95% 0.557, p 0.610) LL -10.7% (null -10.6%, p 0.537) | top-5 H AUC 0.509 (null 0.508, 95% 0.562, p 0.488) LL -15.5% (null -14.6%, p 0.659)
+X   passed   6590 (null 6590) | top-30 H AUC 0.527 (null 0.498, 95% 0.542, p 0.146) LL -0.7% (null -1.4%, p 0.146) | top-5 H AUC 0.521 (null 0.500, 95% 0.548, p 0.293) LL -1.0% (null -1.3%, p 0.268)
+M   passed   6718 (null 6718) | top-30 H AUC 0.525 (null 0.505, 95% 0.560, p 0.195) LL -2.0% (null -2.6%, p 0.268) | top-5 H AUC 0.522 (null 0.498, 95% 0.579, p 0.341) LL -4.2% (null -3.6%, p 0.829)
+OX  passed    357 (null 279) | top-30 H AUC 0.504 (null 0.502, 95% 0.567, p 0.439) LL -8.5% (null -7.6%, p 0.927) | top-5 H AUC 0.516 (null 0.494, 95% 0.573, p 0.317) LL -12.5% (null -11.7%, p 0.756)
+
+## p.p. table: of the top-30 chosen in D, how many gain on H (mean count per split; null median / 95%)
+lens O
+   AUC >= + 0 p.p.:  14.6   (null 15.3 / 19.6, p 0.805)
+   AUC >= + 2 p.p.:  13.0   (null 13.6 / 17.8, p 0.756)
+   AUC >= + 5 p.p.:  11.1   (null 11.8 / 16.0, p 0.732)
+   AUC >= +10 p.p.:   8.3   (null 8.6 / 12.0, p 0.634)
+   AUC >= +15 p.p.:   6.0   (null 5.7 / 8.6, p 0.488)
+   AUC >= +20 p.p.:   4.0   (null 3.6 / 5.7, p 0.415)
+   AUC >= +25 p.p.:   2.5   (null 2.1 / 3.8, p 0.390)
+   AUC >= +30 p.p.:   1.6   (null 1.1 / 2.1, p 0.268)
+   LL  >= + 0 %  :   7.2   (null 6.5 / 9.8, p 0.317)
+   LL  >= + 2 %  :   6.0   (null 5.1 / 8.3, p 0.293)
+   LL  >= + 5 %  :   4.2   (null 3.3 / 6.0, p 0.195)
+   LL  >= +10 %  :   2.2   (null 1.5 / 3.5, p 0.268)
+   LL  >= +15 %  :   1.0   (null 0.5 / 1.6, p 0.244)
+   LL  >= +20 %  :   0.3   (null 0.1 / 0.9, p 0.293)
+lens X
+   AUC >= + 0 p.p.:  17.1   (null 15.0 / 17.9, p 0.171)
+   AUC >= + 2 p.p.:  15.6   (null 13.5 / 16.3, p 0.146)
+   AUC >= + 5 p.p.:  13.8   (null 11.4 / 14.7, p 0.122)
+   AUC >= +10 p.p.:  10.1   (null 8.3 / 11.3, p 0.122)
+   AUC >= +15 p.p.:   7.3   (null 5.5 / 8.4, p 0.122)
+   AUC >= +20 p.p.:   4.5   (null 3.4 / 5.8, p 0.146)
+   AUC >= +25 p.p.:   2.7   (null 2.0 / 3.5, p 0.171)
+   AUC >= +30 p.p.:   1.3   (null 1.0 / 2.0, p 0.293)
+   LL  >= + 0 %  :  15.9   (null 12.7 / 14.9, p 0.073)
+   LL  >= + 2 %  :   9.5   (null 5.3 / 8.2, p 0.049)
+   LL  >= + 5 %  :   4.4   (null 1.6 / 4.4, p 0.098)
+   LL  >= +10 %  :   1.5   (null 0.3 / 1.5, p 0.073)
+   LL  >= +15 %  :   0.5   (null 0.0 / 0.3, p 0.049)
+   LL  >= +20 %  :   0.2   (null 0.0 / 0.0, p 0.049)
+lens M
+   AUC >= + 0 p.p.:  17.2   (null 15.5 / 19.6, p 0.171)
+   AUC >= + 2 p.p.:  15.7   (null 13.7 / 18.0, p 0.171)
+   AUC >= + 5 p.p.:  13.7   (null 11.8 / 16.1, p 0.195)
+   AUC >= +10 p.p.:  10.3   (null 8.5 / 12.7, p 0.195)
+   AUC >= +15 p.p.:   7.2   (null 5.7 / 9.6, p 0.195)
+   AUC >= +20 p.p.:   4.3   (null 3.4 / 6.6, p 0.317)
+   AUC >= +25 p.p.:   2.7   (null 2.0 / 4.5, p 0.293)
+   AUC >= +30 p.p.:   1.4   (null 1.0 / 2.7, p 0.293)
+   LL  >= + 0 %  :  14.5   (null 12.0 / 14.9, p 0.122)
+   LL  >= + 2 %  :  11.1   (null 6.5 / 11.4, p 0.098)
+   LL  >= + 5 %  :   7.0   (null 2.6 / 8.3, p 0.098)
+   LL  >= +10 %  :   3.0   (null 0.5 / 4.0, p 0.098)
+   LL  >= +15 %  :   1.0   (null 0.1 / 1.1, p 0.098)
+   LL  >= +20 %  :   0.5   (null 0.0 / 0.3, p 0.049)
+lens OX
+   AUC >= + 0 p.p.:  15.7   (null 15.4 / 19.9, p 0.415)
+   AUC >= + 2 p.p.:  14.1   (null 13.6 / 18.2, p 0.341)
+   AUC >= + 5 p.p.:  12.0   (null 11.7 / 16.2, p 0.390)
+   AUC >= +10 p.p.:   8.3   (null 8.6 / 12.0, p 0.537)
+   AUC >= +15 p.p.:   5.6   (null 5.8 / 9.1, p 0.561)
+   AUC >= +20 p.p.:   3.4   (null 3.5 / 6.3, p 0.561)
+   AUC >= +25 p.p.:   2.4   (null 2.0 / 4.4, p 0.341)
+   AUC >= +30 p.p.:   1.4   (null 0.9 / 3.0, p 0.244)
+   LL  >= + 0 %  :   8.4   (null 8.0 / 11.8, p 0.366)
+   LL  >= + 2 %  :   6.8   (null 6.1 / 10.4, p 0.341)
+   LL  >= + 5 %  :   5.0   (null 3.8 / 8.0, p 0.244)
+   LL  >= +10 %  :   2.5   (null 1.3 / 4.9, p 0.195)
+   LL  >= +15 %  :   1.1   (null 0.4 / 2.6, p 0.171)
+   LL  >= +20 %  :   0.5   (null 0.1 / 1.3, p 0.122)
+
+## combinations of the lens's top k (H AUC / LL, mean over splits; null mean, 95%, p)
+O   sum       k=1   AUC 0.513 (null 0.499, 95% 0.584, p 0.341) | LL -20.0% (null -19.8%, 95% -12.7%, p 0.488)
+O   pooled_lr k=1   AUC 0.480 (null 0.501, 95% 0.584, p 0.707) | LL -20.0% (null -19.8%, 95% -12.7%, p 0.488)
+O   olmo_lr   k=1   AUC 0.513 (null 0.499, 95% 0.584, p 0.341) | LL -20.0% (null -19.8%, 95% -12.7%, p 0.488)
+O   sum       k=2   AUC 0.495 (null 0.505, 95% 0.590, p 0.512) | LL -29.3% (null -27.4%, 95% -19.3%, p 0.610)
+O   pooled_lr k=2   AUC 0.481 (null 0.503, 95% 0.602, p 0.610) | LL -23.1% (null -18.4%, 95% -11.3%, p 0.732)
+O   olmo_lr   k=2   AUC 0.489 (null 0.505, 95% 0.595, p 0.488) | LL -30.5% (null -28.0%, 95% -20.4%, p 0.634)
+O   sum       k=3   AUC 0.511 (null 0.507, 95% 0.595, p 0.463) | LL -31.2% (null -30.6%, 95% -20.4%, p 0.488)
+O   pooled_lr k=3   AUC 0.495 (null 0.502, 95% 0.605, p 0.488) | LL -25.0% (null -19.0%, 95% -10.9%, p 0.878)
+O   olmo_lr   k=3   AUC 0.502 (null 0.508, 95% 0.595, p 0.537) | LL -35.1% (null -32.3%, 95% -20.8%, p 0.634)
+O   sum       k=5   AUC 0.514 (null 0.514, 95% 0.616, p 0.488) | LL -34.0% (null -32.0%, 95% -21.0%, p 0.585)
+O   pooled_lr k=5   AUC 0.490 (null 0.505, 95% 0.615, p 0.561) | LL -29.0% (null -20.4%, 95% -11.6%, p 0.927)
+O   olmo_lr   k=5   AUC 0.504 (null 0.516, 95% 0.615, p 0.537) | LL -40.6% (null -36.0%, 95% -21.8%, p 0.659)
+O   sum       k=10  AUC 0.518 (null 0.521, 95% 0.631, p 0.537) | LL -32.2% (null -31.1%, 95% -19.7%, p 0.537)
+O   pooled_lr k=10  AUC 0.496 (null 0.507, 95% 0.655, p 0.561) | LL -31.9% (null -23.6%, 95% -12.1%, p 0.902)
+O   olmo_lr   k=10  AUC 0.499 (null 0.520, 95% 0.624, p 0.561) | LL -41.7% (null -39.1%, 95% -24.9%, p 0.585)
+O   sum       k=20  AUC 0.534 (null 0.525, 95% 0.657, p 0.512) | LL -26.5% (null -29.3%, 95% -14.4%, p 0.366)
+O   pooled_lr k=20  AUC 0.564 (null 0.506, 95% 0.656, p 0.195) | LL -22.1% (null -29.2%, 95% -11.8%, p 0.171)
+O   olmo_lr   k=20  AUC 0.525 (null 0.523, 95% 0.639, p 0.463) | LL -33.8% (null -40.7%, 95% -23.4%, p 0.317)
+O   sum       k=50  AUC 0.500 (null 0.529, 95% 0.697, p 0.659) | LL -26.8% (null -27.0%, 95% -10.5%, p 0.439)
+O   pooled_lr k=50  AUC 0.592 (null 0.506, 95% 0.657, p 0.171) | LL -18.3% (null -39.0%, 95% -20.3%, p 0.049)
+O   olmo_lr   k=50  AUC 0.511 (null 0.525, 95% 0.643, p 0.561) | LL -32.0% (null -38.9%, 95% -22.6%, p 0.244)
+X   sum       k=1   AUC 0.493 (null 0.505, 95% 0.562, p 0.585) | LL  -1.6% (null -1.4%, 95% -0.4%, p 0.634)
+X   pooled_lr k=1   AUC 0.493 (null 0.505, 95% 0.562, p 0.585) | LL  -1.6% (null -1.4%, 95% -0.4%, p 0.634)
+X   olmo_lr   k=1   AUC 0.485 (null 0.503, 95% 0.547, p 0.756) | LL  -1.6% (null -1.4%, 95% -0.4%, p 0.634)
+X   sum       k=2   AUC 0.510 (null 0.508, 95% 0.572, p 0.439) | LL  +0.4% (null -1.4%, 95% +0.5%, p 0.098)
+X   pooled_lr k=2   AUC 0.514 (null 0.510, 95% 0.579, p 0.463) | LL  -0.1% (null -1.3%, 95% +0.2%, p 0.122)
+X   olmo_lr   k=2   AUC 0.508 (null 0.502, 95% 0.551, p 0.512) | LL  -2.0% (null -2.8%, 95% -0.5%, p 0.268)
+X   sum       k=3   AUC 0.537 (null 0.506, 95% 0.577, p 0.244) | LL  +1.0% (null -1.5%, 95% +0.5%, p 0.049)
+X   pooled_lr k=3   AUC 0.540 (null 0.510, 95% 0.584, p 0.220) | LL  +0.7% (null -1.4%, 95% +0.5%, p 0.073)
+X   olmo_lr   k=3   AUC 0.504 (null 0.505, 95% 0.575, p 0.585) | LL  -2.9% (null -4.3%, 95% -0.0%, p 0.268)
+X   sum       k=5   AUC 0.547 (null 0.506, 95% 0.579, p 0.244) | LL  +2.6% (null -1.3%, 95% +0.9%, p 0.049)
+X   pooled_lr k=5   AUC 0.556 (null 0.511, 95% 0.599, p 0.220) | LL  +1.5% (null -1.3%, 95% +1.0%, p 0.049)
+X   olmo_lr   k=5   AUC 0.503 (null 0.509, 95% 0.589, p 0.585) | LL  -6.4% (null -7.1%, 95% -1.9%, p 0.415)
+X   sum       k=10  AUC 0.558 (null 0.505, 95% 0.594, p 0.220) | LL  +3.9% (null -1.4%, 95% +1.0%, p 0.049)
+X   pooled_lr k=10  AUC 0.591 (null 0.511, 95% 0.599, p 0.098) | LL  +2.4% (null -2.0%, 95% +0.4%, p 0.049)
+X   olmo_lr   k=10  AUC 0.517 (null 0.516, 95% 0.639, p 0.537) | LL -10.6% (null -14.5%, 95% -5.5%, p 0.244)
+X   sum       k=20  AUC 0.580 (null 0.506, 95% 0.617, p 0.146) | LL  +6.2% (null -1.4%, 95% +0.7%, p 0.024)
+X   pooled_lr k=20  AUC 0.615 (null 0.512, 95% 0.605, p 0.049) | LL  +0.2% (null -4.9%, 95% -1.0%, p 0.049)
+X   olmo_lr   k=20  AUC 0.517 (null 0.516, 95% 0.661, p 0.537) | LL -21.9% (null -30.0%, 95% -13.3%, p 0.171)
+X   sum       k=50  AUC 0.610 (null 0.507, 95% 0.634, p 0.098) | LL  +8.1% (null -1.4%, 95% +1.4%, p 0.024)
+X   pooled_lr k=50  AUC 0.662 (null 0.512, 95% 0.617, p 0.024) | LL  -3.1% (null -18.2%, 95% -9.7%, p 0.024)
+X   olmo_lr   k=50  AUC 0.526 (null 0.517, 95% 0.675, p 0.512) | LL -34.8% (null -57.1%, 95% -25.0%, p 0.098)
+M   sum       k=1   AUC 0.499 (null 0.514, 95% 0.613, p 0.585) | LL  -6.9% (null -4.2%, 95% -0.7%, p 0.902)
+M   pooled_lr k=1   AUC 0.499 (null 0.514, 95% 0.613, p 0.585) | LL  -6.9% (null -4.2%, 95% -0.7%, p 0.902)
+M   olmo_lr   k=1   AUC 0.499 (null 0.512, 95% 0.613, p 0.537) | LL  -6.9% (null -4.2%, 95% -0.7%, p 0.902)
+M   sum       k=2   AUC 0.514 (null 0.511, 95% 0.631, p 0.439) | LL  -7.8% (null -5.9%, 95% -0.1%, p 0.780)
+M   pooled_lr k=2   AUC 0.511 (null 0.511, 95% 0.638, p 0.439) | LL  -7.4% (null -5.6%, 95% +0.4%, p 0.732)
+M   olmo_lr   k=2   AUC 0.498 (null 0.508, 95% 0.632, p 0.537) | LL -10.4% (null -7.0%, 95% -0.7%, p 0.878)
+M   sum       k=3   AUC 0.528 (null 0.510, 95% 0.628, p 0.366) | LL  -6.9% (null -7.1%, 95% -1.1%, p 0.439)
+M   pooled_lr k=3   AUC 0.530 (null 0.513, 95% 0.641, p 0.366) | LL  -6.5% (null -6.8%, 95% -0.4%, p 0.415)
+M   olmo_lr   k=3   AUC 0.520 (null 0.508, 95% 0.632, p 0.415) | LL -11.2% (null -9.4%, 95% -2.5%, p 0.707)
+M   sum       k=5   AUC 0.541 (null 0.510, 95% 0.639, p 0.366) | LL  -7.2% (null -8.3%, 95% -1.8%, p 0.317)
+M   pooled_lr k=5   AUC 0.546 (null 0.512, 95% 0.655, p 0.341) | LL  -6.9% (null -8.6%, 95% -1.6%, p 0.317)
+M   olmo_lr   k=5   AUC 0.531 (null 0.506, 95% 0.643, p 0.341) | LL -13.6% (null -13.3%, 95% -4.3%, p 0.512)
+M   sum       k=10  AUC 0.575 (null 0.510, 95% 0.642, p 0.244) | LL  -4.3% (null -9.8%, 95% -3.0%, p 0.171)
+M   pooled_lr k=10  AUC 0.570 (null 0.508, 95% 0.635, p 0.220) | LL  -7.2% (null -12.1%, 95% -6.0%, p 0.171)
+M   olmo_lr   k=10  AUC 0.554 (null 0.504, 95% 0.653, p 0.293) | LL -14.8% (null -21.3%, 95% -9.1%, p 0.268)
+M   sum       k=20  AUC 0.600 (null 0.515, 95% 0.664, p 0.195) | LL  -0.6% (null -10.7%, 95% -2.8%, p 0.073)
+M   pooled_lr k=20  AUC 0.619 (null 0.508, 95% 0.616, p 0.073) | LL  -6.6% (null -17.7%, 95% -9.6%, p 0.049)
+M   olmo_lr   k=20  AUC 0.584 (null 0.505, 95% 0.690, p 0.220) | LL -17.6% (null -34.5%, 95% -16.5%, p 0.146)
+M   sum       k=50  AUC 0.621 (null 0.522, 95% 0.672, p 0.146) | LL  +2.1% (null -11.3%, 95% -2.8%, p 0.024)
+M   pooled_lr k=50  AUC 0.660 (null 0.506, 95% 0.623, p 0.073) | LL  -6.8% (null -33.1%, 95% -20.0%, p 0.024)
+M   olmo_lr   k=50  AUC 0.612 (null 0.506, 95% 0.702, p 0.122) | LL -20.0% (null -53.9%, 95% -21.9%, p 0.073)
+OX  sum       k=1   AUC 0.533 (null 0.497, 95% 0.583, p 0.220) | LL -14.7% (null -16.2%, 95% -10.4%, p 0.341)
+OX  pooled_lr k=1   AUC 0.541 (null 0.497, 95% 0.583, p 0.171) | LL -14.7% (null -16.2%, 95% -10.4%, p 0.341)
+OX  olmo_lr   k=1   AUC 0.533 (null 0.497, 95% 0.583, p 0.220) | LL -14.7% (null -16.2%, 95% -10.4%, p 0.341)
+OX  sum       k=2   AUC 0.512 (null 0.497, 95% 0.621, p 0.317) | LL -25.8% (null -23.3%, 95% -11.3%, p 0.610)
+OX  pooled_lr k=2   AUC 0.506 (null 0.502, 95% 0.622, p 0.317) | LL -26.3% (null -21.6%, 95% -10.3%, p 0.878)
+OX  olmo_lr   k=2   AUC 0.513 (null 0.499, 95% 0.621, p 0.317) | LL -26.4% (null -23.7%, 95% -11.5%, p 0.634)
+OX  sum       k=3   AUC 0.527 (null 0.502, 95% 0.637, p 0.244) | LL -26.4% (null -26.3%, 95% -11.9%, p 0.415)
+OX  pooled_lr k=3   AUC 0.515 (null 0.507, 95% 0.647, p 0.317) | LL -27.8% (null -24.3%, 95% -10.5%, p 0.732)
+OX  olmo_lr   k=3   AUC 0.531 (null 0.503, 95% 0.642, p 0.244) | LL -27.8% (null -27.6%, 95% -11.7%, p 0.463)
+OX  sum       k=5   AUC 0.544 (null 0.504, 95% 0.653, p 0.244) | LL -26.9% (null -29.9%, 95% -12.2%, p 0.317)
+OX  pooled_lr k=5   AUC 0.538 (null 0.512, 95% 0.658, p 0.220) | LL -25.7% (null -27.8%, 95% -10.3%, p 0.390)
+OX  olmo_lr   k=5   AUC 0.540 (null 0.506, 95% 0.660, p 0.268) | LL -28.7% (null -33.0%, 95% -12.9%, p 0.293)
+OX  sum       k=10  AUC 0.551 (null 0.510, 95% 0.669, p 0.268) | LL -26.4% (null -31.1%, 95% -11.7%, p 0.244)
+OX  pooled_lr k=10  AUC 0.563 (null 0.518, 95% 0.660, p 0.244) | LL -23.6% (null -31.0%, 95% -13.5%, p 0.220)
+OX  olmo_lr   k=10  AUC 0.556 (null 0.511, 95% 0.680, p 0.244) | LL -28.6% (null -38.2%, 95% -15.9%, p 0.195)
+OX  sum       k=20  AUC 0.548 (null 0.519, 95% 0.682, p 0.317) | LL -24.6% (null -30.8%, 95% -10.0%, p 0.244)
+OX  pooled_lr k=20  AUC 0.599 (null 0.520, 95% 0.669, p 0.146) | LL -19.3% (null -33.4%, 95% -13.7%, p 0.146)
+OX  olmo_lr   k=20  AUC 0.560 (null 0.516, 95% 0.705, p 0.268) | LL -27.7% (null -42.0%, 95% -16.4%, p 0.146)
+OX  sum       k=50  AUC 0.542 (null 0.527, 95% 0.686, p 0.415) | LL -21.7% (null -30.1%, 95% -6.4%, p 0.220)
+OX  pooled_lr k=50  AUC 0.619 (null 0.514, 95% 0.645, p 0.146) | LL -13.2% (null -37.6%, 95% -17.5%, p 0.049)
+OX  olmo_lr   k=50  AUC 0.568 (null 0.520, 95% 0.702, p 0.220) | LL -23.6% (null -42.3%, 95% -15.8%, p 0.122)
+
+## features most often in a lens's top-30: mean H AUC / LL when selected; confirmed = H AUC >= 0.60 and LL > 0
+lens O (selected in >= 10 of 80 splits; null: best feature's mean H AUC median 0.818 / 95% 0.862, best confirmed share 0.66 / 0.89)
+   U: p8_sp1_mom_tr_per1k_dsur                             sel  66  H AUC 0.836  LL  +9.4%  conf 0.70  p_glob 0.268 / 0.463
+   share_op_powsub                                         sel  74  H AUC 0.828  LL +10.4%  conf 0.85  p_glob 0.341 / 0.146
+   U: p32_rqa5_TT                                          sel  52  H AUC 0.785  LL +14.5%  conf 0.59  p_glob 0.756 / 0.659
+   U: gmm_dist_mean_o7                                     sel  26  H AUC 0.738  LL  -1.9%  conf 0.16  p_glob 1.0 / 1.0
+   U: st_hd_visits_per1k                                   sel  32  H AUC 0.711  LL  +1.2%  conf 0.26  p_glob 1.0 / 1.0
+   st_rqa5_Lmax_rel_dsur                                   sel  17  H AUC 0.704  LL  +1.3%  conf 0.15  p_glob 1.0 / 1.0
+   U: gmm_r8c_min_o1                                       sel  30  H AUC 0.694  LL  +5.9%  conf 0.31  p_glob 1.0 / 1.0
+   U: gmm_r8c_min_o2                                       sel  33  H AUC 0.689  LL  +7.4%  conf 0.36  p_glob 1.0 / 0.976
+   U: shrink                                               sel  28  H AUC 0.689  LL  +2.7%  conf 0.25  p_glob 1.0 / 1.0
+   st_st_hd_prob                                           sel  23  H AUC 0.677  LL  -1.4%  conf 0.11  p_glob 1.0 / 1.0
+   U: K50_mv_old_share_dsur                                sel  32  H AUC 0.676  LL  +0.9%  conf 0.23  p_glob 1.0 / 1.0
+   U: km6_r8c_max_o1                                       sel  25  H AUC 0.662  LL  -2.2%  conf 0.14  p_glob 1.0 / 1.0
+   U: p8_sp_radius_visit_rel_dsur                          sel  24  H AUC 0.659  LL  -0.7%  conf 0.16  p_glob 1.0 / 1.0
+   U: gmm_sep_o7                                           sel  10  H AUC 0.659  LL  -7.2%  conf 0.04  p_glob 1.0 / 1.0
+   U: R8_junk_glue                                         sel  29  H AUC 0.659  LL  -1.2%  conf 0.16  p_glob 1.0 / 1.0
+lens X (selected in >= 10 of 80 splits; null: best feature's mean H AUC median 0.719 / 95% 0.802, best confirmed share 0.36 / 0.55)
+   p32_sp1_n_places_dsur                                   sel  12  H AUC 0.837  LL +19.6%  conf 0.14  p_glob 0.049 / 1.0
+   group: p32_sp1_n_places_dsur (+3)                       sel  29  H AUC 0.790  LL +14.4%  conf 0.33  p_glob 0.098 / 0.634
+   U: sent_hd_n_visits                                     sel  12  H AUC 0.754  LL  +9.9%  conf 0.12  p_glob 0.195 / 1.0
+   U: p32_sp1_n_transits                                   sel  27  H AUC 0.727  LL  +9.7%  conf 0.28  p_glob 0.415 / 0.78
+   U: p8_sp_ppp                                            sel  12  H AUC 0.699  LL  +8.6%  conf 0.14  p_glob 0.61 / 1.0
+   group: gmm_wid_max_o0 (+1)                              sel  13  H AUC 0.669  LL  +1.9%  conf 0.12  p_glob 0.878 / 1.0
+   p32_sp1_transits_per1k_dsur                             sel  15  H AUC 0.662  LL  +0.9%  conf 0.15  p_glob 0.927 / 0.976
+   U: acf64                                                sel  50  H AUC 0.658  LL  +4.0%  conf 0.42  p_glob 0.927 / 0.317
+   p256_sp1_radius_visit_rel                               sel  13  H AUC 0.653  LL  +9.0%  conf 0.12  p_glob 0.927 / 1.0
+   p32_sp1_places_per1k                                    sel  15  H AUC 0.649  LL  +0.1%  conf 0.11  p_glob 0.951 / 1.0
+   U: p8_sp1_n_transits                                    sel  25  H AUC 0.637  LL  +1.4%  conf 0.19  p_glob 0.976 / 0.976
+   U: acf5                                                 sel  17  H AUC 0.632  LL  +0.6%  conf 0.11  p_glob 0.976 / 1.0
+   U: sent_sp1_tr_same                                     sel  37  H AUC 0.627  LL  +4.3%  conf 0.26  p_glob 1.0 / 0.829
+   sent_sp1_tr_new_dsur                                    sel  13  H AUC 0.622  LL  +2.9%  conf 0.10  p_glob 1.0 / 1.0
+   U: sent_sp1_n_transits                                  sel  11  H AUC 0.618  LL  +1.7%  conf 0.07  p_glob 1.0 / 1.0
+lens M (selected in >= 10 of 80 splits; null: best feature's mean H AUC median 0.755 / 95% 0.812, best confirmed share 0.54 / 0.83)
+   p32_sp1_n_places_dsur                                   sel  16  H AUC 0.835  LL +19.3%  conf 0.19  p_glob 0.049 / 1.0
+   group: p32_sp1_n_places_dsur (+3)                       sel  46  H AUC 0.776  LL +14.9%  conf 0.53  p_glob 0.317 / 0.537
+   share_op_powsub                                         sel  12  H AUC 0.762  LL  +2.4%  conf 0.11  p_glob 0.463 / 1.0
+   U: p32_rqa5_TT                                          sel  20  H AUC 0.752  LL +11.2%  conf 0.19  p_glob 0.585 / 1.0
+   U: p32_sp1_n_transits                                   sel  54  H AUC 0.703  LL  +6.1%  conf 0.51  p_glob 0.829 / 0.561
+   U: sent_hd_n_visits                                     sel  36  H AUC 0.696  LL  +6.8%  conf 0.29  p_glob 0.854 / 0.976
+   U: K50_mv_old_share_dsur                                sel  10  H AUC 0.692  LL  +3.1%  conf 0.09  p_glob 0.878 / 1.0
+   p32_sp1_tr_new_per1k_dsur                               sel  12  H AUC 0.680  LL  +1.7%  conf 0.09  p_glob 0.976 / 1.0
+   U: p8_sp_ppp                                            sel  27  H AUC 0.678  LL  +6.4%  conf 0.26  p_glob 0.976 / 0.976
+   p32_sp1_transits_per1k_dsur                             sel  26  H AUC 0.674  LL  +3.1%  conf 0.26  p_glob 0.976 / 0.976
+   U: sent_hd_tr_new                                       sel  39  H AUC 0.666  LL  +7.2%  conf 0.29  p_glob 0.976 / 0.976
+   p32_sp1_places_per1k                                    sel  30  H AUC 0.655  LL  +1.1%  conf 0.24  p_glob 0.976 / 0.976
+   D36_departures                                          sel  32  H AUC 0.653  LL  +7.2%  conf 0.31  p_glob 1.0 / 0.951
+   p32_sp1_visits_per1k_dsur                               sel  15  H AUC 0.651  LL  +1.4%  conf 0.11  p_glob 1.0 / 1.0
+   prompt_latex_share                                      sel  36  H AUC 0.647  LL  -0.6%  conf 0.23  p_glob 1.0 / 1.0

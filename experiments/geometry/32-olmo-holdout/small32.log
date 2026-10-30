@@ -1,0 +1,120 @@
+setup 27s: 200 splits, 132 LOO folds; sparse L keeps 25.0 of 50 inputs (median over LOO folds)
+real 91s
+L1 X50       LOO: {'n': 2.0, 'C': 0.05} | splits: {'n': 5.0, 'C': 0.1}
+             most often in LOO folds: [('U: acf64', 127), ('group: p32_sp1_n_places_dsur (+3)', 123), ('T: pq_sent', 31), ('U: p32_sp1_tr_old_dsur', 31), ('prompt_latex_share', 30), ('U: A36_msd_lag512', 29)]
+L1 top200    LOO: {'n': 49.0, 'C': 1.0} | splits: {'n': 35.0, 'C': 1.0}
+             most often in LOO folds: [('U: p32_rqa5_TT', 132), ('K12_small_world', 132), ('U: gmm_r8c_min_o1', 131), ('U: gmm_r8c_min_o2', 131), ('group: p32_sp1_n_places_dsur (+3)', 130), ('U: K12_mv_new_share_dsur', 130)]
+stab X50     LOO: {'n': 3.0} | splits: {'n': 3.0}
+             most often in LOO folds: [('U: acf64', 128), ('group: p32_sp1_n_places_dsur (+3)', 127), ('sent_rqa5_far_share', 74), ('U: p32_sp1_tr_old_dsur', 32), ('U: p32_sp1_n_transits', 12), ('U: st_rqa5_far_share', 11)]
+stab top200  LOO: {'n': 3.0} | splits: {'n': 3.0}
+             most often in LOO folds: [('U: p32_rqa5_TT', 131), ('group: p32_sp1_n_places_dsur (+3)', 130), ('U: p32_sp1_ppp_dsur', 40), ('U: st4096_rqa5_rec_time_med_rel', 28), ('U: km2_wid_big_o4', 24), ('U: conf_first_min_p', 18)]
+PCA X50      LOO: {'k': 2.0} | splits: {'k': 3.0}
+PCA all      LOO: {'k': 2.0} | splits: {'k': 2.0}
+sPCA         LOO: {'k': 3.0, 'm': 20.0} | splits: {'k': 2.0, 'm': 50.0}
+PLS X50      LOO: {'k': 1.0} | splits: {'k': 1.0}
+pairs top10  LOO: {'n': 3.0} | splits: {'n': 4.0}
+             most often in LOO folds: [('share_op_powsub', 131), ('U: p8_sp1_mom_tr_per1k_dsur', 130), ('U: p32_rqa5_TT', 129), ('U: gmm_dist_mean_o7', 5), ('U: p8_sp_radius_visit_rel_dsur', 4), ('U: km4_wid_max_o7', 2)]
+pairs top30  LOO: {'n': 6.0} | splits: {'n': 4.0}
+             most often in LOO folds: [('U: p8_sp1_mom_tr_per1k_dsur', 131), ('U: p32_rqa5_TT', 128), ('share_op_powsub', 120), ('group: gmm_wid_big_o3 (+1)', 116), ('st_st_hd_prob', 95), ('U: p8_sp_radius_visit_rel_dsur', 84)]
+L1 FT        LOO: {'n': 0.0, 'lam': 0.1} | splits: {'n': 5.0, 'lam': 0.1}
+L sparse     LOO: {'n': 25.0, 'C': 0.1} | splits: {'n': 22.5, 'C': 0.1}
+
+model                                    | third (200 splits): AUC mean, share > 0.5, FA(3 of 4)/40 | LOO: AUC LL FA9 FA10
+L1 X50                                   | 0.528 0.47 23.5 | LOO 0.348   -1.3% 104 109
+L1 top200                                | 0.508 0.51 20.2 | LOO 0.508   -3.2%  68  76
+stab X50                                 | 0.589 0.73 17.6 | LOO 0.499   -6.2%  92 106
+stab top200                              | 0.540 0.61 19.7 | LOO 0.707   +0.1%  46  56
+PCA X50                                  | 0.600 0.73 16.7 | LOO 0.544   -5.9%  71  72
+PCA all                                  | 0.423 0.30 27.4 | LOO 0.303   +1.0% 104 109
+sPCA                                     | 0.464 0.44 23.4 | LOO 0.557   -3.3%  59  79
+PLS X50                                  | 0.609 0.79 15.1 | LOO 0.590   +2.3%  61  67
+pairs top10 sum                          | 0.508 0.54 22.9 | LOO 0.719   +5.8%  36  76
+pairs top10 lr                           | 0.507 0.56 22.8 | LOO 0.688   +0.5%  36  85
+pairs top30 sum                          | 0.510 0.51 23.1 | LOO 0.523   -3.3%  88 101
+pairs top30 lr                           | 0.508 0.54 22.4 | LOO 0.552   -5.4%  95  95
+L1 FT                                    | 0.670 0.85 13.2 | LOO 0.819  +19.4%  20  23
+L sparse                                 | 0.691 0.89 12.8 | LOO 0.762  +13.9%  33  50
+L as is                                  | 0.713 0.94 11.6 | LOO 0.814  +20.0%  26  28
+final with L                             | 0.802 0.99  6.5 | LOO 0.886  +35.9%   6   7
+final without L                          | 0.778 0.99  7.8 | LOO 0.890  +37.7%   4   4
+final, L1 X50 instead of L               | 0.737 0.97  9.2 | LOO 0.788  +19.9%  28  29
+final, L1 top200 instead of L            | 0.728 0.97  9.3 | LOO 0.837  +25.3%   7  13
+final, stab X50 instead of L             | 0.745 0.97  8.6 | LOO 0.807  +22.4%  21  21
+final, stab top200 instead of L          | 0.728 0.95 10.0 | LOO 0.866  +30.1%   4   7
+final, PCA X50 instead of L              | 0.756 0.98  8.3 | LOO 0.827  +25.8%  11  11
+final, PCA all instead of L              | 0.686 0.90 12.6 | LOO 0.761  +14.4%  30  32
+final, sPCA instead of L                 | 0.702 0.93 10.9 | LOO 0.840  +25.4%   8  11
+final, PLS X50 instead of L              | 0.761 0.98  7.8 | LOO 0.852  +26.6%  10  11
+final, pairs top10 sum instead of L      | 0.711 0.93 10.9 | LOO 0.877  +31.4%   4   6
+final, pairs top10 lr instead of L       | 0.712 0.93 11.0 | LOO 0.865  +29.9%   4   8
+final, pairs top30 sum instead of L      | 0.720 0.94 10.5 | LOO 0.816  +21.7%  15  25
+final, pairs top30 lr instead of L       | 0.720 0.93 10.5 | LOO 0.806  +19.4%  11  38
+final, L1 FT instead of L                | 0.780 0.98  7.3 | LOO 0.887  +35.6%   4   8
+final, L sparse instead of L             | 0.791 0.99  7.1 | LOO 0.865  +32.0%   9   9
+
+paired on the splits: mean dAUC on the third, share of splits A better / worse
+   L1 X50                                 vs L as is        -0.185  better 0.13 worse 0.86
+   L1 top200                              vs L as is        -0.206  better 0.15 worse 0.84
+   stab X50                               vs L as is        -0.124  better 0.23 worse 0.76
+   stab top200                            vs L as is        -0.173  better 0.25 worse 0.74
+   PCA X50                                vs L as is        -0.114  better 0.20 worse 0.79
+   PCA all                                vs L as is        -0.291  better 0.04 worse 0.95
+   sPCA                                   vs L as is        -0.249  better 0.07 worse 0.92
+   PLS X50                                vs L as is        -0.105  better 0.23 worse 0.76
+   pairs top10 sum                        vs L as is        -0.205  better 0.19 worse 0.80
+   pairs top10 lr                         vs L as is        -0.206  better 0.20 worse 0.80
+   pairs top30 sum                        vs L as is        -0.204  better 0.15 worse 0.82
+   pairs top30 lr                         vs L as is        -0.205  better 0.14 worse 0.84
+   L1 FT                                  vs L as is        -0.044  better 0.32 worse 0.60
+   L sparse                               vs L as is        -0.022  better 0.34 worse 0.62
+   final, L1 X50 instead of L             vs final with L   -0.065  better 0.17 worse 0.80
+   final, L1 top200 instead of L          vs final with L   -0.074  better 0.17 worse 0.82
+   final, stab X50 instead of L           vs final with L   -0.057  better 0.23 worse 0.74
+   final, stab top200 instead of L        vs final with L   -0.074  better 0.20 worse 0.78
+   final, PCA X50 instead of L            vs final with L   -0.046  better 0.18 worse 0.77
+   final, PCA all instead of L            vs final with L   -0.116  better 0.03 worse 0.94
+   final, sPCA instead of L               vs final with L   -0.100  better 0.07 worse 0.90
+   final, PLS X50 instead of L            vs final with L   -0.041  better 0.23 worse 0.72
+   final, pairs top10 sum instead of L    vs final with L   -0.091  better 0.18 worse 0.80
+   final, pairs top10 lr instead of L     vs final with L   -0.090  better 0.16 worse 0.81
+   final, pairs top30 sum instead of L    vs final with L   -0.081  better 0.17 worse 0.79
+   final, pairs top30 lr instead of L     vs final with L   -0.082  better 0.15 worse 0.81
+   final, L1 FT instead of L              vs final with L   -0.022  better 0.24 worse 0.58
+   final, L sparse instead of L           vs final with L   -0.011  better 0.26 worse 0.60
+   final without L                        vs final with L   -0.024  better 0.34 worse 0.57
+real part saved 91s
+
+null 2261s (40 copies); best of the 14 methods on a null copy: third AUC median 0.593 / 95% 0.715; LOO AUC 0.710 / 0.845
+model                                    | third: null 95%, p | LOO: null 95% AUC, p AUC / LL | p over all methods: third / LOO AUC
+L1 X50                                   | 0.602 0.293 | 0.690, p 0.854 / 0.707 | 0.854 / 1.000
+L1 top200                                | 0.663 0.512 | 0.829, p 0.415 / 1.000 | 0.902 / 1.000
+stab X50                                 | 0.594 0.098 | 0.635, p 0.537 / 1.000 | 0.537 / 1.000
+stab top200                              | 0.648 0.317 | 0.761, p 0.195 / 0.634 | 0.756 / 0.512
+PCA X50                                  | 0.628 0.122 | 0.657, p 0.317 / 0.976 | 0.488 / 1.000
+PCA all                                  | 0.683 0.854 | 0.691, p 0.927 / 0.341 | 1.000 / 1.000
+sPCA                                     | 0.685 0.707 | 0.750, p 0.439 / 0.927 | 1.000 / 0.976
+PLS X50                                  | 0.595 0.073 | 0.629, p 0.171 / 0.122 | 0.488 / 0.878
+pairs top10 sum                          | 0.624 0.561 | 0.704, p 0.049 / 0.122 | 0.902 / 0.463
+pairs top10 lr                           | 0.623 0.512 | 0.718, p 0.122 / 0.439 | 0.902 / 0.585
+pairs top30 sum                          | 0.609 0.463 | 0.742, p 0.512 / 0.951 | 0.902 / 1.000
+pairs top30 lr                           | 0.606 0.463 | 0.710, p 0.366 / 0.976 | 0.902 / 1.000
+L1 FT                                    | 0.587 0.024 | 0.684, p 0.024 / 0.049 | 0.220 / 0.146
+L sparse                                 | 0.639 0.024 | 0.614, p 0.024 / 0.024 | 0.122 / 0.244
+L as is                                  | 0.632 0.024 | 0.650, p 0.024 / 0.024 | 0.073 / 0.146
+final with L                             | 0.639 0.024 | 0.687, p 0.024 / 0.024 | 0.024 / 0.049
+final without L                          | 0.640 0.024 | 0.740, p 0.024 / 0.024 | 0.049 / 0.049
+final, L1 X50 instead of L               | 0.635 0.024 | 0.743, p 0.024 / 0.024 | 0.073 / 0.171
+final, L1 top200 instead of L            | 0.659 0.024 | 0.758, p 0.024 / 0.024 | 0.073 / 0.098
+final, stab X50 instead of L             | 0.650 0.024 | 0.709, p 0.024 / 0.024 | 0.073 / 0.146
+final, stab top200 instead of L          | 0.682 0.024 | 0.744, p 0.024 / 0.024 | 0.073 / 0.049
+final, PCA X50 instead of L              | 0.641 0.024 | 0.712, p 0.024 / 0.024 | 0.073 / 0.122
+final, PCA all instead of L              | 0.658 0.049 | 0.717, p 0.024 / 0.024 | 0.122 / 0.244
+final, sPCA instead of L                 | 0.685 0.073 | 0.745, p 0.024 / 0.024 | 0.122 / 0.098
+final, PLS X50 instead of L              | 0.645 0.024 | 0.694, p 0.024 / 0.024 | 0.073 / 0.073
+final, pairs top10 sum instead of L      | 0.657 0.024 | 0.716, p 0.024 / 0.024 | 0.098 / 0.049
+final, pairs top10 lr instead of L       | 0.658 0.024 | 0.718, p 0.024 / 0.024 | 0.073 / 0.049
+final, pairs top30 sum instead of L      | 0.657 0.024 | 0.735, p 0.024 / 0.024 | 0.073 / 0.146
+final, pairs top30 lr instead of L       | 0.654 0.024 | 0.736, p 0.024 / 0.024 | 0.073 / 0.146
+final, L1 FT instead of L                | 0.633 0.024 | 0.688, p 0.024 / 0.024 | 0.024 / 0.049
+final, L sparse instead of L             | 0.640 0.024 | 0.695, p 0.024 / 0.024 | 0.024 / 0.049
+done 2261s
