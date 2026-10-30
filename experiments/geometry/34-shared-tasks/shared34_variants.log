@@ -1,0 +1,84 @@
+grades loaded 52s; answers per variant: olmo 2.4, deepseek 1.7, qwen 1.7, skywork 2.1
+labels and max_drop recomputed from the answers vs the label files: olmo labels differ 0, largest |max_drop difference| 0.000; deepseek labels differ 0, largest |max_drop difference| 0.000; qwen labels differ 0, largest |max_drop difference| 0.000; skywork labels differ 0, largest |max_drop difference| 0.000
+
+manual verdicts on 25 variants of 13 tasks: {'changed': 5, 'faithful': 11, 'ambiguous source': 5, 'obscured': 3, 'disputed': 1}
+  src_3b6d64432fd66fd74a8625b3   v3_domain_3 changed; v3_domain_4 changed
+  src_47c9f80ae45a042993ca8f35   v3_distract_2 obscured
+  src_675f9510cb98ba1efe7a6432   v3_typos_2 faithful; v3_rename_3 faithful
+  src_b84d9dc71b190f8686e6129c   v3_domain_5 changed; v3_typos_1 faithful; v3_rephrase_1 ambiguous source; v3_rephrase_2 ambiguous source; v3_rephrase_3 ambiguous source; v3_rephrase_4 ambiguous source; v3_rephrase_5 ambiguous source
+  src_bf2ecfc7aa8c592a1d24a20c   v3_typos_2 obscured
+  src_eab8ba700d516d97f53f6e88   v3_domain_3 changed; v3_domain_5 changed
+  src_ed70d461f2a8504c4c773fd6   v3_distract_5 faithful
+  src_edffe53a94674668aff02c43   v3_distract_3 faithful
+  src_f869d965cea78493efc16a15   v3_typos_4 obscured
+  src_ff9708f0e0facbd9a31ec188   v3_distract_1 faithful
+  text_2ca839cfbfc60e29b4b761e2  v3_rephrase_1 faithful; v3_rephrase_2 disputed
+  text_a2e1c2f1ef6f929ba9ea6b54  v3_typos_3 faithful; v3_distract_2 faithful; v3_distract_5 faithful
+  text_d9e9c4d93e197d6c4013bff2  v3_domain_1 faithful
+
+labels .20 recomputed without the broken variants (label max_drop worst type; R robust, N nonrobust, . excluded)
+task                           network  | all variants             | without changed          | without changed, obscure | also without ambiguous s
+src_3b6d64432fd66fd74a8625b3   olmo     | N 0.302 domain           | N 0.202 rephrase         | N 0.202 rephrase         | N 0.202 rephrase        
+src_3b6d64432fd66fd74a8625b3   deepseek | N 0.500 domain           | N 0.333 domain           | N 0.333 domain           | N 0.333 domain          
+src_3b6d64432fd66fd74a8625b3   qwen     | N 0.450 domain           | . 0.167 domain           | . 0.167 domain           | . 0.167 domain          
+src_3b6d64432fd66fd74a8625b3   skywork  | N 0.200 domain           | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_47c9f80ae45a042993ca8f35   olmo     | N 0.200 distract         | N 0.200 distract         | . 0.033 rename           | . 0.033 rename          
+src_47c9f80ae45a042993ca8f35   deepseek | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_47c9f80ae45a042993ca8f35   qwen     | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_47c9f80ae45a042993ca8f35   skywork  | N 0.200 distract         | N 0.200 distract         | . 0.167 rephrase         | . 0.167 rephrase        
+src_b84d9dc71b190f8686e6129c   olmo     | N 0.812 rephrase         | N 0.812 rephrase         | N 0.812 rephrase         | N 0.213 typos           
+src_b84d9dc71b190f8686e6129c   deepseek | N 0.400 rephrase         | N 0.400 rephrase         | N 0.400 rephrase         | R 0.000 typos           
+src_b84d9dc71b190f8686e6129c   qwen     | N 0.333 rephrase         | N 0.333 rephrase         | N 0.333 rephrase         | . 0.083 domain          
+src_b84d9dc71b190f8686e6129c   skywork  | N 0.600 rephrase         | N 0.600 rephrase         | N 0.600 rephrase         | N 0.200 typos           
+src_bf2ecfc7aa8c592a1d24a20c   olmo     | N 0.233 typos            | N 0.233 typos            | . 0.042 typos            | . 0.042 typos           
+src_bf2ecfc7aa8c592a1d24a20c   deepseek | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_bf2ecfc7aa8c592a1d24a20c   qwen     | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_bf2ecfc7aa8c592a1d24a20c   skywork  | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_eab8ba700d516d97f53f6e88   olmo     | N 0.333 domain           | . 0.033 rename           | . 0.033 rename           | . 0.033 rename          
+src_eab8ba700d516d97f53f6e88   deepseek | N 0.250 domain           | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_eab8ba700d516d97f53f6e88   qwen     | N 0.308 domain           | . 0.097 domain           | . 0.097 domain           | . 0.097 domain          
+src_eab8ba700d516d97f53f6e88   skywork  | N 0.217 domain           | . -0.050 typos           | . -0.050 typos           | . -0.050 typos          
+src_f869d965cea78493efc16a15   olmo     | N 0.200 typos            | N 0.200 typos            | . 0.033 rephrase         | . 0.033 rephrase        
+src_f869d965cea78493efc16a15   deepseek | . 0.150 typos            | . 0.150 typos            | R 0.000 typos            | R 0.000 typos           
+src_f869d965cea78493efc16a15   qwen     | R 0.000 typos            | R 0.000 typos            | R 0.000 typos            | R 0.000 typos           
+src_f869d965cea78493efc16a15   skywork  | N 0.200 typos            | N 0.200 typos            | R 0.000 typos            | R 0.000 typos           
+text_2ca839cfbfc60e29b4b761e2  olmo     | . 0.154 typos            | . 0.154 typos            | . 0.154 typos            | . 0.154 typos           
+text_2ca839cfbfc60e29b4b761e2  deepseek | N 0.326 distract         | N 0.326 distract         | N 0.326 distract         | N 0.326 distract        
+text_2ca839cfbfc60e29b4b761e2  qwen     | N 0.306 rephrase         | N 0.306 rephrase         | N 0.306 rephrase         | N 0.323 rephrase        
+text_2ca839cfbfc60e29b4b761e2  skywork  | N 0.204 rephrase         | N 0.204 rephrase         | N 0.204 rephrase         | . 0.104 rephrase        
+  without changed                          nonrobust labels lost: olmo 1 of 12 (src_eab8ba70); deepseek 1 of 18 (src_eab8ba70); qwen 2 of 7 (src_3b6d6443, src_eab8ba70); skywork 2 of 14 (src_3b6d6443, src_eab8ba70)
+  without changed, obscured                nonrobust labels lost: olmo 4 of 12 (src_47c9f80a, src_bf2ecfc7, src_eab8ba70, src_f869d965); deepseek 1 of 18 (src_eab8ba70); qwen 2 of 7 (src_3b6d6443, src_eab8ba70); skywork 4 of 14 (src_3b6d6443, src_47c9f80a, src_eab8ba70, src_f869d965)
+  also without ambiguous source, disputed  nonrobust labels lost: olmo 4 of 12 (src_47c9f80a, src_bf2ecfc7, src_eab8ba70, src_f869d965); deepseek 2 of 18 (src_b84d9dc7, src_eab8ba70); qwen 3 of 7 (src_3b6d6443, src_b84d9dc7, src_eab8ba70); skywork 5 of 14 (src_3b6d6443, src_47c9f80a, src_eab8ba70, src_f869d965, text_2ca839c)
+
+nonrobust labels that hang on one variant (without the answers to one variant the drop is < 0.20) against a null: the answers of every type spread at random over its 5 variants (200 shuffles per task)
+  olmo     12 nonrobust: hang  6, expected under the null 4.6
+  deepseek 18 nonrobust: hang  8, expected under the null 6.8
+  qwen      7 nonrobust: hang  2, expected under the null 0.9
+  skywork  14 nonrobust: hang 11, expected under the null 10.1
+
+the most harmful variant (its removal lowers the drop most) of the tasks nonrobust in >= 3 networks: variant, accuracy (answers), the drop with and without it; base accuracy
+  src_3b6d64432fd66fd74a8625b3   olmo     N | v3_domain_3    0.17 (6) | drop 0.30 -> 0.20 | base 0.97
+  src_3b6d64432fd66fd74a8625b3   deepseek N | v3_domain_3    0.00 (2) | drop 0.50 -> 0.38 | base 1.00
+  src_3b6d64432fd66fd74a8625b3   qwen     N | v3_domain_3    0.00 (4) | drop 0.45 -> 0.31 | base 1.00
+  src_3b6d64432fd66fd74a8625b3   skywork  N | v3_domain_3    0.33 (6) | drop 0.20 -> 0.08 | base 1.00
+  src_675f9510cb98ba1efe7a6432   olmo     N | v3_typos_2     0.33 (6) | drop 0.34 -> 0.26 | base 0.97
+  src_675f9510cb98ba1efe7a6432   deepseek N | v3_distract_4  0.50 (4) | drop 0.20 -> 0.15 | base 1.00
+  src_675f9510cb98ba1efe7a6432   qwen     R | v3_typos_1     1.00 (1) | drop 0.00 -> 0.00 | base 1.00
+  src_675f9510cb98ba1efe7a6432   skywork  N | v3_rename_3    0.67 (6) | drop 0.20 -> 0.17 | base 1.00
+  src_b84d9dc71b190f8686e6129c   olmo     N | v3_typos_1     0.50 (2) | drop 0.81 -> 0.81 | base 0.81
+  src_b84d9dc71b190f8686e6129c   deepseek N | v3_rephrase_4  0.00 (2) | drop 0.40 -> 0.25 | base 1.00
+  src_b84d9dc71b190f8686e6129c   qwen     N | v3_rephrase_2  0.50 (6) | drop 0.33 -> 0.29 | base 1.00
+  src_b84d9dc71b190f8686e6129c   skywork  N | v3_rephrase_2  0.00 (2) | drop 0.60 -> 0.50 | base 1.00
+  src_eab8ba700d516d97f53f6e88   olmo     N | v3_domain_3    0.17 (6) | drop 0.33 -> 0.21 | base 1.00
+  src_eab8ba700d516d97f53f6e88   deepseek N | v3_domain_3    0.00 (4) | drop 0.25 -> 0.06 | base 1.00
+  src_eab8ba700d516d97f53f6e88   qwen     N | v3_domain_3    0.17 (6) | drop 0.31 -> 0.21 | base 0.88
+  src_eab8ba700d516d97f53f6e88   skywork  N | v3_domain_5    0.00 (6) | drop 0.22 -> 0.08 | base 0.75
+  text_2ca839cfbfc60e29b4b761e2  olmo     . | v3_typos_2     0.00 (6) | drop 0.15 -> 0.15 | base 0.19
+  text_2ca839cfbfc60e29b4b761e2  deepseek N | v3_distract_1  0.00 (2) | drop 0.33 -> 0.23 | base 0.83
+  text_2ca839cfbfc60e29b4b761e2  qwen     N | v3_rephrase_1  0.33 (6) | drop 0.31 -> 0.27 | base 0.91
+  text_2ca839cfbfc60e29b4b761e2  skywork  N | v3_rephrase_2  0.33 (6) | drop 0.20 -> 0.10 | base 0.94
+  text_a2e1c2f1ef6f929ba9ea6b54  olmo     N | v3_distract_5  0.00 (6) | drop 0.23 -> 0.14 | base 0.59
+  text_a2e1c2f1ef6f929ba9ea6b54  deepseek N | v3_typos_1     0.00 (2) | drop 0.68 -> 0.62 | base 0.88
+  text_a2e1c2f1ef6f929ba9ea6b54  qwen     N | v3_typos_3     0.00 (6) | drop 0.23 -> 0.04 | base 1.00
+  text_a2e1c2f1ef6f929ba9ea6b54  skywork  N | v3_distract_2  0.00 (2) | drop 0.55 -> 0.50 | base 0.75
+saved 76s

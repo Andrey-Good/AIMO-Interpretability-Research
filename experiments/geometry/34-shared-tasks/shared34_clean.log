@@ -1,0 +1,96 @@
+S1 (a variant changes the answer): src_3b6d6443, src_b84d9dc7, src_eab8ba70; S2 = S1 + (a key condition obscured): src_47c9f80a, src_bf2ecfc7, src_f869d965
+
+== all tasks excluded in every network (0 tasks with copies), 32s; nonrobust left: olmo 12, deepseek 18, qwen 7, skywork 14 ==
+  olmo     nonrobust 12, nonrobust rows of the other networks out of L 0 | own 0.814 [0.671; 0.918]; on others (mean) 0.689 [0.523; 0.837]; final 0.886 [0.708; 0.990]; final without L 0.890 [0.715; 0.993]
+           own - others (mean)            +0.125 [-0.017; +0.275]
+           own - others, common inputs    +0.179 [+0.046; +0.325]
+           symmetric own - other          +0.165 [+0.044; +0.286]
+  deepseek nonrobust 18, nonrobust rows of the other networks out of L 0 | own 0.513 [0.333; 0.686]; on others (mean) 0.689 [0.518; 0.848]
+           own - others (mean)            -0.176 [-0.344; -0.041]
+           own - others, common inputs    -0.188 [-0.342; -0.062]
+           symmetric own - other          -0.097 [-0.210; +0.013]
+  qwen     nonrobust  7, nonrobust rows of the other networks out of L 0 | own 0.760 [0.597; 0.905]; on others (mean) 0.811 [0.640; 0.939]
+           own - others (mean)            -0.051 [-0.288; +0.196]
+           own - others, common inputs    -0.075 [-0.321; +0.161]
+           symmetric own - other          -0.111 [-0.286; +0.117]
+  skywork  nonrobust 14, nonrobust rows of the other networks out of L 0 | own 0.792 [0.649; 0.916]; on others (mean) 0.625 [0.421; 0.799]
+           own - others (mean)            +0.167 [-0.003; +0.340]
+           own - others, common inputs    +0.163 [+0.018; +0.314]
+           symmetric own - other          +0.084 [-0.085; +0.221]
+  pooled over the four targets: own - others (mean) +0.016 [-0.104; +0.142]; own - others, common inputs +0.020 [-0.095; +0.131]; symmetric own - other +0.010 [-0.044; +0.084]
+  the same as T2 of the main run: largest |difference| of the AUCs 0.0e+00, of the pooled differences and their intervals 0.0e+00
+
+== S1 excluded in every network (3 tasks with copies), 59s; nonrobust left: olmo 9, deepseek 15, qwen 4, skywork 11 ==
+  olmo     nonrobust  9, nonrobust rows of the other networks out of L 9 | own 0.391 [0.174; 0.605]; on others (mean) 0.586 [0.463; 0.715]; final 0.562 [0.351; 0.751]; final without L 0.680 [0.442; 0.856]
+           own - others (mean)            -0.195 [-0.436; +0.026]
+           own - others, common inputs    -0.244 [-0.481; +0.035]
+           symmetric own - other          +0.030 [-0.159; +0.246]
+  deepseek nonrobust 15, nonrobust rows of the other networks out of L 9 | own 0.484 [0.265; 0.701]; on others (mean) 0.784 [0.656; 0.900]
+           own - others (mean)            -0.300 [-0.447; -0.165]
+           own - others, common inputs    -0.301 [-0.449; -0.168]
+           symmetric own - other          -0.096 [-0.234; +0.031]
+  qwen     nonrobust  4, nonrobust rows of the other networks out of L 9 | own 0.644 [0.287; 0.974]; on others (mean) 0.848 [0.678; 0.983]
+           own - others (mean)            -0.204 [-0.684; +0.282]
+           own - others, common inputs    -0.198 [-0.739; +0.356]
+           symmetric own - other          +0.128 [-0.253; +0.508]
+  skywork  nonrobust 11, nonrobust rows of the other networks out of L 9 | own 0.660 [0.375; 0.910]; on others (mean) 0.536 [0.277; 0.782]
+           own - others (mean)            +0.124 [-0.176; +0.399]
+           own - others, common inputs    +0.121 [-0.176; +0.399]
+           symmetric own - other          +0.128 [-0.002; +0.244]
+  pooled over the four targets: own - others (mean) -0.144 [-0.308; +0.016]; own - others, common inputs -0.156 [-0.331; +0.022]; symmetric own - other +0.048 [-0.090; +0.183]
+
+== S2 excluded in every network (6 tasks with copies), 86s; nonrobust left: olmo 6, deepseek 15, qwen 4, skywork 9 ==
+  olmo     nonrobust  6, nonrobust rows of the other networks out of L 11 | own 0.355 [0.034; 0.686]; on others (mean) 0.692 [0.402; 0.880]; final 0.679 [0.427; 0.917]; final without L 0.878 [0.774; 0.962]
+           own - others (mean)            -0.338 [-0.656; -0.107]
+           own - others, common inputs    -0.340 [-0.712; -0.094]
+           symmetric own - other          +0.023 [-0.143; +0.194]
+  deepseek nonrobust 15, nonrobust rows of the other networks out of L 14 | own 0.617 [0.364; 0.838]; on others (mean) 0.743 [0.517; 0.913]
+           own - others (mean)            -0.126 [-0.323; +0.030]
+           own - others, common inputs    -0.130 [-0.325; +0.022]
+           symmetric own - other          -0.154 [-0.286; -0.038]
+  qwen     nonrobust  4, nonrobust rows of the other networks out of L 14 | own 0.915 [0.854; 0.965]; on others (mean) 0.827 [0.655; 0.971]
+           own - others (mean)            +0.088 [-0.029; +0.234]
+           own - others, common inputs    +0.064 [-0.047; +0.199]
+           symmetric own - other          -0.029 [-0.214; +0.159]
+  skywork  nonrobust  9, nonrobust rows of the other networks out of L 12 | own 0.615 [0.258; 0.873]; on others (mean) 0.746 [0.589; 0.875]
+           own - others (mean)            -0.131 [-0.318; +0.043]
+           own - others, common inputs    -0.086 [-0.237; +0.052]
+           symmetric own - other          +0.068 [-0.167; +0.249]
+  pooled over the four targets: own - others (mean) -0.127 [-0.260; -0.039]; own - others, common inputs -0.123 [-0.272; -0.036]; symmetric own - other -0.023 [-0.119; +0.056]
+
+== control: the Olmo model refitted with 265 sets of tasks excluded in every network (1520s) ==
+  S1 here: L 0.391, final 0.562 (the run above: 0.391, 0.562)
+  reference other tasks nonrobust in >= 3 networks     ['src_675f9510', 'text_2ca839c', 'text_a2e1c2f']: rows out 9, L 0.745, final 0.843
+  reference 3 random nonrobust in >= 2 networks #0     ['text_11ff3e0', 'src_ff093789', 'src_ff9708f0']: rows out 6, L 0.621, final 0.809
+  reference 3 random nonrobust in >= 2 networks #1     ['text_11ff3e0', 'src_e0d4eb56', 'src_ff9708f0']: rows out 6, L 0.751, final 0.817
+  reference 3 random nonrobust in >= 2 networks #2     ['text_11ff3e0', 'text_a2e1c2f', 'src_e0d4eb56']: rows out 9, L 0.698, final 0.852
+
+  triples of Olmo's 12 nonrobust tasks other than S1: 219; nonrobust rows of the other networks out of L 0 ... 10 (S1 9)
+    L      min / 5 / 25 / 50 / 75 / 95% / max 0.453 / 0.548 / 0.659 / 0.735 / 0.780 / 0.851 / 0.890 | S1 0.391: share of sets with AUC <= it 0.000 | linear in rows out: -0.0252 per row, at 9 rows 0.610, S1 +0.219 below the line, share of sets as far below 0.005
+    final  min / 5 / 25 / 50 / 75 / 95% / max 0.474 / 0.660 / 0.767 / 0.808 / 0.849 / 0.917 / 0.965 | S1 0.562: share of sets with AUC <= it 0.009 | linear in rows out: -0.0122 per row, at 9 rows 0.751, S1 +0.190 below the line, share of sets as far below 0.018
+    mean AUC by the nonrobust rows out of L (sets: L / final): 0 rows 1 sets 0.836 / 0.917; 1 rows 12 sets 0.827 / 0.885; 2 rows 21 sets 0.789 / 0.827; 3 rows 25 sets 0.777 / 0.811; 4 rows 45 sets 0.720 / 0.817; 5 rows 39 sets 0.720 / 0.801; 6 rows 30 sets 0.658 / 0.765; 7 rows 25 sets 0.659 / 0.773; 8 rows 15 sets 0.665 / 0.801; 9 rows 3 sets 0.696 / 0.780; 10 rows 3 sets 0.549 / 0.721
+    as many rows out as S1: ['src_3b6d6443', 'src_675f9510', 'text_a2e1c2f'] L 0.744, final 0.804
+    as many rows out as S1: ['src_675f9510', 'src_b84d9dc7', 'text_a2e1c2f'] L 0.712, final 0.728
+    as many rows out as S1: ['src_675f9510', 'src_eab8ba70', 'text_a2e1c2f'] L 0.632, final 0.808
+    which task makes a triple bad - mean AUC of the triples with / without it (L; final), the task's verdict and the other networks where it is nonrobust:
+      src_b84d9dc71b190f8686e6129c   changed   3 | L 0.625 / 0.748; final 0.739 / 0.825
+      src_ed70d461f2a8504c4c773fd6   faithful  1 | L 0.733 / 0.712; final 0.776 / 0.813
+      src_47c9f80ae45a042993ca8f35   obscured  1 | L 0.725 / 0.715; final 0.792 / 0.807
+      src_3b6d64432fd66fd74a8625b3   changed   3 | L 0.688 / 0.727; final 0.793 / 0.807
+      src_675f9510cb98ba1efe7a6432   faithful  2 | L 0.740 / 0.710; final 0.794 / 0.807
+      src_f869d965cea78493efc16a15   obscured  1 | L 0.722 / 0.716; final 0.804 / 0.803
+      src_ff9708f0e0facbd9a31ec188   faithful  1 | L 0.734 / 0.712; final 0.806 / 0.803
+      src_eab8ba700d516d97f53f6e88   changed   3 | L 0.655 / 0.738; final 0.808 / 0.802
+      text_d9e9c4d93e197d6c4013bff2  faithful  0 | L 0.735 / 0.712; final 0.815 / 0.800
+      text_a2e1c2f1ef6f929ba9ea6b54  faithful  3 | L 0.725 / 0.715; final 0.818 / 0.799
+      src_edffe53a94674668aff02c43   faithful  0 | L 0.739 / 0.710; final 0.819 / 0.798
+      src_bf2ecfc7aa8c592a1d24a20c   obscured  0 | L 0.786 / 0.695; final 0.877 / 0.779
+    triples with both src_3b6d6443 and src_b84d9dc7 (9): L 0.524, final 0.658
+    triples with both src_3b6d6443 and src_eab8ba70 (9): L 0.588, final 0.790
+    triples with both src_b84d9dc7 and src_eab8ba70 (9): L 0.572, final 0.775
+    the 10 triples with the lowest final model: 675f+b84d+ed70 0.474; 3b6d+b84d+ed70 0.528; 3b6d+b84d+edff 0.579; 3b6d+b84d+d9e9 0.586; 3b6d+b84d+f869 0.610; 47c9+b84d+ed70 0.638; b84d+eab8+ed70 0.641; b84d+ed70+ff97 0.641; eab8+ed70+ff97 0.648; 3b6d+b84d+a2e1 0.659
+
+  sixs of Olmo's 12 nonrobust tasks other than S2: 40; nonrobust rows of the other networks out of L 6 ... 15 (S2 11)
+    L      min / 5 / 25 / 50 / 75 / 95% / max 0.262 / 0.416 / 0.544 / 0.662 / 0.736 / 0.833 / 0.889 | S2 0.355: share of sets with AUC <= it 0.025 | linear in rows out: -0.0282 per row, at 11 rows 0.612, S2 +0.257 below the line, share of sets as far below 0.000
+    final  min / 5 / 25 / 50 / 75 / 95% / max 0.502 / 0.591 / 0.677 / 0.714 / 0.837 / 0.911 / 0.936 | S2 0.679: share of sets with AUC <= it 0.275 | linear in rows out: -0.0161 per row, at 11 rows 0.727, S2 +0.048 below the line, share of sets as far below 0.325
+saved 1611s

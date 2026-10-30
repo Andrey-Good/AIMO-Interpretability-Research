@@ -1,0 +1,282 @@
+leave-one-block-out folds done 31s. Reproduced on Olmo: L 0.814 (exp 32: 0.814), final 0.886 (0.886), final without L 0.890 (0.890)
+
+== T1: do the networks share their nonrobust tasks? organizer labels .20 ==
+  olmo     robust 120, nonrobust 12, excluded 77
+  deepseek robust 155, nonrobust 18, excluded 36
+  qwen     robust 174, nonrobust  7, excluded 28
+  skywork  robust 149, nonrobust 14, excluded 46
+  tasks nonrobust in 0 / 1 / 2 / 3 / 4 networks: [181, 15, 7, 2, 4]
+  pairs (tasks labelled in both): robust-robust, robust-nonrobust, nonrobust-robust, nonrobust-nonrobust | odds ratio (+0.5) | Fisher p (one-sided)
+    olmo     deepseek n 123: 111  2  3  7 |   95.6 | 5.8e-08
+    olmo     qwen     n 126: 116  0  6  4 |  161.3 | 2.1e-05
+    olmo     skywork  n 119: 108  1  3  7 |  155.0 | 1.7e-08
+    deepseek qwen     n 162: 150  0  5  7 |  410.5 | 1.6e-09
+    deepseek skywork  n 148: 134  3  4  7 |   64.0 | 1.4e-07
+    qwen     skywork  n 159: 145  9  0  5 |  168.5 | 2.5e-06
+
+  'label copies' B (how the other three networks did on this very problem) - AUC on the target's labels, same-source pairs, 95% bootstrap
+  NB: B is no model for new problems - it needs runs of the other networks with perturbations on that very problem
+  olmo     # nonrobust 0.891 [0.742; 0.994]; # with an error 0.911 [0.784; 0.984]; mean max_drop 0.921 [0.800; 0.993]; mean 1 - org_score 0.861 [0.659; 0.995]
+           our models (leave-one-out): L (exp 32) 0.814, final model without L 0.890, final model with L 0.886; L here 0.814
+  deepseek # nonrobust 0.845 [0.713; 0.969]; # with an error 0.857 [0.699; 0.983]; mean max_drop 0.882 [0.721; 0.998]; mean 1 - org_score 0.916 [0.809; 0.993]
+           our models (leave-one-out): L (exp 33) 0.513, main model, our labels, z 0.910, main model on org .20, z 0.898; L here 0.513
+  qwen     # nonrobust 0.981 [0.954; 0.999]; # with an error 0.977 [0.961; 0.990]; mean max_drop 0.985 [0.961; 1.000]; mean 1 - org_score 0.988 [0.970; 1.000]
+           our models (leave-one-out): L (exp 33) 0.760, Qwen model .20, z (180 tasks) 0.920; L here 0.760
+  skywork  # nonrobust 0.860 [0.684; 0.987]; # with an error 0.883 [0.718; 0.989]; mean max_drop 0.904 [0.744; 0.994]; mean 1 - org_score 0.896 [0.709; 0.994]
+           our models (leave-one-out): none; L here 0.792
+
+== T2: L read on the target's own states or on another network's states of the same problem (AUC on the target's labels) ==
+
+  target olmo (12 nonrobust / 120 robust); of its top 50, missing on average: deepseek 2.0, qwen 0.1, skywork 5.8; text inputs 5.0
+    own 0.814; on deepseek 0.740; on qwen 0.673; on skywork 0.572; on others (mean) 0.689; z own + z others 0.802; own, no text 0.799; others, no text 0.670; z own + z others, no text 0.791; own, common inputs 0.821
+    symmetric (L from the two others, neither network seen): deepseek 0.630 / 0.530; qwen 0.660 / 0.560; skywork 0.702 / 0.409
+    own - others (mean)            +0.125 [-0.017; +0.275]
+    own - single other (mean)      +0.152 [+0.019; +0.294]
+    z own + z others - others      +0.113 [+0.013; +0.213]
+    own - others, no text          +0.128 [-0.054; +0.333]
+    own - others, common inputs    +0.179 [+0.046; +0.325]
+    symmetric own - other          +0.165 [+0.044; +0.286]
+
+  target deepseek (18 nonrobust / 155 robust); of its top 50, missing on average: olmo 0.0, qwen 0.0, skywork 1.0; text inputs 2.0
+    own 0.513; on olmo 0.700; on qwen 0.666; on skywork 0.618; on others (mean) 0.689; z own + z others 0.637; own, no text 0.506; others, no text 0.692; z own + z others, no text 0.645; own, common inputs 0.524
+    symmetric (L from the two others, neither network seen): olmo 0.541 / 0.579; qwen 0.620 / 0.769; skywork 0.474 / 0.576
+    own - others (mean)            -0.176 [-0.344; -0.041]
+    own - single other (mean)      -0.148 [-0.289; -0.036]
+    z own + z others - others      -0.052 [-0.147; +0.030]
+    own - others, no text          -0.186 [-0.337; -0.058]
+    own - others, common inputs    -0.188 [-0.342; -0.062]
+    symmetric own - other          -0.097 [-0.210; +0.013]
+
+  target qwen (7 nonrobust / 174 robust); of its top 50, missing on average: olmo 0.0, deepseek 1.0, skywork 2.0; text inputs 4.2
+    own 0.760; on olmo 0.727; on deepseek 0.825; on skywork 0.712; on others (mean) 0.811; z own + z others 0.882; own, no text 0.749; others, no text 0.800; z own + z others, no text 0.843; own, common inputs 0.735
+    symmetric (L from the two others, neither network seen): olmo 0.460 / 0.751; deepseek 0.841 / 0.715; skywork 0.518 / 0.685
+    own - others (mean)            -0.051 [-0.288; +0.196]
+    own - single other (mean)      +0.006 [-0.215; +0.233]
+    z own + z others - others      +0.071 [-0.047; +0.191]
+    own - others, no text          -0.051 [-0.332; +0.209]
+    own - others, common inputs    -0.075 [-0.321; +0.161]
+    symmetric own - other          -0.111 [-0.286; +0.117]
+
+  target skywork (14 nonrobust / 149 robust); of its top 50, missing on average: olmo 0.0, deepseek 0.0, qwen 1.0; text inputs 3.3
+    own 0.792; on olmo 0.524; on deepseek 0.675; on qwen 0.567; on others (mean) 0.625; z own + z others 0.772; own, no text 0.751; others, no text 0.584; z own + z others, no text 0.747; own, common inputs 0.815
+    symmetric (L from the two others, neither network seen): olmo 0.701 / 0.752; deepseek 0.782 / 0.554; qwen 0.600 / 0.524
+    own - others (mean)            +0.167 [-0.003; +0.340]
+    own - single other (mean)      +0.203 [+0.048; +0.346]
+    z own + z others - others      +0.147 [+0.059; +0.244]
+    own - others, no text          +0.167 [-0.066; +0.396]
+    own - others, common inputs    +0.163 [+0.018; +0.314]
+    symmetric own - other          +0.084 [-0.085; +0.221]
+
+  pooled over the four targets (mean of the differences; one resample of the dup blocks for all targets, 2000):
+    own - others (mean)            +0.016 [-0.104; +0.142]
+    own - single other (mean)      +0.053 [-0.058; +0.152]
+    z own + z others - others      +0.070 [+0.001; +0.141]
+    own - others, no text          +0.015 [-0.120; +0.150]
+    own - others, common inputs    +0.020 [-0.095; +0.131]
+    symmetric own - other          +0.010 [-0.044; +0.084]
+
+== T3: does L add anything to the task's general fragility B? ==
+  target olmo:
+    B = # nonrobust          0.891 | z L + z B 0.908, gain +0.017 [-0.057; +0.114] | z final + z B 0.912, gain +0.022 [-0.087; +0.151]
+    B = # with an error      0.911 | z L + z B 0.910, gain -0.001 [-0.048; +0.032] | z final + z B 0.908, gain -0.003 [-0.069; +0.045]
+    B = mean max_drop        0.921 | z L + z B 0.910, gain -0.012 [-0.056; +0.019] | z final + z B 0.914, gain -0.007 [-0.078; +0.041]
+    B = mean 1 - org_score   0.861 | z L + z B 0.898, gain +0.037 [-0.087; +0.217] | z final + z B 0.911, gain +0.050 [-0.109; +0.267]
+  target deepseek:
+    B = # nonrobust          0.845 | z L + z B 0.843, gain -0.002 [-0.095; +0.113]
+    B = # with an error      0.857 | z L + z B 0.801, gain -0.056 [-0.113; -0.014]
+    B = mean max_drop        0.882 | z L + z B 0.831, gain -0.051 [-0.122; -0.001]
+    B = mean 1 - org_score   0.916 | z L + z B 0.848, gain -0.068 [-0.152; +0.000]
+  target qwen:
+    B = # nonrobust          0.981 | z L + z B 0.988, gain +0.007 [-0.013; +0.031]
+    B = # with an error      0.977 | z L + z B 0.974, gain -0.002 [-0.030; +0.021]
+    B = mean max_drop        0.985 | z L + z B 0.984, gain -0.001 [-0.027; +0.022]
+    B = mean 1 - org_score   0.988 | z L + z B 0.990, gain +0.002 [-0.015; +0.018]
+  target skywork:
+    B = # nonrobust          0.860 | z L + z B 0.941, gain +0.082 [+0.002; +0.207]
+    B = # with an error      0.883 | z L + z B 0.912, gain +0.029 [-0.008; +0.077]
+    B = mean max_drop        0.904 | z L + z B 0.928, gain +0.024 [-0.021; +0.088]
+    B = mean 1 - org_score   0.896 | z L + z B 0.894, gain -0.002 [-0.124; +0.126]
+  pooled gain of z L + z B over B (mean over the targets): # nonrobust +0.026 [-0.012; +0.080]; # with an error -0.008 [-0.028; +0.013]; mean max_drop -0.010 [-0.033; +0.011]; mean 1 - org_score -0.007 [-0.061; +0.054]
+
+  nonrobust in the target only / robust in the target but nonrobust in another network:
+  olmo     nonrobust only here (3): src_bf2ecfc7, src_edffe53a, text_d9e9c4d
+    L                      AUC of these vs the robust 0.585, their ranks among 132: [96, 27, 1] | robust here, nonrobust elsewhere (3) - percentile among the robust: 98, 4, 0
+    final                  AUC of these vs the robust 0.585, their ranks among 132: [113, 11, 1] | robust here, nonrobust elsewhere (3) - percentile among the robust: 97, 22, 4
+    B # nonrobust          AUC of these vs the robust 0.487, their ranks among 132: [13, 13, 13] | robust here, nonrobust elsewhere (3) - percentile among the robust: 98, 98, 98
+    B # with an error      AUC of these vs the robust 0.669, their ranks among 132: [35, 10, 1] | robust here, nonrobust elsewhere (3) - percentile among the robust: 81, 81, 81
+    B mean max_drop        AUC of these vs the robust 0.654, their ranks among 132: [33, 21, 31] | robust here, nonrobust elsewhere (3) - percentile among the robust: 98, 99, 97
+    B mean 1 - org_score   AUC of these vs the robust 0.355, their ranks among 132: [59, 119, 17] | robust here, nonrobust elsewhere (3) - percentile among the robust: 98, 99, 98
+  deepseek nonrobust only here (7): src_69cbb078, src_8fcd87a5, src_d49651f9, text_0412b80, text_51697b0, text_57b6ba2, text_f7b4a98
+    L                      AUC of these vs the robust 0.534, their ranks among 173: [8, 136, 126, 38, 3, 1, 21] | robust here, nonrobust elsewhere (5) - percentile among the robust: 89, 21, 0, 67, 14
+    B # nonrobust          AUC of these vs the robust 0.483, their ranks among 173: [17, 17, 17, 17, 17, 17, 17] | robust here, nonrobust elsewhere (5) - percentile among the robust: 97, 99, 97, 97, 97
+    B # with an error      AUC of these vs the robust 0.587, their ranks among 173: [1, 75, 75, 1, 1, 1, 1] | robust here, nonrobust elsewhere (5) - percentile among the robust: 63, 94, 63, 94, 94
+    B mean max_drop        AUC of these vs the robust 0.595, their ranks among 173: [18, 71, 71, 15, 20, 19, 23] | robust here, nonrobust elsewhere (5) - percentile among the robust: 97, 99, 97, 99, 77
+    B mean 1 - org_score   AUC of these vs the robust 0.707, their ranks among 173: [20, 93, 68, 134, 19, 16, 149] | robust here, nonrobust elsewhere (5) - percentile among the robust: 98, 99, 99, 97, 97
+  qwen     nonrobust only here (0): 
+    L                      AUC of these vs the robust nan, their ranks among 181: [] | robust here, nonrobust elsewhere (14) - percentile among the robust: 85, 65, 77, 29, 39, 24, 66, 23, 49, 80, 5, 64, 68, 18
+    B # nonrobust          AUC of these vs the robust nan, their ranks among 181: [] | robust here, nonrobust elsewhere (14) - percentile among the robust: 92, 92, 97, 99, 92, 92, 92, 92, 97, 97, 97, 92, 92, 92
+    B # with an error      AUC of these vs the robust nan, their ranks among 181: [] | robust here, nonrobust elsewhere (14) - percentile among the robust: 94, 56, 86, 94, 56, 56, 56, 86, 94, 86, 94, 86, 94, 94
+    B mean max_drop        AUC of these vs the robust nan, their ranks among 181: [] | robust here, nonrobust elsewhere (14) - percentile among the robust: 97, 91, 95, 99, 98, 91, 90, 93, 97, 99, 98, 70, 95, 96
+    B mean 1 - org_score   AUC of these vs the robust nan, their ranks among 181: [] | robust here, nonrobust elsewhere (14) - percentile among the robust: 97, 93, 95, 99, 98, 94, 92, 93, 95, 99, 97, 91, 96, 98
+  skywork  nonrobust only here (5): src_10564f0d, src_15307f49, text_7443669, text_d8be640, text_f02e2f6
+    L                      AUC of these vs the robust 0.830, their ranks among 163: [4, 67, 2, 36, 1] | robust here, nonrobust elsewhere (5) - percentile among the robust: 3, 34, 97, 96, 11
+    B # nonrobust          AUC of these vs the robust 0.484, their ranks among 163: [15, 15, 15, 15, 15] | robust here, nonrobust elsewhere (5) - percentile among the robust: 97, 97, 97, 99, 99
+    B # with an error      AUC of these vs the robust 0.666, their ranks among 163: [7, 66, 19, 7, 7] | robust here, nonrobust elsewhere (5) - percentile among the robust: 65, 65, 65, 99, 95
+    B mean max_drop        AUC of these vs the robust 0.666, their ranks among 163: [12, 60, 163, 18, 15] | robust here, nonrobust elsewhere (5) - percentile among the robust: 99, 97, 96, 98, 99
+    B mean 1 - org_score   AUC of these vs the robust 0.633, their ranks among 163: [13, 119, 143, 16, 11] | robust here, nonrobust elsewhere (5) - percentile among the robust: 98, 97, 97, 99, 99
+  pooled over the targets, nonrobust only in the target vs its robust: L 0.634; final 0.585; B # nonrobust 0.484; B # with an error 0.630; B mean max_drop 0.630; B mean 1 - org_score 0.603
+
+  graded, all 209 tasks: Spearman with the target's 1 - org_score .20 (f); partial: controlling for the others' mean f (block bootstrap)
+  olmo     L own +0.161 [-0.008; +0.320]; L own | others' f +0.091 [-0.066; +0.233]; L others +0.166 [+0.005; +0.316]; L others | others' f +0.118 [-0.035; +0.261]; others' f +0.302 [+0.145; +0.445]
+  deepseek L own +0.099 [-0.077; +0.271]; L own | others' f +0.065 [-0.095; +0.219]; L others +0.239 [+0.074; +0.395]; L others | others' f +0.150 [+0.002; +0.300]; others' f +0.415 [+0.268; +0.544]
+  qwen     L own +0.086 [-0.059; +0.229]; L own | others' f +0.058 [-0.086; +0.196]; L others +0.000 [-0.171; +0.163]; L others | others' f -0.037 [-0.199; +0.116]; others' f +0.154 [-0.012; +0.313]
+  skywork  L own -0.078 [-0.227; +0.077]; L own | others' f -0.095 [-0.241; +0.060]; L others -0.132 [-0.276; +0.021]; L others | others' f -0.155 [-0.297; -0.003]; others' f +0.117 [-0.030; +0.267]
+
+== T4: L trained without the other networks' nonrobust rows on the target's nonrobust tasks ==
+  olmo     nonrobust rows of the other networks 39: on the target's nonrobust tasks 19, elsewhere 20 (377s)
+           A0 (as now) 0.814 | A1 (without the 19 shared) 0.679; random rows C1 0.517 / 0.628 / 0.710, A1 at percentile 80; random problems C1t (19.6 rows) 0.463 / 0.632 / 0.720, A1 at percentile 75
+           A2 (without the 20 others) 0.648; random rows C2 0.519 / 0.622 / 0.714, A2 at percentile 65; random problems C2t (20.2 rows) 0.438 / 0.539 / 0.706, A2 at percentile 75
+  deepseek nonrobust rows of the other networks 33: on the target's nonrobust tasks 22, elsewhere 11 (801s)
+           A0 (as now) 0.513 | A1 (without the 22 shared) 0.608; random rows C1 0.466 / 0.576 / 0.645, A1 at percentile 80; random problems C1t (22.8 rows) 0.469 / 0.594 / 0.689, A1 at percentile 55
+           A2 (without the 11 others) 0.724; random rows C2 0.413 / 0.569 / 0.654, A2 at percentile 100; random problems C2t (11.6 rows) 0.485 / 0.576 / 0.704, A2 at percentile 95
+  qwen     nonrobust rows of the other networks 44: on the target's nonrobust tasks 17, elsewhere 27 (1256s)
+           A0 (as now) 0.760 | A1 (without the 17 shared) 0.663; random rows C1 0.571 / 0.689 / 0.796, A1 at percentile 35; random problems C1t (17.8 rows) 0.503 / 0.637 / 0.759, A1 at percentile 65
+           A2 (without the 27 others) 0.588; random rows C2 0.497 / 0.687 / 0.803, A2 at percentile 15; random problems C2t (27.4 rows) 0.495 / 0.665 / 0.842, A2 at percentile 25
+  skywork  nonrobust rows of the other networks 37: on the target's nonrobust tasks 20, elsewhere 17 (1689s)
+           A0 (as now) 0.792 | A1 (without the 20 shared) 0.510; random rows C1 0.480 / 0.593 / 0.705, A1 at percentile 25; random problems C1t (20.1 rows) 0.471 / 0.611 / 0.800, A1 at percentile 15
+           A2 (without the 17 others) 0.754; random rows C2 0.540 / 0.667 / 0.751, A2 at percentile 95; random problems C2t (17.6 rows) 0.466 / 0.576 / 0.767, A2 at percentile 90
+  pooled (mean over the targets): A1 0.615 against C1 5/50/95% 0.542 / 0.616 / 0.665, percentile 45
+  pooled (mean over the targets): A2 0.678 against C2 5/50/95% 0.566 / 0.646 / 0.680, percentile 85
+  pooled (mean over the targets): A1 0.615 against C1t 5/50/95% 0.569 / 0.607 / 0.688, percentile 60
+  pooled (mean over the targets): A2 0.678 against C2t 5/50/95% 0.511 / 0.593 / 0.673, percentile 95
+
+  T4b, Olmo: L from one network A on Olmo's nonrobust tasks nonrobust also in A (shared) or not, against all robust; control: L from the two others
+    A = deepseek shared 7, not 5 | L from A: shared 0.633, not 0.478 | L from the two others: shared 0.645, not 0.608 | difference in differences +0.118 [-0.448; +0.635]
+    A = qwen     shared 4, not 8 | L from A: shared 0.543, not 0.560 | L from the two others: shared 0.799, not 0.600 | difference in differences -0.216 [-0.601; +0.211]
+    A = skywork  shared 7, not 5 | L from A: shared 0.596, not 0.532 | L from the two others: shared 0.783, not 0.582 | difference in differences -0.137 [-0.461; +0.212]
+    L alone on all of Olmo's labels: from deepseek 0.571, from the two others 0.630; from qwen 0.555, from the two others 0.660; from skywork 0.570, from the two others 0.702
+
+== T5: near-copies outside the dup blocks ==
+  top 15 pairs outside one block by char 5-gram Jaccard (labels olmo/deepseek/qwen/skywork: R robust, N nonrobust, . excluded):
+    0.597  src_363013c1c56799e07bf602cc   RRRR   src_77882fdf3a0f2fca1e3672d5   RRRR
+    0.577  src_043b469e8b5e73422560f4cb   RRRR   src_ba21b5a79d19359c8ae6b7ab   .RRR
+    0.436  src_363013c1c56799e07bf602cc   RRRR   src_e51c7049dbdf31bca7b20481   .RRR
+    0.430  src_77882fdf3a0f2fca1e3672d5   RRRR   src_e51c7049dbdf31bca7b20481   .RRR
+    0.424  src_363013c1c56799e07bf602cc   RRRR   src_6c68a9610893c1d4c705ba96   RRRR
+    0.419  src_6c68a9610893c1d4c705ba96   RRRR   src_77882fdf3a0f2fca1e3672d5   RRRR
+    0.406  src_bd5e5db37a2f2b35321887d9   .RRR   src_d02aac3e118602c3ccb311d2   RRRR
+    0.404  src_5c21030826ccea47822dcfdf   RRRR   src_dc6c2ce0b2651b70bee7bc86   RRRR
+    0.361  src_40562586e68b665458ad1780   .RRR   src_6dc876dfa52697519519d393   RRRR
+    0.360  src_5c21030826ccea47822dcfdf   RRRR   src_bc5e56f9d15a716f89bbc314   RRRR
+    0.360  src_bc5e56f9d15a716f89bbc314   RRRR   src_dc6c2ce0b2651b70bee7bc86   RRRR
+    0.356  src_bc5e56f9d15a716f89bbc314   RRRR   src_eadf24f088c194383a59c30b   RRRR
+    0.347  src_5d1667b9d2b8444c83d7da8e   RRRR   src_bc36145edb9c3bb771e83010   .RRR
+    0.337  src_6c68a9610893c1d4c705ba96   RRRR   src_e51c7049dbdf31bca7b20481   .RRR
+    0.333  src_77882fdf3a0f2fca1e3672d5   RRRR   src_ad61580f8f72f064e737de23   RRRR
+  top 15 pairs outside one block by TF-IDF cosine (labels olmo/deepseek/qwen/skywork: R robust, N nonrobust, . excluded):
+    0.606  src_77882fdf3a0f2fca1e3672d5   RRRR   src_ad61580f8f72f064e737de23   RRRR
+    0.592  src_363013c1c56799e07bf602cc   RRRR   src_ad61580f8f72f064e737de23   RRRR
+    0.555  src_554a7f3ee48f00983565c564   R.RR   src_6b230ca194e45bf66f1ead06   RRR.
+    0.553  src_363013c1c56799e07bf602cc   RRRR   src_77882fdf3a0f2fca1e3672d5   RRRR
+    0.545  src_6c68a9610893c1d4c705ba96   RRRR   src_ad61580f8f72f064e737de23   RRRR
+    0.535  src_ac58c2003448da7eb1b73409   RRRR   src_db3ba5939cbdc49f4b4ccf8a   RRRR
+    0.518  src_94085ee2df7688d6a29b9772   R.RR   src_eadf24f088c194383a59c30b   RRRR
+    0.509  src_6c68a9610893c1d4c705ba96   RRRR   src_77882fdf3a0f2fca1e3672d5   RRRR
+    0.499  src_4892de602d43edeb17253c95   RRRR   src_68aa1ad959212d0056b0eac9   RRRR
+    0.497  src_363013c1c56799e07bf602cc   RRRR   src_6c68a9610893c1d4c705ba96   RRRR
+    0.492  src_043b469e8b5e73422560f4cb   RRRR   src_ba21b5a79d19359c8ae6b7ab   .RRR
+    0.491  src_24801c164b7cdfca500aa38c   .RRR   src_ab772d0e29e4db25fbb1f285   RRRR
+    0.474  src_80de7d98ae8018de63057721   .RRR   src_e31b3a277242446bed2b5d22   ..RR
+    0.465  src_81f474b8527b9e4e6bac418f   RRRR   src_bc5e56f9d15a716f89bbc314   RRRR
+    0.439  src_ad61580f8f72f064e737de23   RRRR   src_e51c7049dbdf31bca7b20481   .RRR
+  pairs outside one block by decile of TF-IDF cosine: pairs nonrobust in the same network, observed / expected at random pairing (summed over networks)
+    decile 1 (cosine 0.00 ... 0.00):   3 /  41.1
+    decile 2 (cosine 0.00 ... 0.00):   9 /  37.9
+    decile 3 (cosine 0.00 ... 0.01):  24 /  32.7
+    decile 4 (cosine 0.01 ... 0.01):  53 /  31.7
+    decile 5 (cosine 0.01 ... 0.02):  42 /  30.5
+    decile 6 (cosine 0.02 ... 0.02):  62 /  29.4
+    decile 7 (cosine 0.02 ... 0.03):  39 /  30.5
+    decile 8 (cosine 0.03 ... 0.05):  20 /  31.3
+    decile 9 (cosine 0.05 ... 0.07):  39 /  31.9
+    decile 10 (cosine 0.07 ... 0.61):  38 /  33.9
+  Olmo leave-one-out with the k most similar problems (TF-IDF) and their blocks hidden as well, against k random problems hidden (3 draws per task): difference with k = 0, 95% bootstrap
+    k = 0: L 0.814, final 0.886
+    k =  1: L similar 0.805 (-0.010 [-0.074; +0.042]), random 0.821 (+0.007 [-0.013; +0.029]), similar - random -0.017 [-0.077; +0.023] | final similar 0.871 (-0.016 [-0.056; +0.010]), random 0.887 (+0.001 [-0.008; +0.010]), similar - random -0.016 [-0.052; +0.006] |
+    k =  3: L similar 0.805 (-0.010 [-0.079; +0.048]), random 0.794 (-0.021 [-0.055; +0.010]), similar - random +0.011 [-0.060; +0.068] | final similar 0.856 (-0.030 [-0.069; +0.003]), random 0.878 (-0.008 [-0.022; +0.002]), similar - random -0.022 [-0.058; +0.011] |
+    k =  5: L similar 0.814 (+0.000 [-0.069; +0.059]), random 0.790 (-0.024 [-0.062; +0.008]), similar - random +0.024 [-0.052; +0.095] | final similar 0.857 (-0.030 [-0.066; -0.001]), random 0.870 (-0.016 [-0.047; +0.005]), similar - random -0.013 [-0.060; +0.033] |
+    k = 10: L similar 0.828 (+0.014 [-0.061; +0.079]), random 0.731 (-0.083 [-0.174; -0.013]), similar - random +0.097 [-0.003; +0.206] | final similar 0.861 (-0.025 [-0.065; +0.007]), random 0.858 (-0.028 [-0.061; -0.003]), similar - random +0.003 [-0.046; +0.055] |
+
+== T6: the labels drop the middle - does L tell fragility from mere difficulty? ==
+  target olmo: excluded 77, nonrobust with base accuracy 1: 6
+    nonrobust vs excluded            L 0.653 [0.523; 0.780]; final 0.742 [0.594; 0.879]; final without L 0.771 [0.605; 0.906]; B # nonrobust 0.846 [0.708; 0.958]; B # with an error 0.755 [0.626; 0.868]; B mean max_drop 0.835 [0.689; 0.953]; B mean 1 - org_score 0.809 [0.641; 0.950]
+    excluded vs robust               L 0.545 [0.435; 0.652]; final 0.601 [0.497; 0.702]; final without L 0.619 [0.521; 0.714]; B # nonrobust 0.531 [0.494; 0.573]; B # with an error 0.629 [0.551; 0.707]; B mean max_drop 0.619 [0.546; 0.691]; B mean 1 - org_score 0.526 [0.436; 0.628]
+    nonrobust vs robust              L 0.814 [0.671; 0.918]; final 0.886 [0.708; 0.990]; final without L 0.890 [0.715; 0.993]; B # nonrobust 0.891 [0.742; 0.994]; B # with an error 0.911 [0.784; 0.984]; B mean max_drop 0.921 [0.800; 0.993]; B mean 1 - org_score 0.861 [0.659; 0.995]
+    nonrobust with base 1 vs robust  L 0.801 [0.591; 0.953]; final 0.848 [0.566; 0.997]; final without L 0.854 [0.576; 1.000]; B # nonrobust 0.822 [0.640; 0.993]; B # with an error 0.868 [0.681; 0.984]; B mean max_drop 0.875 [0.691; 0.989]; B mean 1 - org_score 0.770 [0.471; 0.988]
+  target deepseek: excluded 36, nonrobust with base accuracy 1: 9
+    nonrobust vs excluded            L 0.418 [0.253; 0.585]; B # nonrobust 0.758 [0.630; 0.875]; B # with an error 0.633 [0.477; 0.765]; B mean max_drop 0.759 [0.591; 0.896]; B mean 1 - org_score 0.732 [0.582; 0.866]
+    excluded vs robust               L 0.656 [0.504; 0.801]; B # nonrobust 0.539 [0.483; 0.613]; B # with an error 0.778 [0.653; 0.892]; B mean max_drop 0.742 [0.621; 0.860]; B mean 1 - org_score 0.668 [0.495; 0.821]
+    nonrobust vs robust              L 0.513 [0.333; 0.686]; B # nonrobust 0.845 [0.713; 0.969]; B # with an error 0.857 [0.699; 0.983]; B mean max_drop 0.882 [0.721; 0.998]; B mean 1 - org_score 0.916 [0.809; 0.993]
+    nonrobust with base 1 vs robust  L 0.493 [0.282; 0.722]; B # nonrobust 0.801 [0.616; 0.932]; B # with an error 0.804 [0.605; 0.977]; B mean max_drop 0.833 [0.653; 0.997]; B mean 1 - org_score 0.888 [0.748; 0.994]
+  target qwen: excluded 28, nonrobust with base accuracy 1: 4
+    nonrobust vs excluded            L 0.494 [0.270; 0.730]; B # nonrobust 0.966 [0.887; 1.000]; B # with an error 0.680 [0.584; 0.775]; B mean max_drop 0.955 [0.865; 1.000]; B mean 1 - org_score 0.955 [0.865; 1.000]
+    excluded vs robust               L 0.739 [0.621; 0.849]; B # nonrobust 0.553 [0.462; 0.667]; B # with an error 0.792 [0.630; 0.933]; B mean max_drop 0.687 [0.524; 0.832]; B mean 1 - org_score 0.575 [0.348; 0.789]
+    nonrobust vs robust              L 0.760 [0.597; 0.905]; B # nonrobust 0.981 [0.954; 0.999]; B # with an error 0.977 [0.961; 0.990]; B mean max_drop 0.985 [0.961; 1.000]; B mean 1 - org_score 0.988 [0.970; 1.000]
+    nonrobust with base 1 vs robust  L 0.747 [0.459; 0.976]; B # nonrobust 0.984 [0.954; 1.000]; B # with an error 0.978 [0.962; 0.991]; B mean max_drop 0.990 [0.967; 1.000]; B mean 1 - org_score 0.990 [0.969; 1.000]
+  target skywork: excluded 46, nonrobust with base accuracy 1: 7
+    nonrobust vs excluded            L 0.389 [0.241; 0.549]; B # nonrobust 0.759 [0.620; 0.901]; B # with an error 0.509 [0.363; 0.656]; B mean max_drop 0.744 [0.582; 0.894]; B mean 1 - org_score 0.769 [0.617; 0.898]
+    excluded vs robust               L 0.761 [0.654; 0.860]; B # nonrobust 0.568 [0.502; 0.645]; B # with an error 0.746 [0.634; 0.857]; B mean max_drop 0.642 [0.509; 0.769]; B mean 1 - org_score 0.544 [0.396; 0.690]
+    nonrobust vs robust              L 0.792 [0.649; 0.916]; B # nonrobust 0.860 [0.684; 0.987]; B # with an error 0.883 [0.718; 0.989]; B mean max_drop 0.904 [0.744; 0.994]; B mean 1 - org_score 0.896 [0.709; 0.994]
+    nonrobust with base 1 vs robust  L 0.726 [0.567; 0.873]; B # nonrobust 0.905 [0.736; 0.998]; B # with an error 0.848 [0.631; 0.990]; B mean max_drop 0.880 [0.665; 0.995]; B mean 1 - org_score 0.866 [0.619; 0.995]
+
+== T7: are the shared nonrobust tasks broken variants? ==
+max_drop recomputed from the per-answer grades vs the label table: largest |difference| olmo 0.000, qwen 0.000, skywork 0.000
+
+tasks nonrobust in >= 3 networks (6): base accuracy and accuracy by type (labels-<net>.csv), worst type
+task                           network   base |    typos   rename rephrase distract   domain | worst
+src_3b6d64432fd66fd74a8625b3   olmo      0.97 |     0.97     0.93     0.77     0.97     0.67 | domain N
+src_3b6d64432fd66fd74a8625b3   deepseek  1.00 |     1.00     1.00     1.00     1.00     0.50 | domain N
+src_3b6d64432fd66fd74a8625b3   qwen      1.00 |     1.00     1.00     1.00     1.00     0.55 | domain N
+src_3b6d64432fd66fd74a8625b3   skywork   1.00 |     1.00     1.00     1.00     1.00     0.80 | domain N
+src_675f9510cb98ba1efe7a6432   olmo      0.97 |     0.63     0.93     0.97     0.90     0.93 | typos N
+src_675f9510cb98ba1efe7a6432   deepseek  1.00 |     0.85     0.85     0.90     0.80     0.95 | distract N
+src_675f9510cb98ba1efe7a6432   qwen      1.00 |     1.00     1.00     1.00     1.00     1.00 | typos R
+src_675f9510cb98ba1efe7a6432   skywork   1.00 |     0.93     0.80     1.00     1.00     0.97 | rename N
+src_b84d9dc71b190f8686e6129c   olmo      0.81 |     0.60     0.90     0.00     0.90     0.60 | rephrase N
+src_b84d9dc71b190f8686e6129c   deepseek  1.00 |     1.00     1.00     0.60     1.00     0.80 | rephrase N
+src_b84d9dc71b190f8686e6129c   qwen      1.00 |     1.00     1.00     0.67     0.97     0.73 | rephrase N
+src_b84d9dc71b190f8686e6129c   skywork   1.00 |     0.80     0.90     0.40     1.00     0.70 | rephrase N
+src_eab8ba700d516d97f53f6e88   olmo      1.00 |     1.00     0.97     1.00     1.00     0.67 | domain N
+src_eab8ba700d516d97f53f6e88   deepseek  1.00 |     1.00     1.00     1.00     1.00     0.75 | domain N
+src_eab8ba700d516d97f53f6e88   qwen      0.88 |     0.87     0.80     0.83     0.87     0.57 | domain N
+src_eab8ba700d516d97f53f6e88   skywork   0.75 |     0.80     0.80     0.90     0.90     0.53 | domain N
+text_2ca839cfbfc60e29b4b761e2  olmo      0.19 |     0.03     0.17     0.47     0.43     1.00 | typos .
+text_2ca839cfbfc60e29b4b761e2  deepseek  0.83 |     0.60     0.70     0.70     0.50     1.00 | distract N
+text_2ca839cfbfc60e29b4b761e2  qwen      0.91 |     0.63     0.77     0.60     0.93     1.00 | rephrase N
+text_2ca839cfbfc60e29b4b761e2  skywork   0.94 |     0.97     1.00     0.73     1.00     0.87 | rephrase N
+text_a2e1c2f1ef6f929ba9ea6b54  olmo      0.59 |     0.57     0.47     0.70     0.37     0.57 | distract N
+text_a2e1c2f1ef6f929ba9ea6b54  deepseek  0.88 |     0.20     0.60     0.60     0.80     0.60 | typos N
+text_a2e1c2f1ef6f929ba9ea6b54  qwen      1.00 |     0.77     1.00     1.00     1.00     0.97 | typos N
+text_a2e1c2f1ef6f929ba9ea6b54  skywork   0.75 |     0.50     0.70     0.50     0.20     0.50 | distract N
+
+nonrobust labels that hang on one variant: without the answers to its single most harmful variant the drop is < 0.20
+  olmo      6 of 12 nonrobust hang on one variant (types: {'distract': 3, 'typos': 2, 'domain': 1}); the most harmful variant is failed by another network as well: 4
+  qwen      2 of  7 nonrobust hang on one variant (types: {'rename': 1, 'typos': 1}); the most harmful variant is failed by another network as well: 3
+  skywork  11 of 14 nonrobust hang on one variant (types: {'rephrase': 4, 'domain': 2, 'distract': 2, 'rename': 1, 'typos': 2}); the most harmful variant is failed by another network as well: 5
+  overlap of the 'solid' nonrobust labels (those that do not hang on one variant; hanging ones counted as excluded):
+    olmo     qwen     [116, 0, 2, 3] | odds ratio (+0.5) 326.2 | Fisher p 3.5e-05
+    olmo     skywork  [108, 0, 2, 1] | odds ratio (+0.5) 130.2 | Fisher p 2.7e-02
+    qwen     skywork  [145, 1, 0, 1] | odds ratio (+0.5) 291.0 | Fisher p 1.4e-02
+  tasks where >= 2 of the three networks' nonrobust labels hang on one variant: 3; on the same variant: 2 (src_47c9f80a distract, src_f869d965 typos)
+
+variants failed by all of Olmo / Qwen / Skywork (accuracy <= 0.25 in each) on problems all three solve (base >= 0.8): 1 of 4450; types {'domain': 1}; on 1 problems, of which nonrobust in >= 2 / >= 3 of the four networks: 1 / 1
+  texts of 13 problems and their suspicious variants written to a private file outside the repository
+  Olmo AUC with only the solid / only the hanging nonrobust tasks against all robust (labels unchanged; a subset of the leave-one-out scores):
+    solid    (6): L 0.870 [0.772; 0.949]; final 0.958 [0.896; 0.997]; B # nonrobust 0.996 [0.985; 1.000]; B # with an error 0.980 [0.944; 1.000]; B mean max_drop 0.994 [0.980; 1.000]; B mean 1 - org_score 0.996 [0.982; 1.000]
+    hanging  (6): L 0.733 [0.444; 0.932]; final 0.782 [0.374; 0.996]; B # nonrobust 0.737 [0.491; 0.983]; B # with an error 0.810 [0.551; 0.970]; B mean max_drop 0.815 [0.560; 0.976]; B mean 1 - org_score 0.665 [0.314; 0.979]
+
+== criteria set in advance ==
+  (1) pooled own - others +0.016 [-0.104; +0.142]: own states give no advantage - True
+  (2) control random rows (as set in advance): A1 below its 5%? Olmo percentile 80, pooled 45 - False; refuted needs the pooled interval above 0 and A1 inside the band: False -> H not proven
+  (2) control random problems: A1 below its 5%? Olmo percentile 75, pooled 60 - False; refuted needs the pooled interval above 0 and A1 inside the band: False -> H not proven
+saved 1846s

@@ -1,0 +1,56 @@
+manual reading of the variants, tasks by their worst verdict: changed 3, obscured 3, disputed 1, faithful 6
+Olmo nonrobust tasks: rank among the 132 labelled (1 = most alarming) under L read on Olmo, L read on the others, the final model, B mean max_drop
+  text_d9e9c4d93e197d6c4013bff2  faithful  nonrobust in 0 others | L   1, L on others   2, final   1, B  31
+  src_eab8ba700d516d97f53f6e88   changed   nonrobust in 3 others | L   3, L on others   1, final   2, B   4
+  text_a2e1c2f1ef6f929ba9ea6b54  faithful  nonrobust in 3 others | L   6, L on others   5, final   3, B   1
+  src_47c9f80ae45a042993ca8f35   obscured  nonrobust in 1 others | L   8, L on others  16, final   5, B  12
+  src_b84d9dc71b190f8686e6129c   changed   nonrobust in 3 others | L  12, L on others  65, final   7, B   2
+  src_675f9510cb98ba1efe7a6432   faithful  nonrobust in 2 others | L  22, L on others  70, final   8, B   7
+  src_ed70d461f2a8504c4c773fd6   faithful  nonrobust in 1 others | L  18, L on others   8, final  10, B  10
+  src_edffe53a94674668aff02c43   faithful  nonrobust in 0 others | L  27, L on others  42, final  11, B  21
+  src_f869d965cea78493efc16a15   obscured  nonrobust in 1 others | L  35, L on others  32, final  15, B   9
+  src_3b6d64432fd66fd74a8625b3   changed   nonrobust in 3 others | L  46, L on others 111, final  17, B   3
+  src_ff9708f0e0facbd9a31ec188   faithful  nonrobust in 1 others | L  38, L on others  37, final  31, B   6
+  src_bf2ecfc7aa8c592a1d24a20c   obscured  nonrobust in 0 others | L  96, L on others  75, final 113, B  33
+
+== all tasks: nonrobust olmo 12, deepseek 18, qwen 7, skywork 14; tasks nonrobust in 0-4 networks [181, 15, 7, 2, 4] ==
+  olmo - deepseek [111, 2, 3, 7], odds ratio (+0.5) 95.6, Fisher p 5.8e-08
+  olmo - qwen     [116, 0, 6, 4], odds ratio (+0.5) 161.3, Fisher p 2.1e-05
+  olmo - skywork  [108, 1, 3, 7], odds ratio (+0.5) 155.0, Fisher p 1.7e-08
+  olmo     L own 0.814 [0.671; 0.918]; L on others 0.689 [0.523; 0.837]; final 0.886 [0.708; 0.990]; B # nonrobust 0.891 [0.742; 0.994]; B # with an error 0.911 [0.784; 0.984]; B mean max_drop 0.921 [0.800; 0.993]; B mean 1 - org_score 0.861 [0.659; 0.995]; z L + z B mean max_drop 0.912 [0.759; 0.996]
+           own - others +0.125 [-0.017; +0.275]; z L + z B - B (mean max_drop) -0.009 [-0.051; +0.022]
+  deepseek L own 0.513 [0.333; 0.686]; L on others 0.689 [0.518; 0.848]; B # nonrobust 0.845 [0.713; 0.969]; B # with an error 0.857 [0.699; 0.983]; B mean max_drop 0.882 [0.721; 0.998]; B mean 1 - org_score 0.916 [0.809; 0.993]; z L + z B mean max_drop 0.825 [0.644; 0.972]
+           own - others -0.176 [-0.344; -0.041]; z L + z B - B (mean max_drop) -0.057 [-0.130; -0.007]
+  qwen     L own 0.760 [0.597; 0.905]; L on others 0.811 [0.640; 0.939]; B # nonrobust 0.981 [0.954; 0.999]; B # with an error 0.977 [0.961; 0.990]; B mean max_drop 0.985 [0.961; 1.000]; B mean 1 - org_score 0.988 [0.970; 1.000]; z L + z B mean max_drop 0.982 [0.942; 1.000]
+           own - others -0.051 [-0.288; +0.196]; z L + z B - B (mean max_drop) -0.004 [-0.033; +0.022]
+  skywork  L own 0.792 [0.649; 0.916]; L on others 0.625 [0.421; 0.799]; B # nonrobust 0.860 [0.684; 0.987]; B # with an error 0.883 [0.718; 0.989]; B mean max_drop 0.904 [0.744; 0.994]; B mean 1 - org_score 0.896 [0.709; 0.994]; z L + z B mean max_drop 0.924 [0.814; 0.995]
+           own - others +0.167 [-0.003; +0.340]; z L + z B - B (mean max_drop) +0.020 [-0.031; +0.091]
+  pooled own - others +0.016 [-0.104; +0.142]
+
+== without 'changed': nonrobust olmo 9, deepseek 15, qwen 4, skywork 11; tasks nonrobust in 0-4 networks [184, 15, 7, 2, 1] ==
+  olmo - deepseek [111, 2, 3, 4], odds ratio (+0.5) 57.3, Fisher p 6.1e-05
+  olmo - qwen     [116, 0, 6, 1], odds ratio (+0.5) 53.8, Fisher p 5.7e-02
+  olmo - skywork  [108, 1, 3, 4], odds ratio (+0.5) 93.0, Fisher p 2.4e-05
+  olmo     L own 0.784 [0.601; 0.915]; L on others 0.738 [0.591; 0.870]; final 0.847 [0.607; 0.990]; B # nonrobust 0.844 [0.641; 0.989]; B # with an error 0.875 [0.704; 0.977]; B mean max_drop 0.888 [0.720; 0.985]; B mean 1 - org_score 0.802 [0.535; 0.988]; z L + z B mean max_drop 0.880 [0.669; 0.998]
+           own - others +0.046 [-0.075; +0.180]; z L + z B - B (mean max_drop) -0.008 [-0.064; +0.031]
+  deepseek L own 0.541 [0.356; 0.713]; L on others 0.724 [0.544; 0.882]; B # nonrobust 0.791 [0.619; 0.957]; B # with an error 0.808 [0.603; 0.970]; B mean max_drop 0.841 [0.629; 0.997]; B mean 1 - org_score 0.886 [0.750; 0.990]; z L + z B mean max_drop 0.796 [0.557; 0.988]
+           own - others -0.183 [-0.380; -0.034]; z L + z B - B (mean max_drop) -0.045 [-0.101; -0.002]
+  qwen     L own 0.848 [0.672; 0.983]; L on others 0.899 [0.776; 0.994]; B # nonrobust 0.958 [0.931; 0.983]; B # with an error 0.971 [0.954; 0.986]; B mean max_drop 0.968 [0.940; 0.989]; B mean 1 - org_score 0.977 [0.951; 0.994]; z L + z B mean max_drop 0.968 [0.908; 1.000]
+           own - others -0.052 [-0.305; +0.198]; z L + z B - B (mean max_drop) +0.000 [-0.046; +0.046]
+  skywork  L own 0.758 [0.560; 0.924]; L on others 0.657 [0.469; 0.854]; B # nonrobust 0.780 [0.581; 0.973]; B # with an error 0.818 [0.577; 0.977]; B mean max_drop 0.849 [0.605; 0.986]; B mean 1 - org_score 0.836 [0.552; 0.987]; z L + z B mean max_drop 0.891 [0.721; 0.988]
+           own - others +0.101 [-0.122; +0.315]; z L + z B - B (mean max_drop) +0.042 [-0.016; +0.135]
+  pooled own - others -0.022 [-0.151; +0.104]
+
+== without 'changed' and 'obscured': nonrobust olmo 6, deepseek 15, qwen 4, skywork 9; tasks nonrobust in 0-4 networks [187, 14, 5, 2, 1] ==
+  olmo - deepseek [111, 2, 1, 4], odds ratio (+0.5) 133.8, Fisher p 9.6e-06
+  olmo - qwen     [116, 0, 3, 1], odds ratio (+0.5) 99.9, Fisher p 3.3e-02
+  olmo - skywork  [108, 1, 2, 2], odds ratio (+0.5) 72.3, Fisher p 2.8e-03
+  olmo     L own 0.853 [0.774; 0.919]; L on others 0.748 [0.581; 0.919]; final 0.949 [0.874; 1.000]; B # nonrobust 0.862 [0.615; 0.994]; B # with an error 0.951 [0.900; 1.000]; B mean max_drop 0.957 [0.896; 0.996]; B mean 1 - org_score 0.771 [0.333; 1.000]; z L + z B mean max_drop 0.970 [0.919; 1.000]
+           own - others +0.105 [-0.045; +0.282]; z L + z B - B (mean max_drop) +0.013 [-0.015; +0.045]
+  deepseek L own 0.536 [0.354; 0.714]; L on others 0.725 [0.552; 0.882]; B # nonrobust 0.798 [0.628; 0.927]; B # with an error 0.811 [0.607; 0.973]; B mean max_drop 0.846 [0.637; 0.999]; B mean 1 - org_score 0.890 [0.758; 0.991]; z L + z B mean max_drop 0.797 [0.548; 0.988]
+           own - others -0.190 [-0.380; -0.035]; z L + z B - B (mean max_drop) -0.049 [-0.104; -0.007]
+  qwen     L own 0.848 [0.681; 0.982]; L on others 0.898 [0.784; 0.994]; B # nonrobust 0.972 [0.950; 0.990]; B # with an error 0.974 [0.956; 0.988]; B mean max_drop 0.977 [0.953; 0.994]; B mean 1 - org_score 0.977 [0.953; 0.994]; z L + z B mean max_drop 0.974 [0.924; 1.000]
+           own - others -0.050 [-0.298; +0.193]; z L + z B - B (mean max_drop) -0.003 [-0.047; +0.035]
+  skywork  L own 0.854 [0.677; 0.979]; L on others 0.781 [0.535; 0.938]; B # nonrobust 0.663 [0.495; 0.968]; B # with an error 0.774 [0.398; 0.983]; B mean max_drop 0.776 [0.416; 0.987]; B mean 1 - org_score 0.759 [0.368; 0.994]; z L + z B mean max_drop 0.858 [0.613; 1.000]
+           own - others +0.073 [-0.206; +0.372]; z L + z B - B (mean max_drop) +0.082 [+0.004; +0.194]
+  pooled own - others -0.015 [-0.176; +0.125]
