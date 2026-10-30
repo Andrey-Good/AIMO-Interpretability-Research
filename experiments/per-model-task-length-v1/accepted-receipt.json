@@ -1,0 +1,73 @@
+{
+  "experiment_id": "per-model-task-length-v1",
+  "recorded_at_utc": "2026-10-06T12:30:42.553041+00:00",
+  "local_status": "ACCEPTED_WITH_LIMITS",
+  "acceptance_authority": "root acceptance following fresh independent POST review",
+  "review": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\experiments\\per-model-task-length-v1\\final-independent-review.md",
+    "sha256": "2b931d71a9fdcd7623ebca77a6ede14afb0002f87624c98688d6978d9c0d8845",
+    "decision": "ACCEPT_WITH_LIMITS"
+  },
+  "reviewed_post": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\per-model-task-length-v1\\post-packet.json",
+    "sha256": "a495f5146ce33983d1df137ae6e6fef876c933c49894baba666b8620d147bdea",
+    "unchanged": true
+  },
+  "reviewed_result": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\experiments\\per-model-task-length-v1\\result.json",
+    "sha256": "7a9d743b7e809210c55ee9254344d8d062b17ee3330dddbe340a1b6a1f46d145",
+    "unchanged": true,
+    "status_fields_are_frozen_pre_acceptance_snapshot": true
+  },
+  "approved_pre_packet_sha256": "fdd6eea8a275ffb05aeef923d26b07c84fe9ced4af1dde504eed84dbe995d2a6",
+  "source_sha256": {
+    "research/per_model_task_length__support.py": "9092f30026076d73187d6c61ee0030900867f2f418ae67875b7fb2dad90327cc",
+    "research/per_model_task_length_experiment.py": "1fee4870696c6df32c272fafdfa046513f3b2edb04a8656d3a863a79ca6e633a",
+    "research/per_model_task_length_features.py": "dc30a56cebd0e3774b47590aa7317d0258f91e865a57b070ccf2d4468c1d4c55",
+    "research/per_model_task_length_predictor.py": "5f4e7e6d9f1f62c096a7c3dc93eee0e674212b845dfec0cd863c774435bb3923"
+  },
+  "exported_zips": {
+    "main": {
+      "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\per-model-task-length-v1\\per-model-task-length-v1-main.zip",
+      "sha256": "6ad3e641910829aaa6e8948a06a06df58c06e3bb60930da908fcdb7c23aa9ca4",
+      "bytes": 1113879
+    },
+    "small": {
+      "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\per-model-task-length-v1\\per-model-task-length-v1-small.zip",
+      "sha256": "0b45232a49b2aa947a9fa83f989b93121f9e6f776fe75825d05e4165a336398f",
+      "bytes": 1113975
+    }
+  },
+  "retained_deepseek_byte_identity": true,
+  "remote": {
+    "status": "BLOCKED_BROWSER_PERMISSION_DENIED",
+    "submission_id": null,
+    "submission_acceptance_verified": false,
+    "attempts": 1,
+    "intended_track": "Main Track only",
+    "publisher_receipt_path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\per-model-task-length-v1\\submission-receipt.json",
+    "publisher_receipt_sha256": "82d382607759a19bfcddeed9584973a379ba9a64c4e5447eadc2053063e0043c",
+    "next_step": "User manually uploads the exact approved Main ZIP once; no workaround attempted."
+  },
+  "limits": [
+    "No OOF accuracy gain over training-majority for evaluated models; Qwen 50.00 vs 66.67%, Olmo 77.78 vs 77.78%, GPT row 70.27 vs 75.68%.",
+    "Very small samples; Skywork three-row fixed fullfit has no quality estimate; retained DeepSeek has no new fit or score.",
+    "Conservative semantic/template clusters are not proven original IDs; unrecognized common sources may remain.",
+    "GPT reasoning efforts pooled by text length; individual row labels retained, including mixed-label clusters.",
+    "Bootstrap intervals conditional on saved outer OOF; exclude selection/initialization/source uncertainty and have no multiple-comparison correction.",
+    "Final full-refit weights have no independent generalization estimate; capped epochs and falling loss do not prove plateau or convergence.",
+    "Saved outer OOF independently recalculated; inner candidate probabilities not retained, limiting independent inner rescoring.",
+    "Main includes all five official models and is not directly comparable with prior Small submissions; remote container/backbone untested."
+  ],
+  "docs_only_finalization": {
+    "no_new_fit_inference_or_metric_recalculation": true,
+    "no_data_source_payload_zip_or_snapshot_change": true,
+    "readme_sha256": "7c62c9d6cee7474fb8e045f6b86acab58516e0c4ae02c231ad1ff3023918418e",
+    "report_sha256": "faefc7f7ecc70cea6ee832cf770a7980229f9e4655de9e18213be3f3bd416352"
+  },
+  "git": {
+    "commit_created": false,
+    "branch_created": false,
+    "reason": ".git is read-only in the filesystem sandbox; approval policy never. No commit/push/workaround attempted."
+  }
+}

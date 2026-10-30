@@ -3,6 +3,8 @@
 """
 from __future__ import annotations
 import argparse
+from dataclasses import asdict
+import math
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import gc
@@ -270,6 +272,212 @@ def git(*args):
         return None
 
 
+# Saved-activation IO. These helpers do not choose layers, phases, pooling or a loss.
+def accepted_records(root: Path, task_ids: list[str]) -> list[dict]:
+    """Resolve an EXPLICIT subset; reject incomplete local records, never silently drop.
+
+    tasks-62 is an accepted remote inventory, not proof that a download is complete.
+    Metadata/size checks happen here; selected shard bytes are hashed when loaded.
+    Original labels and split_group_id are retained, including UNKNOWN compatibility.
+    """
+    root = root.resolve()
+    tasks = json.loads((root / "_evidence/tasks-62.json").read_text(encoding="utf-8"))
+    downloads = json.loads((root / "_evidence/download-manifest.json").read_text(encoding="utf-8"))
+    inventory = {row["task_id"]: row for row in tasks}
+    files = {row["relative_path"]: row for row in downloads if row["group"] == "accepted"}
+    if not task_ids or len(set(task_ids)) != len(task_ids):
+        raise ValueError("Supply distinct, explicit accepted task IDs")
+    resolved = []
+    for task_id in task_ids:
+        task = inventory[task_id]
+        relative = f"accepted/{task['folder']}/{task['record']}"
+        path = _corpus_path(root, relative)
+        _verify_local_file(path, files[relative], checksum=True)
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (record.get("status") != "COMPLETE_VERIFIED" or record.get("finish_reason") != "eos"
+                or record.get("task_id") != task_id or record.get("protocol_hash") != task["protocol_hash"]
+                or record.get("total_tokens") != task["total_tokens"]):
+            raise ValueError(f"Accepted record identity/status mismatch: {task_id}")
+        provenance = record["official_label_provenance"]
+        labels = {p["is_robust"] for p in provenance}
+        if (type(task["is_robust"]) is not bool or labels != {task["is_robust"]}
+                or any(type(p["is_robust"]) is not bool for p in provenance)):
+            raise ValueError("Conflicting/nonboolean published labels")
+        metadata = record["task_metadata"]
+        if (len(record["prompt_token_ids"]) != record["prompt_length"]
+                or len(record["prompt_token_ids"]) + len(record["generated_token_ids"]) != record["total_tokens"]
+                or metadata.get("original_text_sha256") != task["original_text_sha256"]):
+            raise ValueError("Record token counts/text identity mismatch")
+        family = metadata.get("split_group_id")
+        if not isinstance(family, str) or not family:
+            raise ValueError("Missing explicit split_group_id; do not infer independence")
+        cursor = 0
+        shards = record["shards"]
+        if len(shards) != task["shard_count"]:
+            raise ValueError("Shard count mismatch")
+        for shard in shards:
+            if shard["start"] != cursor or shard["end"] <= cursor or shard["protocol_hash"] != record["protocol_hash"]:
+                raise ValueError("Noncontiguous/wrong-protocol shard coverage")
+            relative_shard = f"accepted/{task['folder']}/{shard['key']}"
+            expected = files[relative_shard]
+            if expected["sha256Checksum"] != shard["sha256"]:
+                raise ValueError("Record/manifest shard checksum disagreement")
+            _verify_local_file(_corpus_path(root, relative_shard), expected, checksum=False)
+            cursor = shard["end"]
+        if cursor != record["total_tokens"]:
+            raise ValueError("Incomplete token coverage")
+        resolved.append(dict(id=task_id, family_id=family, label=task["is_robust"], record=record,
+                             directory=path.parent, record_sha256=file_hash(path),
+                             label_compatibility=record.get("official_label_protocol_compatibility", "UNKNOWN")))
+    return resolved
+
+
+def _corpus_path(root: Path, relative: str) -> Path:
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError("Corpus path escapes root")
+    return path
+
+
+def _verify_local_file(path: Path, expected: dict, *, checksum: bool) -> None:
+    if not path.is_file() or path.stat().st_size != int(expected["size"]):
+        raise FileNotFoundError(f"Local download missing/incomplete: {path.name}")
+    if checksum and file_hash(path) != expected["sha256Checksum"]:
+        raise ValueError(f"Checksum mismatch: {path.name}")
+
+
+def load_activation_sample(item: dict, *, fields: tuple[str, ...], layers: tuple[int, ...],
+                           token_start: int, token_stop: int) -> dict:
+    """Read explicit [start, stop) and layer order; return CPU tensors + identities.
+
+    attention/mlp -> [T,L,D], residual_initial/reference_final -> [T,D].
+    No normalization, pooling, phase choice, layer averaging or implicit clipping.
+    Hashes each selected whole shard before a bounded tensor slice is read.
+    """
+    from safetensors import safe_open
+    record = item["record"]
+    if not 0 <= token_start < token_stop <= record["total_tokens"]:
+        raise ValueError("Token range must be explicit and inside the complete record")
+    if not fields or len(set(fields)) != len(fields) or not set(fields) <= {"attention", "mlp", "residual_initial", "reference_final"}:
+        raise ValueError("Unknown/repeated activation field")
+    if not layers or len(set(layers)) != len(layers) or any(type(k) is not int or not 0 <= k < record["protocol"]["num_layers"] for k in layers):
+        raise ValueError("Explicit distinct valid block indices required")
+    pieces = {key: [] for key in (*fields, "input_ids", "position_ids", "token_roles")}
+    for shard in record["shards"]:
+        if shard["end"] <= token_start or shard["start"] >= token_stop:
+            continue
+        path = item["directory"] / shard["key"]
+        if Path(shard["key"]).name != shard["key"] or file_hash(path) != shard["sha256"]:
+            raise ValueError("Invalid shard path or checksum")
+        lo, hi = max(token_start, shard["start"]) - shard["start"], min(token_stop, shard["end"]) - shard["start"]
+        with safe_open(path, framework="pt", device="cpu") as handle:
+            if (handle.metadata() or {}).get("protocol_hash") != record["protocol_hash"]:
+                raise ValueError("Safetensors protocol mismatch")
+            for field in fields:
+                if field in {"attention", "mlp"}:
+                    x = torch.stack([handle.get_slice(f"{field}_{layer:02d}")[lo:hi] for layer in layers], dim=1)
+                else:
+                    x = handle.get_slice(field)[lo:hi]
+                expected_shape = (hi - lo, len(layers), record["protocol"]["hidden_size"]) if field in {"attention", "mlp"} else (hi - lo, record["protocol"]["hidden_size"])
+                if tuple(x.shape) != expected_shape:
+                    raise ValueError("Activation shape disagrees with accepted protocol")
+                if not torch.isfinite(x).all():
+                    raise ValueError("Nonfinite source activations")
+                pieces[field].append(x.float())
+            for field in ("input_ids", "position_ids", "token_roles"):
+                pieces[field].append(handle.get_slice(field)[lo:hi])
+    tensors = {key: torch.cat(value) for key, value in pieces.items()}
+    if not torch.equal(tensors["position_ids"], torch.arange(token_start, token_stop)):
+        raise ValueError("Stored positions disagree with requested range")
+    ids = record["prompt_token_ids"] + record["generated_token_ids"]
+    if not torch.equal(tensors["input_ids"], torch.tensor(ids[token_start:token_stop])):
+        raise ValueError("Stored token IDs disagree with accepted record")
+    positions = tensors.pop("position_ids")
+    return dict(id=item["id"], family_id=item["family_id"], label=item["label"], tensors=tensors,
+                prompt_mask=positions < record["prompt_length"], generated_mask=positions >= record["prompt_length"],
+                input_sha256=item["record_sha256"], label_compatibility=item["label_compatibility"],
+                selection=dict(fields=list(fields), layers=list(layers), token_start=token_start, token_stop=token_stop,
+                               protocol_hash=record["protocol_hash"],
+                               shards={s["key"]: s["sha256"] for s in record["shards"] if s["start"] < token_stop and s["end"] > token_start}))
+
+
+def collate_activations(samples: list[dict], device: str = "cpu") -> dict:
+    """Pad only T: tensors [B,T,...], mask/prompt_mask/generated_mask [B,T].
+
+    y is a separate batch field; feature functions receive tensors and masks only.
+    Padding is zero and false; explicit masks also support holes in method-specific views.
+    """
+    from torch.nn.utils.rnn import pad_sequence
+    if not samples:
+        raise ValueError("Empty batch")
+    keys = set(samples[0]["tensors"])
+    if any(set(s["tensors"]) != keys for s in samples):
+        raise ValueError("Batch tensor fields differ")
+    lengths = [len(s["prompt_mask"]) for s in samples]
+    if min(lengths) < 1:
+        raise ValueError("Empty sample")
+    for sample, length in zip(samples, lengths):
+        prompt, generated = sample["prompt_mask"], sample["generated_mask"]
+        if (prompt.dtype != torch.bool or generated.dtype != torch.bool or prompt.shape != (length,)
+                or generated.shape != (length,) or not (prompt ^ generated).all()
+                or any(len(x) != length for x in sample["tensors"].values())):
+            raise ValueError("Bad token axes or phase masks")
+        if type(sample["label"]) is not bool:
+            raise ValueError("Expected a separate boolean label")
+    batch = dict(tensors={k: pad_sequence([s["tensors"][k] for s in samples], batch_first=True).to(device) for k in sorted(keys)},
+                 mask=(torch.arange(max(lengths))[None, :] < torch.tensor(lengths)[:, None]).to(device),
+                 y=torch.tensor([s["label"] for s in samples], dtype=torch.float32, device=device),
+                 ids=[s["id"] for s in samples], families=[s["family_id"] for s in samples])
+    for key in ("prompt_mask", "generated_mask"):
+        batch[key] = pad_sequence([s[key] for s in samples], batch_first=True).to(device)
+    return batch
+
+
+def activation_batches(samples, indices, batch_size: int, device: str):
+    for start in range(0, len(indices), batch_size):
+        yield collate_activations([samples[int(i)] for i in indices[start:start + batch_size]], device)
+
+
+@contextmanager
+def recipe_journal(name: str, settings: dict, source_files: list[Path]):
+    """Small journal for ordinary recipe functions; private tensors/splits stay .runtime."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", name):
+        raise ValueError("Invalid run name")
+    public, private = ROOT / "experiments" / name, ROOT / ".runtime" / name
+    if public.exists() or private.exists():
+        raise FileExistsError("Run name exists")
+    common = git("rev-parse", "--git-common-dir")
+    lock = (ROOT / common if common else ROOT / ".runtime") / "aimo.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("x", encoding="utf-8") as stream:
+        stream.write(name)
+    record = dict(name=name, status="running", scientific_status="technical_only_unreviewed", settings=settings,
+                  started_at=datetime.now(timezone.utc).isoformat(), code_sha=git("rev-parse", "HEAD"), dirty=bool(git("status", "--porcelain")))
+    try:
+        (private / "source").mkdir(parents=True)
+        hashes = {}
+        for path in source_files:
+            (private / "source" / path.name).write_bytes(path.read_bytes())
+            hashes[path.name] = file_hash(path)
+        record["source_files"] = hashes
+        write_json(public / "result.json", record)
+        try:
+            yield record, private
+            if any(file_hash(path) != hashes[path.name] for path in source_files):
+                raise RuntimeError("Source changed during run")
+            record["artifacts"] = {p.name: file_hash(p) for p in private.iterdir() if p.is_file()}
+            record["status"] = "completed"
+        except BaseException as exc:
+            record.update(status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed", error_type=type(exc).__name__)
+            (private / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+            raise
+        finally:
+            record["finished_at"] = datetime.now(timezone.utc).isoformat()
+            write_json(public / "result.json", record)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 @contextmanager
 def journal(args):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", args.name):
@@ -365,3 +573,121 @@ def main(run):
         with journal(args) as record:
             run(args, record)
         print(canonical({k: record[k] for k in ("name", "status", "accuracy", "majority_accuracy")}))
+
+
+# Invariant checks, source provenance and saved-head IO for readable recipes.
+def open_recipe_journal(config, recipe_source):
+    return recipe_journal(config.name, asdict(config), [Path(recipe_source), Path(__file__)])
+
+
+def copy_weights(head):
+    return {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}
+
+
+def check_gradients(head):
+    if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in head.parameters()):
+        raise ValueError("Nonfinite gradients")
+
+
+def check_parameters(head):
+    if any(not torch.isfinite(p).all() for p in head.parameters()):
+        raise ValueError("Nonfinite parameters after update")
+
+
+def validate_recipe_inputs(config, train, validation):
+    if (min(config.batch_size, config.hidden, config.max_epochs, config.patience) < 1
+            or not all(math.isfinite(v) for v in (config.learning_rate, config.weight_decay, config.max_seconds, config.min_delta, config.threshold))
+            or config.max_seconds <= 0 or config.learning_rate <= 0 or config.weight_decay < 0
+            or config.min_delta < 0 or not 0 <= config.threshold <= 1):
+        raise ValueError("Invalid training configuration")
+    if not train or not validation:
+        raise ValueError("Nonempty explicit train/validation required")
+    for key in ("id", "family_id"):
+        if {s[key] for s in train} & {s[key] for s in validation}:
+            raise ValueError(f"Train/validation overlap in {key}")
+    if len({s["id"] for s in train + validation}) != len(train + validation):
+        raise ValueError("Repeated sample ID")
+    if {s["label"] for s in train} != {False, True}:
+        raise ValueError("Train requires both classes")
+    for family in {s["family_id"] for s in train + validation}:
+        if len({s["label"] for s in train + validation if s["family_id"] == family}) != 1:
+            raise ValueError("Contradictory family labels")
+
+
+def record_recipe_inputs(private, train, validation):
+    write_json(private / "folds.json", [dict(id=s["id"], family_id=s["family_id"], label=s["label"],
+                  split=split, fold_id=0, input_sha256=s.get("input_sha256"), label_compatibility=s.get("label_compatibility", "UNSPECIFIED"))
+                 for split, samples in (("train", train), ("validation", validation)) for s in samples])
+    write_json(private / "inputs.json", [dict(id=s["id"], selection=s.get("selection"),
+                  tensor_shapes={key: list(value.shape) for key, value in s["tensors"].items()}) for s in train + validation])
+
+
+def save_recipe_outputs(private, head, best, input_dim, config, validation, p, initial, curve, evaluate):
+    torch.save(dict(state_dict=best, input_dim=input_dim, hidden=config.hidden, config=asdict(config)), private / "head.pt")
+    # Engineering verification calls the recipe's visible evaluation path unchanged.
+    payload = torch.load(private / "head.pt", map_location=config.device, weights_only=True)
+    reloaded = type(head)(payload["input_dim"], payload["hidden"]).to(config.device)
+    reloaded.load_state_dict(payload["state_dict"])
+    reloaded_p, _ = evaluate(reloaded, validation, config)
+    if not torch.equal(p, reloaded_p):
+        raise ValueError("Saved/reloaded predictions differ")
+    write_json(private / "predictions.json", [dict(id=s["id"], family_id=s["family_id"], fold_id=0,
+                  label=s["label"], probability=float(probability)) for s, probability in zip(validation, p)])
+    write_json(private / "curves.json", dict(initial_validation=initial, epochs=curve))
+
+
+def record_recipe_summary(record, config, train, validation, *, stop, fit_seconds, updates, curve, best_epoch, metrics):
+    record.update(scientific_status="technical_only_unreviewed" if config.technical_smoke else "unreviewed",
+                  fit_complete=config.technical_smoke or stop == "validation_plateau", stop_reason=stop,
+                  technical_smoke=config.technical_smoke, fit_seconds=fit_seconds, updates=updates,
+                  completed_epochs=len(curve), best_epoch=best_epoch, reload_predictions_exact=True,
+                  train_rows=len(train), validation_rows=len(validation),
+                  train_families=len({s["family_id"] for s in train}), validation_families=len({s["family_id"] for s in validation}),
+                  metric_unit="rows; separately mean probability per family, equal family weights", metrics=metrics)
+
+
+def synthetic_fixture(seed: int = 123) -> tuple[list[dict], list[dict]]:
+    """32 artificial families, two variable-length samples each; fixed 24/8 split."""
+    generator = torch.Generator().manual_seed(seed)
+    train, validation = [], []
+    for family in range(32):
+        label = bool(family % 2)
+        for variant in range(2):
+            length = 4 + (family + variant) % 9
+            tensors = {key: torch.randn(length, 2, 8, generator=generator) + (0.4 if label else -0.4)
+                       for key in ("attention", "mlp")}
+            prompt = torch.arange(length) < 3
+            sample = dict(id=f"synthetic-{family:02d}-{variant}", family_id=f"synthetic-{family:02d}",
+                          label=label, tensors=tensors, prompt_mask=prompt, generated_mask=~prompt,
+                          selection=dict(fixture="synthetic_fixture", fixture_seed=seed), label_compatibility="SYNTHETIC")
+            (train if family < 24 else validation).append(sample)
+    return train, validation
+
+
+def recipe_main(Config, run, *, fields, layers, description):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--name", default=Config.name)
+    parser.add_argument("--seconds", type=float, default=5.0)
+    parser.add_argument("--data-root", type=Path)
+    parser.add_argument("--train-ids", type=Path, help="JSON array of accepted task IDs; caller owns split")
+    parser.add_argument("--validation-ids", type=Path)
+    parser.add_argument("--token-start", type=int)
+    parser.add_argument("--token-stop", type=int)
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    config = Config(name=args.name, max_seconds=args.seconds)
+    if args.data_root:
+        if any(value is None for value in (args.train_ids, args.validation_ids, args.token_start, args.token_stop)):
+            parser.error("Real IO requires two explicit ID files and token start/stop")
+        # These blocks/fields/range are part of THIS recipe, not loader defaults.
+        def load(path):
+            ids = json.loads(path.read_text(encoding="utf-8"))
+            return [load_activation_sample(item, fields=fields, layers=layers,
+                    token_start=args.token_start, token_stop=args.token_stop) for item in accepted_records(args.data_root, ids)]
+        train, validation = load(args.train_ids), load(args.validation_ids)
+    else:
+        if any(value is not None for value in (args.train_ids, args.validation_ids, args.token_start, args.token_stop)):
+            parser.error("Data options require --data-root")
+        train, validation = synthetic_fixture()
+    result = run(config, train, validation)
+    print(canonical({k: result[k] for k in ("name", "status", "stop_reason", "updates", "fit_seconds")}))

@@ -1,0 +1,43 @@
+{
+  "commit_created": false,
+  "reason": ".git read-only; approval never; no commit/push attempt",
+  "proposed_whitelist": [
+    "research/qwen_length_convergence_v3__support.py",
+    "research/qwen_length_convergence_v3_experiment.py",
+    "research/qwen_length_convergence_v3_features.py",
+    "research/qwen_length_convergence_v3_predictor.py",
+    "experiments/qwen-length-convergence-v3/README_RU.md",
+    "experiments/qwen-length-convergence-v3/report_RU.md",
+    "experiments/qwen-length-convergence-v3/result.json",
+    "experiments/qwen-length-convergence-v3/epoch-diagnostics.json",
+    "experiments/qwen-length-convergence-v3/full-selection-curves.csv",
+    "experiments/qwen-length-convergence-v3/accepted-receipt.json",
+    "experiments/qwen-length-convergence-v3/pre-run-review.md",
+    "experiments/qwen-length-convergence-v3/final-independent-review.md"
+  ],
+  "file_sha256": {
+    "research/qwen_length_convergence_v3__support.py": "d9ee257969d2ea56cb3c7249cafea39fbb2e0a1c29cbfb7af409ab703f0b87e5",
+    "research/qwen_length_convergence_v3_experiment.py": "83e10f909073e9be102714c4b184d3872b7d59254ad0a8393eb3b6e94c6e8706",
+    "research/qwen_length_convergence_v3_features.py": "58e086458aa5cf552a6df4a6dfe11c8d0e419eb67eda63f1a7cc1f62de701ed0",
+    "research/qwen_length_convergence_v3_predictor.py": "5da9605cb2611f499f46f692a9ba6412a57e77c77398dc919bba42f1da699a45",
+    "experiments/qwen-length-convergence-v3/README_RU.md": "0e022d3d451a990cc1f698301f2d364146249632125387e49f35ca4b227498ef",
+    "experiments/qwen-length-convergence-v3/report_RU.md": "2bf20bee25d80ad3cfcdfd5906d2d9771b8de6bd52397f3ba8d3525de8eef3d9",
+    "experiments/qwen-length-convergence-v3/result.json": "8c7d57b759c41844f264bc3a12158df5f13b7b1549c75a11889ca70836c33d8d",
+    "experiments/qwen-length-convergence-v3/epoch-diagnostics.json": "5f89a4f18dbc8e9426190f8bf570f9d168df12d2ea671bb898ad3e7c82c78b83",
+    "experiments/qwen-length-convergence-v3/full-selection-curves.csv": "f695ae716e574d3c78121f5814144e2b13fa1627f6903e0110acdc94d6ac2e08",
+    "experiments/qwen-length-convergence-v3/accepted-receipt.json": "3292cd1ad396ca7809a3ae027525feca0ef5ce1d435f1f67c1302351d45fd424",
+    "experiments/qwen-length-convergence-v3/pre-run-review.md": "30ab5a5ff7158712c0da65a5b02a0681d528a2b4bd7e5262552d2aeaa4a735fb",
+    "experiments/qwen-length-convergence-v3/final-independent-review.md": "701ff9e2669d4b1425c9731498971759ada53a0de43b77327b3371931d56f530"
+  },
+  "excluded": [
+    ".runtime",
+    "raw tasks",
+    "private row/family IDs",
+    "labels/OOF/inner predictions",
+    "model/optimizer states",
+    "ZIP weights",
+    "foreign dirty files",
+    "credentials"
+  ],
+  "branch_created": false
+}

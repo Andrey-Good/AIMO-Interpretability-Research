@@ -1,0 +1,28 @@
+{
+  "method": "phase_0_h_full428_fixed_refit_with_unsupported_SHA256_coin",
+  "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "cases": 428,
+  "families": 72,
+  "threshold": 0.5,
+  "epochs": 5,
+  "unsupported_models": "deterministic pseudorandom faircoin, probability.5; no learned transfer",
+  "constant_missing_masks": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "remote_unit": "one supplied problem",
+  "variant": "phase-q-random-fallback-v1",
+  "unsupported_random_seed": "phase-q-random-fallback-v1-fixed-seed-20261006",
+  "unsupported_coin_rule": "SHA256 UTF8 fields eachprefixedby8byteunsignedbigendianbytelength: domain,seed,model_id,reasoning_effort,exactproblem; firstdigestbytelowbit -> bool",
+  "coin_domain": "unsupported-fair-coin-v1",
+  "genuine_DeepSeek_fallback": "False unchanged for unsupported Qlength,deadline,load/capture errors",
+  "score_claim": "No expected50% accuracy guarantee; coinfairness across inputs is a pseudorandom heuristic, actualaccuracy unknown",
+  "new_training": false,
+  "predecessor_archive_sha256": "ec0afa86ab0ffe2efa2c07d7db039fb86974fb39e8af4f67cf81759434d8bfb2"
+}

@@ -1,0 +1,20 @@
+{
+  "method": "phase_0_h_full428_fixed_refit",
+  "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "cases": 428,
+  "families": 72,
+  "threshold": 0.5,
+  "epochs": 5,
+  "unsupported_models": "fixedFalse",
+  "constant_missing_masks": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "remote_unit": "one supplied problem"
+}

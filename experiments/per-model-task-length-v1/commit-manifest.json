@@ -1,0 +1,40 @@
+{
+  "experiment_id": "per-model-task-length-v1",
+  "status": "WHITELIST_PREPARED_NO_GIT_MUTATION",
+  "allowed_paths": [
+    "research/per_model_task_length__support.py",
+    "research/per_model_task_length_experiment.py",
+    "research/per_model_task_length_features.py",
+    "research/per_model_task_length_predictor.py",
+    "experiments/per-model-task-length-v1/README_RU.md",
+    "experiments/per-model-task-length-v1/report_RU.md",
+    "experiments/per-model-task-length-v1/result.json",
+    "experiments/per-model-task-length-v1/final-independent-review.md",
+    "experiments/per-model-task-length-v1/accepted-receipt.json",
+    "experiments/per-model-task-length-v1/commit-manifest.json"
+  ],
+  "source_hashes_from_accepted_post": {
+    "research/per_model_task_length__support.py": "9092f30026076d73187d6c61ee0030900867f2f418ae67875b7fb2dad90327cc",
+    "research/per_model_task_length_experiment.py": "1fee4870696c6df32c272fafdfa046513f3b2edb04a8656d3a863a79ca6e633a",
+    "research/per_model_task_length_features.py": "dc30a56cebd0e3774b47590aa7317d0258f91e865a57b070ccf2d4468c1d4c55",
+    "research/per_model_task_length_predictor.py": "5f4e7e6d9f1f62c096a7c3dc93eee0e674212b845dfec0cd863c774435bb3923"
+  },
+  "reviewed_aggregate_result_sha256": "7a9d743b7e809210c55ee9254344d8d062b17ee3330dddbe340a1b6a1f46d145",
+  "accepted_receipt_sha256": "6c0e781b60236755e4e1e5d72d29ab88ed98ee42d61b74fd5d3333f41249cfd9",
+  "excluded": [
+    ".runtime/**",
+    "data/**",
+    "raw task texts",
+    "private task/family/fold IDs",
+    "labels",
+    "OOF predictions",
+    "curves with private row references",
+    "caches",
+    "scalers",
+    "model payloads/weights/ZIPs",
+    "credentials",
+    "other dirty or unrelated files"
+  ],
+  "commit_created": false,
+  "reason": ".git read-only; approval never. This is a future explicit allowlist, not a commit or publication."
+}
