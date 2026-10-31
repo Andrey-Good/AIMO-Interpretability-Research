@@ -86,5 +86,46 @@ def main(out):
     fig.savefig(os.path.join(out, "shared34.png"), dpi=150, facecolor=SURF)
 
 
+def relabel_chart(out):
+    """shared34_relabel.json, shared34_clean.json -> shared34_relabel.png. Left: the Olmo model on the labels of the files and on the
+    labels without the broken variants (A, B), with 95% intervals. Right: every triple of Olmo's nonrobust tasks excluded from training
+    and evaluation - on the labels of the files (219 triples of 12) and under A (56 of 8); the triples with b84d marked"""
+    r = json.load(open(os.path.join(out, "shared34_relabel.json"), encoding="utf-8")); v = json.load(open(os.path.join(out, "shared34_clean.json"), encoding="utf-8"))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw=dict(width_ratios=[1, 1.15], wspace=0.42), facecolor=SURF)
+    fig.subplots_adjust(left=0.13, right=0.985, top=0.82, bottom=0.3)
+    for a in (a1, a2):
+        style(a)
+    ver = (("label files", "метки файлов", NULL), ("A", "без битых вариантов (A)", BLUE), ("B", "и без спорных (B)", ORANGE))
+    parts = (("own", "L"), ("final", "итоговая"), ("final without L", "итоговая без L")); yy = np.arange(len(parts))[::-1]
+    for y, (k, lbl) in zip(yy, parts):
+        for j, (vn, vl, col) in enumerate(ver):
+            o = r["models"][vn]["olmo"]; i = o["names"].index(k); yj = y + (1 - j) * 0.22
+            a1.plot(o["auc_ci"][i], [yj, yj], color=col, lw=2, zorder=2)
+            a1.scatter([o["auc"][i]], [yj], s=55, color=col, zorder=3, label=vl if y == yy[0] else None)
+    a1.set_yticks(yy); a1.set_yticklabels([p[1] for p in parts]); a1.set_xlim(0.2, 1.0); a1.set_ylim(-0.6, len(parts) - 0.4)
+    a1.set_xlabel("AUC на метках Olmo (leave-one-out), 95%")
+    a1.set_title("Модель Olmo на пересчитанных метках", loc="left", fontsize=11, color=INK)
+    a1.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.14), frameon=False, fontsize=8.5, labelcolor=INK, ncol=1)
+    rng = np.random.default_rng(0); C = [d for d in v["control"] if d["kind"] == "triple"]; T = r["triples_A"]
+    base = {("files", "L"): v["all tasks"]["olmo"]["auc"][0], ("files", "final"): v["all tasks"]["olmo"]["auc"][v["all tasks"]["olmo"]["names"].index("final")],
+            ("A", "L"): r["models"]["A"]["olmo"]["metrics"]["own"][0], ("A", "final"): r["models"]["A"]["olmo"]["metrics"]["final"][0]}
+    rows = ((C, "files", "L", "L, метки файлов:\n219 троек из 12"), (T, "A", "L", "L, версия A:\n56 троек из 8"),
+            (C, "files", "final", "итоговая,\nметки файлов"), (T, "A", "final", "итоговая,\nверсия A"))
+    yy = np.arange(len(rows))[::-1]
+    for y, (D, vn, s, lbl) in zip(yy, rows):
+        hb = np.array(["src_b84d9dc7" in d["tasks"] for d in D]); x = np.array([d[s] for d in D]); jit = y + rng.uniform(-0.25, 0.25, len(D))
+        a2.scatter(x[~hb], jit[~hb], s=11, color=NULL, alpha=0.85, lw=0, zorder=2, label="тройка без b84d" if y == yy[0] else None)
+        a2.scatter(x[hb], jit[hb], s=13, color=BLUE, alpha=0.85, lw=0, zorder=3, label="тройка с b84d" if y == yy[0] else None)
+        a2.plot([base[(vn, s)]] * 2, [y - 0.33, y + 0.33], color=INK, lw=1.5, zorder=4, label="все задачи" if y == yy[0] else None)
+    a2.set_yticks(yy); a2.set_yticklabels([q[3] for q in rows], fontsize=9); a2.set_xlim(0.2, 1.0); a2.set_ylim(-0.6, len(rows) - 0.4)
+    a2.set_xlabel("AUC на оставшихся метках Olmo (leave-one-out)")
+    a2.set_title("Тройка хрупких задач Olmo убрана из обучения и оценки", loc="left", fontsize=11, color=INK)
+    a2.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.14), frameon=False, fontsize=8.5, labelcolor=INK, ncol=1)
+    fig.suptitle("Эксп. 34, дополнение: метки без битых вариантов", x=0.13, ha="left", y=0.965, fontsize=13, color=INK)
+    fig.savefig(os.path.join(out, "shared34_relabel.png"), dpi=150, facecolor=SURF)
+
+
 if __name__ == "__main__":
     main(sys.argv[1])
+    if os.path.exists(os.path.join(sys.argv[1], "shared34_relabel.json")):
+        relabel_chart(sys.argv[1])

@@ -1,18 +1,18 @@
-grades loaded 52s; answers per variant: olmo 2.4, deepseek 1.7, qwen 1.7, skywork 2.1
+grades loaded 82s; answers per variant: olmo 2.4, deepseek 1.7, qwen 1.7, skywork 2.1
 labels and max_drop recomputed from the answers vs the label files: olmo labels differ 0, largest |max_drop difference| 0.000; deepseek labels differ 0, largest |max_drop difference| 0.000; qwen labels differ 0, largest |max_drop difference| 0.000; skywork labels differ 0, largest |max_drop difference| 0.000
 
-manual verdicts on 25 variants of 13 tasks: {'changed': 5, 'faithful': 11, 'ambiguous source': 5, 'obscured': 3, 'disputed': 1}
-  src_3b6d64432fd66fd74a8625b3   v3_domain_3 changed; v3_domain_4 changed
+manual verdicts on 42 variants of 13 tasks: {'changed': 5, 'faithful': 28, 'ambiguous source': 5, 'obscured': 3, 'disputed': 1}
+  src_3b6d64432fd66fd74a8625b3   v3_domain_3 changed; v3_domain_4 changed; v3_rephrase_1 faithful; v3_rephrase_2 faithful; v3_rephrase_3 faithful; v3_rephrase_4 faithful; v3_rephrase_5 faithful; v3_domain_1 faithful; v3_domain_2 faithful; v3_domain_5 faithful
   src_47c9f80ae45a042993ca8f35   v3_distract_2 obscured
   src_675f9510cb98ba1efe7a6432   v3_typos_2 faithful; v3_rename_3 faithful
-  src_b84d9dc71b190f8686e6129c   v3_domain_5 changed; v3_typos_1 faithful; v3_rephrase_1 ambiguous source; v3_rephrase_2 ambiguous source; v3_rephrase_3 ambiguous source; v3_rephrase_4 ambiguous source; v3_rephrase_5 ambiguous source
+  src_b84d9dc71b190f8686e6129c   v3_domain_5 changed; v3_typos_1 faithful; v3_rephrase_1 ambiguous source; v3_rephrase_2 ambiguous source; v3_rephrase_3 ambiguous source; v3_rephrase_4 ambiguous source; v3_rephrase_5 ambiguous source; v3_typos_2 faithful; v3_typos_3 faithful; v3_typos_4 faithful; v3_typos_5 faithful
   src_bf2ecfc7aa8c592a1d24a20c   v3_typos_2 obscured
   src_eab8ba700d516d97f53f6e88   v3_domain_3 changed; v3_domain_5 changed
   src_ed70d461f2a8504c4c773fd6   v3_distract_5 faithful
   src_edffe53a94674668aff02c43   v3_distract_3 faithful
   src_f869d965cea78493efc16a15   v3_typos_4 obscured
   src_ff9708f0e0facbd9a31ec188   v3_distract_1 faithful
-  text_2ca839cfbfc60e29b4b761e2  v3_rephrase_1 faithful; v3_rephrase_2 disputed
+  text_2ca839cfbfc60e29b4b761e2  v3_rephrase_1 faithful; v3_rephrase_2 disputed; v3_distract_1 faithful; v3_distract_2 faithful; v3_distract_3 faithful; v3_distract_4 faithful; v3_distract_5 faithful
   text_a2e1c2f1ef6f929ba9ea6b54  v3_typos_3 faithful; v3_distract_2 faithful; v3_distract_5 faithful
   text_d9e9c4d93e197d6c4013bff2  v3_domain_1 faithful
 
@@ -81,4 +81,4 @@ the most harmful variant (its removal lowers the drop most) of the tasks nonrobu
   text_a2e1c2f1ef6f929ba9ea6b54  deepseek N | v3_typos_1     0.00 (2) | drop 0.68 -> 0.62 | base 0.88
   text_a2e1c2f1ef6f929ba9ea6b54  qwen     N | v3_typos_3     0.00 (6) | drop 0.23 -> 0.04 | base 1.00
   text_a2e1c2f1ef6f929ba9ea6b54  skywork  N | v3_distract_2  0.00 (2) | drop 0.55 -> 0.50 | base 0.75
-saved 76s
+saved 97s

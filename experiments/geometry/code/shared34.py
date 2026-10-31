@@ -28,11 +28,15 @@ The variants were read by hand (VERDICT); S1 = the tasks with a variant that cha
             on one variant against a null; the most harmful variant of every task nonrobust in >= 3 networks;
   clean     S1 / S2 excluded in every network, from training (lens, rows of L, trio and signs of the final model) and evaluation: T2
             and the Olmo model; control - the Olmo model refitted with every other triple (random sixes) of its nonrobust tasks excluded;
-  review    S1 / S2 left out of the evaluation only (misleading: the models lean on these tasks in training).
+  review    S1 / S2 left out of the evaluation only (misleading: the models lean on these tasks in training);
+  relabel   the labels recomputed without the broken variants (A: changed, obscured; B: also ambiguous source, disputed) and the
+            models re-evaluated on them: T2 and the Olmo model, the DeepSeek / Qwen models of exp 33, every triple of Olmo's
+            nonrobust tasks under A excluded as in clean.
 usage: shared34.py <out_dir> [n_jobs] [n_draw] [n_boot]   (exp 34: 8 20 2000)
        shared34.py variants <out_dir>
        shared34.py clean <out_dir> [n_jobs] [n_six] [n_boot] [budget s]   (exp 34: 8 40 2000 1800)
-       shared34.py review <out_dir>"""
+       shared34.py review <out_dir>
+       shared34.py relabel <out_dir> [n_jobs] [n_boot] [models 0/1]   (exp 34: 8 2000 1)"""
 import os, sys
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_v] = "1"
@@ -652,7 +656,12 @@ VERDICT = {
     "src_675f9510cb98ba1efe7a6432:v3_typos_2": "faithful", "src_675f9510cb98ba1efe7a6432:v3_rename_3": "faithful",
     "src_ed70d461f2a8504c4c773fd6:v3_distract_5": "faithful", "src_edffe53a94674668aff02c43:v3_distract_3": "faithful",
     "src_ff9708f0e0facbd9a31ec188:v3_distract_1": "faithful", "text_d9e9c4d93e197d6c4013bff2:v3_domain_1": "faithful",
-    **{"text_a2e1c2f1ef6f929ba9ea6b54:" + k: "faithful" for k in ("v3_typos_3", "v3_distract_2", "v3_distract_5")}}
+    **{"text_a2e1c2f1ef6f929ba9ea6b54:" + k: "faithful" for k in ("v3_typos_3", "v3_distract_2", "v3_distract_5")},
+    # read for the addendum (31.10): the variants that labels still rest on once the broken ones are left out
+    **{"src_3b6d64432fd66fd74a8625b3:v3_" + k: "faithful" for k in ("rephrase_1", "rephrase_2", "rephrase_3", "rephrase_4", "rephrase_5",
+                                                                    "domain_1", "domain_2", "domain_5")},
+    **{"src_b84d9dc71b190f8686e6129c:v3_typos_%d" % k: "faithful" for k in range(2, 6)},
+    **{"text_2ca839cfbfc60e29b4b761e2:v3_distract_%d" % k: "faithful" for k in range(1, 6)}}
 S1 = tuple(sorted({v.split(":")[0] for v, k in VERDICT.items() if k == "changed"}))           # the variant changes the answer
 S2 = S1 + tuple(sorted({v.split(":")[0] for v, k in VERDICT.items() if k == "obscured"}))     # + a key condition obscured
 
@@ -707,14 +716,14 @@ def review(out, n_boot=2000):
     json.dump(res, open(os.path.join(out, "shared34_review.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=float)
 
 
-def org_label(s, orig, byt, t, skip=()):
-    """organizer label .20 of task t from the grades s, the variants skip left out -> (label, max_drop, worst type)"""
+def org_label(s, orig, byt, t, skip=(), thr=0.2):
+    """organizer label of task t at threshold thr from the grades s, the variants skip left out -> (label, max_drop, worst type)"""
     b = s[orig[t]]; ok = all(b); d = []
     for ty in TYPES:
         a = [x for cid in byt[(t, ty)] if cid not in skip for x in s[cid]]
         ok &= all(a); d.append(np.mean(b) - np.mean(a) if a and b else -9.0)
     md = max(d)
-    return (-1 if not b else 0 if ok else 1 if md >= 0.2 - 1e-9 else -1), md, TYPES[int(np.argmax(d))]
+    return (-1 if not b else 0 if ok else 1 if md >= thr - 1e-9 else -1), md, TYPES[int(np.argmax(d))]
 
 
 def drop_wo(b, V, skip=None):
@@ -820,6 +829,50 @@ def ctrl_job(w, tasks):
     return s
 
 
+def evaluate(v, BB, n_jobs, n_boot, pr, gone=None, header=None, metrics=False):
+    """T2 of all four targets and the Olmo model in the world v: leave-one-block-out, per-target (strata label x source, rng 33) and
+    pooled (the block resamples BB) bootstrap intervals; gone(t): nonrobust rows of the other networks that left L; header(Y): the
+    line printed once the folds are done; metrics: also the LL gain and false alarms at 70% of the Olmo model -> results"""
+    c = v["c"]; src, dup = c["src"], c["dup"]; n = len(dup); blocks = np.unique(dup)
+    A = lambda R, y, idx: P.auc_src(np.atleast_2d(R), idx, y[idx], src[idx])
+    BJ = dict(Parallel(n_jobs=n_jobs)(delayed(block_job)(v, b) for b in blocks))
+    FF = dict(Parallel(n_jobs=n_jobs)(delayed(final_job)(v, b) for b in blocks))
+    Y = {m: v["Y"][m]["0.20"] for m in NETS}; lab = {m: np.flatnonzero(Y[m] >= 0) for m in NETS}
+    BT = {m: strata(2 * Y[m] + src, lab[m], n_boot, 33) for m in NETS}; fin = lambda k: np.array([FF[dup[i]][k][i] for i in range(n)])
+    if header:
+        pr(header(Y))
+    r = {}; rows = {}
+    for t in NETS:
+        oth = [m for m in NETS if m != t]; rr = t2_rows(BJ, t, dup, lab[t])
+        if t == "olmo":
+            rr += [("final", fin("final")), ("final without L", fin("final without L"))]
+        rows[t] = rr; R = np.vstack([s for _, s in rr]); nm = [k for k, _ in rr]; a = A(R, Y[t], lab[t]); bs = np.array([A(R, Y[t], b) for b in BT[t]])
+        DD = t2_diffs(nm, oth); pt = {k: f(a) for k, f in DD.items()}; db = {k: np.array([f(x) for x in bs]) for k, f in DD.items()}
+        g = lambda k: nm.index(k); sh = ["own", "on others (mean)"] + (["final", "final without L"] if t == "olmo" else [])
+        pr("  %-8s nonrobust %2d%s | %s" % (t, (Y[t] == 1).sum(), ", nonrobust rows of the other networks out of L %d" % gone(t) if gone else "", "; ".join(
+            "%s %.3f [%.3f; %.3f]" % (k, a[g(k)], *ci(bs[:, g(k)])) for k in sh)))
+        for k in ("oth", "cm", "sym"):
+            pr("  %-8s %-30s %s" % ("", T2L[k], fmt(pt[k], db[k])))
+        r[t] = dict(names=nm, auc=a.tolist(), auc_ci=[list(map(float, ci(bs[:, j]))) for j in range(len(nm))], nonrobust=int((Y[t] == 1).sum()),
+                    rows_out=gone(t) if gone else None, d={k: [float(pt[k]), *map(float, ci(db[k]))] for k in DD})
+        if metrics and t == "olmo":
+            ks = ("own", "final", "final without L"); S = np.vstack([rr[g(k)][1] for k in ks]); au, ll = L.metrics(S, Y[t], src)
+            fa = [X.fa70(s[lab[t]], Y[t][lab[t]]) for s in S]; r[t]["metrics"] = {k: [float(au[j]), float(ll[j]), int(fa[j])] for j, k in enumerate(ks)}
+            pr("  %-8s AUC / LL gain / false alarms at 70%% caught: %s" % ("", "; ".join("%s %.3f / %+.1f%% / %d" % (k, au[j], ll[j], fa[j]) for j, k in enumerate(ks))))
+    PB = {k: [] for k in T2L}
+    for b in BB:
+        acc_ = defaultdict(list)
+        for t in NETS:
+            it = b[Y[t][b] >= 0]; a = A(np.vstack([s for _, s in rows[t]]), Y[t], it)
+            for k, f in t2_diffs([k for k, _ in rows[t]], [m for m in NETS if m != t]).items():
+                acc_[k].append(f(a))
+        for k in PB:
+            PB[k].append(np.mean(acc_[k]))
+    r["pooled"] = {k: [float(np.mean([r[t]["d"][k][0] for t in NETS])), *map(float, ci(PB[k]))] for k in PB}
+    pr("  pooled over the four targets: " + "; ".join("%s %s" % (T2L[k], fmt(r["pooled"][k][0], PB[k])) for k in ("oth", "cm", "sym")))
+    return r
+
+
 def clean(out, n_jobs=8, n_six=40, n_boot=2000, budget=1800):
     """T2 and the Olmo model with the tasks of broken variants excluded in every network, from training as well as evaluation (S1: a
     variant changes the answer; S2: S1 + a key condition obscured). Control: the Olmo model refitted with every other triple (and
@@ -839,40 +892,12 @@ def clean(out, n_jobs=8, n_six=40, n_boot=2000, budget=1800):
     pr("S1 (a variant changes the answer): %s; S2 = S1 + (a key condition obscured): %s" % (", ".join(t[:12] for t in S1), ", ".join(t[:12] for t in S2[len(S1):])))
     for name, S in (("all tasks", ()), ("S1", S1), ("S2", S2)):
         v, e = without(w, S)
-        BJ = dict(Parallel(n_jobs=n_jobs)(delayed(block_job)(v, b) for b in blocks))
-        FF = dict(Parallel(n_jobs=n_jobs)(delayed(final_job)(v, b) for b in blocks))
-        Y = {m: v["Y"][m]["0.20"] for m in NETS}; lab = {m: np.flatnonzero(Y[m] >= 0) for m in NETS}
-        BT = {m: strata(2 * Y[m] + src, lab[m], n_boot, 33) for m in NETS}; fin = lambda k: np.array([FF[dup[i]][k][i] for i in range(n)])
-        pr("\n== %s excluded in every network (%d tasks with copies), %.0fs; nonrobust left: %s ==" % (
-            name, e.sum(), time.time() - t0, ", ".join("%s %d" % (m, (Y[m] == 1).sum()) for m in NETS)))
-        r = res[name] = {"tasks": list(S)}; rows = {}
-        for t in NETS:
-            oth = [m for m in NETS if m != t]; rr = t2_rows(BJ, t, dup, lab[t])
-            if t == "olmo":
-                rr += [("final", fin("final")), ("final without L", fin("final without L"))]
-            rows[t] = rr; R = np.vstack([s for _, s in rr]); nm = [k for k, _ in rr]; a = A(R, Y[t], lab[t]); bs = np.array([A(R, Y[t], b) for b in BT[t]])
-            DD = t2_diffs(nm, oth); pt = {k: f(a) for k, f in DD.items()}; db = {k: np.array([f(x) for x in bs]) for k, f in DD.items()}
-            g = lambda k: nm.index(k); sh = ["own", "on others (mean)"] + (["final", "final without L"] if t == "olmo" else [])
-            pr("  %-8s nonrobust %2d, nonrobust rows of the other networks out of L %d | %s" % (t, (Y[t] == 1).sum(), gone(e, t), "; ".join(
-                "%s %.3f [%.3f; %.3f]" % (k, a[g(k)], *ci(bs[:, g(k)])) for k in sh)))
-            for k in ("oth", "cm", "sym"):
-                pr("  %-8s %-30s %s" % ("", T2L[k], fmt(pt[k], db[k])))
-            r[t] = dict(names=nm, auc=a.tolist(), auc_ci=[list(map(float, ci(bs[:, j]))) for j in range(len(nm))], nonrobust=int((Y[t] == 1).sum()),
-                        rows_out=gone(e, t), d={k: [float(pt[k]), *map(float, ci(db[k]))] for k in DD})
-        PB = {k: [] for k in T2L}
-        for b in BB:
-            acc_ = defaultdict(list)
-            for t in NETS:
-                it = b[Y[t][b] >= 0]; a = A(np.vstack([s for _, s in rows[t]]), Y[t], it)
-                for k, f in t2_diffs([k for k, _ in rows[t]], [m for m in NETS if m != t]).items():
-                    acc_[k].append(f(a))
-            for k in PB:
-                PB[k].append(np.mean(acc_[k]))
-        r["pooled"] = {k: [float(np.mean([r[t]["d"][k][0] for t in NETS])), *map(float, ci(PB[k]))] for k in PB}
-        pr("  pooled over the four targets: " + "; ".join("%s %s" % (T2L[k], fmt(r["pooled"][k][0], PB[k])) for k in ("oth", "cm", "sym")))
+        r = res[name] = {"tasks": list(S), **evaluate(v, BB, n_jobs, n_boot, pr, lambda t, e=e: gone(e, t), header=lambda Y, e=e, name=name: (
+            "\n== %s excluded in every network (%d tasks with copies), %.0fs; nonrobust left: %s ==" % (
+                name, e.sum(), time.time() - t0, ", ".join("%s %d" % (m, (Y[m] == 1).sum()) for m in NETS))))}
         if name == "all tasks" and main:
             da = max(np.abs(np.array(r[t]["auc"][:len(main["T2"][t]["auc"])]) - main["T2"][t]["auc"]).max() for t in NETS)
-            dc = max(abs(r["pooled"][k][j] - main["T2_pooled"][k][j]) for k in PB for j in range(3))
+            dc = max(abs(r["pooled"][k][j] - main["T2_pooled"][k][j]) for k in r["pooled"] for j in range(3))
             pr("  the same as T2 of the main run: largest |difference| of the AUCs %.1e, of the pooled differences and their intervals %.1e" % (da, dc))
 
     # control: other triples / sixes of Olmo's nonrobust tasks excluded the same way (the Olmo model only)
@@ -936,9 +961,145 @@ def clean(out, n_jobs=8, n_six=40, n_boot=2000, budget=1800):
     pr("saved %.0fs" % (time.time() - t0))
 
 
+VERSIONS = (("label files", ()), ("A", ("changed", "obscured")), ("B", ("changed", "obscured", "ambiguous source", "disputed")))
+THR = ("0.10", "0.20", "0.30")
+EX33 = r"A:\Dev\AIMO-experiments\experiments\geometry\33-cross-lr"
+MAIN = {"deepseek": ("L k=50", "DeepSeek ours", "DeepSeek ours z", "DeepSeek 0.20", "DeepSeek 0.20 z", "DeepSeek 0.30", "DeepSeek 0.30 z"),
+        "qwen": ("L k=50", "Qwen 0.20", "Qwen 0.20 z", "Qwen 0.30", "Qwen 0.30 z")}
+
+
+def with_labels(w, Y):
+    """the world with the labels Y = {network: {threshold: labels}} in place of those of the label files; the target's own labels
+    follow, as in cross33.world (Qwen: tasks without the Qwen model's inputs are no test tasks)"""
+    v = dict(w); t = w["target"]; v["Y"] = Y; yt = {k: y.copy() for k, y in Y[t].items()}
+    if t == "qwen":
+        q = {r["task_id"] for r in csv.DictReader(open(X.QTAB, encoding="utf-8"))}
+        for k in yt:
+            yt[k][[i not in q for i in w["c"]["ids"]]] = -1
+    v["yt"] = yt; v["lab"] = np.flatnonzero(yt["0.20"] >= 0)
+    v["loo"] = np.flatnonzero((yt["0.20"] >= 0) | ((yt["0.30"] >= 0) if t != "olmo" else False))
+    return v
+
+
+def relabel(out, n_jobs=8, n_boot=2000, models=1):
+    """the organizer labels (.10 / .20 / .30) of all four networks recomputed from the answers without the broken variants - A:
+    'changed' and 'obscured' left out; B: also 'ambiguous source' and 'disputed' - and the models re-evaluated on them: T2 of all four
+    targets and the Olmo model (trio and signs refitted in every fold; the fixed parts of the final model were chosen on the old
+    labels), the DeepSeek / Qwen models of exp 33 (cross33.fold, unchanged, with the new labels), and every triple of Olmo's nonrobust
+    tasks under A excluded everywhere as in clean. 'label files': nothing left out - the labels must equal the files"""
+    t0 = time.time(); w = X.world("olmo"); c = w["c"]; ids, src, dup = c["ids"], c["src"], c["dup"]; n = len(ids)
+    log = open(os.path.join(out, "shared34_relabel.log"), "w", encoding="utf-8"); res = {"ids": list(ids)}
+
+    def pr(s=""):
+        print(s, flush=True); log.write(s + "\n"); log.flush()
+    A = lambda R, y, idx: P.auc_src(np.atleast_2d(R), idx, y[idx], src[idx])
+    C, orig, byt = conditions(); ans = {m: grades(m) for m in NETS}; vid = {cid: x["variant_id"] for cid, x in C.items()}
+    cid_of = {v: cid for cid, v in vid.items() if v}; LAB, DRP = {}, {}
+    for v, kinds in VERSIONS:
+        skip = {cid_of[x] for x, k in VERDICT.items() if k in kinds}
+        DRP[v] = {m: [org_label(ans[m], orig, byt, t, skip) for t in ids] for m in NETS}
+        LAB[v] = {m: {thr: np.array([org_label(ans[m], orig, byt, t, skip, float(thr))[0] for t in ids]) for thr in THR} for m in NETS}
+    pr("grades loaded %.0fs. Labels recomputed from all answers vs the label files, tasks that differ: %s" % (time.time() - t0, "; ".join(
+        "%s %s" % (m, "/".join(str(int((LAB["label files"][m][thr] != w["Y"][m][thr]).sum())) for thr in THR)) for m in NETS)))
+    res["labels"] = {v: {m: {thr: LAB[v][m][thr].tolist() for thr in THR} for m in NETS} for v, _ in VERSIONS}
+
+    # the labels before and after
+    pr("\n== labels .20: robust / nonrobust / excluded, and the tasks that change (label, max_drop and its type: before -> after) ==")
+    res["changed"] = {}
+    for v, kinds in VERSIONS[1:]:
+        pr("  version %s (left out: %s; %d variants)" % (v, ", ".join(kinds), sum(k in kinds for k in VERDICT.values())))
+        for m in NETS:
+            y0, y1 = LAB["label files"][m]["0.20"], LAB[v][m]["0.20"]; ch = np.flatnonzero(y0 != y1); cnt = lambda y: "%d / %d / %d" % ((y == 0).sum(), (y == 1).sum(), (y == -1).sum())
+            res["changed"]["%s %s" % (v, m)] = [[ids[i], int(y0[i]), int(y1[i]), float(DRP["label files"][m][i][1]), float(DRP[v][m][i][1]), DRP[v][m][i][2]] for i in ch]
+            pr("    %-8s %s -> %s | %s" % (m, cnt(y0), cnt(y1), "; ".join("%s %s %.3f -> %s %.3f %s" % (
+                ids[i][:12], CH[y0[i]], DRP["label files"][m][i][1], CH[y1[i]], DRP[v][m][i][1], DRP[v][m][i][2]) for i in ch) or "none"))
+    # does a label that stays nonrobust rest on variants nobody read (the worst type without its read variants drops < 0.20)?
+    pr("\n  labels that stay nonrobust after the broken variants are left out, but rest on unread variants of their worst type:")
+    flag = []
+    for v, kinds in VERSIONS[1:]:
+        touched = {x.split(":")[0] for x, k in VERDICT.items() if k in kinds}
+        for m in NETS:
+            for t in sorted(touched):
+                i = list(ids).index(t)
+                if LAB[v][m]["0.20"][i] != 1:
+                    continue
+                wt = DRP[v][m][i][2]; rd = [cid for cid in byt[(t, wt)] if vid[cid] in VERDICT and VERDICT[vid[cid]] not in kinds]
+                a = [x for cid in rd for x in ans[m][cid]]
+                if not a or np.mean(ans[m][orig[t]]) - np.mean(a) < 0.2 - 1e-9:
+                    flag.append([v, m, t, wt, [vid[cid] for cid in byt[(t, wt)] if vid[cid] not in VERDICT and np.mean(ans[m][cid] or [1]) < 1]])
+    for f in flag:
+        pr("    %s %-8s %s %s: unread failed variants %s" % tuple(f))
+    pr("    none" if not flag else ""); res["unread"] = flag
+    if not models:
+        json.dump(res, open(os.path.join(out, "shared34_relabel.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=float)
+        return
+
+    # T2 and the Olmo model on every version of the labels
+    blocks = np.unique(dup); mem = [np.flatnonzero(dup == b) for b in blocks]
+    rngb = np.random.default_rng(35); BB = [np.concatenate([mem[p] for p in rngb.integers(0, len(blocks), len(blocks))]) for _ in range(n_boot)]
+    fm = os.path.join(out, "shared34.json"); main = json.load(open(fm, encoding="utf-8")) if os.path.exists(fm) else None; res["models"] = {}
+    for v, _ in VERSIONS:
+        wv = with_labels(w, LAB[v])
+        r = res["models"][v] = evaluate(wv, BB, n_jobs, n_boot, pr, metrics=True, header=lambda Y, v=v: "\n== labels: %s (%.0fs); nonrobust: %s ==" % (
+            v, time.time() - t0, ", ".join("%s %d" % (m, (Y[m] == 1).sum()) for m in NETS)))
+        if v == "label files" and main:
+            da = max(np.abs(np.array(r[t]["auc"][:len(main["T2"][t]["auc"])]) - main["T2"][t]["auc"]).max() for t in NETS)
+            dc = max(abs(r["pooled"][k][j] - main["T2_pooled"][k][j]) for k in T2L for j in range(3))
+            pr("  self-check against the main run: largest |difference| of the T2 AUCs %.1e, of the pooled differences %.1e; Olmo L / final / final "
+               "without L %.3f / %.3f / %.3f (exp 32: 0.814 / 0.886 / 0.890)" % (da, dc, *(r["olmo"]["metrics"][k][0] for k in ("own", "final", "final without L"))))
+
+    # the DeepSeek and Qwen models of exp 33 with the new labels (their code unchanged: cross33.fold on a world with the new labels)
+    res["exp33"] = {}
+    for t in ("deepseek", "qwen"):
+        w0 = X.world(t); z33 = np.load(os.path.join(EX33, "cross33_%s.npz" % t)); n33 = list(z33["names"]); dt = w0["c"]["dup"]
+        for v, _ in VERSIONS:
+            wv = with_labels(w0, LAB[v]); t1 = time.time()
+            LO = Parallel(n_jobs=n_jobs)(delayed(X.fold)(wv, dt == dt[i], np.array([i]), 5000 + i) for i in wv["loo"])
+            S = np.full((len(MAIN[t]), n), np.nan); S[:, wv["loo"]] = np.array([[r[0][k][0] for r in LO] for k in MAIN[t]])
+            y2 = wv["yt"]["0.20"]; l2 = np.flatnonzero(y2 >= 0); bs = np.array([A(S, y2, b) for b in strata(2 * y2 + src, l2, n_boot, 33)])
+            r = res["exp33"]["%s %s" % (t, v)] = {}
+            pr("\n== %s models of exp 33, labels %s: %d leave-one-out folds, %.0fs; nonrobust at .20 / .30: %d / %d ==" % (
+                t, v, len(LO), time.time() - t1, (y2 == 1).sum(), (wv["yt"]["0.30"] == 1).sum()))
+            for thr in ("0.20", "0.30"):
+                yv = wv["yt"][thr]; au, ll = L.metrics(S, yv, src); fa = [X.fa70(s[yv >= 0], yv[yv >= 0]) for s in S]
+                for j, k in enumerate(MAIN[t]):
+                    r.setdefault(k, {})[thr] = [float(au[j]), float(ll[j]), int(fa[j])] + (list(map(float, ci(bs[:, j]))) if thr == "0.20" else [])
+            for k in MAIN[t]:
+                pr("  %-18s labels .20: AUC %.3f [%.3f; %.3f], LL %+.1f%%, FA70 %d | .30: AUC %.3f, LL %+.1f%%, FA70 %d" % (
+                    k, *(r[k]["0.20"][q] for q in (0, 3, 4, 1, 2)), *r[k]["0.30"]))
+            if v == "label files":
+                dev = max(np.nanmax(np.abs(S[j, wv["loo"]] - z33["loo"][n33.index(k), wv["loo"]])) for j, k in enumerate(MAIN[t]))
+                pr("  self-check: the same leave-one-out scores as exp 33, largest |difference| %.1e" % dev)
+
+    # sparsity on the clean labels: every triple of Olmo's nonrobust tasks under A excluded everywhere, as in clean
+    wA = with_labels(w, LAB["A"]); YA = LAB["A"]; NA = [ids[i] for i in np.flatnonzero(YA["olmo"]["0.20"] == 1)]
+    tri = list(itertools.combinations(NA, 3)); t1 = time.time()
+    R = Parallel(n_jobs=n_jobs)(delayed(ctrl_job)(wA, T) for T in tri); rec = []
+    for T, s in zip(tri, R):
+        e = P.block(np.isin(ids, list(T)), dup); y = np.where(e, -1, YA["olmo"]["0.20"]); idx = np.flatnonzero(y >= 0)
+        rec.append(dict(tasks=[t[:12] for t in T], rows_out=int(sum((YA[m]["0.20"][e] == 1).sum() for m in NETS[1:])),
+                        L=float(A(s["L"], y, idx)[0]), final=float(A(s["final"], y, idx)[0])))
+    base = res["models"]["A"]["olmo"]["metrics"]; b0 = {"L": base["own"][0], "final": base["final"][0]}; res["triples_A"] = rec
+    pr("\n== version A: every triple of Olmo's %d nonrobust tasks excluded everywhere (%d triples, %.0fs); with all of them: L %.3f, final %.3f ==" % (
+        len(NA), len(tri), time.time() - t1, b0["L"], b0["final"]))
+    for s in ("L", "final"):
+        x = np.array([d[s] for d in rec]); lo = min(rec, key=lambda d: d[s])
+        pr("  %-6s min / 5 / 25 / 50 / 75 / 95%% / max %s; triples below 0.70: %d; the worst %s %.3f (%+.3f)" % (
+            s, " / ".join("%.3f" % q for q in np.percentile(x, [0, 5, 25, 50, 75, 95, 100])), (x < 0.70).sum(), "+".join(lo["tasks"]), lo[s], lo[s] - b0[s]))
+    pr("  which task makes a triple bad - mean AUC of the triples with / without it (L; final):")
+    for t in sorted(NA, key=lambda t: np.mean([d["final"] for d in rec if t[:12] in d["tasks"]])):
+        mm = [(np.mean([d[s] for d in rec if t[:12] in d["tasks"]]), np.mean([d[s] for d in rec if t[:12] not in d["tasks"]])) for s in ("L", "final")]
+        pr("    %-30s %-9s | L %.3f / %.3f; final %.3f / %.3f" % (t, task_verdict(t) or "-", *mm[0], *mm[1]))
+    pr("  the 5 triples with the lowest final model: " + "; ".join("%s %.3f (L %.3f)" % ("+".join(d["tasks"]), d["final"], d["L"]) for d in sorted(rec, key=lambda d: d["final"])[:5]))
+    json.dump(res, open(os.path.join(out, "shared34_relabel.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=float)
+    pr("saved %.0fs" % (time.time() - t0))
+
+
 if __name__ == "__main__":
     a = sys.argv
-    if a[1] == "review":
+    if a[1] == "relabel":
+        relabel(a[2], *(int(x) for x in a[3:]))
+    elif a[1] == "review":
         review(a[2])
     elif a[1] == "clean":
         clean(a[2], *(int(x) for x in a[3:]))
