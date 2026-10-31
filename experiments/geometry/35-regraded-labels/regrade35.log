@@ -1,0 +1,256 @@
+answers loaded 32s. Self-check of the extraction: the 36 regraded conditions graded against the base problem's gold as in the labelling run - conditions that differ: olmo 0, deepseek 0, qwen 0, skywork 0
+
+== verdicts: 178 variants of 28 tasks read by hand (exp 34: 42; round 1: 85 of 15 tasks; round 2: 51); {'obscured': 9, 'changed': 1, 'faithful': 163, 'ambiguous source': 5} ==
+  regraded (answers that count): src_3b6d6443 domain_2 obscured 0/5; src_3b6d6443 domain_3 obscured 0/5; src_3b6d6443 domain_4 obscured 0/5; src_eab8ba70 domain_2 obscured -9/13; src_eab8ba70 domain_3 obscured -9/13; src_eab8ba70 domain_5 obscured -9/13; src_b84d9dc7 domain_5 changed 23; src_47c9f80a distract_2 obscured 17/2/0; src_bf2ecfc7 typos_2 obscured 2/9; src_f869d965 typos_4 obscured left out; strict: src_b84d9dc7 22/23 on every condition; sensitivity: src_3b6d6443 rephrase_2 0/2
+
+  answers to the regraded variants (right against the base gold / wrong against it but right under another reasonable reading / wrong under every reading; left out):
+    src_3b6d6443 domain_2     obscured ol 5/1/0 | de 1/1/0 | qw 4/0/0 | sk 6/0/0
+    src_3b6d6443 domain_3     obscured ol 1/4/1 | de 0/2/0 | qw 0/4/0 | sk 2/4/0
+    src_3b6d6443 domain_4     obscured ol 3/3/0 | de 1/1/0 | qw 1/3/0 | sk 4/2/0
+    src_eab8ba70 domain_2     obscured ol 6/0/0 | de 4/0/0 | qw 3/0/3 | sk 3/1/2
+    src_eab8ba70 domain_3     obscured ol 1/4/1 | de 0/3/1 | qw 1/2/3 | sk 1/0/5
+    src_eab8ba70 domain_5     obscured ol 1/3/2 | de 3/0/1 | qw 2/2/2 | sk 0/1/5
+    src_b84d9dc7 domain_5     changed  ol 0/2/0 | de 0/2/0 | qw 0/6/0 | sk 0/2/0
+    src_47c9f80a distract_2   obscured ol 0/6/0 | de 1/0/0 | qw 1/0/0 | sk 0/6/0
+    src_bf2ecfc7 typos_2      obscured ol 0/6/0 | de 1/0/0 | qw 1/0/0 | sk 1/0/0
+    src_f869d965 typos_4      obscured ol 6 left out | de 4 left out | qw 1 left out | sk 6 left out
+    all with an answer: 58 right against the base gold, 71 wrong against it but right under another reasonable reading, 26 wrong under every reading
+    src_b84d9dc7, every condition, answers 22 / 23 / other: ol 43/21/2 | de 60/6/0 | qw 163/17/2 | sk 54/12/0
+    src_3b6d6443 rephrase_2, answers 0 / 2 / other: ol 0/6/0 | de 2/0/0 | qw 4/0/0 | sk 6/0/0
+
+  self-check: the old answers exported as export_org.py does give the label files byte for byte: olmo True, deepseek True, qwen True, skywork True
+
+== labels: robust / nonrobust / excluded at .10 | .20 | .30, and the tasks that change at .20 ==
+  olmo     old 120/46/43 | 120/12/77 | 120/5/84 || v2 120/43/46 | 120/8/81 | 120/3/86 || v2 strict 120/43/46 | 120/7/82 | 120/2/87 || v2 3b6d 120/42/47 | 120/7/82 | 120/3/86
+           v2        src_47c9f80a N 0.200 -> . 0.033; src_bf2ecfc7 N 0.233 -> . 0.033; src_eab8ba70 N 0.333 -> . 0.100; src_f869d965 N 0.200 -> . 0.033
+           v2 strict src_47c9f80a N 0.200 -> . 0.033; src_b84d9dc7 N 0.812 -> . 0.100; src_bf2ecfc7 N 0.233 -> . 0.033; src_eab8ba70 N 0.333 -> . 0.100; src_f869d965 N 0.200 -> . 0.033
+           v2 3b6d   src_3b6d6443 N 0.302 -> . 0.035; src_47c9f80a N 0.200 -> . 0.033; src_bf2ecfc7 N 0.233 -> . 0.033; src_eab8ba70 N 0.333 -> . 0.100; src_f869d965 N 0.200 -> . 0.033
+  deepseek old 155/31/23 | 155/18/36 | 155/9/45 || v2 156/30/23 | 156/16/37 | 156/8/45 || v2 strict 157/29/23 | 157/15/37 | 157/7/45 || v2 3b6d 156/30/23 | 156/16/37 | 156/8/45
+           v2        src_3b6d6443 N 0.500 -> . 0.100; src_eab8ba70 N 0.250 -> . 0.100; src_f869d965 . 0.150 -> R 0.000
+           v2 strict src_3b6d6443 N 0.500 -> . 0.100; src_b84d9dc7 N 0.400 -> R 0.000; src_eab8ba70 N 0.250 -> . 0.100; src_f869d965 . 0.150 -> R 0.000
+           v2 3b6d   src_3b6d6443 N 0.500 -> . 0.100; src_eab8ba70 N 0.250 -> . 0.100; src_f869d965 . 0.150 -> R 0.000
+  qwen     old 174/16/19 | 174/7/28 | 174/5/30 || v2 174/16/19 | 174/5/30 | 174/3/32 || v2 strict 174/15/20 | 174/4/31 | 174/2/33 || v2 3b6d 174/16/19 | 174/5/30 | 174/3/32
+           v2        src_3b6d6443 N 0.450 -> . 0.100; src_eab8ba70 N 0.308 -> . 0.175
+           v2 strict src_3b6d6443 N 0.450 -> . 0.100; src_b84d9dc7 N 0.333 -> . 0.033; src_eab8ba70 N 0.308 -> . 0.175
+           v2 3b6d   src_3b6d6443 N 0.450 -> . 0.100; src_eab8ba70 N 0.308 -> . 0.175
+  skywork  old 149/29/31 | 149/14/46 | 149/2/58 || v2 151/27/31 | 151/10/48 | 151/2/56 || v2 strict 152/26/31 | 152/9/48 | 152/1/56 || v2 3b6d 151/27/31 | 151/10/48 | 151/2/56
+           v2        src_3b6d6443 N 0.200 -> R 0.000; src_47c9f80a N 0.200 -> . 0.167; src_eab8ba70 N 0.217 -> . 0.150; src_f869d965 N 0.200 -> R 0.000
+           v2 strict src_3b6d6443 N 0.200 -> R 0.000; src_47c9f80a N 0.200 -> . 0.167; src_b84d9dc7 N 0.600 -> R 0.000; src_eab8ba70 N 0.217 -> . 0.150; src_f869d965 N 0.200 -> R 0.000
+           v2 3b6d   src_3b6d6443 N 0.200 -> R 0.000; src_47c9f80a N 0.200 -> . 0.167; src_eab8ba70 N 0.217 -> . 0.150; src_f869d965 N 0.200 -> R 0.000
+  nonrobust at .20: old olmo 12, deepseek 18, qwen 7, skywork 14 || v2 olmo 8, deepseek 16, qwen 5, skywork 10 || v2 strict olmo 7, deepseek 15, qwen 4, skywork 9 || v2 3b6d olmo 7, deepseek 16, qwen 5, skywork 10
+  v2        nonrobust labels (.20) whose worst type is read in full: 39 of 39
+  v2 strict nonrobust labels (.20) whose worst type is read in full: 35 of 35
+  v2 3b6d   nonrobust labels (.20) whose worst type is read in full: 38 of 38
+
+== labels old (65s); nonrobust: olmo 12, deepseek 18, qwen 7, skywork 14 ==
+  olmo     nonrobust 12 | own 0.814 [0.671; 0.918]; on others (mean) 0.689 [0.523; 0.837]; final 0.886 [0.708; 0.990]; final without L 0.890 [0.715; 0.993]
+           own - others (mean)            +0.125 [-0.017; +0.275]
+           own - others, common inputs    +0.179 [+0.046; +0.325]
+           symmetric own - other          +0.165 [+0.044; +0.286]
+           AUC / LL gain / false alarms at 70% caught: own 0.814 / +20.0% / 26; final 0.886 / +35.9% / 6; final without L 0.890 / +37.7% / 4
+  deepseek nonrobust 18 | own 0.513 [0.333; 0.686]; on others (mean) 0.689 [0.518; 0.848]
+           own - others (mean)            -0.176 [-0.344; -0.041]
+           own - others, common inputs    -0.188 [-0.342; -0.062]
+           symmetric own - other          -0.097 [-0.210; +0.013]
+  qwen     nonrobust  7 | own 0.760 [0.597; 0.905]; on others (mean) 0.811 [0.640; 0.939]
+           own - others (mean)            -0.051 [-0.288; +0.196]
+           own - others, common inputs    -0.075 [-0.321; +0.161]
+           symmetric own - other          -0.111 [-0.286; +0.117]
+  skywork  nonrobust 14 | own 0.792 [0.649; 0.916]; on others (mean) 0.625 [0.421; 0.799]
+           own - others (mean)            +0.167 [-0.003; +0.340]
+           own - others, common inputs    +0.163 [+0.018; +0.314]
+           symmetric own - other          +0.084 [-0.085; +0.221]
+  pooled over the four targets: own - others (mean) +0.016 [-0.104; +0.142]; own - others, common inputs +0.020 [-0.095; +0.131]; symmetric own - other +0.010 [-0.044; +0.084]
+
+== labels v2 (95s); nonrobust: olmo 8, deepseek 16, qwen 5, skywork 10 ==
+  olmo     nonrobust  8 | own 0.718 [0.519; 0.872]; on others (mean) 0.684 [0.408; 0.879]; final 0.790 [0.662; 0.895]; final without L 0.716 [0.595; 0.823]
+           own - others (mean)            +0.034 [-0.218; +0.336]
+           own - others, common inputs    +0.116 [-0.191; +0.417]
+           symmetric own - other          +0.023 [-0.190; +0.251]
+           AUC / LL gain / false alarms at 70% caught: own 0.718 / +5.5% / 31; final 0.790 / +18.1% / 28; final without L 0.716 / +16.9% / 37
+  deepseek nonrobust 16 | own 0.665 [0.495; 0.835]; on others (mean) 0.700 [0.465; 0.899]
+           own - others (mean)            -0.035 [-0.190; +0.119]
+           own - others, common inputs    -0.033 [-0.179; +0.107]
+           symmetric own - other          -0.006 [-0.127; +0.132]
+  qwen     nonrobust  5 | own 0.632 [0.334; 0.854]; on others (mean) 0.901 [0.830; 0.972]
+           own - others (mean)            -0.269 [-0.551; -0.077]
+           own - others, common inputs    -0.213 [-0.577; +0.063]
+           symmetric own - other          -0.136 [-0.246; -0.035]
+  skywork  nonrobust 10 | own 0.733 [0.549; 0.914]; on others (mean) 0.853 [0.680; 0.994]
+           own - others (mean)            -0.120 [-0.256; -0.008]
+           own - others, common inputs    -0.095 [-0.248; +0.023]
+           symmetric own - other          +0.034 [-0.124; +0.193]
+  pooled over the four targets: own - others (mean) -0.097 [-0.192; +0.034]; own - others, common inputs -0.056 [-0.163; +0.064]; symmetric own - other -0.021 [-0.119; +0.061]
+
+== labels v2 strict (124s); nonrobust: olmo 7, deepseek 15, qwen 4, skywork 9 ==
+  olmo     nonrobust  7 | own 0.476 [0.174; 0.773]; on others (mean) 0.608 [0.292; 0.871]; final 0.742 [0.617; 0.868]; final without L 0.826 [0.612; 0.986]
+           own - others (mean)            -0.132 [-0.562; +0.390]
+           own - others, common inputs    -0.110 [-0.567; +0.361]
+           symmetric own - other          +0.055 [-0.105; +0.219]
+           AUC / LL gain / false alarms at 70% caught: own 0.476 / -7.1% / 44; final 0.742 / +18.9% / 32; final without L 0.826 / +22.6% / 4
+  deepseek nonrobust 15 | own 0.475 [0.271; 0.700]; on others (mean) 0.740 [0.577; 0.886]
+           own - others (mean)            -0.265 [-0.406; -0.132]
+           own - others, common inputs    -0.254 [-0.391; -0.124]
+           symmetric own - other          -0.154 [-0.261; -0.062]
+  qwen     nonrobust  4 | own 0.681 [0.506; 0.845]; on others (mean) 0.899 [0.787; 0.983]
+           own - others (mean)            -0.218 [-0.328; -0.126]
+           own - others, common inputs    -0.187 [-0.279; -0.112]
+           symmetric own - other          -0.071 [-0.201; +0.065]
+  skywork  nonrobust  9 | own 0.686 [0.296; 0.927]; on others (mean) 0.719 [0.585; 0.824]
+           own - others (mean)            -0.034 [-0.522; +0.298]
+           own - others, common inputs    -0.031 [-0.522; +0.302]
+           symmetric own - other          +0.036 [-0.234; +0.220]
+  pooled over the four targets: own - others (mean) -0.162 [-0.364; +0.036]; own - others, common inputs -0.146 [-0.347; +0.047]; symmetric own - other -0.034 [-0.143; +0.045]
+
+== labels v2 3b6d (155s); nonrobust: olmo 7, deepseek 16, qwen 5, skywork 10 ==
+  olmo     nonrobust  7 | own 0.710 [0.462; 0.878]; on others (mean) 0.809 [0.696; 0.912]; final 0.794 [0.653; 0.919]; final without L 0.773 [0.562; 0.921]
+           own - others (mean)            -0.100 [-0.277; +0.060]
+           own - others, common inputs    +0.002 [-0.272; +0.259]
+           symmetric own - other          -0.073 [-0.261; +0.069]
+           AUC / LL gain / false alarms at 70% caught: own 0.710 / +5.8% / 31; final 0.794 / +19.6% / 17; final without L 0.773 / +17.6% / 18
+  deepseek nonrobust 16 | own 0.701 [0.494; 0.883]; on others (mean) 0.731 [0.500; 0.923]
+           own - others (mean)            -0.030 [-0.145; +0.081]
+           own - others, common inputs    -0.059 [-0.196; +0.069]
+           symmetric own - other          +0.046 [-0.100; +0.192]
+  qwen     nonrobust  5 | own 0.686 [0.223; 0.980]; on others (mean) 0.789 [0.587; 0.968]
+           own - others (mean)            -0.103 [-0.364; +0.168]
+           own - others, common inputs    -0.067 [-0.366; +0.194]
+           symmetric own - other          -0.144 [-0.284; -0.035]
+  skywork  nonrobust 10 | own 0.717 [0.317; 0.951]; on others (mean) 0.883 [0.804; 0.958]
+           own - others (mean)            -0.167 [-0.521; +0.068]
+           own - others, common inputs    -0.154 [-0.489; +0.071]
+           symmetric own - other          +0.102 [-0.046; +0.257]
+  pooled over the four targets: own - others (mean) -0.100 [-0.216; +0.002]; own - others, common inputs -0.070 [-0.198; +0.036]; symmetric own - other -0.017 [-0.105; +0.055]
+
+  the sensitivity version changes only Olmo's labels: True - the DeepSeek and Qwen models are those of v2
+  self-check: the old labels give exp 34 again - largest |difference| of the T2 AUCs 0.0e+00
+
+== deepseek, models of exp 33, labels old: 173 leave-one-out folds, 176s; nonrobust at .20 / .30: 18 / 9 ==
+  L k=50             labels .20: AUC 0.513 [0.333; 0.686], LL +4.9%, FA70 84 | .30: AUC 0.428, LL -0.5%, FA70 121
+  DeepSeek ours      labels .20: AUC 0.898 [0.812; 0.968], LL +42.1%, FA70 11 | .30: AUC 0.918, LL -4.7%, FA70 4
+  DeepSeek ours z    labels .20: AUC 0.910 [0.835; 0.972], LL +44.8%, FA70 11 | .30: AUC 0.928, LL -1.8%, FA70 4
+  DeepSeek 0.20      labels .20: AUC 0.869 [0.750; 0.959], LL +41.0%, FA70 12 | .30: AUC 0.857, LL -130.7%, FA70 3
+  DeepSeek 0.20 z    labels .20: AUC 0.898 [0.821; 0.962], LL +43.9%, FA70 11 | .30: AUC 0.916, LL -130.7%, FA70 3
+  DeepSeek 0.30      labels .20: AUC 0.861 [0.680; 0.974], LL +47.1%, FA70 8 | .30: AUC 0.796, LL +26.3%, FA70 5
+  DeepSeek 0.30 z    labels .20: AUC 0.899 [0.786; 0.976], LL +50.1%, FA70 7 | .30: AUC 0.874, LL +3.1%, FA70 4
+
+== deepseek, models of exp 33, labels v2: 172 leave-one-out folds, 166s; nonrobust at .20 / .30: 16 / 8 ==
+  L k=50             labels .20: AUC 0.665 [0.495; 0.835], LL +23.1%, FA70 64 | .30: AUC 0.756, LL +36.3%, FA70 4
+  DeepSeek ours      labels .20: AUC 0.925 [0.854; 0.980], LL +48.0%, FA70 4 | .30: AUC 0.987, LL -123.1%, FA70 2
+  DeepSeek ours z    labels .20: AUC 0.935 [0.876; 0.982], LL +50.3%, FA70 4 | .30: AUC 0.990, LL -125.0%, FA70 1
+  DeepSeek 0.20      labels .20: AUC 0.884 [0.766; 0.975], LL +48.7%, FA70 12 | .30: AUC 0.976, LL -123.1%, FA70 1
+  DeepSeek 0.20 z    labels .20: AUC 0.902 [0.810; 0.978], LL +51.3%, FA70 11 | .30: AUC 0.981, LL -123.1%, FA70 1
+  DeepSeek 0.30      labels .20: AUC 0.930 [0.837; 0.988], LL +55.7%, FA70 5 | .30: AUC 0.986, LL -123.1%, FA70 3
+  DeepSeek 0.30 z    labels .20: AUC 0.931 [0.838; 0.988], LL +57.5%, FA70 5 | .30: AUC 0.989, LL -131.9%, FA70 2
+
+== deepseek, models of exp 33, labels v2 strict: 172 leave-one-out folds, 170s; nonrobust at .20 / .30: 15 / 7 ==
+  L k=50             labels .20: AUC 0.475 [0.271; 0.700], LL +12.8%, FA70 101 | .30: AUC 0.494, LL +16.5%, FA70 9
+  DeepSeek ours      labels .20: AUC 0.913 [0.836; 0.978], LL +44.4%, FA70 5 | .30: AUC 0.983, LL -130.7%, FA70 3
+  DeepSeek ours z    labels .20: AUC 0.924 [0.857; 0.981], LL +46.6%, FA70 5 | .30: AUC 0.985, LL -115.0%, FA70 2
+  DeepSeek 0.20      labels .20: AUC 0.832 [0.630; 0.971], LL +40.4%, FA70 10 | .30: AUC 0.963, LL -1062.1%, FA70 2
+  DeepSeek 0.20 z    labels .20: AUC 0.883 [0.764; 0.974], LL +43.6%, FA70 9 | .30: AUC 0.969, LL -114.9%, FA70 2
+  DeepSeek 0.30      labels .20: AUC 0.911 [0.806; 0.982], LL +45.5%, FA70 6 | .30: AUC 0.969, LL -114.9%, FA70 4
+  DeepSeek 0.30 z    labels .20: AUC 0.915 [0.809; 0.985], LL +49.0%, FA70 6 | .30: AUC 0.977, LL -114.9%, FA70 3
+
+== qwen, models of exp 33, labels old: 180 leave-one-out folds, 36s; nonrobust at .20 / .30: 7 / 5 ==
+  L k=50             labels .20: AUC 0.760 [0.594; 0.911], LL +3.8%, FA70 47 | .30: AUC 0.772, LL +5.0%, FA70 38
+  Qwen 0.20          labels .20: AUC 0.881 [0.742; 0.980], LL +20.8%, FA70 17 | .30: AUC 0.852, LL +11.4%, FA70 33
+  Qwen 0.20 z        labels .20: AUC 0.920 [0.834; 0.985], LL +28.1%, FA70 14 | .30: AUC 0.901, LL +17.1%, FA70 26
+  Qwen 0.30          labels .20: AUC 0.860 [0.685; 0.984], LL +18.5%, FA70 17 | .30: AUC 0.826, LL +9.0%, FA70 37
+  Qwen 0.30 z        labels .20: AUC 0.911 [0.813; 0.987], LL +27.2%, FA70 12 | .30: AUC 0.890, LL +16.5%, FA70 28
+
+== qwen, models of exp 33, labels v2: 178 leave-one-out folds, 35s; nonrobust at .20 / .30: 5 / 3 ==
+  L k=50             labels .20: AUC 0.632 [0.318; 0.849], LL -0.9%, FA70 97 | .30: AUC 0.509, LL -2.1%, FA70 123
+  Qwen 0.20          labels .20: AUC 0.926 [0.833; 0.990], LL +19.1%, FA70 17 | .30: AUC 0.894, LL +8.6%, FA70 39
+  Qwen 0.20 z        labels .20: AUC 0.946 [0.879; 0.992], LL +28.9%, FA70 13 | .30: AUC 0.921, LL +14.7%, FA70 26
+  Qwen 0.30          labels .20: AUC 0.857 [0.622; 0.990], LL +13.9%, FA70 13 | .30: AUC 0.788, LL +4.7%, FA70 78
+  Qwen 0.30 z        labels .20: AUC 0.940 [0.849; 0.996], LL +26.7%, FA70 6 | .30: AUC 0.915, LL +13.8%, FA70 36
+
+== qwen, models of exp 33, labels v2 strict: 177 leave-one-out folds, 35s; nonrobust at .20 / .30: 4 / 2 ==
+  L k=50             labels .20: AUC 0.682 [0.509; 0.844], LL +0.0%, FA70 75 | .30: AUC 0.543, LL -0.2%, FA70 101
+  Qwen 0.20          labels .20: AUC 0.965 [0.925; 0.994], LL +22.0%, FA70 3 | .30: AUC 0.942, LL +10.9%, FA70 17
+  Qwen 0.20 z        labels .20: AUC 0.968 [0.931; 1.000], LL +34.0%, FA70 2 | .30: AUC 0.948, LL +17.6%, FA70 13
+  Qwen 0.30          labels .20: AUC 0.968 [0.936; 0.994], LL +15.7%, FA70 4 | .30: AUC 0.954, LL +8.2%, FA70 14
+  Qwen 0.30 z        labels .20: AUC 0.983 [0.960; 1.000], LL +28.9%, FA70 3 | .30: AUC 0.983, LL +18.8%, FA70 4
+  self-check: the old labels give exp 33 again - largest |AUC difference| 0.0e+00
+
+== every candidate: source-controlled AUC on the old labels and on the new ones (.20); ranks by |AUC - 0.5|, ties at the lowest rank ==
+  v2        olmo     6739 candidates: Spearman of AUC - 0.5 0.717, of |AUC - 0.5| 0.413; of the top 50 / 100 on the old labels still there: 15 / 31; sign flips among the old top 100: 0
+    share_op_powsub              AUC 0.165 -> 0.154, rank    2 ->   10
+    U: p32_rqa5_TT               AUC 0.815 -> 0.865, rank    3 ->    4
+    U: p8_sp1_mom_tr_per1k_dsur  AUC 0.155 -> 0.144, rank    1 ->    7
+    p32_sp1_n_places_dsur        AUC 0.255 -> 0.232, rank   29 ->  132  LEAVES THE TOP 100
+    coherence_ex                 AUC 0.728 -> 0.628, rank   56 -> 1669  LEAVES THE TOP 100
+    sent_rqa5_far_share_dsur     AUC 0.707 -> 0.789, rank  145 ->   82
+  v2 strict olmo     6739 candidates: Spearman of AUC - 0.5 0.601, of |AUC - 0.5| 0.275; of the top 50 / 100 on the old labels still there: 7 / 17; sign flips among the old top 100: 0
+    share_op_powsub              AUC 0.165 -> 0.163, rank    2 ->   63
+    U: p32_rqa5_TT               AUC 0.815 -> 0.897, rank    3 ->    6
+    U: p8_sp1_mom_tr_per1k_dsur  AUC 0.155 -> 0.157, rank    1 ->   51
+    p32_sp1_n_places_dsur        AUC 0.255 -> 0.264, rank   29 ->  515  LEAVES THE TOP 100
+    coherence_ex                 AUC 0.728 -> 0.667, rank   56 -> 1410  LEAVES THE TOP 100
+    sent_rqa5_far_share_dsur     AUC 0.707 -> 0.808, rank  145 ->  143
+  v2 3b6d   olmo     6739 candidates: Spearman of AUC - 0.5 0.666, of |AUC - 0.5| 0.336; of the top 50 / 100 on the old labels still there: 10 / 21; sign flips among the old top 100: 0
+    share_op_powsub              AUC 0.165 -> 0.119, rank    2 ->   16
+    U: p32_rqa5_TT               AUC 0.815 -> 0.845, rank    3 ->   41
+    U: p8_sp1_mom_tr_per1k_dsur  AUC 0.155 -> 0.167, rank    1 ->   63
+    p32_sp1_n_places_dsur        AUC 0.255 -> 0.257, rank   29 ->  408  LEAVES THE TOP 100
+    coherence_ex                 AUC 0.728 -> 0.608, rank   56 -> 2573  LEAVES THE TOP 100
+    sent_rqa5_far_share_dsur     AUC 0.707 -> 0.851, rank  145 ->   34
+  v2        deepseek 6587 candidates: Spearman of AUC - 0.5 0.948, of |AUC - 0.5| 0.847; of the top 50 / 100 on the old labels still there: 39 / 90; sign flips among the old top 100: 0
+    R8 noop off 0                AUC 0.844 -> 0.889, rank   31 ->   16
+    R8 noop off 1                AUC 0.840 -> 0.885, rank   46 ->   36
+    R8 noop off 2                AUC 0.840 -> 0.888, rank   48 ->   24
+    R8 noop off 3                AUC 0.838 -> 0.889, rank   54 ->   16
+    R8 noop off 4                AUC 0.836 -> 0.886, rank   57 ->   28
+    R8 noop off 5                AUC 0.836 -> 0.884, rank   61 ->   39
+    R8 noop off 6                AUC 0.839 -> 0.886, rank   52 ->   28
+    R8 noop off 7                AUC 0.842 -> 0.886, rank   41 ->   32
+    moment                       AUC 0.690 -> 0.682, rank  704 -> 1088
+  v2 strict deepseek 6587 candidates: Spearman of AUC - 0.5 0.906, of |AUC - 0.5| 0.750; of the top 50 / 100 on the old labels still there: 39 / 86; sign flips among the old top 100: 0
+    R8 noop off 0                AUC 0.844 -> 0.874, rank   31 ->   19
+    R8 noop off 1                AUC 0.840 -> 0.869, rank   46 ->   38
+    R8 noop off 2                AUC 0.840 -> 0.872, rank   48 ->   28
+    R8 noop off 3                AUC 0.838 -> 0.873, rank   54 ->   25
+    R8 noop off 4                AUC 0.836 -> 0.870, rank   57 ->   34
+    R8 noop off 5                AUC 0.836 -> 0.867, rank   61 ->   45
+    R8 noop off 6                AUC 0.839 -> 0.870, rank   52 ->   34
+    R8 noop off 7                AUC 0.842 -> 0.869, rank   41 ->   38
+    moment                       AUC 0.690 -> 0.656, rank  704 -> 1490
+  v2 3b6d   deepseek 6587 candidates: Spearman of AUC - 0.5 0.948, of |AUC - 0.5| 0.847; of the top 50 / 100 on the old labels still there: 39 / 90; sign flips among the old top 100: 0
+    R8 noop off 0                AUC 0.844 -> 0.889, rank   31 ->   16
+    R8 noop off 1                AUC 0.840 -> 0.885, rank   46 ->   36
+    R8 noop off 2                AUC 0.840 -> 0.888, rank   48 ->   24
+    R8 noop off 3                AUC 0.838 -> 0.889, rank   54 ->   16
+    R8 noop off 4                AUC 0.836 -> 0.886, rank   57 ->   28
+    R8 noop off 5                AUC 0.836 -> 0.884, rank   61 ->   39
+    R8 noop off 6                AUC 0.839 -> 0.886, rank   52 ->   28
+    R8 noop off 7                AUC 0.842 -> 0.886, rank   41 ->   32
+    moment                       AUC 0.690 -> 0.682, rank  704 -> 1088
+  v2        qwen     6363 candidates: Spearman of AUC - 0.5 0.831, of |AUC - 0.5| 0.547; of the top 50 / 100 on the old labels still there: 23 / 42; sign flips among the old top 100: 0
+    A36_msd_lag128               AUC 0.162 -> 0.089, rank   51 ->   45
+    af_final_first_rel           AUC 0.780 -> 0.764, rank  183 ->  752
+    p8_st_hd_k                   AUC 0.864 -> 0.872, rank   25 ->  148  LEAVES THE TOP 100
+  v2 strict qwen     6363 candidates: Spearman of AUC - 0.5 0.760, of |AUC - 0.5| 0.461; of the top 50 / 100 on the old labels still there: 9 / 21; sign flips among the old top 100: 0
+    A36_msd_lag128               AUC 0.162 -> 0.026, rank   51 ->   21
+    af_final_first_rel           AUC 0.780 -> 0.766, rank  183 -> 2050
+    p8_st_hd_k                   AUC 0.864 -> 0.938, rank   25 ->  200  LEAVES THE TOP 100
+  v2 3b6d   qwen     6363 candidates: Spearman of AUC - 0.5 0.831, of |AUC - 0.5| 0.547; of the top 50 / 100 on the old labels still there: 23 / 42; sign flips among the old top 100: 0
+    A36_msd_lag128               AUC 0.162 -> 0.089, rank   51 ->   45
+    af_final_first_rel           AUC 0.780 -> 0.764, rank  183 ->  752
+    p8_st_hd_k                   AUC 0.864 -> 0.872, rank   25 ->  148  LEAVES THE TOP 100
+  v2        skywork  5970 candidates: Spearman of AUC - 0.5 0.793, of |AUC - 0.5| 0.534; of the top 50 / 100 on the old labels still there: 5 / 24; sign flips among the old top 100: 0
+  v2 strict skywork  5970 candidates: Spearman of AUC - 0.5 0.698, of |AUC - 0.5| 0.400; of the top 50 / 100 on the old labels still there: 3 / 20; sign flips among the old top 100: 0
+  v2 3b6d   skywork  5970 candidates: Spearman of AUC - 0.5 0.793, of |AUC - 0.5| 0.534; of the top 50 / 100 on the old labels still there: 5 / 24; sign flips among the old top 100: 0
+  the trio Olmo's final model would take on all its labels: old ['U: p8_sp1_mom_tr_per1k_dsur', 'share_op_powsub', 'U: p32_rqa5_TT']; v2 ['U: mode5_share', 'U: st4096_rqa10_rec_time_med_rel', 'km4_dist_min_o2']; v2 strict ['sent_sp_R8_in_over_tr', 'U: K50_mv_back_share_dsur', 'p32_rqa5_TT']; v2 3b6d ['U: mode5_share', 'km4_dist_min_o2', 'U: st4096_rqa10_rec_time_med_rel']
+
+== the rule set in advance: redo the selection if a final model loses more than 0.03 AUC, or an input leaves the top 100 of its network, or changes sign ==
+  v2        olmo     AUC old -> new: final 0.886 -> 0.790 (-0.096); final without L 0.890 -> 0.716 (-0.174) | inputs leaving the top 100: ['p32_sp1_n_places_dsur', 'coherence_ex'] | sign flips: none -> REDO THE SELECTION
+  v2        deepseek AUC old -> new: DeepSeek ours z 0.910 -> 0.935 (+0.025); DeepSeek 0.20 z 0.898 -> 0.902 (+0.003); DeepSeek 0.30 z 0.899 -> 0.931 (+0.032) | inputs leaving the top 100: none | sign flips: none -> keep
+  v2        qwen     AUC old -> new: Qwen 0.20 z 0.920 -> 0.946 (+0.026); Qwen 0.30 z 0.911 -> 0.940 (+0.030) | inputs leaving the top 100: ['p8_st_hd_k'] | sign flips: none -> REDO THE SELECTION
+  v2 strict olmo     AUC old -> new: final 0.886 -> 0.742 (-0.144); final without L 0.890 -> 0.826 (-0.063) | inputs leaving the top 100: ['p32_sp1_n_places_dsur', 'coherence_ex'] | sign flips: none -> REDO THE SELECTION
+  v2 strict deepseek AUC old -> new: DeepSeek ours z 0.910 -> 0.924 (+0.013); DeepSeek 0.20 z 0.898 -> 0.883 (-0.016); DeepSeek 0.30 z 0.899 -> 0.915 (+0.015) | inputs leaving the top 100: none | sign flips: none -> keep
+  v2 strict qwen     AUC old -> new: Qwen 0.20 z 0.920 -> 0.968 (+0.048); Qwen 0.30 z 0.911 -> 0.983 (+0.072) | inputs leaving the top 100: ['p8_st_hd_k'] | sign flips: none -> REDO THE SELECTION
+  v2 3b6d   olmo     AUC old -> new: final 0.886 -> 0.794 (-0.092); final without L 0.890 -> 0.773 (-0.117) | inputs leaving the top 100: ['p32_sp1_n_places_dsur', 'coherence_ex'] | sign flips: none -> REDO THE SELECTION
+  v2 3b6d   deepseek AUC old -> new: DeepSeek ours z 0.910 -> 0.935 (+0.025); DeepSeek 0.20 z 0.898 -> 0.902 (+0.003); DeepSeek 0.30 z 0.899 -> 0.931 (+0.032) | inputs leaving the top 100: none | sign flips: none -> keep
+  v2 3b6d   qwen     AUC old -> new: Qwen 0.20 z 0.920 -> 0.946 (+0.026); Qwen 0.30 z 0.911 -> 0.940 (+0.030) | inputs leaving the top 100: ['p8_st_hd_k'] | sign flips: none -> REDO THE SELECTION
+saved 806s
