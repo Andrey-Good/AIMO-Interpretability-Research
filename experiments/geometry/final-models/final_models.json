@@ -1,0 +1,1362 @@
+{
+ "olmo": {
+  "fix + L.10": {
+   "version": "fix + L.10",
+   "labels": "fixed parts (signs: lens of the other three at .10); L on the other three networks' org .10 v2",
+   "raw_columns": [
+    "A36_mem_q90",
+    "A36_msd_lag1024",
+    "A36_msd_lag256",
+    "A36_msd_lag512",
+    "D36_q2",
+    "K100_mv_back_share",
+    "K50_clustering",
+    "K50_mv_new_share",
+    "R8_dec0",
+    "R8_search",
+    "coherence_ex",
+    "hes_wait",
+    "jtop_w8",
+    "km8_r8c_max_o4",
+    "km8_wid_mean_o4",
+    "log_search",
+    "logprompt",
+    "n_sent",
+    "p256_sp1_n_transits",
+    "p256_sp_n_places",
+    "p32_hd_n_places",
+    "p32_hd_n_visits",
+    "p32_rqa10_DET_dsur",
+    "p32_rqa10_Lmax_rel",
+    "p32_sp1_n_places_dsur",
+    "p32_sp1_tr_old_dsur",
+    "p32_sp1_tr_same",
+    "p32_sp_same_win",
+    "p8_hd_n_visits",
+    "p8_hd_n_visits_dsur",
+    "p8_sp1_R8_in",
+    "p8_sp1_n_visits",
+    "p8_sp_ans_exits",
+    "p8_sp_places_per1k",
+    "p8_sp_ppp",
+    "p8_st_hd_k",
+    "p8_st_t_visits_per_cluster",
+    "prompt_chars_log",
+    "sent_hd_n_visits",
+    "sent_rqa10_DET",
+    "sent_rqa10_Lmax_rel",
+    "sent_rqa10_far_share_dsur",
+    "sent_rqa5_far_share_dsur",
+    "sent_sp1_n_visits",
+    "sent_sp1_ppp",
+    "sent_sp1_tr_same",
+    "sent_sp_places_per1k",
+    "sent_st_t_visits_per_cluster",
+    "sfa_share_k1",
+    "st_rqa5_far_share_dsur",
+    "st_sp1_tr_new_dsur",
+    "st_sp1_tr_old",
+    "st_sp1_tr_old_share",
+    "st_sp_places_per1k"
+   ],
+   "calibration": [
+    -3.687322220372143,
+    1.5712672592968906
+   ],
+   "prior": 0.0625,
+   "z": [
+    1.1769833496710902e-08,
+    1.9764713283066866
+   ],
+   "round_trip_max_diff": 2.050684804189018e-07,
+   "n_train_20": 128,
+   "n_nonrobust_20": 8,
+   "flagged_share_all_tasks": 0.3684210526315789,
+   "flagged_nonrobust_20": 8,
+   "flagged_robust_20": 22,
+   "parts": [
+    {
+     "key": "P",
+     "weight": 1.0,
+     "intercept": 0.0,
+     "mu": -0.23098784405738115,
+     "sd": 0.8949505276795876,
+     "terms": [
+      [
+       "p32_sp1_n_places_dsur",
+       -1.0
+      ]
+     ]
+    },
+    {
+     "key": "coh",
+     "weight": 0.5,
+     "intercept": 0.0,
+     "mu": -0.13232856246031588,
+     "sd": 0.8416805324647691,
+     "terms": [
+      [
+       "coherence_ex",
+       1.0
+      ]
+     ]
+    },
+    {
+     "key": "far",
+     "weight": 0.5,
+     "intercept": 0.0,
+     "mu": -0.09628139685082715,
+     "sd": 1.0117800860856636,
+     "terms": [
+      [
+       "sent_rqa5_far_share_dsur",
+       1.0
+      ]
+     ]
+    },
+    {
+     "key": "L",
+     "weight": 1.0,
+     "intercept": -1.0557480344793302,
+     "mu": -1.9104025023320688,
+     "sd": 1.8324523144863458,
+     "terms": [
+      [
+       "U: logprompt",
+       0.5055167215399148
+      ],
+      [
+       "K100_mv_back_share",
+       0.49451335252137346
+      ],
+      [
+       "prompt_chars_log",
+       0.4770114187276426
+      ],
+      [
+       "km8_r8c_max_o4",
+       0.47550916961579326
+      ],
+      [
+       "st_sp_places_per1k",
+       -0.4718709256571357
+      ],
+      [
+       "U: p32_sp_same_win",
+       -0.4616214071916145
+      ],
+      [
+       "km8_wid_mean_o4",
+       0.42919475429139076
+      ],
+      [
+       "A36_msd_lag1024",
+       0.38557758256228625
+      ],
+      [
+       "U: A36_msd_lag512",
+       0.36403965335236366
+      ],
+      [
+       "K50_clustering",
+       0.3599267872335569
+      ],
+      [
+       "U: p32_rqa10_Lmax_rel",
+       0.3564535044303353
+      ],
+      [
+       "st_sp1_tr_new_dsur",
+       -0.338546015951577
+      ],
+      [
+       "p32_sp1_n_places_dsur",
+       -0.325431682044882
+      ],
+      [
+       "p32_sp1_tr_same",
+       -0.32378647614703066
+      ],
+      [
+       "p8_hd_n_visits",
+       0.31768679289205176
+      ],
+      [
+       "st_rqa5_far_share_dsur",
+       0.31283524111060396
+      ],
+      [
+       "st_sp1_tr_old",
+       -0.282667608530119
+      ],
+      [
+       "p8_sp_ans_exits",
+       0.2723868017794797
+      ],
+      [
+       "p8_sp1_n_visits",
+       -0.26200613922361865
+      ],
+      [
+       "U: p256_sp1_n_transits",
+       0.25537784078970044
+      ],
+      [
+       "p8_st_hd_k",
+       0.2519153837724774
+      ],
+      [
+       "group: sent_rqa5_far_share_dsur (+1)",
+       0.2505102269217491
+      ],
+      [
+       "U: p32_sp1_tr_old_dsur",
+       0.2495093034650614
+      ],
+      [
+       "p8_sp1_R8_in",
+       0.2254968287371227
+      ],
+      [
+       "sent_rqa10_DET",
+       0.22063751989185162
+      ],
+      [
+       "log_search",
+       0.20792356992645133
+      ],
+      [
+       "D36_q2",
+       -0.186398483189096
+      ],
+      [
+       "K50_mv_new_share",
+       0.18618846996497226
+      ],
+      [
+       "sent_sp_places_per1k",
+       0.1803538861663964
+      ],
+      [
+       "group: A36_mem_q90 (+1)",
+       -0.17547767174841677
+      ],
+      [
+       "U: A36_mem_q90",
+       0.1484509108034846
+      ],
+      [
+       "U: p32_rqa10_DET_dsur",
+       -0.1432271396710744
+      ],
+      [
+       "R8_dec0",
+       -0.13784090760871295
+      ],
+      [
+       "R8_search",
+       0.13089700288166742
+      ],
+      [
+       "group: sent_sp1_tr_same (+1)",
+       0.12122344714377878
+      ],
+      [
+       "group: p32_hd_n_places (+1)",
+       -0.1187194107744207
+      ],
+      [
+       "p8_st_t_visits_per_cluster",
+       -0.1167610955254185
+      ],
+      [
+       "st_sp1_tr_old_share",
+       0.10411532248835731
+      ],
+      [
+       "n_sent",
+       -0.09253802838366203
+      ],
+      [
+       "U: p256_sp_n_places",
+       -0.08807502244908444
+      ],
+      [
+       "sent_st_t_visits_per_cluster",
+       -0.0805139584144259
+      ],
+      [
+       "p8_sp_places_per1k",
+       -0.05805526406383091
+      ],
+      [
+       "U: p8_hd_n_visits_dsur",
+       0.057367584007856735
+      ],
+      [
+       "jtop_w8",
+       -0.037993281161389905
+      ],
+      [
+       "hes_wait",
+       0.0344714383904775
+      ],
+      [
+       "sent_hd_n_visits",
+       -0.025147894580029476
+      ],
+      [
+       "sent_sp1_n_visits",
+       -0.023997386213847886
+      ],
+      [
+       "p8_sp_ppp",
+       0.02366541944870482
+      ],
+      [
+       "sfa_share_k1",
+       -0.0041562361229941685
+      ],
+      [
+       "sent_rqa10_Lmax_rel",
+       -0.0013976426583714565
+      ]
+     ]
+    }
+   ]
+  },
+  "final T.10 L.10": {
+   "version": "final T.10 L.10",
+   "labels": "trio on Olmo's org .10 v2; L on the other three networks' org .10 v2",
+   "raw_columns": [
+    "A36_mem_q90",
+    "A36_msd_lag1024",
+    "A36_msd_lag256",
+    "A36_msd_lag512",
+    "D36_q2",
+    "K100_mv_back_share",
+    "K50_clustering",
+    "K50_mv_new_share",
+    "R8_dec0",
+    "R8_search",
+    "coherence_ex",
+    "ent_p90",
+    "hes_wait",
+    "jtop_w8",
+    "km8_r8c_max_o4",
+    "km8_wid_mean_o4",
+    "log_search",
+    "logprompt",
+    "n_sent",
+    "p256_sp1_n_transits",
+    "p256_sp_n_places",
+    "p32_hd_n_places",
+    "p32_hd_n_visits",
+    "p32_rqa10_DET_dsur",
+    "p32_rqa10_Lmax_rel",
+    "p32_sp1_n_places_dsur",
+    "p32_sp1_tr_old_dsur",
+    "p32_sp1_tr_same",
+    "p32_sp_same_win",
+    "p8_hd_n_visits",
+    "p8_hd_n_visits_dsur",
+    "p8_sp1_R8_in",
+    "p8_sp1_n_visits",
+    "p8_sp_ans_exits",
+    "p8_sp_places_per1k",
+    "p8_sp_ppp",
+    "p8_st_hd_k",
+    "p8_st_t_visits_per_cluster",
+    "prompt_chars_log",
+    "sent_hd_n_visits",
+    "sent_rqa10_DET",
+    "sent_rqa10_Lmax_rel",
+    "sent_rqa10_far_share_dsur",
+    "sent_rqa5_far_share_dsur",
+    "sent_sp1_n_visits",
+    "sent_sp1_ppp",
+    "sent_sp1_tr_same",
+    "sent_sp_places_per1k",
+    "sent_st_t_visits_per_cluster",
+    "sfa_share_k1",
+    "st_hd_mom_tr_new_share",
+    "st_rqa5_far_share_dsur",
+    "st_sp1_tr_new_dsur",
+    "st_sp1_tr_old",
+    "st_sp1_tr_old_share",
+    "st_sp_places_per1k",
+    "sur_R4"
+   ],
+   "calibration": [
+    -3.827288823817847,
+    1.669086611333114
+   ],
+   "prior": 0.0625,
+   "z": [
+    1.1180751192940708e-08,
+    2.4677419450260967
+   ],
+   "round_trip_max_diff": 1.799624911313913e-07,
+   "n_train_20": 128,
+   "n_nonrobust_20": 8,
+   "flagged_share_all_tasks": 0.3684210526315789,
+   "flagged_nonrobust_20": 7,
+   "flagged_robust_20": 21,
+   "parts": [
+    {
+     "key": "P",
+     "weight": 1.0,
+     "intercept": 0.0,
+     "mu": -0.23098784405738115,
+     "sd": 0.8949505276795876,
+     "terms": [
+      [
+       "p32_sp1_n_places_dsur",
+       -1.0
+      ]
+     ]
+    },
+    {
+     "key": "coh",
+     "weight": 0.5,
+     "intercept": 0.0,
+     "mu": -0.13232856246031588,
+     "sd": 0.8416805324647691,
+     "terms": [
+      [
+       "coherence_ex",
+       1.0
+      ]
+     ]
+    },
+    {
+     "key": "far",
+     "weight": 0.5,
+     "intercept": 0.0,
+     "mu": -0.09628139685082715,
+     "sd": 1.0117800860856636,
+     "terms": [
+      [
+       "sent_rqa5_far_share_dsur",
+       1.0
+      ]
+     ]
+    },
+    {
+     "key": "T",
+     "weight": 1.0,
+     "intercept": 0.0,
+     "mu": -0.30260915561376106,
+     "sd": 0.8082937203941132,
+     "terms": [
+      [
+       "U: sur_R4",
+       -0.5773502691896258
+      ],
+      [
+       "ent_p90",
+       0.5773502691896258
+      ],
+      [
+       "st_hd_mom_tr_new_share",
+       -0.5773502691896258
+      ]
+     ]
+    },
+    {
+     "key": "L",
+     "weight": 1.0,
+     "intercept": -1.0557480344793302,
+     "mu": -1.9104025023320688,
+     "sd": 1.8324523144863458,
+     "terms": [
+      [
+       "U: logprompt",
+       0.5055167215399148
+      ],
+      [
+       "K100_mv_back_share",
+       0.49451335252137346
+      ],
+      [
+       "prompt_chars_log",
+       0.4770114187276426
+      ],
+      [
+       "km8_r8c_max_o4",
+       0.47550916961579326
+      ],
+      [
+       "st_sp_places_per1k",
+       -0.4718709256571357
+      ],
+      [
+       "U: p32_sp_same_win",
+       -0.4616214071916145
+      ],
+      [
+       "km8_wid_mean_o4",
+       0.42919475429139076
+      ],
+      [
+       "A36_msd_lag1024",
+       0.38557758256228625
+      ],
+      [
+       "U: A36_msd_lag512",
+       0.36403965335236366
+      ],
+      [
+       "K50_clustering",
+       0.3599267872335569
+      ],
+      [
+       "U: p32_rqa10_Lmax_rel",
+       0.3564535044303353
+      ],
+      [
+       "st_sp1_tr_new_dsur",
+       -0.338546015951577
+      ],
+      [
+       "p32_sp1_n_places_dsur",
+       -0.325431682044882
+      ],
+      [
+       "p32_sp1_tr_same",
+       -0.32378647614703066
+      ],
+      [
+       "p8_hd_n_visits",
+       0.31768679289205176
+      ],
+      [
+       "st_rqa5_far_share_dsur",
+       0.31283524111060396
+      ],
+      [
+       "st_sp1_tr_old",
+       -0.282667608530119
+      ],
+      [
+       "p8_sp_ans_exits",
+       0.2723868017794797
+      ],
+      [
+       "p8_sp1_n_visits",
+       -0.26200613922361865
+      ],
+      [
+       "U: p256_sp1_n_transits",
+       0.25537784078970044
+      ],
+      [
+       "p8_st_hd_k",
+       0.2519153837724774
+      ],
+      [
+       "group: sent_rqa5_far_share_dsur (+1)",
+       0.2505102269217491
+      ],
+      [
+       "U: p32_sp1_tr_old_dsur",
+       0.2495093034650614
+      ],
+      [
+       "p8_sp1_R8_in",
+       0.2254968287371227
+      ],
+      [
+       "sent_rqa10_DET",
+       0.22063751989185162
+      ],
+      [
+       "log_search",
+       0.20792356992645133
+      ],
+      [
+       "D36_q2",
+       -0.186398483189096
+      ],
+      [
+       "K50_mv_new_share",
+       0.18618846996497226
+      ],
+      [
+       "sent_sp_places_per1k",
+       0.1803538861663964
+      ],
+      [
+       "group: A36_mem_q90 (+1)",
+       -0.17547767174841677
+      ],
+      [
+       "U: A36_mem_q90",
+       0.1484509108034846
+      ],
+      [
+       "U: p32_rqa10_DET_dsur",
+       -0.1432271396710744
+      ],
+      [
+       "R8_dec0",
+       -0.13784090760871295
+      ],
+      [
+       "R8_search",
+       0.13089700288166742
+      ],
+      [
+       "group: sent_sp1_tr_same (+1)",
+       0.12122344714377878
+      ],
+      [
+       "group: p32_hd_n_places (+1)",
+       -0.1187194107744207
+      ],
+      [
+       "p8_st_t_visits_per_cluster",
+       -0.1167610955254185
+      ],
+      [
+       "st_sp1_tr_old_share",
+       0.10411532248835731
+      ],
+      [
+       "n_sent",
+       -0.09253802838366203
+      ],
+      [
+       "U: p256_sp_n_places",
+       -0.08807502244908444
+      ],
+      [
+       "sent_st_t_visits_per_cluster",
+       -0.0805139584144259
+      ],
+      [
+       "p8_sp_places_per1k",
+       -0.05805526406383091
+      ],
+      [
+       "U: p8_hd_n_visits_dsur",
+       0.057367584007856735
+      ],
+      [
+       "jtop_w8",
+       -0.037993281161389905
+      ],
+      [
+       "hes_wait",
+       0.0344714383904775
+      ],
+      [
+       "sent_hd_n_visits",
+       -0.025147894580029476
+      ],
+      [
+       "sent_sp1_n_visits",
+       -0.023997386213847886
+      ],
+      [
+       "p8_sp_ppp",
+       0.02366541944870482
+      ],
+      [
+       "sfa_share_k1",
+       -0.0041562361229941685
+      ],
+      [
+       "sent_rqa10_Lmax_rel",
+       -0.0013976426583714565
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "deepseek": {
+  "DeepSeek ours v2": {
+   "version": "DeepSeek ours v2",
+   "labels": "our soft labels v2 (1 - robust_score, weight 1 - p_band; labels/02 ours)",
+   "raw_columns": [
+    "R8_noop_off0",
+    "R8_noop_off1",
+    "R8_noop_off2",
+    "R8_noop_off3",
+    "R8_noop_off4",
+    "R8_noop_off5",
+    "R8_noop_off6",
+    "R8_noop_off7",
+    "moment"
+   ],
+   "calibration": [
+    -3.940380347010416,
+    2.190527270601224
+   ],
+   "prior": 0.09302325581395349,
+   "z": [
+    -3.3668057699371907,
+    1.0340105454182258
+   ],
+   "round_trip_max_diff": 0.0,
+   "n_train_20": 172,
+   "n_nonrobust_20": 16,
+   "flagged_share_all_tasks": 0.18181818181818182,
+   "flagged_nonrobust_20": 14,
+   "flagged_robust_20": 9
+  },
+  "DeepSeek ours": {
+   "version": "DeepSeek ours",
+   "labels": "our soft labels of exp 01 (the model sent until now)",
+   "raw_columns": [
+    "R8_noop_off0",
+    "R8_noop_off1",
+    "R8_noop_off2",
+    "R8_noop_off3",
+    "R8_noop_off4",
+    "R8_noop_off5",
+    "R8_noop_off6",
+    "R8_noop_off7",
+    "moment"
+   ],
+   "calibration": [
+    -3.997137840419888,
+    2.242595554536932
+   ],
+   "prior": 0.09302325581395349,
+   "z": [
+    -3.18900407245405,
+    0.9789489595760714
+   ],
+   "round_trip_max_diff": 0.0,
+   "n_train_20": 172,
+   "n_nonrobust_20": 16,
+   "flagged_share_all_tasks": 0.18660287081339713,
+   "flagged_nonrobust_20": 15,
+   "flagged_robust_20": 9
+  }
+ },
+ "qwen": {
+  "Qwen .20": {
+   "version": "Qwen .20",
+   "labels": "org .20 v2",
+   "raw_columns": [
+    "A36_msd_lag128",
+    "af_final_first_rel",
+    "p8_st_hd_k"
+   ],
+   "calibration": [
+    -4.768213289022428,
+    1.6778774203994877
+   ],
+   "prior": 0.028089887640449437,
+   "z": [
+    -5.024024005566001,
+    1.8620610539053506
+   ],
+   "round_trip_max_diff": 0.0,
+   "n_train_20": 178,
+   "n_nonrobust_20": 5,
+   "flagged_share_all_tasks": 0.2631578947368421,
+   "flagged_nonrobust_20": 5,
+   "flagged_robust_20": 27
+  },
+  "Qwen .10": {
+   "version": "Qwen .10",
+   "labels": "org .10 v2",
+   "raw_columns": [
+    "A36_msd_lag128",
+    "af_final_first_rel",
+    "p8_st_hd_k"
+   ],
+   "calibration": [
+    -4.631388600363547,
+    1.472302150723301
+   ],
+   "prior": 0.028089887640449437,
+   "z": [
+    -4.338480954305172,
+    1.9671864495555578
+   ],
+   "round_trip_max_diff": 0.0,
+   "n_train_20": 178,
+   "n_nonrobust_20": 5,
+   "flagged_share_all_tasks": 0.2679425837320574,
+   "flagged_nonrobust_20": 5,
+   "flagged_robust_20": 28
+  }
+ },
+ "skywork": {
+  "L3 .20": {
+   "version": "L3 .20",
+   "labels": "L on the other three networks' org .20 v2",
+   "raw_columns": [
+    "A36_msd_lag1024",
+    "A36_msd_lag512",
+    "D36_q3",
+    "K100_mv_back_share",
+    "K200_avg_path",
+    "K50_mv_back_share_dsur",
+    "R8_after1024",
+    "Rn_par",
+    "Rn_sent",
+    "T: pa_len",
+    "T: pq_express",
+    "T: pq_has_decimal",
+    "T: pq_n_decimal",
+    "conf_boxed_min_p",
+    "gmm_between_o5",
+    "gmm_r8c_big_o4",
+    "junk_share",
+    "km3_r8c_max_o6",
+    "km4_dist_min_o2",
+    "km4_r8c_max_o5",
+    "km4n_dist_nn_o1",
+    "logprompt",
+    "mode2_share",
+    "modes_new_after_moment",
+    "moment_char",
+    "own_slow_l1",
+    "p32_hd_max_place_share",
+    "p32_hd_tr_new",
+    "p32_rqa5_TT_dsur",
+    "p32_sp1_mom_new_after",
+    "p32_sp1_mom_new_after_dsur",
+    "p32_sp1_mom_tr_per1k",
+    "p32_sp1_n_places_dsur",
+    "p32_sp1_n_transits",
+    "p32_sp1_n_visits_dsur",
+    "p32_sp1_places_per1k_dsur",
+    "p32_sp1_ppp_z",
+    "p32_sp1_tr_new_dsur",
+    "p32_sp1_tr_new_per1k_dsur",
+    "p32_sp1_tr_tok",
+    "p32_sp1_transits_per1k_dsur",
+    "p32_sp1_visits_per1k",
+    "p8_st_t_visits_per_cluster",
+    "pc1",
+    "pc1_ex",
+    "rand3_pos",
+    "sent_rqa10_DET",
+    "share_punct",
+    "st_rqa5_far_share_dsur",
+    "st_sp_R8_in"
+   ],
+   "calibration": [
+    -3.359130668350923,
+    1.214077650864782
+   ],
+   "prior": 0.062111801242236024,
+   "z": [
+    -6.8571239231966205e-09,
+    0.9999999995613452
+   ],
+   "round_trip_max_diff": 6.95744508671936e-08,
+   "n_train_20": 161,
+   "n_nonrobust_20": 10,
+   "flagged_share_all_tasks": 0.3492822966507177,
+   "flagged_nonrobust_20": 7,
+   "flagged_robust_20": 35,
+   "parts": [
+    {
+     "key": "L",
+     "weight": 1.0,
+     "intercept": -2.549259039143182,
+     "mu": -3.2476109622160365,
+     "sd": 2.2443664050122853,
+     "terms": [
+      [
+       "U: R8_after1024",
+       0.6863427026659702
+      ],
+      [
+       "K100_mv_back_share",
+       0.5820886532841776
+      ],
+      [
+       "T: pq_express",
+       0.5261476852500769
+      ],
+      [
+       "U: p32_hd_tr_new",
+       0.5074501021962419
+      ],
+      [
+       "U: logprompt",
+       0.5069339728321849
+      ],
+      [
+       "T: pa_len",
+       0.45314271949975005
+      ],
+      [
+       "km3_r8c_max_o6",
+       0.44149793794532094
+      ],
+      [
+       "group: p32_sp1_n_places_dsur (+3)",
+       -0.4064471206989233
+      ],
+      [
+       "T: pq_has_decimal",
+       0.40132459175899204
+      ],
+      [
+       "U: p32_sp1_n_transits",
+       0.39122892534487025
+      ],
+      [
+       "Rn_sent",
+       0.37599236134184394
+      ],
+      [
+       "T: pq_n_decimal",
+       0.3619401353267437
+      ],
+      [
+       "conf_boxed_min_p",
+       -0.34492286733807925
+      ],
+      [
+       "D36_q3",
+       -0.336738423406105
+      ],
+      [
+       "share_punct",
+       -0.3357572075925234
+      ],
+      [
+       "U: share_punct",
+       0.31154837468985697
+      ],
+      [
+       "U: K50_mv_back_share_dsur",
+       0.3089615848857481
+      ],
+      [
+       "own_slow_l1",
+       -0.30652780431430887
+      ],
+      [
+       "pc1_ex",
+       0.30630586123433784
+      ],
+      [
+       "mode2_share",
+       -0.3041068955836573
+      ],
+      [
+       "U: st_rqa5_far_share_dsur",
+       0.29725147719977746
+      ],
+      [
+       "gmm_between_o5",
+       0.2950432824095487
+      ],
+      [
+       "p32_sp1_mom_tr_per1k",
+       -0.2909385990444307
+      ],
+      [
+       "km4_r8c_max_o5",
+       0.2877595220372078
+      ],
+      [
+       "U: p8_st_t_visits_per_cluster",
+       0.27878687488431186
+      ],
+      [
+       "K200_avg_path",
+       -0.23559331119431406
+      ],
+      [
+       "U: A36_msd_lag1024",
+       0.2210683931997259
+      ],
+      [
+       "sent_rqa10_DET",
+       0.2072585103082263
+      ],
+      [
+       "p32_sp1_tr_tok",
+       0.20715620447491853
+      ],
+      [
+       "p32_hd_max_place_share",
+       0.20482154418031148
+      ],
+      [
+       "st_sp_R8_in",
+       0.2003551370744402
+      ],
+      [
+       "R8_after1024",
+       0.170285620108452
+      ],
+      [
+       "U: gmm_r8c_big_o4",
+       0.1620138654051104
+      ],
+      [
+       "U: p32_rqa5_TT_dsur",
+       0.15496765202549026
+      ],
+      [
+       "p32_sp1_transits_per1k_dsur",
+       -0.12859556913925435
+      ],
+      [
+       "Rn_par",
+       -0.09647557134624052
+      ],
+      [
+       "p32_sp1_visits_per1k",
+       -0.09460584595589563
+      ],
+      [
+       "U: A36_msd_lag512",
+       -0.0875340358096913
+      ],
+      [
+       "U: p32_sp1_n_visits_dsur",
+       -0.08718798707530108
+      ],
+      [
+       "km4n_dist_nn_o1",
+       -0.08660751757787538
+      ],
+      [
+       "U: p32_sp1_ppp_z",
+       -0.08180375979353503
+      ],
+      [
+       "U: p32_sp1_mom_new_after_dsur",
+       -0.08094704222797769
+      ],
+      [
+       "pc1",
+       0.07054820986735401
+      ],
+      [
+       "U: pc1",
+       0.06708588239386998
+      ],
+      [
+       "modes_new_after_moment",
+       -0.05580057668081327
+      ],
+      [
+       "moment_char",
+       0.03387783433258141
+      ],
+      [
+       "p32_sp1_mom_new_after",
+       -0.03313623014345065
+      ],
+      [
+       "km4_dist_min_o2",
+       -0.026058964221383044
+      ],
+      [
+       "U: rand3_pos",
+       -0.012481725342855304
+      ],
+      [
+       "U: junk_share",
+       0.0014832627206075042
+      ]
+     ]
+    }
+   ]
+  },
+  "L3 .10": {
+   "version": "L3 .10",
+   "labels": "L on the other three networks' org .10 v2",
+   "raw_columns": [
+    "A36_mem_q90",
+    "A36_msd_lag1024",
+    "A36_msd_lag512",
+    "B36_top1_med_w1024",
+    "K100_diameter_hop",
+    "R8_search",
+    "acf64",
+    "cand_n",
+    "ent_after_mean",
+    "km4_wid_big_o2",
+    "km4n_r8c_max_o1",
+    "km8_r8c_big_o3",
+    "km8_wid_big_o3",
+    "logprompt",
+    "mode2_share",
+    "p32_hd_n_visits",
+    "p32_hd_n_visits_dsur",
+    "p32_hd_tr_new_per1k",
+    "p32_hd_tr_new_share",
+    "p32_rqa10_DET_dsur",
+    "p32_rqa10_Lmax_rel",
+    "p32_rqa10_far_share",
+    "p32_sp1_mom_tr_same_share",
+    "p32_sp1_n_places_dsur",
+    "p32_sp1_n_transits_dsur",
+    "p32_sp1_places_per1k",
+    "p32_sp1_same_z",
+    "p32_sp1_tr_old_dsur",
+    "p32_sp1_transits_per1k_dsur",
+    "p32_sp_n_places_dsur",
+    "p8_hd_n_visits",
+    "p8_hd_n_visits_dsur",
+    "p8_sp1_R8_in",
+    "p8_sp1_radius_visit_rel_dsur",
+    "p8_sp1_same_win",
+    "p8_sp_ppp",
+    "p8_st_t_new_share",
+    "p8_st_t_old_share",
+    "p8_st_t_visits_per_cluster",
+    "pc1",
+    "sent_hd_n_visits",
+    "sent_rqa5_Lmax_rel",
+    "sent_rqa5_far_share",
+    "sent_sp1_exit_cos_dsur",
+    "sent_sp1_tr_new_dsur",
+    "sent_sp1_tr_same",
+    "sfa_R8_k1",
+    "sfa_R8_k3",
+    "sfa_share_k1",
+    "sfa_share_k3",
+    "st_sp1_R8_tr",
+    "st_sp1_places_per1k",
+    "st_sp1_tr_new_per1k",
+    "st_sp_R8_in",
+    "st_sp_ans_others_after_dsur",
+    "st_sp_places_per1k"
+   ],
+   "calibration": [
+    -3.1955086542859736,
+    1.079579691055441
+   ],
+   "prior": 0.062111801242236024,
+   "z": [
+    -1.9751955047398874e-09,
+    0.9999999994564907
+   ],
+   "round_trip_max_diff": 7.964080284139641e-08,
+   "n_train_20": 161,
+   "n_nonrobust_20": 10,
+   "flagged_share_all_tasks": 0.4258373205741627,
+   "flagged_nonrobust_20": 7,
+   "flagged_robust_20": 43,
+   "parts": [
+    {
+     "key": "L",
+     "weight": 1.0,
+     "intercept": -0.922807611026003,
+     "mu": -1.475243040621826,
+     "sd": 1.7701955992163523,
+     "terms": [
+      [
+       "p32_sp1_transits_per1k_dsur",
+       -0.588655885431793
+      ],
+      [
+       "group: km8_wid_big_o3 (+1)",
+       0.5058860649100501
+      ],
+      [
+       "U: p32_sp1_mom_tr_same_share",
+       0.47264258624370514
+      ],
+      [
+       "U: logprompt",
+       0.4332987978581919
+      ],
+      [
+       "U: sent_hd_n_visits",
+       0.42373423801201116
+      ],
+      [
+       "sent_sp1_tr_new_dsur",
+       -0.39443970458379696
+      ],
+      [
+       "U: sent_sp1_tr_same",
+       0.36642557798143777
+      ],
+      [
+       "U: A36_mem_q90",
+       0.3650222055023932
+      ],
+      [
+       "U: p8_sp1_same_win",
+       -0.35461026217305963
+      ],
+      [
+       "U: K100_diameter_hop",
+       0.3359704353368532
+      ],
+      [
+       "st_sp_ans_others_after_dsur",
+       -0.3346890515582993
+      ],
+      [
+       "group: st_sp1_places_per1k (+1)",
+       -0.32095300926395615
+      ],
+      [
+       "p8_sp1_radius_visit_rel_dsur",
+       0.30514950128657575
+      ],
+      [
+       "U: p8_hd_n_visits",
+       -0.298578781001532
+      ],
+      [
+       "km4_wid_big_o2",
+       0.29331316148130065
+      ],
+      [
+       "U: cand_n",
+       -0.29264725202869507
+      ],
+      [
+       "ent_after_mean",
+       0.27205824596799894
+      ],
+      [
+       "U: p8_sp_ppp",
+       0.2673363505574264
+      ],
+      [
+       "st_sp_places_per1k",
+       -0.2639310462926449
+      ],
+      [
+       "U: p32_rqa10_Lmax_rel",
+       0.2569241724314801
+      ],
+      [
+       "p8_sp1_R8_in",
+       0.22612317464529888
+      ],
+      [
+       "st_sp1_R8_tr",
+       0.22221756061341702
+      ],
+      [
+       "U: p32_sp1_tr_old_dsur",
+       -0.221106408432544
+      ],
+      [
+       "p32_sp1_places_per1k",
+       0.21296856600314346
+      ],
+      [
+       "p32_hd_tr_new_per1k",
+       -0.20745855694436569
+      ],
+      [
+       "sent_rqa5_far_share",
+       0.19586766548668647
+      ],
+      [
+       "p32_sp_n_places_dsur",
+       0.18721762559862543
+      ],
+      [
+       "U: pc1",
+       0.17874988175704767
+      ],
+      [
+       "U: A36_msd_lag1024",
+       0.17593966647500858
+      ],
+      [
+       "U: p32_rqa10_DET_dsur",
+       -0.1673718533315398
+      ],
+      [
+       "U: p32_hd_n_visits",
+       -0.16569689999238574
+      ],
+      [
+       "B36_top1_med_w1024",
+       0.16405294666280784
+      ],
+      [
+       "group: sfa_R8_k1 (+3)",
+       0.15415083600925847
+      ],
+      [
+       "sent_rqa5_Lmax_rel",
+       -0.14848952714252736
+      ],
+      [
+       "p32_sp1_n_places_dsur",
+       -0.1484131760756111
+      ],
+      [
+       "U: p32_hd_n_visits_dsur",
+       0.11874024999912572
+      ],
+      [
+       "U: acf64",
+       0.10646578932398927
+      ],
+      [
+       "st_sp_R8_in",
+       -0.0902612659403512
+      ],
+      [
+       "U: p32_sp1_n_transits_dsur",
+       0.08987228971315239
+      ],
+      [
+       "p32_hd_tr_new_share",
+       0.0891802209674813
+      ],
+      [
+       "U: p32_rqa10_far_share",
+       -0.08856045851652843
+      ],
+      [
+       "U: sent_sp1_exit_cos_dsur",
+       -0.07195387682547005
+      ],
+      [
+       "p32_sp1_same_z",
+       -0.06029070683583146
+      ],
+      [
+       "sent_sp1_tr_same",
+       -0.047470920914492336
+      ],
+      [
+       "mode2_share",
+       -0.04422528759061789
+      ],
+      [
+       "km4n_r8c_max_o1",
+       0.04341160273065905
+      ],
+      [
+       "group: p8_st_t_new_share (+2)",
+       0.036303754954512095
+      ],
+      [
+       "U: A36_msd_lag512",
+       -0.033561203956428254
+      ],
+      [
+       "p8_hd_n_visits_dsur",
+       0.020214967864115783
+      ],
+      [
+       "R8_search",
+       -0.009572376555835935
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
