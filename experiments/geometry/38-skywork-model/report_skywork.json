@@ -1959,6 +1959,26 @@
    40
   ]
  ],
+ "combos": {
+  "C own .20": {
+   "folds": 160,
+   "pairs_mean": 3.3625,
+   "share_with_pair": 1.0,
+   "singles_mean": 0.39375,
+   "dropped_mean": 0.54375,
+   "size_median": 9.0,
+   "auc": 0.5679611650485437
+  },
+  "C all .20": {
+   "folds": 160,
+   "pairs_mean": 5.8875,
+   "share_with_pair": 1.0,
+   "singles_mean": 0.0875,
+   "dropped_mean": 0.15625,
+   "size_median": 15.0,
+   "auc": 0.5744336569579288
+  }
+ },
  "full": {
   "A all .20": {
    "auc": 0.9919093851132686,

@@ -1,0 +1,8 @@
+R4 10 third 0.799 FA 15.2 | vs cur final 0.772: d +0.027 better 0.57
+R4 10 third 0.799 FA 15.2 | vs cur final .10 0.843: d -0.043 better 0.41
+R4 10 third 0.799 FA 15.2 | vs L4 .20 0.779: d +0.021 better 0.56
+R4 10 + L4 .20 third 0.815 FA 12.9 | vs cur final 0.772: d +0.043 better 0.65
+R4 10 + L4 .20 third 0.815 FA 12.9 | vs cur final .10 0.843: d -0.028 better 0.42
+R4 10 + L4 .20 third 0.815 FA 12.9 | vs L4 .20 0.779: d +0.036 better 0.66
+R4 10 null n 20 median 0.439 95% 0.582 max 0.589 p 0.048
+R4 10 + L4 .20 null n 20 median 0.445 95% 0.612 max 0.634 p 0.048

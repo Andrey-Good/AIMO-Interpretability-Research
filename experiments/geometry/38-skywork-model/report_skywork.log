@@ -60,7 +60,7 @@ chosen in the fold                       | 0.693 [0.417; 0.956]  +16.6%   20 | -
 null of the whole search (20 permutations): best of the 42 candidates on the real labels R4 10 0.845; on the null: median 0.811, 95% 0.933; p 0.333
   primary A all .20 + L4 .20 on the null: median 0.528, 95% 0.762, max 0.858
 
-chosen inside the folds (inner 8 x 1/3): [('T10 own .20', 38), ('R4 10', 20), ('L3 .20', 15), ('T10 own .10', 12), ('T3 own .10 + L4 .20 + L4 .10', 6), ('T3 own .10 + A all .20', 6), ('F all .10', 5), ('T3 own .10 + L4 .20', 5), ('A all .10c20 + L4 .20', 4), ('A all .20 + L3 .20', 4)]
+chosen inside the folds (inner splits, 1/3 held out; Olmo 8, the others 5): [('T10 own .20', 38), ('R4 10', 20), ('L3 .20', 15), ('T10 own .10', 12), ('T3 own .10 + L4 .20 + L4 .10', 6), ('T3 own .10 + A all .20', 6), ('F all .10', 5), ('T3 own .10 + L4 .20', 5), ('A all .10c20 + L4 .20', 4), ('A all .20 + L3 .20', 4)]
 
 places of the nonrobust tasks (robust tasks scoring at least as high, of 151); * = caught at the FA70 threshold
   task           L3 .20                 | A all .20 + L4 .20     | chosen in the fold     | R4 10                 
@@ -77,6 +77,8 @@ places of the nonrobust tasks (robust tasks scoring at least as high, of 151); *
 
 A all .20: features chosen most often over the 160 folds: K100_mv_back_share 160; U: logprompt 160; T: pq_express 156; p32_sp1_visits_per1k_dsur 134; U: rand9_pos 124; sent_rqa10_DET 105; K50_diameter_w 104; sent_sp1_tr_new_dsur 103; U: R4_noop 95; K50_mv_back_share 95; T: pq_sent 91; pc1_ex 84; T: pa_len 81; group: p32_sp1_n_places_dsur (+3) 80; km4_r8c_max_o1 74
   size of the chosen set: median 18, range 9-27
+combinations C own .20 over 160 folds: triple of the top 12 (220 triples), then per round the best of ~48 singles and ~1100 pairs of the rest; pairs accepted 3.36 per fold (in 100% of folds), singles 0.39, dropped by the cleaning 0.54; set size median 9; nested AUC 0.568
+combinations C all .20 over 160 folds: triple of the top 12 (220 triples), then per round the best of ~48 singles and ~1100 pairs of the rest; pairs accepted 5.89 per fold (in 100% of folds), singles 0.09, dropped by the cleaning 0.16; set size median 15; nested AUC 0.574
 
 == all tasks (the selection saw every label): chosen sets, each feature's AUC on the four networks (+pp), contribution to the set ==
 
