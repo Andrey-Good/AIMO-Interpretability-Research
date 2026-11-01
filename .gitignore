@@ -10,3 +10,4 @@ solutions/*.zip
 .env.*
 !.env.example
 .pytest_cache/
+solutions/geometry-final/vendor/

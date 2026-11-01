@@ -6,15 +6,18 @@ new tokens, stop at the EOS of the model's config.json (Qwen: <|endoftext|>, whi
 is written out exactly as in the training traces (checked against their prompt token ids: Olmo 40/40, DeepSeek 60/60, Skywork and
 Qwen 30/30 against the chat template). The states come from one teacher-forced pass over prompt + generated tokens (the EOS
 included, as in the traces), hooked at the last decoder block; the logits for the tables from the model's own final norm and head.
-Time: the whole prediction run has 3600 s for every group; a group gets the remaining time divided by the networks not seen yet,
-minus RESERVE seconds for the feature scripts. A problem whose reasoning does not reach EOS in time gets no features (answer False).
-After the generation every step is bounded by the run's deadline (01.11, after a Small Track run failed without logs): the
-teacher-forced passes stop POST seconds before it, the feature inputs and scripts are cut at it; a batch that runs out of GPU memory
-(the GPU is shared on the server) loses only its own problems."""
+Time (v3, 01.11: the server calls every case alone in a fresh process, so the run's clock is kept by solution.py): each problem of a
+call gets an equal part of the call's deadline; its generation stops POST seconds before the end of that part. A reasoning that
+reached EOS gets the full model's features; one that did not is cut to the longest prefix length K of the prefix models (exp 46) it
+reached, and gets that model's features (corpus references of the cut traces); shorter than every K -> no features (answer False).
+Speed: DeepSeek / Olmo / Skywork sample with prompt lookup (candidates copied from the text so far, every token still sampled from
+the model's own distribution, so the output distribution is unchanged; plain sampling if it fails); Qwen3.5's linear-attention layers
+run on the fla Triton kernels of vendor/ (fla-core 0.6.0) when they agree with transformers' torch fallback on the problem's prompt."""
 import gc, json, os, shutil, sys, tempfile, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+VENDOR = os.path.join(HERE, "vendor")
 PROMPT = {"deepseek": ("<｜begin▁of▁sentence｜><｜User｜>", "<｜Assistant｜>"),
           "skywork": ("<｜begin▁of▁sentence｜><｜User｜>", "<｜Assistant｜><think>\n"),
           "qwen": ("<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n<think>\n")}
@@ -22,11 +25,8 @@ _o = json.load(open(os.path.join(HERE, "olmo_prompt.json"), encoding="utf-8")); 
 EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
 MAX_NEW = 100000
-RESERVE = 180.0                     # seconds per group kept for the forward pass and the feature scripts
-POST = 150.0                        # no new teacher-forced pass later than this before the run's deadline
-BATCH = 16                          # problems generated together (decoding is memory-bound: a bigger batch costs little time)
-NETS = ("deepseek", "qwen", "olmo", "skywork")
-_seen = set()
+POST = 45.0                         # seconds kept after a problem's generation for its teacher-forced pass and feature scripts
+LOOKUP = 10                         # prompt lookup candidates per step (not for Qwen: its linear-attention state cannot be rolled back)
 
 
 def _log(**k):
@@ -62,13 +62,41 @@ def load_model(net, model_id):
     return model
 
 
-def kv_bytes_per_token(model):
-    """bf16 key + value bytes per token of the layers whose cache grows with the sequence (full attention only: Olmo-3's sliding
-    window and Qwen3.5's linear attention keep a bounded state)"""
-    cfg = model.config.get_text_config() if hasattr(model.config, "get_text_config") else model.config
-    types = getattr(cfg, "layer_types", None); n = sum(t == "full_attention" for t in types) if types else cfg.num_hidden_layers
-    return 2 * 2 * max(1, n) * getattr(cfg, "num_key_value_heads", cfg.num_attention_heads) * (
-        getattr(cfg, "head_dim", None) or cfg.hidden_size // cfg.num_attention_heads)
+def fast_qwen(model, ids):
+    """Qwen3.5's gated delta rule on the fla Triton kernels instead of the torch fallback; kept only if the last-token logits of a
+    forward over the prompt agree (max |diff| < 5% of max |logit|) and a greedy 8-token decode gives >= 6 of the same tokens"""
+    import torch
+    t0 = time.monotonic()
+    try:
+        if VENDOR not in sys.path:
+            sys.path.append(VENDOR)
+        from fla.ops.gated_delta_rule import chunk_gated_delta_rule as chunk, fused_recurrent_gated_delta_rule as rec
+    except Exception as error:
+        return "import %s" % type(error).__name__
+    mods = [m for m in model.modules() if hasattr(m, "chunk_gated_delta_rule") and hasattr(m, "recurrent_gated_delta_rule")]
+    old = [(m.chunk_gated_delta_rule, m.recurrent_gated_delta_rule) for m in mods]
+
+    def run():
+        x = torch.tensor([ids[:256]], device="cuda")
+        with torch.inference_mode():
+            lg = model(input_ids=x).logits[0, -1].float()
+            g = model.generate(input_ids=x, attention_mask=torch.ones_like(x), max_new_tokens=8, do_sample=False,
+                               pad_token_id=EOS["qwen"])[0, x.shape[1]:].tolist()
+        return lg, g
+    try:
+        ref = run()
+        for m in mods:
+            m.chunk_gated_delta_rule, m.recurrent_gated_delta_rule = chunk, rec
+        new = run()
+        diff = float((new[0] - ref[0]).abs().max() / ref[0].abs().max()); same = sum(a == b for a, b in zip(new[1], ref[1]))
+        if diff < 0.05 and same >= 6:
+            return "fla layers %d diff %.4f same %d/8 %.0fs" % (len(mods), diff, same, time.monotonic() - t0)
+        why = "mismatch diff %.4f same %d/8" % (diff, same)
+    except Exception as error:
+        why = "error %s %s" % (type(error).__name__, str(error)[:120])
+    for m, (c, r) in zip(mods, old):
+        m.chunk_gated_delta_rule, m.recurrent_gated_delta_rule = c, r
+    return why
 
 
 def prompt_ids(net, tk, problem):
@@ -91,24 +119,27 @@ class _TimeStop:
         return torch.full((input_ids.shape[0],), time.monotonic() >= self.deadline, dtype=torch.bool, device=input_ids.device)
 
 
-def _generate(model, net, prompts, deadline, kv_bytes):
-    """left-padded batch sampling -> [(generated ids incl. EOS) or None if no EOS in time]"""
+def _generate(model, net, prompt, deadline):
+    """one problem -> (generated ids, incl. the EOS if reached, cut there; reached EOS)"""
     import torch
     from transformers import StoppingCriteriaList
-    eos = EOS[net]; L = max(len(p) for p in prompts); B = len(prompts)
-    ids = torch.full((B, L), eos, dtype=torch.long); att = torch.zeros((B, L), dtype=torch.long)
-    for r, p in enumerate(prompts):
-        ids[r, L - len(p):] = torch.tensor(p); att[r, L - len(p):] = 1
-    free = torch.cuda.mem_get_info()[0]; max_new = int(max(256, min(MAX_NEW, 0.6 * free / max(1, B * kv_bytes) - L)))
+    eos = EOS[net]; t0 = time.monotonic(); ids = torch.tensor([prompt], device="cuda")
+    kw = dict(GEN, input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=MAX_NEW, eos_token_id=eos, pad_token_id=eos)
+    mode = "plain"
     with torch.inference_mode():
-        out = model.generate(input_ids=ids.cuda(), attention_mask=att.cuda(), max_new_tokens=max_new, eos_token_id=eos, pad_token_id=eos,
-                             stopping_criteria=StoppingCriteriaList([_TimeStop(deadline)]), **GEN)
-    res = []
-    for r in range(B):
-        g = out[r, L:].tolist()
-        res.append(g[:g.index(eos) + 1] if eos in g else None)
-    _log(net=net, batch=B, max_new=max_new, done=sum(x is not None for x in res), longest=max((len(x) for x in res if x), default=0))
-    return res
+        if net != "qwen" and LOOKUP:
+            try:
+                out = model.generate(stopping_criteria=StoppingCriteriaList([_TimeStop(deadline)]), prompt_lookup_num_tokens=LOOKUP, **kw)
+                mode = "lookup"
+            except Exception as error:
+                _log(net=net, lookup_failed=type(error).__name__, error=str(error)[:160]); gc.collect(); torch.cuda.empty_cache()
+        if mode == "plain":
+            out = model.generate(stopping_criteria=StoppingCriteriaList([_TimeStop(deadline)]), **kw)
+    g = out[0, len(prompt):].tolist(); done = eos in g
+    g = g[:g.index(eos) + 1] if done else g
+    dt = time.monotonic() - t0
+    _log(net=net, mode=mode, tokens=len(g), eos=done, seconds=round(dt, 1), tok_s=round(len(g) / max(dt, 1e-6), 1))
+    return g, done
 
 
 def _states(model, layer, seq):
@@ -126,13 +157,13 @@ def _states(model, layer, seq):
     return x.view(torch.int16).cpu().numpy().view(np.uint16)
 
 
-def extract(net, model_id, problems, columns, deadline):
-    """-> ({column: values over the problems, nan where missing}, [True where the problem's features were computed])"""
-    n = len(problems); raw = {c: np.full(n, np.nan) for c in columns}; ok = [False] * n
-    _seen.add(net); left = max(1, len(NETS) - len(_seen) + 1); now = time.monotonic()
-    share = (deadline - now) / left; gen_deadline = now + share - RESERVE
-    if gen_deadline - now < 60:
-        _log(net=net, skipped="time", share=round(share)); return raw, ok
+def extract(net, model_id, problems, variants, deadline):
+    """variants: {"full": (columns, corpus dir), K: (columns, corpus dir) for the prefix models} ->
+    per problem (the variant its features were computed for, or None; {column: value})"""
+    n = len(problems); res = [(None, {})] * n; t_start = time.monotonic()
+    if deadline - t_start < POST + 30:
+        _log(net=net, skipped="time", left=round(deadline - t_start)); return res
+    ks = sorted(k for k in variants if k != "full")
     model = None; work = tempfile.mkdtemp(prefix="geomfeat_")
     try:
         import torch
@@ -140,42 +171,34 @@ def extract(net, model_id, problems, columns, deadline):
         import featpipe
         tj = tok_json(model_id); tk = Tokenizer.from_file(tj)
         model = load_model(net, model_id)
-        kv = kv_bytes_per_token(model)
-        P = [prompt_ids(net, tk, p if isinstance(p, str) else "") for p in problems]; gens = [None] * n
-        order = sorted(range(n), key=lambda k: len(P[k]))
-        chunks = [order[a:a + BATCH] for a in range(0, n, BATCH)]
-        for c, ch in enumerate(chunks):                         # the batches share the group's generation time
-            dl = time.monotonic() + (gen_deadline - time.monotonic()) / (len(chunks) - c)
-            try:
-                for k, g in zip(ch, _generate(model, net, [P[k] for k in ch], dl, kv)):
-                    gens[k] = g
-            except torch.OutOfMemoryError:
-                _log(net=net, batch_failed="cuda_oom", batch=len(ch)); gc.collect(); torch.cuda.empty_cache()
-        _, layer = _decoder(model); traces, where = [], []
-        for k in range(n):
-            if gens[k] is None:
-                continue
-            if time.monotonic() > deadline - POST:
-                _log(net=net, states_skipped=sum(g is not None for g in gens[k:])); break
-            seq = P[k] + gens[k]
-            traces.append(dict(task_id="p%03d" % k, problem=problems[k], ids=np.array(seq, np.int32),
-                               origin=np.r_[np.zeros(len(P[k]), np.uint8), np.ones(len(gens[k]), np.uint8)], bits=_states(model, layer, seq),
-                               generated_text=tk.decode(gens[k], skip_special_tokens=False)))
-            where.append(k)
-        if not traces:
-            return raw, ok
-        base, _ = _decoder(model); norm = base.norm; head = model.get_output_embeddings()
+        P = [prompt_ids(net, tk, p if isinstance(p, str) else "") for p in problems]
+        if net == "qwen":
+            _log(net=net, fast_path=fast_qwen(model, P[0]))
+        _log(net=net, loaded_s=round(time.monotonic() - t_start, 1), prefix_ks=ks)
+        _, layer = _decoder(model); base, _ = _decoder(model); norm = base.norm; head = model.get_output_embeddings()
 
         def logits_fn(x):
             with torch.inference_mode():
                 return head(norm(x.to(torch.bfloat16))).float()
-        r = featpipe.features(net, traces, columns, os.path.join(HERE, "corpus", net), tj, logits_fn, work, jobs=32, device="cuda",
-                              deadline=deadline - 30, log=_log)
-        for j, k in enumerate(where):
-            for c in columns:
-                raw[c][k] = r[c][j]
-            ok[k] = True
-        _log(net=net, problems=n, with_features=sum(ok))
+        for k in range(n):                                       # one problem per call on the server; equal parts otherwise
+            end = time.monotonic() + (deadline - time.monotonic()) / (n - k)
+            try:
+                gen, done = _generate(model, net, P[k], end - POST)
+            except torch.OutOfMemoryError:
+                _log(net=net, failed="cuda_oom"); gc.collect(); torch.cuda.empty_cache(); continue
+            t_gen = time.monotonic()
+            var ="full" if done else max([K for K in ks if len(gen) >= K], default=None)
+            if var is None:
+                _log(net=net, no_variant=len(gen)); continue
+            body = gen if done else gen[:var]
+            seq = P[k] + body; columns, corpus = variants[var]
+            trace = dict(task_id="p%03d" % k, problem=problems[k], ids=np.array(seq, np.int32),
+                         origin=np.r_[np.zeros(len(P[k]), np.uint8), np.ones(len(body), np.uint8)], bits=_states(model, layer, seq),
+                         generated_text=tk.decode(body, skip_special_tokens=False))
+            r = featpipe.features(net, [trace], columns, corpus, tj, logits_fn, os.path.join(work, "p%03d" % k), jobs=32, device="cuda",
+                                  deadline=deadline - 10, log=_log)
+            res[k] = (var, {c: r[c][0] for c in columns})
+            _log(net=net, variant=var, features_s=round(time.monotonic() - t_gen, 1))
     except Exception as error:
         _log(net=net, failed=True, error_type=type(error).__name__, error=str(error)[:200])
     finally:
@@ -186,4 +209,4 @@ def extract(net, model_id, problems, columns, deadline):
         except Exception:
             pass
         shutil.rmtree(work, ignore_errors=True)
-    return raw, ok
+    return res

@@ -46,8 +46,24 @@ def zip_of(skywork=None, scale=None, v=None):
                                                                    "" if v is None else "-v" + v))
 
 
-def files_of(scale=None):
-    return FILES + ([] if scale is None else ["threshold.json"])
+VENDOR = r"A:\Datasets\AIMO\vendor\site"        # fla-core 0.6.0 + einops 0.8.2 wheels unpacked (MIT; Qwen3.5's Triton kernels)
+
+
+def extra_files():
+    """vendor/ (copied from VENDOR at pack time) and the prefix models of exp 46 with their corpus references, if present"""
+    out = []
+    for top in ("vendor", "artifacts/prefix") + tuple("corpus/%s" % t for t in NETS):
+        for dp, dn, fn in os.walk(os.path.join(SOL, top)):
+            dn[:] = sorted(d for d in dn if d != "__pycache__")
+            rel = os.path.relpath(dp, SOL).replace(os.sep, "/")
+            if top.startswith("corpus") and rel == top:
+                continue                                  # the full model's references are in FILES
+            out += [rel + "/" + f for f in sorted(fn) if not f.endswith(".pyc")]
+    return out
+
+
+def files_of(scale=None, cases=None):
+    return FILES + extra_files() + ([] if scale is None else ["threshold.json"]) + ([] if cases is None else ["budget.json"])
 
 
 def source(f, skywork=None):
@@ -58,8 +74,10 @@ def source(f, skywork=None):
     return os.path.join(SOL, f)
 
 
-def pack(skywork=None, scale=None, v=None):
+def pack(skywork=None, scale=None, v=None, cases=None):
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
+    shutil.rmtree(os.path.join(SOL, "vendor"), ignore_errors=True)
+    shutil.copytree(VENDOR, os.path.join(SOL, "vendor"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copy(os.path.join(FM, "aimo_final.py"), os.path.join(SOL, "aimo_final.py"))
     if skywork is None:
         for t in NETS:
@@ -67,11 +85,15 @@ def pack(skywork=None, scale=None, v=None):
     open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
     zp = zip_of(skywork, scale, v); os.makedirs(os.path.dirname(zp), exist_ok=True)
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in FILES:
+        for f in FILES + extra_files():
             z.write(source(f, skywork), f)
         if scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
-    print("packed %s: %s (%.0f KB)" % (zp, ", ".join(files_of(scale)), os.path.getsize(zp) / 1024))
+        if cases is not None:
+            z.writestr("budget.json", json.dumps({"cases": int(cases)}))
+    ex = extra_files()
+    print("packed %s: %d files (%d vendor, prefix: %s; budget cases %s) (%.0f KB)" % (zp, len(files_of(scale, cases)), sum(f.startswith("vendor/") for f in ex),
+          [f for f in ex if f.startswith("artifacts/prefix/")], cases or 14, os.path.getsize(zp) / 1024))
     print("artifacts/final_skywork.pkl <- %s; threshold scale %s" % (os.path.relpath(source("artifacts/final_skywork.pkl", skywork), ROOT), scale or 1))
 
 
@@ -112,14 +134,16 @@ def leak_scan(zp, width=25):
     hits = []
     with zipfile.ZipFile(zp) as z:
         for f in z.namelist():
+            if f.startswith("vendor/"):
+                continue        # third-party code unpacked from the PyPI wheels as is (one chance hit: " the number of sequences ")
             s = z.read(f).decode("utf-8", errors="replace")
             hits += [(f, k) for k in range(max(0, len(s) - width + 1)) if s[k:k + width] in win]
     return len(T), len(win), hits
 
 
-def check(skywork=None, scale=None, v=None):
+def check(skywork=None, scale=None, v=None, cases=None):
     d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork, scale, v); print("checking", ZIP)
-    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale))
+    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale, cases))
     p = subprocess.run([sys.executable, "-I", "-c", PROBE, d], capture_output=True, text=True, cwd=d)
     res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
     ok1 = res["unknown"] == [False] and res["empty"] == [] and len(res["deepseek"]) == 2 and all(type(x) is bool for x in res["deepseek"])
@@ -131,9 +155,11 @@ def check(skywork=None, scale=None, v=None):
     ok2 = True
     real = server_features.extract
     for t, (ids, raw) in table_raw().items():
-        server_features.extract = lambda net, mid, probs, cols, dl, raw=raw: ({c: raw[c] for c in cols}, [True] * len(probs))
+        server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][i] for c in variants["full"][0]})
+                                                                                  for i in range(len(probs))]
+        solution.BUDGET.update(total_s=1e9)              # the clock is checked by the smoke test, not here
         mid = {v: k for k, v in solution.NETS.items()}[t]; ans = solution.are_robust(mid, "default", ids)
-        m = solution._model(t); v = m.version
+        m = solution._model("final_%s" % t); v = m.version
         if scale is None:
             ref = [pred[t][v][i] for i in ids]; what = "final_predictions.csv"
         else:
@@ -144,7 +170,7 @@ def check(skywork=None, scale=None, v=None):
     server_features.extract = real
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
-        len(files_of(scale)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+        len(files_of(scale, cases)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
     print("check", "OK" if ok1 and ok2 and ok3 else "FAIL")
     shutil.rmtree(d, ignore_errors=True)
 
