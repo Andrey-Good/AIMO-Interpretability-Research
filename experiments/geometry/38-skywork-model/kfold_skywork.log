@@ -1,0 +1,9 @@
+skywork: repeated K-fold over blocks, 8 partitions per K; AUC within the test fold / pooled (z in the fold); d = paired difference to L3 .20 (mean, min..max over the partitions); 14s
+  K=5  L3 .20                     within 0.757 (d +0.000, +0.000..+0.000) | pooled 0.771 (d +0.000, +0.000..+0.000)
+  K=5  R4 10                      within 0.768 (d +0.012, -0.184..+0.203) | pooled 0.773 (d +0.002, -0.167..+0.142)
+  K=5  srclen z                   within 0.688 (d -0.068, -0.202..+0.122) | pooled 0.651 (d -0.119, -0.248..+0.045)
+  K=5  Ai own .10c20              within 0.707 (d -0.050, -0.169..+0.138) | pooled 0.714 (d -0.057, -0.167..+0.110)
+  K=10 L3 .20                     within 0.774 (d +0.000, +0.000..+0.000) | pooled 0.780 (d +0.000, +0.000..+0.000)
+  K=10 R4 10                      within 0.717 (d -0.057, -0.270..+0.183) | pooled 0.722 (d -0.058, -0.201..+0.121)
+  K=10 srclen z                   within 0.671 (d -0.103, -0.194..-0.017) | pooled 0.650 (d -0.130, -0.210..-0.023)
+  K=10 Ai own .10c20              within 0.717 (d -0.057, -0.197..+0.050) | pooled 0.732 (d -0.048, -0.215..+0.063)

@@ -62,12 +62,15 @@ def run(t, out, versions=1):
     pr("%s, labels .20 v2: %d nonrobust / %d robust; leave-one-block-out over %d blocks; reference for the rule: %s" % (
         t, (y == 1).sum(), (y == 0).sum(), len(Q.blocks_of(w)), ref))
     # thirds
-    td = sorted(glob.glob(os.path.join(Q.cdir(out, w, "thirds_%d" % len(Q.all_pipes(t))), "s*.pkl")))
+    tdir = Q.cdir(out, w, "thirds_%d" % len(Q.all_pipes(t))); td = sorted(glob.glob(os.path.join(tdir, "s*.pkl")))
+    if not td:
+        other = [d for d in glob.glob(os.path.join(out, "cache", "%s_v2_thirds_*" % t)) if not d.endswith("_fix")]
+        pr("WARNING: no thirds in %s (the number of pipelines changed?); found: %s" % (os.path.basename(tdir), [os.path.basename(d) for d in other]))
     TH = None
     if td:
         sp = Q.splits_of(w, len(td)); TH = {}
         th = [pickle.load(open(f, "rb")) for f in td]
-        for k in th[0]:
+        for k in [k for k in th[0] if not k.startswith("_")]:
             TH[k] = np.array([__import__("own32").third_metrics(r[k], y, src, s[0]) for r, s in zip(th, sp)])
     # null
     nd = Q.cdir(out, w, "null"); nf = sorted(glob.glob(os.path.join(nd, "p*.pkl"))); NL = [pickle.load(open(f, "rb")) for f in nf]

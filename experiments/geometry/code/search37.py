@@ -292,15 +292,23 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
     for p in pipes:
         if " + " in p:
             want |= set(p.split(" + "))
+    want |= {p[:-2] for p in list(want) if p.endswith(" z") and not p.startswith("cur ")}
     lab = w["lab"]; zl = lambda v: (v - v[lab].mean()) / (v[lab].std() + 1e-9)
     inner = None; zo_c, zi_c = {}, {}
 
     def nets_of(k):
         return [t] if k == "own" else [m for m in NETS if m != t] if k == "oth" else list(NETS)
 
+    zn_c = {}
+
+    def znet(m, thr):
+        if (m, thr) not in zn_c:
+            zn_c[(m, thr)] = LZ[(m, thr)].z(TR[None])[:, 0]
+        return zn_c[(m, thr)]
+
     def zouter(k, thr):
         if (k, thr) not in zo_c:
-            zo_c[(k, thr)] = stouffer([LZ[(m, thr)].z(TR[None])[:, 0] for m in nets_of(k)])
+            zo_c[(k, thr)] = stouffer([znet(m, thr) for m in nets_of(k)])
         return zo_c[(k, thr)]
 
     def zinner(k, thr):
@@ -350,13 +358,20 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
             meth, k = parts[0], parts[1]; th2 = parts[2].split("c")           # '.10c20': lens on .10, held-out criterion on .20
             thr = {".20": "0.20", ".10": "0.10"}[th2[0]]; cthr = thr if len(th2) == 1 else "0.%s" % th2[1]
             zo, no = zouter(k, thr); nn = len(nets_of(k)); U = P.top_list(np.abs(zo), ht & (no >= min(2, nn)), cg, KPOOL)
+            inner_pool = meth.endswith("i"); meth = meth.rstrip("i") if inner_pool else meth
+            if inner_pool:        # 01.11 fix: pool and order from the inner 2/3 of every split, never from the held-out third
+                zi, ni = zinner(k, thr); pools = [P.top_list(np.abs(zi[:, r]), ht & (ni[:, r] >= min(2, nn)), cg, KPOOL) for r in range(R)]
+                cnt = np.zeros(len(zo)); mz = np.zeros(len(zo))
+                for r, pr_ in enumerate(pools):
+                    cnt[pr_] += 1; mz[pr_] += np.abs(zi[pr_, r])
+                cand = np.flatnonzero(cnt > 0); cand = cand[np.lexsort((-mz[cand], -cnt[cand]))]; U = cand[:KPOOL]
             so = np.sign(zo[U]); so[so == 0] = 1
             if meth in ("T3", "T10"):
                 Ssel, trace = list(range(int(meth[1:]))), []
             else:
                 zi, ni = zinner(k, thr); blocks, wts = [], []
                 for r, (A, B) in enumerate(inner):
-                    Cr = set(P.top_list(np.abs(zi[:, r]), ht & (ni[:, r] >= min(2, nn)), cg, KIN).tolist())
+                    Cr = set(pools[r].tolist()) if inner_pool else set(P.top_list(np.abs(zi[:, r]), ht & (ni[:, r] >= min(2, nn)), cg, KIN).tolist())
                     inC = np.isin(U, list(Cr)).astype(np.float32); sr = np.sign(zi[U, r]); sr[sr == 0] = 1
                     for m in nets_of(k):
                         pi, nj = pairs_of(lab_of(w, m, cthr), src, B)
@@ -385,6 +400,7 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
 
 
 # ---------------- outer loops ----------------
+CODE_V = __import__("hashlib").md5(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:10]   # version of this file, kept in the caches
 CUT = ("C own .10", "C all .10", "C own .10c20", "C all .10c20")      # the slowest (pair search on the .10 pairs), weak on Olmo
 
 
@@ -416,7 +432,8 @@ def loo_job(w, LZ, b, pipes, path):
     else:
         old, miss = ({}, {}), pipes
     hid = w["c"]["dup"] == b; r, inf = fold(w, LZ, hid, miss, 37000 + b)
-    old[0].update(r); old[1].update(inf); pickle.dump(old, open(path + ".tmp", "wb")); os.replace(path + ".tmp", path)
+    old[0].update(r); old[1].update(inf); old[1]["_code_" + CODE_V] = sorted(miss)
+    pickle.dump(old, open(path + ".tmp", "wb")); os.replace(path + ".tmp", path)
 
 
 def run_loo(t, out, version="v2", n_jobs=6, pipes=None):
@@ -441,15 +458,16 @@ def thirds_job(w, LZ, i, sp, pipes, path):
     if os.path.exists(path):
         return
     H, Hb, D = sp; r, inf = fold(w, LZ, Hb, pipes, 38000 + i, keep_info=False)
-    pickle.dump({p: v[H] for p, v in r.items()}, open(path + ".tmp", "wb")); os.replace(path + ".tmp", path)
+    out = {p: v[H] for p, v in r.items()}; out["_code"] = CODE_V
+    pickle.dump(out, open(path + ".tmp", "wb")); os.replace(path + ".tmp", path)
 
 
 def splits_of(w, n_split):
     cs = dict(w["c"]); cs["y"] = w["yt"]["0.20"]; cs["lab"] = w["lab"]; return O.make_splits(cs, n_split)
 
 
-def run_thirds(t, out, n_split=200, n_jobs=6, pipes=None):
-    t0 = time.time(); w = world(t); LZ = build_lenses(w); pipes = pipes or all_pipes(t); d = cdir(out, w, "thirds_" + str(len(pipes)))
+def run_thirds(t, out, n_split=200, n_jobs=6, pipes=None, tag=""):
+    t0 = time.time(); w = world(t); LZ = build_lenses(w); pipes = pipes or all_pipes(t); d = cdir(out, w, tag or "thirds_" + str(len(pipes)))
     sp = splits_of(w, n_split)
     Parallel(n_jobs=n_jobs)(delayed(thirds_job)(w, LZ, i, s, pipes, os.path.join(d, "s%03d.pkl" % i)) for i, s in enumerate(sp))
     json.dump(pipes, open(os.path.join(d, "pipes.json"), "w")); print("thirds done %.0fs" % (time.time() - t0), flush=True)
@@ -466,13 +484,14 @@ def null_job(w0, k, pipes, path, R):
         for i in np.flatnonzero((y >= 0) & (dup == b)):
             full[:, i] = [r[p][i] for p in pipes]
     A, LLg = L.metrics(full, y, w["c"]["src"])
-    pickle.dump(dict(auc=A, ll=LLg, pipes=pipes, npos=int((y == 1).sum())), open(path + ".tmp", "wb")); os.replace(path + ".tmp", path)
+    pickle.dump(dict(auc=A, ll=LLg, pipes=pipes, npos=int((y == 1).sum()), code=CODE_V, full=full.astype(np.float32)), open(path + ".tmp", "wb"))
+    os.replace(path + ".tmp", path)
 
 
-def run_null(t, out, n_perm=20, n_jobs=6, pipes=None, R=R_IN):
-    t0 = time.time(); w = world(t); pipes = pipes or NULL_PIPES(t); d = cdir(out, w, "null")
+def run_null(t, out, n_perm=20, n_jobs=6, pipes=None, R=R_IN, tag="", start=0):
+    t0 = time.time(); w = world(t); pipes = pipes or NULL_PIPES(t); d = cdir(out, w, "null" + ("_" + tag if tag else ""))
     json.dump(pipes, open(os.path.join(d, "pipes.json"), "w"))
-    Parallel(n_jobs=n_jobs)(delayed(null_job)(w, k, pipes, os.path.join(d, "p%03d.pkl" % k), R) for k in range(n_perm))
+    Parallel(n_jobs=n_jobs)(delayed(null_job)(w, k, pipes, os.path.join(d, "p%03d.pkl" % k), R) for k in range(start, n_perm))
     print("null done %.0fs" % (time.time() - t0), flush=True)
 
 
@@ -572,9 +591,11 @@ if __name__ == "__main__":
     elif cmd == "loo":
         run_loo(t, out, a[4] if len(a) > 4 else "v2", int(a[5]) if len(a) > 5 else 6, a[6].split(",") if len(a) > 6 else None)
     elif cmd == "thirds":
-        run_thirds(t, out, int(a[4]) if len(a) > 4 else 200, int(a[5]) if len(a) > 5 else 6, a[6].split(",") if len(a) > 6 else None)
+        run_thirds(t, out, int(a[4]) if len(a) > 4 else 200, int(a[5]) if len(a) > 5 else 6, a[6].split(",") if len(a) > 6 else None,
+                   tag=a[7] if len(a) > 7 else "")
     elif cmd == "null":
-        run_null(t, out, int(a[4]) if len(a) > 4 else 20, int(a[5]) if len(a) > 5 else 6, a[6].split(",") if len(a) > 6 else None)
+        run_null(t, out, int(a[4]) if len(a) > 4 else 20, int(a[5]) if len(a) > 5 else 6, a[6].split(",") if len(a) > 6 else None,
+                 tag=a[7] if len(a) > 7 else "", start=int(a[8]) if len(a) > 8 else 0)
     elif cmd == "meta":
         run_meta(t, out, int(a[4]) if len(a) > 4 else 8, int(a[5]) if len(a) > 5 else 10)
     elif cmd == "full":

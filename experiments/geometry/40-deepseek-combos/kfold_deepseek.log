@@ -1,0 +1,11 @@
+deepseek: repeated K-fold over blocks, 8 partitions per K; AUC within the test fold / pooled (z in the fold); d = paired difference to cur DeepSeek ours z (mean, min..max over the partitions); 21s
+  K=5  cur DeepSeek ours z        within 0.923 (d +0.000, +0.000..+0.000) | pooled 0.922 (d +0.000, +0.000..+0.000)
+  K=5  cur DeepSeek .20 z         within 0.911 (d -0.013, -0.031..+0.014) | pooled 0.906 (d -0.017, -0.030..+0.005)
+  K=5  T10 own .20                within 0.895 (d -0.028, -0.058..+0.000) | pooled 0.892 (d -0.030, -0.057..+0.006)
+  K=5  cur DeepSeek .20 + R4 10   within 0.902 (d -0.022, -0.078..+0.031) | pooled 0.905 (d -0.017, -0.067..+0.014)
+  K=5  R4 10                      within 0.748 (d -0.176, -0.257..-0.109) | pooled 0.753 (d -0.169, -0.247..-0.099)
+  K=10 cur DeepSeek ours z        within 0.932 (d +0.000, +0.000..+0.000) | pooled 0.931 (d +0.000, +0.000..+0.000)
+  K=10 cur DeepSeek .20 z         within 0.906 (d -0.026, -0.069..-0.004) | pooled 0.907 (d -0.023, -0.038..-0.012)
+  K=10 T10 own .20                within 0.888 (d -0.044, -0.101..-0.007) | pooled 0.888 (d -0.043, -0.064..-0.025)
+  K=10 cur DeepSeek .20 + R4 10   within 0.921 (d -0.010, -0.029..+0.007) | pooled 0.925 (d -0.006, -0.016..+0.005)
+  K=10 R4 10                      within 0.773 (d -0.159, -0.206..-0.116) | pooled 0.777 (d -0.154, -0.193..-0.128)

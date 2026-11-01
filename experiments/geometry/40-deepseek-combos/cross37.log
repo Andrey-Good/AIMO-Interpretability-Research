@@ -1,0 +1,5 @@
+the pipeline chosen by the other three networks (mean leave-one-out AUC on them over the 42 common search pipelines), in every test block of the target without that block's tasks; the chosen pipeline's score standardised in its fold
+  olmo     chosen: [('R4 10', 126), ('T10 own .10', 2)] -> AUC 0.889, LL +35.1%, LL with the source +37.1%; vs cur final .10 -0.043 [90% -0.149; +0.049]; vs cur final +0.099 [90% -0.055; +0.247]
+  skywork  chosen: [('T3 own .10 + A all .20', 159), ('T3 own .10 + L4 .20 + L4 .10', 1)] -> AUC 0.660, LL +19.5%, LL with the source +9.7%; vs L3 .20 -0.073 [90% -0.252; +0.078]; vs srclen z +0.013 [90% -0.053; +0.070]
+  qwen     chosen: [('A own .10c20 + L4 .20', 173), ('R4 10', 2)] -> AUC 0.686, LL +0.8%, LL with the source +0.3%; vs cur Qwen .20 z -0.260 [90% -0.461; -0.087]; vs cur Qwen .30 z -0.254 [90% -0.433; -0.093]
+  deepseek chosen: [('R4 10', 168)] -> AUC 0.790, LL +37.6%, LL with the source +33.0%; vs cur DeepSeek ours z -0.145 [90% -0.321; +0.014]; vs cur DeepSeek .20 z -0.111 [90% -0.295; +0.060]; vs cur DeepSeek .30 z -0.141 [90% -0.340; +0.045]

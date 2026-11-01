@@ -1,0 +1,9 @@
+qwen: repeated K-fold over blocks, 8 partitions per K; AUC within the test fold / pooled (z in the fold); d = paired difference to cur Qwen .20 z (mean, min..max over the partitions); 17s
+  K=5  cur Qwen .20 z             within 0.933 (d +0.000, +0.000..+0.000) | pooled 0.946 (d +0.000, +0.000..+0.000)
+  K=5  T3 own .10 + A all .20     within 0.765 (d -0.168, -0.280..-0.100) | pooled 0.752 (d -0.195, -0.266..-0.101)
+  K=5  T3 own .10 + Ai all .20    within 0.746 (d -0.187, -0.290..-0.049) | pooled 0.732 (d -0.214, -0.264..-0.137)
+  K=5  R4 10                      within 0.775 (d -0.159, -0.376..-0.029) | pooled 0.777 (d -0.169, -0.378..-0.083)
+  K=10 cur Qwen .20 z             within 0.928 (d +0.000, +0.000..+0.000) | pooled 0.942 (d +0.000, +0.000..+0.000)
+  K=10 T3 own .10 + A all .20     within 0.763 (d -0.165, -0.269..-0.100) | pooled 0.736 (d -0.207, -0.252..-0.155)
+  K=10 T3 own .10 + Ai all .20    within 0.738 (d -0.190, -0.300..-0.080) | pooled 0.726 (d -0.216, -0.264..-0.109)
+  K=10 R4 10                      within 0.728 (d -0.200, -0.275..-0.120) | pooled 0.733 (d -0.209, -0.296..-0.131)
