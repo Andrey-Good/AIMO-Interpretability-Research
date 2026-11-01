@@ -54,7 +54,8 @@ def run(t, out, versions=1):
     A, LLg = L.metrics(full, y, src); FA = [X.fa70(s[lab], y[lab]) for s in full]
     BA, BT = boot(full, y, src, lab)
     refs = [r for r in Q.REFS[t] + ["srclen"] if r in pn]
-    main_refs = {"olmo": ["cur final", "cur final .10"], "deepseek": ["cur DeepSeek ours", "cur DeepSeek .20", "cur DeepSeek .30"]}.get(t, [Q.REF0[t]])
+    main_refs = {"olmo": ["cur final", "cur final .10"], "deepseek": ["cur DeepSeek ours z", "cur DeepSeek .20 z", "cur DeepSeek .30 z"],
+                 "qwen": ["cur Qwen .20 z"]}.get(t, [Q.REF0[t]])
     ref = max(main_refs, key=lambda r: A[pn.index(r)]); ir = pn.index(ref)
     res.update(ref=ref, nonrobust=int((y == 1).sum()), robust=int((y == 0).sum()), models={})
     fb = {k: fa_boot(full[pn.index(k)], y, BT) for k in [ref]}
@@ -94,7 +95,7 @@ def run(t, out, versions=1):
         if rr == ref:
             continue
         j = pn.index(rr); res.setdefault("vs", {})[rr] = {}
-        for k in [Q.PRIMARY, "chosen in the fold"]:
+        for k in [Q.PRIMARY, "chosen in the fold", "R4 10", "R4 10 + L3 .20", "R4 10 + srclen"]:
             if k in pn:
                 i = pn.index(k); d = BA[:, i] - BA[:, j]
                 res["vs"][rr][k] = [float(A[i] - A[j]), *map(float, np.percentile(d, [5, 95])), float(LLg[i] - LLg[j]), int(FA[i] - FA[j])]
@@ -154,6 +155,18 @@ def run(t, out, versions=1):
                 pr("    trace (Andrey's steps: up to the k-th of the pool, kept / dropped, criterion):")
                 for st in res["full"][k]["trace"]:
                     pr("      up to %2d: kept %d, dropped %s; criterion %.3f" % (st["upto"], len(st["kept"]), ", ".join(st["dropped"]) or "-", st["crit"]))
+        if "R4 10" in fi:
+            top, cf = fi["R4 10"]["top"], np.array(fi["R4 10"]["coef"]); o = np.argsort(-np.abs(cf)); rows = []
+            for j in o[:20]:
+                f = top[j]; au = {}
+                for m in Q.NETS:
+                    ym = Q.lab_of(w, m, "0.20"); lm = np.flatnonzero(ym >= 0)
+                    au[m] = float(P.auc_src((np.sign(cf[j]) * w["W"][m][0][f])[None], lm, ym[lm], src[lm])[0]) if w["W"][m][1][f] else np.nan
+                rows.append(dict(name=names[f], coef=float(cf[j]), auc=au))
+            res["full"]["R4 10"] = dict(rows=rows)
+            pr("\n  R4 10 (ridge on 1 - org_score_0.20, all four networks, 50 inputs): the 20 largest weights; AUC of the input on each network in the weight's direction, +pp")
+            for rw in rows:
+                pr("    %-44s %+.3f | %s" % (rw["name"][:44], rw["coef"], " ".join("%+6.0f  " % (100 * (rw["auc"][m] - 0.5)) if np.isfinite(rw["auc"][m]) else "   -    " for m in Q.NETS)))
     # pp tables (screen)
     sp_ = os.path.join(out, "screen_%s.json" % t)
     if os.path.exists(sp_):

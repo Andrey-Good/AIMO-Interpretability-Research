@@ -1,0 +1,224 @@
+skywork, labels .20 v2: 10 nonrobust / 151 robust; leave-one-block-out over 160 blocks; reference for the rule: L3 .20
+
+pipeline                                 | LOO: AUC [95%]        LL      FA70 | d vs L3 .20: AUC [90%] [95%]   dLL   dFA70 | third: AUC  FA70  better | null: 95% p
+A own .20                                | 0.398 [0.188; 0.662]   -2.6%  101 | -0.335 [-0.516; -0.144] [-0.553; -0.110]  -19.4  +42 | 0.578 32.2 0.18 | 0.779 0.667
+F own .20                                | 0.479 [0.277; 0.749]   -2.1%  105 | -0.254 [-0.422; -0.081] [-0.447; -0.053]  -18.9  +46 | 0.582 35.4 0.17 | 0.758 0.524
+C own .20                                | 0.568 [0.330; 0.809]   -1.6%   96 | -0.165 [-0.294; -0.028] [-0.314; +0.006]  -18.3  +37 | 0.588 33.2 0.20 | 0.808 0.524
+A own .10                                | 0.751 [0.537; 0.932]   +9.8%   32 | +0.018 [-0.081; +0.120] [-0.097; +0.136]   -6.9  -27 | 0.725 17.3 0.34 | 0.762 0.143
+F own .10                                | 0.746 [0.437; 0.947]  +13.8%   26 | +0.013 [-0.149; +0.170] [-0.181; +0.194]   -2.9  -33 | 0.720 17.7 0.35 | 0.781 0.143
+A own .10c20                             | 0.811 [0.537; 0.977]  +24.7%   15 | +0.078 [-0.063; +0.223] [-0.089; +0.248]   +8.0  -44 | 0.738 17.5 0.41 | 0.763 0.095
+F own .10c20                             | 0.825 [0.597; 0.966]  +19.5%   23 | +0.092 [-0.028; +0.223] [-0.047; +0.243]   +2.8  -36 | 0.750 16.9 0.43 | 0.791 0.095
+A all .20                                | 0.634 [0.429; 0.835]   +5.8%   47 | -0.099 [-0.189; -0.003] [-0.206; +0.013]  -10.9  -12 | 0.664 24.6 0.29 | 0.794 0.286
+F all .20                                | 0.536 [0.270; 0.786]   +2.3%   43 | -0.197 [-0.343; -0.065] [-0.363; -0.036]  -14.4  -16 | 0.639 26.1 0.21 | 0.733 0.619
+C all .20                                | 0.574 [0.294; 0.785]   +4.9%   44 | -0.159 [-0.354; +0.084] [-0.379; +0.134]  -11.8  -15 | 0.633 25.5 0.22 | 0.791 0.571
+A all .10                                | 0.607 [0.222; 0.979]  +18.0%   22 | -0.126 [-0.301; +0.045] [-0.328; +0.074]   +1.2  -37 | 0.671 21.0 0.35 | 0.731 0.429
+F all .10                                | 0.586 [0.201; 0.960]  +20.2%   15 | -0.147 [-0.317; +0.028] [-0.351; +0.058]   +3.5  -44 | 0.666 21.1 0.35 | 0.729 0.333
+A all .10c20                             | 0.621 [0.319; 0.929]  +23.8%   25 | -0.112 [-0.248; +0.026] [-0.272; +0.052]   +7.1  -34 | 0.659 22.4 0.37 | 0.809 0.286
+F all .10c20                             | 0.581 [0.181; 0.961]  +16.5%   22 | -0.152 [-0.338; +0.037] [-0.379; +0.063]   -0.2  -37 | 0.664 21.8 0.35 | 0.845 0.476
+T3 own .20                               | 0.642 [0.322; 0.875]   -2.6%  107 | -0.091 [-0.252; +0.060] [-0.296; +0.078]  -19.3  +48 | 0.643 34.7 0.22 | 0.785 0.333
+T10 own .20                              | 0.702 [0.466; 0.892]   -1.3%   88 | -0.031 [-0.141; +0.084] [-0.165; +0.105]  -18.0  +29 | 0.773 29.4 0.39 | 0.831 0.333
+T3 all .20                               | 0.264 [0.065; 0.555]   -4.4%  107 | -0.469 [-0.642; -0.288] [-0.672; -0.244]  -21.2  +48 | 0.373 35.9 0.07 | 0.864 1.000
+T10 all .20                              | 0.283 [0.068; 0.626]   -4.7%   84 | -0.450 [-0.663; -0.227] [-0.694; -0.175]  -21.4  +25 | 0.447 33.8 0.14 | 0.771 0.952
+T3 own .10                               | 0.660 [0.307; 0.948]  +17.2%   11 | -0.073 [-0.261; +0.087] [-0.309; +0.107]   +0.4  -48 | 0.713 18.6 0.38 | 0.751 0.286
+T10 own .10                              | 0.702 [0.346; 0.985]  +24.4%   24 | -0.031 [-0.209; +0.120] [-0.262; +0.136]   +7.7  -35 | 0.742 16.6 0.48 | 0.766 0.286
+T3 all .10                               | 0.812 [0.702; 0.929]  +21.2%   38 | +0.079 [-0.060; +0.197] [-0.087; +0.214]   +4.4  -21 | 0.759 18.2 0.45 | 0.745 0.048
+L3 .20                                   | 0.733 [0.549; 0.914]  +16.7%   59 | +0.000 [+0.000; +0.000] [+0.000; +0.000]   +0.0   +0 | 0.802 22.8 0.00 | 0.632 0.048
+L4 .20                                   | 0.668 [0.485; 0.864]  +12.0%   42 | -0.065 [-0.265; +0.113] [-0.304; +0.129]   -4.7  -17 | 0.755 19.3 0.35 | 0.783 0.238
+L4 .10                                   | 0.655 [0.350; 0.953]  +19.2%   13 | -0.078 [-0.196; +0.044] [-0.220; +0.063]   +2.5  -46 | 0.675 21.8 0.33 | 0.711 0.190
+srclen                                   | 0.568 [0.238; 0.872]  +19.7%   18 | -0.165 [-0.340; -0.002] [-0.379; +0.019]   +3.0  -41 | 0.703 16.8 0.38
+R4 10                                    | 0.845 [0.694; 0.964]  +15.9%   29 | +0.112 [+0.039; +0.193] [+0.029; +0.206]   -0.8  -30 | 0.777 26.3 0.40 | 0.707 0.048
+A all .20 + L4 .20                       | 0.633 [0.460; 0.817]  +10.3%   50 | -0.100 [-0.228; +0.018] [-0.251; +0.034]   -6.4   -9 | 0.737 20.5 0.34 | 0.762 0.381
+A all .20 + L3 .20                       | 0.696 [0.456; 0.930]  +13.6%   44 | -0.037 [-0.099; +0.016] [-0.110; +0.026]   -3.1  -15 | 0.787 21.6 0.37 | 0.743 0.143
+C all .20 + L4 .20                       | 0.639 [0.479; 0.790]  +11.0%   36 | -0.094 [-0.236; +0.055] [-0.261; +0.074]   -5.7  -23 | 0.712 21.4 0.30 | 0.784 0.381
+F all .20 + L4 .20                       | 0.600 [0.392; 0.817]   +8.3%   50 | -0.133 [-0.248; -0.013] [-0.261; +0.013]   -8.4   -9 | 0.715 21.5 0.27 | 0.760 0.381
+A own .20 + L4 .20                       | 0.550 [0.369; 0.794]   +3.3%   79 | -0.183 [-0.358; -0.018] [-0.388; +0.008]  -13.4  +20 | 0.702 21.4 0.29 | 0.739 0.381
+A all .20 + L4 .10                       | 0.647 [0.362; 0.930]  +18.0%   20 | -0.086 [-0.197; +0.036] [-0.217; +0.057]   +1.3  -39 | 0.710 20.6 0.34 | 0.739 0.238
+A all .10 + L4 .10                       | 0.644 [0.311; 0.974]  +21.5%   15 | -0.089 [-0.225; +0.050] [-0.249; +0.074]   +4.8  -44 | 0.672 21.1 0.35 | 0.729 0.286
+A own .10c20 + L4 .20                    | 0.791 [0.529; 0.964]  +29.3%   17 | +0.058 [-0.089; +0.215] [-0.107; +0.239]  +12.5  -42 | 0.787 15.2 0.46 | 0.836 0.143
+A all .10c20 + L4 .20                    | 0.673 [0.447; 0.898]  +23.8%   30 | -0.060 [-0.160; +0.050] [-0.173; +0.074]   +7.1  -29 | 0.730 19.2 0.42 | 0.788 0.333
+L4 .20 + L4 .10                          | 0.684 [0.448; 0.913]  +22.0%   28 | -0.049 [-0.139; +0.055] [-0.150; +0.074]   +5.2  -31 | 0.746 18.2 0.41 | 0.706 0.143
+A all .20 + L4 .20 + L4 .10              | 0.673 [0.447; 0.901]  +18.3%   30 | -0.060 [-0.150; +0.040] [-0.162; +0.063]   +1.6  -29 | 0.741 18.9 0.36 | 0.724 0.286
+T3 own .10 + L4 .20                      | 0.699 [0.379; 0.926]  +22.5%   22 | -0.034 [-0.197; +0.129] [-0.230; +0.150]   +5.8  -37 | 0.765 15.9 0.48 | 0.771 0.190
+T3 own .10 + A all .20                   | 0.652 [0.317; 0.943]  +18.2%   20 | -0.081 [-0.254; +0.068] [-0.290; +0.086]   +1.5  -39 | 0.739 18.6 0.39 | 0.765 0.238
+T3 own .10 + A all .20 + L4 .20          | 0.665 [0.362; 0.916]  +18.9%   24 | -0.068 [-0.215; +0.074] [-0.241; +0.097]   +2.1  -35 | 0.763 17.4 0.45 | 0.763 0.286
+T3 own .10 + L4 .20 + L4 .10             | 0.681 [0.379; 0.955]  +25.3%   16 | -0.052 [-0.189; +0.078] [-0.220; +0.100]   +8.5  -43 | 0.746 17.0 0.45 | 0.701 0.143
+T3 own .10 + A all .20 + L4 .20 + L4 .10 | 0.670 [0.372; 0.942]  +22.9%   16 | -0.063 [-0.197; +0.062] [-0.222; +0.083]   +6.1  -43 | 0.752 17.4 0.42 | 0.721 0.190
+T3 own .20 + L4 .20                      | 0.723 [0.474; 0.900]   +5.7%   33 | -0.010 [-0.138; +0.129] [-0.155; +0.152]  -11.0  -26 | 0.742 20.6 0.35 | 0.816 0.190
+R4 10 + srclen                           | 0.798 [0.545; 0.985]  +38.1%    6 | +0.065 [-0.045; +0.172] [-0.060; +0.188]  +21.3  -53 |
+R4 10 + L3 .20                           | 0.801 [0.626; 0.963]  +20.8%   36 | +0.068 [+0.029; +0.113] [+0.024; +0.123]   +4.0  -23 |  BETTER
+A own .10c20 + R4 10                     | 0.854 [0.636; 0.990]  +37.1%    4 | +0.121 [+0.016; +0.244] [-0.000; +0.262]  +20.4  -55 |  BETTER
+F own .10c20 + R4 10                     | 0.871 [0.691; 0.990]  +32.3%   16 | +0.138 [+0.044; +0.243] [+0.032; +0.262]  +15.6  -43 |  BETTER
+R4 10 + L4 .20                           | 0.799 [0.616; 0.942]  +18.0%   36 | +0.066 [-0.011; +0.150] [-0.026; +0.167]   +1.3  -23 |
+A all .20 + R4 10                        | 0.752 [0.545; 0.932]  +14.0%   38 | +0.019 [-0.040; +0.084] [-0.049; +0.097]   -2.7  -21 |
+chosen in the fold                       | 0.693 [0.417; 0.956]  +16.6%   20 | -0.040 [-0.170; +0.066] [-0.201; +0.084]   -0.2  -39 |
+  A all .20 + L4 .20 vs srclen: dAUC +0.065 [90% -0.104; +0.252], dLL -9.3, dFA70 +32
+  chosen in the fold vs srclen: dAUC +0.125 [90% -0.079; +0.338], dLL -3.1, dFA70 +2
+  R4 10 vs srclen: dAUC +0.277 [90% +0.107; +0.455], dLL -3.7, dFA70 +11
+  R4 10 + L3 .20 vs srclen: dAUC +0.233 [90% +0.078; +0.403], dLL +1.1, dFA70 +18
+  R4 10 + srclen vs srclen: dAUC +0.230 [90% +0.125; +0.332], dLL +18.4, dFA70 -12
+
+null of the whole search (20 permutations): best of the 42 candidates on the real labels R4 10 0.845; on the null: median 0.811, 95% 0.933; p 0.333
+  primary A all .20 + L4 .20 on the null: median 0.528, 95% 0.762, max 0.858
+
+chosen inside the folds (inner 8 x 1/3): [('T10 own .20', 38), ('R4 10', 20), ('L3 .20', 15), ('T10 own .10', 12), ('T3 own .10 + L4 .20 + L4 .10', 6), ('T3 own .10 + A all .20', 6), ('F all .10', 5), ('T3 own .10 + L4 .20', 5), ('A all .10c20 + L4 .20', 4), ('A all .20 + L3 .20', 4)]
+
+places of the nonrobust tasks (robust tasks scoring at least as high, of 151); * = caught at the FA70 threshold
+  task           L3 .20                 | A all .20 + L4 .20     | chosen in the fold     | R4 10                 
+  src_10564f0d2b 21*                    | 12*                    | 7*                     | 4*                    
+  src_15307f4996 73                     | 88                     | 68                     | 57                    
+  src_675f9510cb 3*                     | 56                     | 3*                     | 2*                    
+  src_b84d9dc71b 66                     | 72                     | 112                    | 29*                   
+  text_11ff3e02a 4*                     | 8*                     | 16*                    | 11*                   
+  text_2ca839cfb 72                     | 39*                    | 20*                    | 22*                   
+  text_7443669f7 0*                     | 5*                     | 1*                     | 10*                   
+  text_a2e1c2f1e 51*                    | 50*                    | 40                     | 32                    
+  text_d8be640af 59*                    | 48*                    | 9*                     | 85                    
+  text_f02e2f662 0*                     | 0*                     | 1*                     | 0*                    
+
+A all .20: features chosen most often over the 160 folds: K100_mv_back_share 160; U: logprompt 160; T: pq_express 156; p32_sp1_visits_per1k_dsur 134; U: rand9_pos 124; sent_rqa10_DET 105; K50_diameter_w 104; sent_sp1_tr_new_dsur 103; U: R4_noop 95; K50_mv_back_share 95; T: pq_sent 91; pc1_ex 84; T: pa_len 81; group: p32_sp1_n_places_dsur (+3) 80; km4_r8c_max_o1 74
+  size of the chosen set: median 18, range 9-27
+
+== all tasks (the selection saw every label): chosen sets, each feature's AUC on the four networks (+pp), contribution to the set ==
+
+  A all .20: 19 features, AUC of the sum on all skywork tasks 0.992 (+49 pp)
+    feature                                      sign | olmo     deepseek qwen     skywork  | contribution
+    U: rand9_pos                                   +1 |    +29       +7      +39      +33   |  +0.3 pp
+    sent_rqa10_DET                                 +1 |    +13      +28      +43      +18   |  -0.3 pp
+    K100_mv_back_share                             +1 |    +12      +26      +23      +32   |  +0.0 pp
+    U: logprompt                                   +1 |    +18      +25      +29      +23   |  +0.0 pp
+    T: pa_len                                      +1 |    +28      +27      +11      +23   |  +0.0 pp
+    T: pq_express                                  +1 |    +33      +21      +15      +23   |  +0.0 pp
+    T: pq_sent                                     +1 |    +11      +14      +24      +39   |  +0.0 pp
+    p32_sp1_mom_new_after                          -1 |    +30      +30      +17       +8   |  -0.2 pp
+    U: sent_sp1_tr_same_per1k                      +1 |    +14      +15      +13      +44   |  +0.3 pp
+    group: p32_sp1_n_places_dsur (+3)              -1 |    +29      +18      +29      +13   |  -0.2 pp
+    U: share_punct                                 +1 |    +23       +9      +38      +20   |  +0.0 pp
+    share_op_powsub                                -1 |    +35       +6      +17      +27   |  -0.2 pp
+    U: R4_noop                                     +1 |    +16      +19      +11      +26   |  +0.2 pp
+    U: st_rqa5_far_share                           +1 |    +25       +9      +19      +25   |  -0.3 pp
+    Dp36_q3                                        -1 |    +22      +12      +17      +24   |  -0.2 pp
+    p32_sp_tr_speed                                +1 |     +9      +15      +26      +26   |  +0.0 pp
+    sent_sp_tr_turn_cos                            -1 |    +27       +7      +25      +19   |  +0.0 pp
+    K50_mv_back_share                              +1 |     +7      +23      +22      +18   |  +0.3 pp
+    U: gmm_r8c_max_o7                              +1 |    +17      +10      +35      +15   |  -0.2 pp
+    trace (Andrey's steps: up to the k-th of the pool, kept / dropped, criterion):
+      up to  3: kept 3, dropped -; criterion 0.758
+      up to  8: kept 7, dropped share_punct; criterion 0.904
+      up to 13: kept 11, dropped U: K50_mv_back_share_dsur; criterion 0.903
+      up to 18: kept 13, dropped U: junk_share, sent_sp1_ppp_dsur, group: sent_sp1_same_dsur (+1); criterion 0.913
+      up to 23: kept 14, dropped U: p32_sp1_tr_old_dsur, U: p32_sp1_old_z, p32_sp1_mom_tr_per1k, modes_new_after_moment; criterion 0.915
+      up to 28: kept 15, dropped T: pq_has_decimal, moment_char, T: pq_n_decimal, p32_sp1_visits_per1k_dsur; criterion 0.925
+      up to 33: kept 15, dropped sent_sp1_tr_same, K200_avg_path, st_sp1_ans_others_after_dsur, K50_diameter_w, U: p32_sp1_n_transits; criterion 0.925
+      up to 38: kept 16, dropped group: sent_rqa5_far_share_dsur (+1), sfa_share_k1, p32_sp1_tr_len, D36_q3; criterion 0.926
+      up to 43: kept 18, dropped junk_share, K200_clustering, U: A36_msd_lag512; criterion 0.926
+      up to 48: kept 18, dropped sent_sp1_tr_same_per1k, U: acf64, conf_boxed_min_p, pc1_ex, sent_sp1_tr_new_dsur; criterion 0.928
+      up to 53: kept 19, dropped prompt_latex_share, T: pq_words, U: R8_only_mixed, U: st_rqa5_Lmax_rel; criterion 0.930
+      up to 58: kept 19, dropped K200_mv_back_share, share_mixed, U: K200_mv_back_share_dsur, km4_r8c_max_o1, U: A36_Rwin_w4; criterion 0.930
+      up to 60: kept 19, dropped U: p32_st_bc_max_dsur, U: sent_hd_n_visits; criterion 0.930
+
+  C all .20: 15 features, AUC of the sum on all skywork tasks 0.987 (+49 pp)
+    feature                                      sign | olmo     deepseek qwen     skywork  | contribution
+    K100_mv_back_share                             +1 |    +12      +26      +23      +32   |  +0.2 pp
+    U: logprompt                                   +1 |    +18      +25      +29      +23   |  +0.0 pp
+    T: pq_express                                  +1 |    +33      +21      +15      +23   |  +0.0 pp
+    U: rand9_pos                                   +1 |    +29       +7      +39      +33   |  +0.8 pp
+    T: pa_len                                      +1 |    +28      +27      +11      +23   |  -0.3 pp
+    T: pq_sent                                     +1 |    +11      +14      +24      +39   |  -0.5 pp
+    sent_sp1_tr_new_dsur                           -1 |     +9      +21      +25      +24   |  -0.3 pp
+    share_op_powsub                                -1 |    +35       +6      +17      +27   |  +0.3 pp
+    D36_q3                                         -1 |    +25      +13      +30      +16   |  +0.3 pp
+    p32_sp1_mom_tr_per1k                           -1 |    +19      +32      +18       +9   |  -0.5 pp
+    U: A36_Rwin_w4                                 +1 |     -8      +21      +30      +26   |  +0.3 pp
+    sent_rqa10_DET                                 +1 |    +13      +28      +43      +18   |  -0.2 pp
+    K50_mv_back_share                              +1 |     +7      +23      +22      +18   |  +0.8 pp
+    T: pq_has_decimal                              +1 |    +31      +14      +13      +22   |  +0.0 pp
+    sent_sp_tr_turn_cos                            -1 |    +27       +7      +25      +19   |  +0.5 pp
+
+  A own .10c20: 10 features, AUC of the sum on all skywork tasks 0.971 (+47 pp)
+    feature                                      sign | olmo     deepseek qwen     skywork  | contribution
+    sfa_R8_k1                                      -1 |    +16       +7      +25      +33   |  -0.2 pp
+    st_sp1_n_places_dsur                           -1 |     +9       +9       -7      +39   |  +0.3 pp
+    A36_msd_lag1024                                -1 |    -21       -9      +43      +24   |  +0.2 pp
+    sent_sp1_ans_exits                             +1 |    -16      +14      -        +39   |  +0.5 pp
+    K100_mv_back_share                             +1 |    +12      +26      +23      +32   |  +0.3 pp
+    group: sent_rqa5_far_share_dsur (+1)           +1 |    +33       +5       +6      +34   |  +0.3 pp
+    dims_ex                                        -1 |     +9       -9       -3      +28   |  -0.2 pp
+    p32_sp_ans_first_rel                           +1 |    -13       +2      -        +22   |  -0.8 pp
+    U: sent_sp1_R8_in_dsur                         -1 |     -2       -7      -31      +32   |  +0.5 pp
+    p8_sp_ans_exits_dsur                           +1 |    -12      +14      -        +35   |  -0.5 pp
+    trace (Andrey's steps: up to the k-th of the pool, kept / dropped, criterion):
+      up to  3: kept 1, dropped p8_sp_tr_same, p32_hd_n_visits; criterion 0.765
+      up to  8: kept 2, dropped p8_sp1_n_visits, p8_sp1_R8_in, R8_dec9, sent_sp1_n_visits; criterion 0.822
+      up to 13: kept 4, dropped p8_sp1_tr_same, K200_cycle_count_dsur, group: K12_len_path_dsur (+1); criterion 0.862
+      up to 18: kept 5, dropped p8_sp1_ppp, p8_sp_ppp, K50_mv_new_share, group: sent_sp1_tr_same (+1); criterion 0.916
+      up to 23: kept 5, dropped sent_rqa10_Lmax_rel, p8_sp_ans_exits, D36_q1, km8_r8c_min_o2, p8_hd_n_visits_dsur; criterion 0.916
+      up to 28: kept 5, dropped p8_sp1_tr_old, km8_r8c_min_o0, group: D36_departures (+1), share_mixed, group: p8_sp_n_visits_dsur (+2); criterion 0.921
+      up to 33: kept 5, dropped log_check, p8_sp_places_per1k, sent_sp_places_per1k, group: R8_dec2 (+1), Dp36_q1; criterion 0.921
+      up to 38: kept 5, dropped p32_hd_n_visits_dsur, group: R8_after (+1), K50_cycle_count_dsur, p8_st_hd_k, st_sp1_mom_places_after_dsur; criterion 0.921
+      up to 43: kept 6, dropped p32_hd_time_in_places, st_sp1_tr_same, p8_st_t_visits_per_cluster, K100_small_world; criterion 0.926
+      up to 48: kept 9, dropped U: p8_hd_n_visits_dsur, group: st_hd_n_places (+1); criterion 0.935
+      up to 53: kept 9, dropped U: p8_sp1_tr_old_dsur, sent_st_hd_noise, group: km8_r8c_min_o6 (+2), sent_sp1_n_visits_dsur, st4096_rqa5_Lmax_rel; criterion 0.943
+      up to 58: kept 10, dropped U: st_hd_n_visits_dsur, sent_hd_n_visits, K200_mv_back_share, km8_wid_mean_o2; criterion 0.951
+      up to 60: kept 10, dropped p32_sp1_ans_time_after, p8_sp1_separation; criterion 0.951
+
+  A all .10: 15 features, AUC of the sum on all skywork tasks 0.832 (+33 pp)
+    feature                                      sign | olmo     deepseek qwen     skywork  | contribution
+    p8_sp1_R8_in                                   +1 |     -7      +15      +21      +19   |  +0.2 pp
+    p32_sp1_n_places_dsur                          -1 |    +27      +16      +29      +11   |  +1.3 pp
+    U: logprompt                                   +1 |    +18      +25      +29      +23   |  +0.3 pp
+    U: p32_sp1_tr_old_dsur                         +1 |     +6      +16      +31      +29   |  +0.8 pp
+    K100_mv_back_share                             +1 |    +12      +26      +23      +32   |  +6.3 pp
+    st_sp_places_per1k                             -1 |     -1      +12      +24      +15   |  -0.8 pp
+    group: km8_wid_big_o3 (+1)                     +1 |     +6      +34       +5       +5   |  -2.3 pp
+    U: A36_mem_q90                                 +1 |     +1      +11      +34       +3   |  +1.0 pp
+    ent_after_mean                                 +1 |    +24      -         +8       -3   |  -3.1 pp
+    U: p32_sp_same_win                             -1 |     +1       +9      +24       +6   |  -0.6 pp
+    prompt_chars_log                               +1 |     +1      -        +25      +28   |  +3.7 pp
+    p8_st_hd_k                                     +1 |     +6       -0      +37      +16   |  -1.8 pp
+    U: p8_sp_ppp                                   +1 |    +24       +5      +19      +14   |  -0.5 pp
+    km4_wid_big_o2                                 +1 |     -8      +35      -10       +3   |  -3.1 pp
+    U: p32_rqa10_far_share                         +1 |    +12      +15      +25      +13   |  -0.8 pp
+    trace (Andrey's steps: up to the k-th of the pool, kept / dropped, criterion):
+      up to  3: kept 3, dropped -; criterion 0.726
+      up to  8: kept 6, dropped sent_sp1_n_visits, sent_rqa5_far_share; criterion 0.756
+      up to 13: kept 5, dropped K50_mv_new_share, p8_st_t_visits_per_cluster, group: sent_sp1_tr_same (+1), sent_rqa5_Lmax_rel, p8_hd_n_visits_dsur, sfa_share_k1; criterion 0.780
+      up to 18: kept 9, dropped sent_rqa5_far_share_dsur; criterion 0.790
+      up to 23: kept 9, dropped sent_sp_places_per1k, K200_mv_back_share, st_rqa5_far_share_dsur, sfa_R8_rest30, st_sp1_tr_new_dsur; criterion 0.790
+      up to 28: kept 10, dropped sent_st_t_visits_per_cluster, p8_sp1_n_visits, R8_first3, U: p8_hd_n_visits; criterion 0.794
+      up to 33: kept 11, dropped p32_hd_n_visits, U: p32_rqa10_DET_dsur, straight, log_search; criterion 0.805
+      up to 38: kept 12, dropped A36_msd_lag1024, R8_last3, D36_q3, R8_search; criterion 0.806
+      up to 43: kept 13, dropped p8_sp_places_per1k, D36_departures, p8_sp1_tr_old, U: p32_rqa10_Lmax_rel; criterion 0.806
+      up to 48: kept 14, dropped U: p32_hd_n_visits, st_sp1_tr_old, U: p32_sp1_n_visits_dsur, U: sent_sp1_tr_same; criterion 0.807
+      up to 53: kept 14, dropped p32_sp1_tr_same, km8_wid_big_o0, p8_sp_ans_exits, U: sent_sp_n_transits_dsur, U: A36_msd_lag1024; criterion 0.807
+      up to 58: kept 15, dropped group: K50_revisit_share_dsur (+1), R8_dec_max, K50_clustering, U: sent_hd_n_visits; criterion 0.810
+      up to 60: kept 15, dropped p32_hd_tr_new_share, group: km4_wid_big_o4 (+1); criterion 0.810
+
+  R4 10 (ridge on 1 - org_score_0.20, all four networks, 50 inputs): the 20 largest weights; AUC of the input on each network in the weight's direction, +pp
+    T: pq_express                                +0.062 |    +33      +21      +15      +23  
+    T: pq_has_decimal                            +0.024 |    +31      +14      +13      +22  
+    p32_sp1_mom_new_after                        -0.022 |    +30      +30      +17       +8  
+    sent_rqa10_DET                               +0.019 |    +13      +28      +43      +18  
+    T: pq_n_decimal                              -0.018 |    -31      -14      -14      -22  
+    U: K50_mv_back_share_dsur                    +0.011 |    +33      +21       +4      +26  
+    U: A36_msd_lag512                            +0.010 |    +15      +11      +45      +23  
+    p32_sp1_visits_per1k_dsur                    -0.010 |    +29      +22      +17      +10  
+    st_sp1_ans_others_after_dsur                 -0.010 |    +22      +13      -        +29  
+    U: share_punct                               +0.009 |    +23       +9      +38      +20  
+    p32_sp_tr_speed                              +0.009 |     +9      +15      +26      +26  
+    U: logprompt                                 +0.009 |    +18      +25      +29      +23  
+    D36_q3                                       -0.007 |    +25      +13      +30      +16  
+    group: sent_rqa5_far_share_dsur (+1)         +0.007 |    +33       +5       +6      +34  
+    U: st_rqa5_Lmax_rel                          +0.007 |    +30      +11      +18      +16  
+    U: p32_sp1_old_z                             +0.007 |    +12       +6      +40      +31  
+    U: junk_share                                +0.007 |    +19      +18      +42      +14  
+    conf_boxed_min_p                             +0.006 |    -26      -24      -         -8  
+    T: pq_sent                                   +0.006 |    +11      +14      +24      +39  
+    sent_sp1_tr_same                             +0.006 |     -4      +15      +29      +40  
+
+== single features, 200 thirds: the sign read on the 2/3, AUC on the third, mean over the splits (null: 20 permutations) ==
+  sign from the target's 2/3: >= +5 pp: 2966 (null 2863, 95% 3190.05; p 0.29); >= +10 pp: 2573 (null 2378.5, 95% 2710.5; p 0.19); >= +15 pp: 1911 (null 1676, 95% 2002.25; p 0.19); >= +20 pp: 1145 (null 877.5, 95% 1237.9; p 0.24); >= +25 pp: 459 (null 331.5, 95% 696.15; p 0.24); >= +30 pp: 178 (null 115, 95% 309.45; p 0.24)
+    of the 30 best of the 2/3, reaching +N pp on the third: +5: 16.3 (null 13.1; p 0.10); +10: 15.1 (null 11.2; p 0.10); +15: 14.1 (null 10.0; p 0.10); +20: 12.5 (null 8.3; p 0.10); +25: 11.1 (null 7.1; p 0.10); +30: 8.9 (null 5.0; p 0.10)
+    best single on the null: median 0.931, 95% 0.953; top on the real labels: U: sent_sp1_tr_same_per1k 0.930; U: repeats_after_per1k 0.923; sent_sp1_ppp 0.921; group: sent_sp1_tr_same (+1) 0.914; group: sent_sp1_tr_same_dsur (+1) 0.909; group: sent_sp1_ans_visits (+1) 0.907; sent_sp1_ans_visits 0.906; sent_sp1_tr_same_dsur 0.903
+  sign from all four networks' 2/3: >= +5 pp: 2238 (null 1930, 95% 2452.2; p 0.24); >= +10 pp: 1667 (null 1392, 95% 1770.5; p 0.19); >= +15 pp: 1111 (null 949, 95% 1144.7; p 0.14); >= +20 pp: 674 (null 501.5, 95% 674.85; p 0.10); >= +25 pp: 319 (null 221.5, 95% 450.1; p 0.24); >= +30 pp: 145 (null 70.5, 95% 222.8; p 0.24)
+    of the 30 best of the 2/3, reaching +N pp on the third: +5: 16.1 (null 12.6; p 0.05); +10: 14.6 (null 10.7; p 0.05); +15: 13.2 (null 9.3; p 0.05); +20: 11.3 (null 8.1; p 0.05); +25: 9.8 (null 6.9; p 0.05); +30: 7.6 (null 5.2; p 0.05)
+    best single on the null: median 0.915, 95% 0.953; top on the real labels: U: sent_sp1_tr_same_per1k 0.930; U: repeats_after_per1k 0.923; sent_sp1_ppp 0.921; group: sent_sp1_tr_same (+1) 0.914; group: sent_sp1_tr_same_dsur (+1) 0.909; group: sent_sp1_ans_visits (+1) 0.907; sent_sp1_ans_visits 0.906; sent_sp1_tr_same_dsur 0.903

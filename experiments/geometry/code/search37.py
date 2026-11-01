@@ -238,9 +238,11 @@ COMBOS = ["A all .20 + L4 .20", "A all .20 + L3 .20", "C all .20 + L4 .20", "F a
           "T3 own .10 + L4 .20", "T3 own .10 + A all .20", "T3 own .10 + A all .20 + L4 .20", "T3 own .10 + L4 .20 + L4 .10",
           "T3 own .10 + A all .20 + L4 .20 + L4 .10", "T3 own .20 + L4 .20"]
 PRIMARY = "A all .20 + L4 .20"
-REFS = {"olmo": ["cur final", "cur without L", "cur L", "cur final .10", "cur without L .10", "cur L .10"], "skywork": ["L3 .20"], "qwen": ["cur Qwen .20"],
-        "deepseek": ["cur DeepSeek ours", "cur DeepSeek .20", "cur DeepSeek .30"]}
-REF0 = {"olmo": "cur final", "skywork": "L3 .20", "qwen": "cur Qwen .20", "deepseek": "cur DeepSeek .20"}
+REFS = {"olmo": ["cur final", "cur without L", "cur L", "cur final .10", "cur without L .10", "cur L .10"], "skywork": ["L3 .20"],
+        "qwen": ["cur Qwen .20", "cur Qwen .20 z"],
+        "deepseek": ["cur DeepSeek ours", "cur DeepSeek .20", "cur DeepSeek .30", "cur DeepSeek ours z", "cur DeepSeek .20 z", "cur DeepSeek .30 z"]}
+REF0 = {"olmo": "cur final", "skywork": "L3 .20", "qwen": "cur Qwen .20", "deepseek": "cur DeepSeek .20"}     # z of a raw score in its fold: ' z'
+
 
 
 def sums_for(t):
@@ -248,6 +250,8 @@ def sums_for(t):
     out = list(COMBOS); r0 = REF0[t]
     if t != "skywork":
         out += ["%s + A all .20" % r0, "%s + L4 .20" % r0, "%s + %s" % (r0, PRIMARY)]
+    if t in ("qwen", "deepseek"):      # the ridge on the continuous target, added after Olmo and Skywork, before these two were run
+        out += ["R4 10 + L4 .20", "A all .20 + R4 10", "%s + R4 10" % r0]
     if t == "olmo":
         out += ["cur without L + L4 .20", "cur without L + A all .20 + L4 .20", "cur final .10 + A all .10", "cur final .10 + L4 .10",
                 "cur final .10 + A all .10 + L4 .10", "cur final .10 + L4 .20", "cur final .10 + A all .20 + L4 .20", "fix all .20",
@@ -310,7 +314,7 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
     if any(p.startswith("cur ") for p in want) or (t == "skywork" and "L3 .20" in want):
         out.update(ref_scores(w, hid, None))
     for p in sorted(want):
-        if p in out or " + " in p:
+        if p in out or " + " in p or (p.endswith(" z") and p[:-2] in out):
             continue
         parts = p.split()
         if p == "srclen":
@@ -327,7 +331,8 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
                 T = np.flatnonzero(TR & np.isfinite(w["soft"][m])); oh = np.zeros((len(T), 4), np.float32); oh[:, j] = 1
                 Xs.append(np.c_[w["W"][m][0][top].T[T], oh]); Ys.append(w["soft"][m][T])
             oh = np.zeros((n, 4), np.float32); oh[:, NETS.index(t)] = 1
-            out[p] = Ridge(alpha=float(parts[1])).fit(np.vstack(Xs), np.concatenate(Ys)).predict(np.c_[Mt[top].T, oh]); info[p] = dict(top=top.tolist())
+            rg = Ridge(alpha=float(parts[1])).fit(np.vstack(Xs), np.concatenate(Ys))
+            out[p] = rg.predict(np.c_[Mt[top].T, oh]); info[p] = dict(top=top.tolist(), coef=rg.coef_[:len(top)].tolist())
         elif parts[0] in ("L3", "L4"):
             thr = {".20": "0.20", ".10": "0.10"}[parts[1]]; k = "oth" if parts[0] == "L3" else "all"
             zo, no = zouter(k, thr); top = P.top_list(np.abs(zo), ht & (no >= 2), cg, 50); rows = nets_of(k); Xs, Ys = [], []
@@ -370,6 +375,8 @@ def fold(w, LZ, hid, pipes, seed, R=R_IN, keep_info=True):
                            trace=[{kk: ([int(U[i]) for i in vv] if isinstance(vv, list) else int(U[vv]) if kk == "add" else vv)
                                    for kk, vv in st.items()} for st in trace])
     for p in pipes:
+        if p.endswith(" z") and p[:-2] in out:
+            out[p] = zl(out[p[:-2]])
         if " + " in p:
             out[p] = sum(zl(out[q]) for q in p.split(" + "))
     res = {p: out[p].astype(np.float32) for p in pipes}
@@ -552,7 +559,7 @@ def run_screen(t, out, n_null=20, n_jobs=6, n_split=200):
 
 # ---------------- all tasks (selection saw every label) ----------------
 def run_full(t, out, pipes=None):
-    w = world(t); LZ = build_lenses(w); pipes = pipes or [p for p in GRID if p[0] in "AFC"] + ["L4 .20"]
+    w = world(t); LZ = build_lenses(w); pipes = pipes or [p for p in GRID if p[0] in "AFC"] + ["L4 .20", "R4 10"]
     r, inf = fold(w, LZ, np.zeros(len(w["c"]["src"]), bool), pipes, 37999)
     pickle.dump((r, inf), open(os.path.join(out, "full_%s.pkl" % t), "wb")); print("full saved", flush=True)
 
