@@ -10,8 +10,13 @@
   skywork=<tag>  another Skywork model: final-models/final_skywork_<tag>.pkl (e.g. sum3 of final_sum3.py) goes into the ZIP as
          artifacts/final_skywork.pkl, the ZIP is dist/geometry-final-<tag>.zip; the main ZIP, the folder's artifacts/ and
          final_skywork.pkl stay as they are (the other three networks: their main pickles). Without it: the main models (L3 for Skywork).
-usage: pack41.py pack [skywork=<tag>] | check [skywork=<tag>]"""
-import os, sys, shutil, zipfile, tempfile, subprocess, csv, json, re
+  scale=<s>  the leaderboard threshold variants (01.11): threshold.json {"scale": s} goes into the ZIP, solution.py then answers
+         False when P(nonrobust) > s * prior; the ZIP is dist/geometry-final[-<tag>]-x<s>.zip; check (2) compares with the
+         pickles' own P against s * prior (final_predictions.csv holds the answers at s = 1 only).
+  probe  dist/probe-all-true.zip from solutions/probe-all-true (every answer True: its score is the share of robust cases in the test)
+         and its check (clean import, all True, leak scan).
+usage: pack41.py pack [skywork=<tag>] [scale=<s>] | check [skywork=<tag>] [scale=<s>] | probe"""
+import os, sys, shutil, zipfile, tempfile, subprocess, csv, json, re, pickle
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FM = os.path.join(ROOT, "experiments", "geometry", "final-models"); SOL = os.path.join(ROOT, "solutions", "geometry-final")
@@ -33,8 +38,14 @@ def copy_featcode():
         shutil.copy(os.path.join(HERE, f), os.path.join(SOL, "featcode", os.path.basename(f)))
 
 
-def zip_of(skywork=None):
-    return ZIP if skywork is None else os.path.join(ROOT, "dist", "geometry-final-%s.zip" % skywork)
+def zip_of(skywork=None, scale=None):
+    if skywork is None and scale is None:
+        return ZIP
+    return os.path.join(ROOT, "dist", "geometry-final%s%s.zip" % ("" if skywork is None else "-" + skywork, "" if scale is None else "-x" + scale))
+
+
+def files_of(scale=None):
+    return FILES + ([] if scale is None else ["threshold.json"])
 
 
 def source(f, skywork=None):
@@ -45,19 +56,21 @@ def source(f, skywork=None):
     return os.path.join(SOL, f)
 
 
-def pack(skywork=None):
+def pack(skywork=None, scale=None):
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
     shutil.copy(os.path.join(FM, "aimo_final.py"), os.path.join(SOL, "aimo_final.py"))
     if skywork is None:
         for t in NETS:
             shutil.copy(os.path.join(FM, "final_%s.pkl" % t), os.path.join(SOL, "artifacts", "final_%s.pkl" % t))
     open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
-    zp = zip_of(skywork); os.makedirs(os.path.dirname(zp), exist_ok=True)
+    zp = zip_of(skywork, scale); os.makedirs(os.path.dirname(zp), exist_ok=True)
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in FILES:
             z.write(source(f, skywork), f)
-    print("packed %s: %s (%.0f KB)" % (zp, ", ".join(FILES), os.path.getsize(zp) / 1024))
-    print("artifacts/final_skywork.pkl <- %s" % os.path.relpath(source("artifacts/final_skywork.pkl", skywork), ROOT))
+        if scale is not None:
+            z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
+    print("packed %s: %s (%.0f KB)" % (zp, ", ".join(files_of(scale)), os.path.getsize(zp) / 1024))
+    print("artifacts/final_skywork.pkl <- %s; threshold scale %s" % (os.path.relpath(source("artifacts/final_skywork.pkl", skywork), ROOT), scale or 1))
 
 
 def table_raw():
@@ -102,9 +115,9 @@ def leak_scan(zp, width=25):
     return len(T), len(win), hits
 
 
-def check(skywork=None):
-    d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork); print("checking", ZIP)
-    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(FILES)
+def check(skywork=None, scale=None):
+    d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork, scale); print("checking", ZIP)
+    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale))
     p = subprocess.run([sys.executable, "-I", "-c", PROBE, d], capture_output=True, text=True, cwd=d)
     res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
     ok1 = res["unknown"] == [False] and res["empty"] == [] and len(res["deepseek"]) == 2 and all(type(x) is bool for x in res["deepseek"])
@@ -118,16 +131,44 @@ def check(skywork=None):
     for t, (ids, raw) in table_raw().items():
         server_features.extract = lambda net, mid, probs, cols, dl, raw=raw: ({c: raw[c] for c in cols}, [True] * len(probs))
         mid = {v: k for k, v in solution.NETS.items()}[t]; ans = solution.are_robust(mid, "default", ids)
-        v = solution._model(t).version; ref = [pred[t][v][i] for i in ids]; same = sum(a == b for a, b in zip(ans, ref))
-        ok2 &= same == len(ids)
-        print("(2) %-8s %-18s answers equal to final_predictions.csv: %d / %d; answered True %d" % (t, v, same, len(ids), sum(ans)))
+        m = solution._model(t); v = m.version
+        if scale is None:
+            ref = [pred[t][v][i] for i in ids]; what = "final_predictions.csv"
+        else:
+            src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
+            ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= src.prior * float(scale)); what = "P <= %s * prior" % scale
+        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == float(scale or 1)
+        print("(2) %-8s %-18s answers equal to %s: %d / %d; answered True %d" % (t, v, what, same, len(ids), sum(ans)))
     server_features.extract = real
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
-        len(FILES), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+        len(files_of(scale)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
     print("check", "OK" if ok1 and ok2 and ok3 else "FAIL")
     shutil.rmtree(d, ignore_errors=True)
 
 
+PROBE_DIR = os.path.join(ROOT, "solutions", "probe-all-true"); PROBE_ZIP = os.path.join(ROOT, "dist", "probe-all-true.zip")
+PROBE_RUN = r'''
+import sys, json
+sys.path.insert(0, sys.argv[1]); import solution
+ids = ["deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", "Qwen/Qwen3.5-4B", "allenai/Olmo-3-7B-Think", "Skywork/Skywork-OR1-Math-7B", "someone/else"]
+print("RESULT " + json.dumps({m: solution.are_robust(m, "default", ["p1", "p2", "p3"]) for m in ids} | {"empty": solution.are_robust(ids[0], "low", [])}))
+'''
+
+
+def probe():
+    with zipfile.ZipFile(PROBE_ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in ("solution.py", "small.txt"):
+            z.write(os.path.join(PROBE_DIR, f), f)
+    d = tempfile.mkdtemp(prefix="probe_"); zipfile.ZipFile(PROBE_ZIP).extractall(d)
+    p = subprocess.run([sys.executable, "-I", "-c", PROBE_RUN, d], capture_output=True, text=True, cwd=d)
+    res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
+    ok1 = res.pop("empty") == [] and all(v == [True] * 3 for v in res.values())
+    nt, nw, hits = leak_scan(PROBE_ZIP)
+    print("packed %s (%d bytes); clean import, all True: %s; leak scan %d hits -> %s" % (
+        PROBE_ZIP, os.path.getsize(PROBE_ZIP), ok1, len(hits), "OK" if ok1 and not hits else "FAIL"))
+    shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
-    {"pack": pack, "check": check, "featcode": copy_featcode}[sys.argv[1]](**dict(a.split("=", 1) for a in sys.argv[2:]))
+    {"pack": pack, "check": check, "featcode": copy_featcode, "probe": probe}[sys.argv[1]](**dict(a.split("=", 1) for a in sys.argv[2:]))

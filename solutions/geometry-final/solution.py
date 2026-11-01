@@ -6,7 +6,9 @@ scripts of the training tables in featcode/, the training corpus references in c
 .20 nonrobust (the balanced decision of exp 41: the test is about half nonrobust, val-sample 19 of 28).
 Swapping a model = replacing artifacts/final_<net>.pkl by another pickle of experiments/geometry/final-models (e.g. final_<net>_alt.pkl),
 as long as server_features computes its raw_columns().
-A problem without features (no EOS in its time share, an error) is answered False."""
+A problem without features (no EOS in its time share, an error) is answered False.
+Optional threshold.json {"scale": s} next to this file: answer False when P(nonrobust) > s * prior (s = 1 without the file; the
+leaderboard threshold variants of 01.11: s = 0.5 flags more problems as nonrobust, s = 2 and 3 fewer)."""
 import json
 import os
 import pickle
@@ -23,6 +25,9 @@ NETS = {"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": "deepseek", "Qwen/Qwen3.5-4B": 
 # The whole prediction run shares one 3600 s limit (all model / effort groups); 150 s are kept for imports and the return.
 _DEADLINE = time.monotonic() + 3450
 _models = {}
+_SCALE = 1.0
+if os.path.exists(os.path.join(HERE, "threshold.json")):
+    _SCALE = float(json.load(open(os.path.join(HERE, "threshold.json")))["scale"])
 
 
 def _report(**info):
@@ -48,10 +53,10 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
     try:
         model = _model(net)
         raw, ok = server_features.extract(net, model_id, problems, model.raw_columns(), _DEADLINE)
-        ans = model.is_robust(raw)
+        ans = model.is_robust(raw, prior=model.prior * _SCALE)
         out = [bool(a) and bool(k) for a, k in zip(ans, ok)]
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), learned=int(sum(ok)),
-                answered_true=int(sum(out)), version=model.version)
+                answered_true=int(sum(out)), version=model.version, threshold_scale=_SCALE)
     except Exception as error:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="error", error_type=type(error).__name__)
     return out

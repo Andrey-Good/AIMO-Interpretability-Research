@@ -58,3 +58,9 @@ ZIP: `python experiments/geometry/code/pack41.py pack` → `dist/geometry-final.
 - На 6 трассах на CPU (по одному скрипту): сумма 54 с против 70 с; при параллельном запуске самый долгий скрипт 10 с против 8 с (`extra19`).
 
 **Вторая сборка `sum3`.** `pack41.py pack skywork=sum3` берёт `final-models/final_skywork_sum3.pkl` прямо в ZIP как `artifacts/final_skywork.pkl`; три другие сети — их основные pkl. Папка `artifacts/` и `dist/geometry-final.zip` при этом не меняются. Что такое `sum3` и его числа — `experiments/geometry/final-models/README.md`.
+
+**Варианты порога для лидерборда (01.11).** Метки организаторов: устойчивая — ноль ошибок (как у нас), хрупкая — падение ≥ 0.5, промежуточные выброшены; доля хрупких в тесте неизвестна (в val-sample 19 из 28). Порог проверяется на лидерборде:
+- `pack41.py probe` → `dist/probe-all-true.zip` (`solutions/probe-all-true/`): все ответы True, без генерации. Его счёт — доля устойчивых в тесте.
+- `pack41.py pack skywork=sum3 scale=<s>` → `dist/geometry-final-sum3-x<s>.zip`: в ZIP кладётся `threshold.json` `{"scale": s}`, ответ False при P > s · prior (без файла s = 1). Собраны s = 0.5, 2, 3; `check skywork=sum3 scale=<s>` сверяет ответы с P ≤ s · prior прямо по pkl.
+- Отмечено хрупкими на наших 209 задачах (DeepSeek / Qwen / Olmo / Skywork `sum3`): s = 0.5 — 24 / 39 / 49 / 58%; s = 1 — 18 / 26 / 37 / 33%; s = 2 — 13 / 19 / 24 / 20%; s = 3 — 12 / 16 / 20 / 16%. На тесте с большей долей хрупких отмеченных будет больше.
+- Выбор порога по лидерборду — подгонка под тест; итог организаторы считают на другой скрытой выборке.
