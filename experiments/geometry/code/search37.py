@@ -239,7 +239,7 @@ COMBOS = ["A all .20 + L4 .20", "A all .20 + L3 .20", "C all .20 + L4 .20", "F a
           "T3 own .10 + A all .20 + L4 .20 + L4 .10", "T3 own .20 + L4 .20"]
 PRIMARY = "A all .20 + L4 .20"
 REFS = {"olmo": ["cur final", "cur without L", "cur L", "cur final .10", "cur without L .10", "cur L .10"], "skywork": ["L3 .20"],
-        "qwen": ["cur Qwen .20", "cur Qwen .20 z"],
+        "qwen": ["cur Qwen .20", "cur Qwen .20 z", "cur Qwen .30", "cur Qwen .30 z"],
         "deepseek": ["cur DeepSeek ours", "cur DeepSeek .20", "cur DeepSeek .30", "cur DeepSeek ours z", "cur DeepSeek .20 z", "cur DeepSeek .30 z"]}
 REF0 = {"olmo": "cur final", "skywork": "L3 .20", "qwen": "cur Qwen .20", "deepseek": "cur DeepSeek .20"}     # z of a raw score in its fold: ' z'
 
@@ -268,8 +268,9 @@ def ref_scores(w, hid, D20):
         r = S.final_fold(v, hid); out.update({"cur final .10": r["final"], "cur without L .10": r["final without L"], "cur L .10": r["L"]})
     elif t == "qwen":
         import qwen_model as QM
-        y = w["yt"]["0.20"]; Dv = np.flatnonzero((y >= 0) & ~hid)
-        out["cur Qwen .20"] = X.logit(QM.Model().fit(w["X3"][Dv], y[Dv].astype(float)).predict(w["X3"]))
+        for ver in ("0.20", "0.30"):
+            y = w["yt"][ver]; Dv = np.flatnonzero((y >= 0) & ~hid)
+            out["cur Qwen " + ver[1:]] = X.logit(QM.Model().fit(w["X3"][Dv], y[Dv].astype(float)).predict(w["X3"]))
     elif t == "deepseek":
         import main_model as MM
         X8 = w["X8"]; cols = lambda s: np.c_[X8[:, s], X8[:, MM.OFFSETS]]

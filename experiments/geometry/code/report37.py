@@ -55,7 +55,7 @@ def run(t, out, versions=1):
     BA, BT = boot(full, y, src, lab)
     refs = [r for r in Q.REFS[t] + ["srclen"] if r in pn]
     main_refs = {"olmo": ["cur final", "cur final .10"], "deepseek": ["cur DeepSeek ours z", "cur DeepSeek .20 z", "cur DeepSeek .30 z"],
-                 "qwen": ["cur Qwen .20 z"]}.get(t, [Q.REF0[t]])
+                 "qwen": ["cur Qwen .20 z", "cur Qwen .30 z"]}.get(t, [Q.REF0[t]])
     ref = max(main_refs, key=lambda r: A[pn.index(r)]); ir = pn.index(ref)
     res.update(ref=ref, nonrobust=int((y == 1).sum()), robust=int((y == 0).sum()), models={})
     fb = {k: fa_boot(full[pn.index(k)], y, BT) for k in [ref]}
@@ -95,7 +95,7 @@ def run(t, out, versions=1):
         if rr == ref:
             continue
         j = pn.index(rr); res.setdefault("vs", {})[rr] = {}
-        for k in [Q.PRIMARY, "chosen in the fold", "R4 10", "R4 10 + L3 .20", "R4 10 + srclen"]:
+        for k in [Q.PRIMARY, "chosen in the fold", "R4 10", "R4 10 + L3 .20", "R4 10 + srclen", "%s + R4 10" % Q.REF0[t], "%s + L4 .20" % Q.REF0[t]]:
             if k in pn:
                 i = pn.index(k); d = BA[:, i] - BA[:, j]
                 res["vs"][rr][k] = [float(A[i] - A[j]), *map(float, np.percentile(d, [5, 95])), float(LLg[i] - LLg[j]), int(FA[i] - FA[j])]
@@ -110,7 +110,7 @@ def run(t, out, versions=1):
             len(NL), len(npipes), best_k, real_max, np.median(nm), np.percentile(nm, 95), res["grid_null"]["p"]))
         pa = np.array(res["grid_null"]["primary"]); pr("  primary %s on the null: median %.3f, 95%% %.3f, max %.3f" % (Q.PRIMARY, np.median(pa), np.percentile(pa, 95), pa.max()))
     if choice:
-        res["chosen"] = Counter(choice.values()).most_common(); pr("\nchosen inside the folds (inner 8 x 1/3): %s" % res["chosen"][:10])
+        res["chosen"] = Counter(choice.values()).most_common(); pr("\nchosen inside the folds (inner splits, 1/3 held out; Olmo 8, the others 5): %s" % res["chosen"][:10])
     # places of the nonrobust tasks
     show = [k for k in [ref] + [r for r in main_refs if r != ref] + [Q.PRIMARY, "chosen in the fold"] if k in pn]
     best_search = max([k for k in pn if k in npipes] or [Q.PRIMARY], key=lambda k: A[pn.index(k)])
@@ -129,6 +129,19 @@ def run(t, out, versions=1):
     res["freq_A_all_20"] = [[names[f], n_] for f, n_ in fr.most_common(30)]
     pr("\nA all .20: features chosen most often over the %d folds: %s" % (nb, "; ".join("%s %d" % (names[f], n_) for f, n_ in fr.most_common(15))))
     sz = [len(d.get("A all .20", {}).get("sel", [])) for d in inf.values()]; pr("  size of the chosen set: median %d, range %d-%d" % (np.median(sz), min(sz), max(sz)))
+    # Andrey's combinations (method C) over the folds: the triple, the single and pair additions accepted by the held-out criterion
+    res["combos"] = {}
+    for k in [p for p in pn if p.startswith("C ") and " + " not in p]:
+        tr = [d[k]["trace"] for d in inf.values() if k in d]
+        if not tr:
+            continue
+        npair = np.array([sum("pair" in st for st in t_) for t_ in tr]); nsing = np.array([sum("add" in st for st in t_) for t_ in tr])
+        ndrop = np.array([len(t_[-1].get("dropped", [])) for t_ in tr]); size = np.array([len(d[k]["sel"]) for d in inf.values() if k in d])
+        res["combos"][k] = dict(folds=len(tr), pairs_mean=float(npair.mean()), share_with_pair=float((npair > 0).mean()), singles_mean=float(nsing.mean()),
+                                dropped_mean=float(ndrop.mean()), size_median=float(np.median(size)), auc=float(A[pn.index(k)]))
+        pr("combinations %s over %d folds: triple of the top 12 (220 triples), then per round the best of ~48 singles and ~1100 pairs of the rest; "
+           "pairs accepted %.2f per fold (in %.0f%% of folds), singles %.2f, dropped by the cleaning %.2f; set size median %d; nested AUC %.3f" % (
+               k, len(tr), npair.mean(), 100 * (npair > 0).mean(), nsing.mean(), ndrop.mean(), np.median(size), A[pn.index(k)]))
     # all tasks: the chosen sets and contributions (selection saw every label)
     fp = os.path.join(out, "full_%s.pkl" % t)
     if os.path.exists(fp):
