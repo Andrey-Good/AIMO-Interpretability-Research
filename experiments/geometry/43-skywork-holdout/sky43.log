@@ -1,0 +1,112 @@
+
+== (A) holdout, Skywork 0.20 (10 nonrobust / 151 robust), sign by Skywork; 100 outer splits (holdout = 1/3), 100 inner thirds ==
+  growth on the selection part >= q | features chosen | their growth: selection -> holdout | share on the holdout: > 0 / >= q/2 / >= q | holdout AUC of their sum
+    >= +20 pp  1363.9 (in 100/100 splits) | +27.6 -> +0.7 pp | 0.50 / 0.40 / 0.29 | 0.613 (5%-95%: 0.345-0.904)
+    >= +25 pp   810.9 (in 100/100 splits) | +31.2 -> -0.4 pp | 0.47 / 0.35 / 0.23 | 0.549 (5%-95%: 0.288-0.847)
+    >= +30 pp   422.7 (in 100/100 splits) | +34.8 -> -0.8 pp | 0.45 / 0.33 / 0.19 | 0.544 (5%-95%: 0.269-0.886)
+    >= +35 pp   181.7 (in 100/100 splits) | +38.3 -> +1.8 pp | 0.49 / 0.36 / 0.16 | 0.585 (5%-95%: 0.327-0.924)
+    >= +40 pp    45.4 (in 100/100 splits) | +42.2 -> +7.3 pp | 0.56 / 0.44 / 0.15 | 0.679 (5%-95%: 0.364-0.943)
+    best feature of the selection part: +46.1 -> -0.2 pp on the holdout; top 10: +44.2 -> +5.4 pp, their sum 0.648 on the holdout; all features +0.71 pp
+    most often the best: U: repeats_after_per1k 17, prompt_chars_log 12, sfa_share_k1 12, U: km6_wid_cv_o3 10, U: sent_sp1_tr_same_per1k 9
+
+== (A) holdout, Skywork 0.20 (10 nonrobust / 151 robust), sign by the four networks; 100 outer splits (holdout = 1/3), 100 inner thirds ==
+  growth on the selection part >= q | features chosen | their growth: selection -> holdout | share on the holdout: > 0 / >= q/2 / >= q | holdout AUC of their sum
+    >= +20 pp   814.8 (in 100/100 splits) | +28.2 -> +1.7 pp | 0.51 / 0.41 / 0.30 | 0.646 (5%-95%: 0.268-0.885)
+    >= +25 pp   512.5 (in 100/100 splits) | +31.6 -> +0.8 pp | 0.49 / 0.37 / 0.25 | 0.611 (5%-95%: 0.269-0.865)
+    >= +30 pp   289.0 (in 100/100 splits) | +35.0 -> +1.4 pp | 0.49 / 0.36 / 0.21 | 0.621 (5%-95%: 0.250-0.942)
+    >= +35 pp   131.2 (in 100/100 splits) | +38.5 -> +5.6 pp | 0.55 / 0.41 / 0.20 | 0.700 (5%-95%: 0.365-0.962)
+    >= +40 pp    38.3 (in 100/100 splits) | +42.2 -> +10.7 pp | 0.60 / 0.49 / 0.18 | 0.756 (5%-95%: 0.442-0.962)
+    best feature of the selection part: +46.0 -> +2.2 pp on the holdout; top 10: +44.1 -> +8.1 pp, their sum 0.690 on the holdout; all features +0.73 pp
+    most often the best: prompt_chars_log 16, U: sent_sp1_tr_same_per1k 16, U: repeats_after_per1k 15, sfa_share_k1 15, sfa_R8_k1 5
+
+== (A) holdout, Skywork 0.10 (27 nonrobust / 151 robust), sign by Skywork; 100 outer splits (holdout = 1/3), 100 inner thirds ==
+  growth on the selection part >= q | features chosen | their growth: selection -> holdout | share on the holdout: > 0 / >= q/2 / >= q | holdout AUC of their sum
+    >= +20 pp   729.2 (in 100/100 splits) | +24.8 -> +13.0 pp | 0.81 / 0.59 / 0.32 | 0.765 (5%-95%: 0.585-0.911)
+    >= +25 pp   294.1 (in 100/100 splits) | +28.7 -> +15.9 pp | 0.86 / 0.61 / 0.28 | 0.772 (5%-95%: 0.592-0.919)
+    >= +30 pp    95.9 (in 100/100 splits) | +32.7 -> +17.4 pp | 0.89 / 0.60 / 0.17 | 0.762 (5%-95%: 0.595-0.891)
+    >= +35 pp    22.5 (in 86/100 splits) | +36.7 -> +15.9 pp | 0.92 / 0.47 / 0.02 | 0.699 (5%-95%: 0.582-0.832)
+    >= +40 pp     2.5 (in 34/100 splits) | +41.1 -> +12.0 pp | 0.90 / 0.18 / 0.00 | 0.630 (5%-95%: 0.507-0.725)
+    best feature of the selection part: +38.5 -> +15.3 pp on the holdout; top 10: +36.5 -> +17.5 pp, their sum 0.729 on the holdout; all features +5.19 pp
+    most often the best: K50_mv_new_share 15, group: R8_dec9 (+1) 9, group: p8_sp_n_visits_dsur (+2) 6, R8_last3 6, st_sp1_tr_new_dsur 5
+
+== (A) holdout, Skywork 0.10 (27 nonrobust / 151 robust), sign by the four networks; 100 outer splits (holdout = 1/3), 100 inner thirds ==
+  growth on the selection part >= q | features chosen | their growth: selection -> holdout | share on the holdout: > 0 / >= q/2 / >= q | holdout AUC of their sum
+    >= +20 pp   573.4 (in 100/100 splits) | +25.1 -> +14.3 pp | 0.84 / 0.63 / 0.36 | 0.768 (5%-95%: 0.605-0.916)
+    >= +25 pp   249.8 (in 100/100 splits) | +28.9 -> +16.7 pp | 0.87 / 0.63 / 0.30 | 0.774 (5%-95%: 0.596-0.915)
+    >= +30 pp    88.1 (in 100/100 splits) | +32.8 -> +18.0 pp | 0.91 / 0.62 / 0.17 | 0.763 (5%-95%: 0.604-0.899)
+    >= +35 pp    21.8 (in 88/100 splits) | +36.7 -> +16.2 pp | 0.93 / 0.49 / 0.01 | 0.698 (5%-95%: 0.578-0.799)
+    >= +40 pp     2.7 (in 32/100 splits) | +41.1 -> +11.3 pp | 0.90 / 0.16 / 0.00 | 0.625 (5%-95%: 0.497-0.719)
+    best feature of the selection part: +38.5 -> +14.8 pp on the holdout; top 10: +36.4 -> +17.4 pp, their sum 0.726 on the holdout; all features +4.92 pp
+    most often the best: group: R8_dec9 (+1) 11, K50_mv_new_share 11, group: p8_sp_n_visits_dsur (+2) 7, R8_last3 7, sfa_R8_k1 5
+
+== (B) models on Skywork's activations, Skywork 0.20: 10 nonrobust / 151 robust ==
+  model                    LOO AUC [95%]          | K=2 / K=3 / K=5
+  DeepSeek model           0.422 [0.071; 0.781] | 0.501 / 0.517 / 0.514
+  Qwen model               0.642 [0.421; 0.807] | 0.613 / 0.618 / 0.632
+  Olmo fix                 0.762 [0.466; 0.960] | 0.761 / 0.761 / 0.772
+  sum3                     0.794 [0.673; 0.908] | 0.784 / 0.786 / 0.792
+  DeepSeek struct .20      0.608 [0.346; 0.820] | 0.670 / 0.616 / 0.620
+  Qwen struct .20          0.660 [0.398; 0.850] | 0.653 / 0.659 / 0.649
+  L3 .20                   0.717 [0.518; 0.921] | 0.724 / 0.754 / 0.787
+  DeepSeek struct .10      0.610 [0.492; 0.736] | 0.628 / 0.626 / 0.634
+  Qwen struct .10          0.641 [0.375; 0.845] | 0.639 / 0.646 / 0.636
+  L3 .10                   0.723 [0.429; 0.961] | 0.736 / 0.711 / 0.714
+  T5 own .10               0.704 [0.403; 0.981] | 0.711 / 0.695 / 0.715
+  T10 own .10              0.712 [0.385; 0.990] | 0.725 / 0.709 / 0.738
+  T20 own .10              0.727 [0.438; 0.984] | 0.730 / 0.731 / 0.754
+  sum3 + T10 own .10       0.782 [0.599; 0.951] | 0.780 / 0.774 / 0.784
+  deepseek T10 .20         0.472 [0.267; 0.736] | 0.454 / 0.455 / 0.441
+  qwen T10 .20             0.663 [0.476; 0.822] | 0.499 / 0.545 / 0.630
+  olmo T10 .20             0.757 [0.673; 0.833] | 0.594 / 0.680 / 0.724
+  sum3 T10 .20             0.715 [0.568; 0.861] | 0.530 / 0.594 / 0.670
+  deepseek T10 .10         0.439 [0.173; 0.719] | 0.472 / 0.453 / 0.456
+  qwen T10 .10             0.581 [0.259; 0.883] | 0.635 / 0.643 / 0.599
+  olmo T10 .10             0.699 [0.390; 0.955] | 0.579 / 0.597 / 0.646
+  sum3 T10 .10             0.667 [0.269; 0.945] | 0.579 / 0.608 / 0.591
+  stack3 fit .20           0.746 [0.576; 0.913] | 0.723 / 0.709 / 0.756
+  stack3 fit .10           0.764 [0.621; 0.900] | 0.762 / 0.754 / 0.779
+  stack3h fit .20          0.673 [0.505; 0.827] | 0.487 / 0.503 / 0.660
+  stack3h fit .10          0.668 [0.492; 0.854] | 0.492 / 0.557 / 0.627
+  stack5 fit .20           0.704 [0.413; 0.927] | 0.739 / 0.708 / 0.729
+  stack5 fit .10           0.725 [0.447; 0.982] | 0.757 / 0.733 / 0.751
+  K-fold stack3 fit .10   - sum3         K=2 -0.021 (3/20) K=3 -0.032 (1/20) K=5 -0.013 (3/8)
+  K-fold stack5 fit .10   - sum3         K=2 -0.027 (3/20) K=3 -0.053 (1/20) K=5 -0.040 (0/8)
+  K-fold stack3h fit .10  - sum3 T10 .20 K=2 -0.039 (6/20) K=3 -0.037 (5/20) K=5 -0.042 (3/8)
+  K-fold sum3 T10 .20     - sum3         K=2 -0.253 (0/20) K=3 -0.192 (0/20) K=5 -0.122 (1/8)
+  K-fold sum3             - L3 .20       K=2 +0.060 (12/20) K=3 +0.032 (8/20) K=5 +0.005 (4/8)
+
+== (B) models on Skywork's activations, Skywork 0.10: 27 nonrobust / 151 robust ==
+  model                    LOO AUC [95%]          | K=2 / K=3 / K=5
+  DeepSeek model           0.573 [0.407; 0.725] | 0.597 / 0.590 / 0.590
+  Qwen model               0.714 [0.595; 0.822] | 0.699 / 0.710 / 0.706
+  Olmo fix                 0.750 [0.605; 0.876] | 0.746 / 0.749 / 0.753
+  sum3                     0.834 [0.740; 0.906] | 0.822 / 0.825 / 0.831
+  DeepSeek struct .20      0.511 [0.382; 0.639] | 0.519 / 0.525 / 0.513
+  Qwen struct .20          0.749 [0.621; 0.859] | 0.726 / 0.739 / 0.736
+  L3 .20                   0.716 [0.596; 0.824] | 0.664 / 0.686 / 0.691
+  DeepSeek struct .10      0.544 [0.417; 0.673] | 0.545 / 0.545 / 0.552
+  Qwen struct .10          0.739 [0.609; 0.850] | 0.735 / 0.740 / 0.736
+  L3 .10                   0.840 [0.743; 0.920] | 0.744 / 0.744 / 0.786
+  T5 own .10               0.714 [0.551; 0.860] | 0.704 / 0.721 / 0.723
+  T10 own .10              0.773 [0.626; 0.898] | 0.736 / 0.746 / 0.754
+  T20 own .10              0.788 [0.665; 0.894] | 0.759 / 0.773 / 0.791
+  sum3 + T10 own .10       0.840 [0.753; 0.916] | 0.829 / 0.838 / 0.835
+  deepseek T10 .20         0.598 [0.458; 0.734] | 0.609 / 0.587 / 0.593
+  qwen T10 .20             0.618 [0.494; 0.735] | 0.542 / 0.531 / 0.600
+  olmo T10 .20             0.651 [0.502; 0.777] | 0.578 / 0.605 / 0.613
+  sum3 T10 .20             0.677 [0.547; 0.794] | 0.627 / 0.621 / 0.653
+  deepseek T10 .10         0.657 [0.523; 0.774] | 0.657 / 0.647 / 0.636
+  qwen T10 .10             0.585 [0.422; 0.746] | 0.582 / 0.585 / 0.623
+  olmo T10 .10             0.662 [0.527; 0.785] | 0.575 / 0.626 / 0.620
+  sum3 T10 .10             0.698 [0.557; 0.830] | 0.668 / 0.689 / 0.699
+  stack3 fit .20           0.785 [0.681; 0.877] | 0.759 / 0.782 / 0.781
+  stack3 fit .10           0.792 [0.690; 0.881] | 0.775 / 0.793 / 0.792
+  stack3h fit .20          0.652 [0.524; 0.770] | 0.586 / 0.601 / 0.648
+  stack3h fit .10          0.638 [0.503; 0.760] | 0.629 / 0.631 / 0.654
+  stack5 fit .20           0.830 [0.724; 0.920] | 0.796 / 0.796 / 0.803
+  stack5 fit .10           0.826 [0.711; 0.924] | 0.789 / 0.788 / 0.794
+  K-fold stack3 fit .10   - sum3         K=2 -0.047 (0/20) K=3 -0.032 (1/20) K=5 -0.039 (0/8)
+  K-fold stack5 fit .10   - sum3         K=2 -0.034 (4/20) K=3 -0.037 (5/20) K=5 -0.037 (0/8)
+  K-fold stack3h fit .10  - sum3 T10 .20 K=2 +0.002 (12/20) K=3 +0.009 (12/20) K=5 +0.000 (4/8)
+  K-fold sum3 T10 .20     - sum3         K=2 -0.196 (0/20) K=3 -0.203 (0/20) K=5 -0.178 (0/8)
+  K-fold sum3             - L3 .20       K=2 +0.158 (20/20) K=3 +0.138 (20/20) K=5 +0.140 (8/8)
