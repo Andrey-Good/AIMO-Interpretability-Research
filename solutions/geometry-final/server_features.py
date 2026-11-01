@@ -124,7 +124,8 @@ def _generate(model, net, prompt, deadline):
     import torch
     from transformers import StoppingCriteriaList
     eos = EOS[net]; t0 = time.monotonic(); ids = torch.tensor([prompt], device="cuda")
-    kw = dict(GEN, input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=MAX_NEW, eos_token_id=eos, pad_token_id=eos)
+    kw = dict(GEN, input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=MAX_NEW, eos_token_id=eos, pad_token_id=eos,
+              use_cache=True)                            # Olmo's generation config turns the cache off; prompt lookup needs it
     mode = "plain"
     with torch.inference_mode():
         if net != "qwen" and LOOKUP:
