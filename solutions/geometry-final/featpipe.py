@@ -54,8 +54,8 @@ def bits_to_f32(b):
     return (np.asarray(b).astype(np.uint32) << 16).view(np.float32)
 
 
-def write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, indices=None):
-    """the per-task files of the training corpus for the traces -> index"""
+def write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, indices=None, deadline=None):
+    """the per-task files of the training corpus for the traces -> index (TimeoutError past the deadline)"""
     import torch
     sys.path.insert(0, FEAT); import to_geom
     to_geom.DEV = device
@@ -70,6 +70,8 @@ def write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, 
     from tokenizers import Tokenizer
     tk = Tokenizer.from_file(tok_json); index = []
     for k, tr in enumerate(traces):
+        if deadline is not None and time.monotonic() > deadline:
+            raise TimeoutError("feature inputs: %d of %d traces written by the deadline" % (k, len(traces)))
         i = start + k if indices is None else indices[k]; tid = tr["task_id"]; index.append({"i": i, "task_id": tid})
         ids = np.asarray(tr["ids"], np.int32); origin = np.asarray(tr["origin"], np.uint8); bits = np.asarray(tr["bits"], np.uint16)
         meta = dict(task_id=tid, generated_text=tr["generated_text"], original_text=tr["problem"])
@@ -137,7 +139,7 @@ def run_scripts(tables, work, env, jobs, deadline, log):
                                                encoding="utf-8", errors="replace")))
         for sc, p in procs:
             try:
-                _, err = p.communicate(timeout=max(5.0, deadline - time.monotonic()))
+                _, err = p.communicate(timeout=max(1.0, deadline - time.monotonic()))
                 if p.returncode:
                     log(script=sc, failed=True, error=err.strip().splitlines()[-1][:200] if err.strip() else "")
             except subprocess.TimeoutExpired:
@@ -160,11 +162,16 @@ def features(net, traces, columns, corpus, tok_json, logits_fn, work, start=0, j
     """traces -> {raw column: values over the traces}; indices: the file numbers (the seeds of the surrogates), default start, start+1..."""
     deadline = deadline or time.monotonic() + 1e9
     ids = [tr["task_id"] for tr in traces]; env = env_for(net, work, corpus, tok_json, jobs)
-    write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, indices)
+    write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, indices, deadline)
     if net == "deepseek":
         out = os.path.join(work, "deepseek.json")
-        r = subprocess.run([sys.executable, "-c", DEEPSEEK, FEAT, os.path.join(work, "geom", "index.json"), os.path.join(work, "logits"),
-                            os.path.join(work, "geom"), out], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        try:
+            r = subprocess.run([sys.executable, "-c", DEEPSEEK, FEAT, os.path.join(work, "geom", "index.json"), os.path.join(work, "logits"),
+                                os.path.join(work, "geom"), out], env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=max(1.0, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            log(script="main_model.inputs", failed=True, error="time")
+            return {c: np.full(len(ids), np.nan) for c in columns}
         if r.returncode:
             log(script="main_model.inputs", failed=True, error=r.stderr.strip().splitlines()[-1][:200] if r.stderr.strip() else "")
             return {c: np.full(len(ids), np.nan) for c in columns}
@@ -177,9 +184,13 @@ def features(net, traces, columns, corpus, tok_json, logits_fn, work, start=0, j
     tcols = [c for c in columns if c.startswith("T: ")]
     if tcols:
         out = os.path.join(work, "text.json")
-        r = subprocess.run([sys.executable, "-c", TEXT, FEAT, os.path.join(work, "geom", "index.json"), os.path.join(work, "logits"), out],
-                           env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        rows = {x["task_id"]: x for x in json.load(open(out))} if r.returncode == 0 else {}
+        try:
+            r = subprocess.run([sys.executable, "-c", TEXT, FEAT, os.path.join(work, "geom", "index.json"), os.path.join(work, "logits"), out],
+                               env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               timeout=max(1.0, deadline - time.monotonic()))
+            rows = {x["task_id"]: x for x in json.load(open(out))} if r.returncode == 0 else {}
+        except subprocess.TimeoutExpired:
+            log(script="text32", failed=True, error="time"); rows = {}
         for c in tcols:
             raw[c] = np.array([float(rows[i][c[3:]]) if i in rows and rows[i].get(c[3:]) is not None else np.nan for i in ids])
     return raw

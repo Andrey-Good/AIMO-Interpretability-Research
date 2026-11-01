@@ -22,8 +22,9 @@ import server_features
 
 NETS = {"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": "deepseek", "Qwen/Qwen3.5-4B": "qwen", "allenai/Olmo-3-7B-Think": "olmo",
         "Skywork/Skywork-OR1-Math-7B": "skywork"}
-# The whole prediction run shares one 3600 s limit (all model / effort groups); 150 s are kept for imports and the return.
-_DEADLINE = time.monotonic() + 3450
+# The whole prediction run shares one 3600 s limit (all model / effort groups); 300 s are kept for the ingestion around us, the
+# imports and the return (150 s until 01.11: a Small Track run failed without logs, probably the limit).
+_DEADLINE = time.monotonic() + 3300
 _models = {}
 _SCALE = 1.0
 if os.path.exists(os.path.join(HERE, "threshold.json")):
@@ -33,6 +34,9 @@ if os.path.exists(os.path.join(HERE, "threshold.json")):
 def _report(**info):
     # no problem text, features or probabilities in the logs
     print(json.dumps({"method": "geometry-final-41", **info}), flush=True)
+
+
+_report(stage="import", threshold_scale=_SCALE, budget_s=3300)
 
 
 def _model(net):

@@ -7,8 +7,11 @@ is written out exactly as in the training traces (checked against their prompt t
 Qwen 30/30 against the chat template). The states come from one teacher-forced pass over prompt + generated tokens (the EOS
 included, as in the traces), hooked at the last decoder block; the logits for the tables from the model's own final norm and head.
 Time: the whole prediction run has 3600 s for every group; a group gets the remaining time divided by the networks not seen yet,
-minus RESERVE seconds for the feature scripts. A problem whose reasoning does not reach EOS in time gets no features (answer False)."""
-import json, os, shutil, sys, tempfile, time
+minus RESERVE seconds for the feature scripts. A problem whose reasoning does not reach EOS in time gets no features (answer False).
+After the generation every step is bounded by the run's deadline (01.11, after a Small Track run failed without logs): the
+teacher-forced passes stop POST seconds before it, the feature inputs and scripts are cut at it; a batch that runs out of GPU memory
+(the GPU is shared on the server) loses only its own problems."""
+import gc, json, os, shutil, sys, tempfile, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +23,7 @@ EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
 MAX_NEW = 100000
 RESERVE = 180.0                     # seconds per group kept for the forward pass and the feature scripts
+POST = 150.0                        # no new teacher-forced pass later than this before the run's deadline
 BATCH = 16                          # problems generated together (decoding is memory-bound: a bigger batch costs little time)
 NETS = ("deepseek", "qwen", "olmo", "skywork")
 _seen = set()
@@ -142,12 +146,17 @@ def extract(net, model_id, problems, columns, deadline):
         chunks = [order[a:a + BATCH] for a in range(0, n, BATCH)]
         for c, ch in enumerate(chunks):                         # the batches share the group's generation time
             dl = time.monotonic() + (gen_deadline - time.monotonic()) / (len(chunks) - c)
-            for k, g in zip(ch, _generate(model, net, [P[k] for k in ch], dl, kv)):
-                gens[k] = g
+            try:
+                for k, g in zip(ch, _generate(model, net, [P[k] for k in ch], dl, kv)):
+                    gens[k] = g
+            except torch.OutOfMemoryError:
+                _log(net=net, batch_failed="cuda_oom", batch=len(ch)); gc.collect(); torch.cuda.empty_cache()
         _, layer = _decoder(model); traces, where = [], []
         for k in range(n):
             if gens[k] is None:
                 continue
+            if time.monotonic() > deadline - POST:
+                _log(net=net, states_skipped=sum(g is not None for g in gens[k:])); break
             seq = P[k] + gens[k]
             traces.append(dict(task_id="p%03d" % k, problem=problems[k], ids=np.array(seq, np.int32),
                                origin=np.r_[np.zeros(len(P[k]), np.uint8), np.ones(len(gens[k]), np.uint8)], bits=_states(model, layer, seq),
@@ -172,7 +181,7 @@ def extract(net, model_id, problems, columns, deadline):
     finally:
         del model
         try:
-            import torch, gc
+            import torch
             gc.collect(); torch.cuda.empty_cache()
         except Exception:
             pass
