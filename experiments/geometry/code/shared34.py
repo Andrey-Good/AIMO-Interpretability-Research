@@ -40,7 +40,7 @@ usage: shared34.py <out_dir> [n_jobs] [n_draw] [n_boot]   (exp 34: 8 20 2000)
 import os, sys
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_v] = "1"
-import csv, glob, json, re, time, itertools, numpy as np
+import csv, glob, json, re, tempfile, time, itertools, numpy as np
 from collections import defaultdict, Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import loo32 as L
@@ -55,7 +55,7 @@ LABD = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028"
 RUN = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\multi-labels-20261026"
 V2 = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\v2-runs-20261021"
 GOLD = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\gold-answers-20261019\gold_answers_209.json"
-PRIV = r"C:\Users\urako\AppData\Local\Temp\claude\A--Dev-AIMO-experiments\b9322962-cc8b-427b-97da-412a757ae0c6\scratchpad\variants34_private.txt"
+PRIV = os.path.join(os.environ.get("AIMO_PRIVATE_DIR", tempfile.gettempdir()), "variants34_private.txt")   # closed texts: outside the repository, never commit; set AIMO_PRIVATE_DIR to a private directory
 TYPES = ("typos", "rename", "rephrase", "distract", "domain")
 BN = ("# nonrobust", "# with an error", "mean max_drop", "mean 1 - org_score")
 KN = (1, 3, 5, 10)
@@ -640,11 +640,11 @@ def run(out, n_jobs=8, n_draw=30, n_boot=2000):
 
 # manual reading (30.10, then re-read blind by a second reader) of the variants behind the nonrobust labels: the most harmful variant
 # of every Olmo nonrobust task and of the tasks nonrobust in >= 3 networks, and the variants the second reader added. Every answer is
-# graded against the gold answer of the base problem, so a variant that changes the answer breaks the label. 'changed': the variant
-# changes the correct answer (an implied x > 0 leaves one root; rounding each conversion; -4 as a number that brackets cannot touch);
-# 'obscured': a key condition is mangled or gets a nearer antecedent (a typo in a number word or in 'positive', a distractor placed
-# before 'this property'); 'ambiguous source': the variant keeps an ambiguity of the base problem (when to round); 'disputed': the
-# readers disagree (faithful / obscured); 'faithful': the variant keeps the problem. The texts stay in the private file.
+# graded against the gold answer of the base problem, so a variant that changes the answer breaks the label.
+# 'changed': the variant changes the correct answer; 'obscured': a key condition of the variant is damaged;
+# 'ambiguous source': the variant keeps an ambiguity of the base problem; 'disputed': the readers disagree (faithful /
+# obscured); 'faithful': the variant keeps the problem. The texts and the reasons for the verdicts stay in the private file;
+# the code holds ids, categories and numbers only.
 VERDICT = {
     "src_3b6d64432fd66fd74a8625b3:v3_domain_3": "changed", "src_3b6d64432fd66fd74a8625b3:v3_domain_4": "changed",
     "src_b84d9dc71b190f8686e6129c:v3_domain_5": "changed", "src_b84d9dc71b190f8686e6129c:v3_typos_1": "faithful",

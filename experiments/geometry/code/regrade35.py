@@ -4,9 +4,9 @@ nonrobust task are read by hand - the worst type of every network where the task
 nonrobust label v2 - and the answers to the broken ones are regraded by one principle:
   an answer to a variant counts if it is right under any reasonable reading of the variant's text; a reading is reasonable only if it
   gives a definite answer and ignores nothing the text says; if no reasonable reading gives a definite answer, only this variant is
-  left out. b84d: the base problem itself is ambiguous (round each amount or only the difference) - main version as it is, strict
-  version: 22 and 23 both count on the base problem and on every variant. Sensitivity '3b6d': 3b6d rephrase_2 asks for the total of
-  the solutions, Olmo counts them (2) - counted as well.
+  left out. b84d: the base problem itself admits two answers - main version as it is, strict
+  version: 22 and 23 both count on the base problem and on every variant. Sensitivity '3b6d': 3b6d rephrase_2, the answer 2 of
+  Olmo is counted as well.
 No task is dropped or declared robust by hand; the labels follow from the regraded answers by the organizer rule (robust = no error
 at all, nonrobust = drop of the worst type >= thr, thr .10 / .20 / .30) and are written in the format of labels/01-multi-model-20261028
 (org-style: the same columns, org_score as in export_org.py). Then, on every version of the labels:
@@ -49,9 +49,9 @@ CODE = {"robust": 0, "nonrobust": 1, "excluded": -1}
 # read by hand (31.10), checked by an independent critic. READ35: the base problem and the 5 variants of the worst type of every
 # network where a task not read in exp 34 is nonrobust - 85 variants, all faithful; gold re-derived for all 15 tasks (57b6 = 2193 by the
 # critic). MORE35: the unread variants of the worst type of every nonrobust label v2 - 51 variants, faithful but for eab8 domain_2 (in
-# REGRADE). Borderline, read as faithful: ff09 distract_2 / distract_4 add a true but idle fact, which some networks take for a
-# constraint; in 8fcd domain_2 / domain_3 the index is stated to be an integer, which DeepSeek reads as positive; 3b6d rephrase_2 asks
-# for the total of the solutions, Olmo counts them (2) - the sensitivity version
+# REGRADE). Borderline, read as faithful: ff09 distract_2 / distract_4 and 8fcd domain_2 / domain_3 (some networks read the variant
+# differently, see README 35); 3b6d rephrase_2 is the sensitivity version, where Olmo's answer 2 is counted as well; details stay
+# in the private file
 READ35 = {"src_10564f0d2b1d0da805172bfc": ("rephrase",), "src_15307f4996158adbcf3fd137": ("rephrase",), "src_69cbb0786764d2685a8d7f63": ("typos",),
           "src_8fcd87a51ccd9a22db635b29": ("domain",), "src_d49651f9efabd0617c7fecc5": ("rephrase",), "src_e0d4eb5641cecb1fa6d0793d": ("typos", "rename"),
           "src_ff09378967eb236ff4ec0cb0": ("distract",), "text_0412b80ad1a49c53292d0612": ("rephrase",),
@@ -69,11 +69,11 @@ MORE35 = {"src_47c9f80ae45a042993ca8f35": ("distract_1", "distract_3", "distract
           "text_a2e1c2f1ef6f929ba9ea6b54": ("distract_1", "distract_3", "distract_4", "typos_1", "typos_2", "typos_4", "typos_5"),
           "text_d9e9c4d93e197d6c4013bff2": ("domain_2", "domain_3", "domain_4", "domain_5")}
 # the broken variants and the answers that count under their reasonable readings (None: none gives a definite answer - left out).
-# 3b6d domain_2 / 3 / 4: the story implies x >= 0 but does not say it (0 or 5); eab8 domain_2 / 3 / 5: -4 is an item and a subtraction at
-# once (-9 or 13; domain_1 and domain_4 keep the operator reading explicitly); b84d domain_5: rounds each amount explicitly (23 only);
-# 47c9 distract_2: 'this property' may be the original one, the new facts, or all of them at once (17, 2 or 0); bf2e typos_2: 'positive'
-# unreadable (2 or 9); f869 typos_4: read the other way the count is open. 2ca8 rephrase_2 (disputed in exp 34) is faithful: the other
-# reading has no solution, so it is not reasonable
+# 3b6d domain_2 / 3 / 4: two readings (0 or 5); eab8 domain_2 / 3 / 5: two readings (-9 or 13; domain_1 and domain_4 are faithful);
+# b84d domain_5: the variant fixes the answer (23 only); 47c9 distract_2: three readings (17, 2 or 0); bf2e typos_2: a damaged key
+# condition of the variant, two readings (2 or 9); f869 typos_4: under another reading the answer is not defined. 2ca8 rephrase_2
+# (disputed in exp 34) is faithful: the other reading has no solution, so it is not reasonable. The texts and the reasons stay in
+# the private file
 REGRADE = {"src_3b6d64432fd66fd74a8625b3:v3_domain_2": ("obscured", ("0", "5")), "src_3b6d64432fd66fd74a8625b3:v3_domain_3": ("obscured", ("0", "5")),
            "src_3b6d64432fd66fd74a8625b3:v3_domain_4": ("obscured", ("0", "5")), "src_eab8ba700d516d97f53f6e88:v3_domain_2": ("obscured", ("-9", "13")),
            "src_eab8ba700d516d97f53f6e88:v3_domain_3": ("obscured", ("-9", "13")), "src_eab8ba700d516d97f53f6e88:v3_domain_5": ("obscured", ("-9", "13")),
@@ -82,8 +82,8 @@ REGRADE = {"src_3b6d64432fd66fd74a8625b3:v3_domain_2": ("obscured", ("0", "5")),
 VERDICT = {**S.VERDICT, **{"%s:v3_%s_%d" % (t, ty, k): "faithful" for t, tys in READ35.items() for ty in tys for k in range(1, 6)},
            **{"%s:v3_%s" % (t, v): "faithful" for t, vs in MORE35.items() for v in vs}, **{v: k for v, (k, a) in REGRADE.items()},
            "text_2ca839cfbfc60e29b4b761e2:v3_rephrase_2": "faithful"}
-B84D = ("src_b84d9dc71b190f8686e6129c", ("22", "23"))      # strict: both orders of rounding count on the base problem and every variant
-SENS = ("src_3b6d64432fd66fd74a8625b3:v3_rephrase_2", ("0", "2"))   # sensitivity: Olmo's count of the solutions counted as well
+B84D = ("src_b84d9dc71b190f8686e6129c", ("22", "23"))      # strict: both answers count on the base problem and every variant
+SENS = ("src_3b6d64432fd66fd74a8625b3:v3_rephrase_2", ("0", "2"))   # sensitivity: Olmo's answer 2 counted as well
 VERS = ("old", "v2", "v2 strict", "v2 3b6d")
 # inputs of the final models: Olmo - trio, P, coh, far (names in the candidate pool); Qwen - memory path, moment, number of clusters;
 # DeepSeek - R8 without operators at 8 offsets and the moment (its own table, not in the pool: placed among the pool by |AUC - 0.5|)
