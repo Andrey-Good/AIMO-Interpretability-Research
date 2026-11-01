@@ -1,11 +1,12 @@
 """Codabench Small Model Track entry for the final models of exp 41 (experiments/geometry/final-models, 41-final-models).
 
-For each model_id: the artifact artifacts/final_<net>.pkl (aimo_final.Final). server_features.extract turns the problems into the raw
-feature columns the model needs; Final.is_robust answers False (nonrobust) when the calibrated P(nonrobust) > the training share of
+For each model_id: the artifact artifacts/final_<net>.pkl (aimo_final.Final). server_features.extract generates the reasoning on the
+GPU as in the training traces, takes the last layer and computes the raw feature columns the model needs (featpipe.py: the feature
+scripts of the training tables in featcode/, the training corpus references in corpus/<net>/); Final.is_robust answers False (nonrobust) when the calibrated P(nonrobust) > the training share of
 .20 nonrobust (the balanced decision of exp 41: the test is about half nonrobust, val-sample 19 of 28).
 Swapping a model = replacing artifacts/final_<net>.pkl by another pickle of experiments/geometry/final-models (e.g. final_<net>_alt.pkl),
 as long as server_features computes its raw_columns().
-A problem without features (not computed, out of time, an error) is answered False."""
+A problem without features (no EOS in its time share, an error) is answered False."""
 import json
 import os
 import pickle

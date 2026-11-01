@@ -159,9 +159,14 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     t0 = time.time()
     with Pool(8) as pool:
-        mm = pool.map(mats, files)
-        A = sum(cs / np.trace(ct) for ct, cs in mm) / len(mm); Bm = sum(ct / np.trace(ct) for ct, _ in mm) / len(mm)
-        lam, V = eigh(A, Bm); lam, V = lam[::-1], V[:, ::-1]      # slowest first; lam = corpus R8 along the axis
+        if os.environ.get("AIMO_SLOW_AXES"):          # new tasks (submission): the slow axes of the training corpus
+            a_ = np.load(os.environ["AIMO_SLOW_AXES"]); lam, V = a_["lam"], a_["V"]
+        else:
+            mm = pool.map(mats, files)
+            A = sum(cs / np.trace(ct) for ct, cs in mm) / len(mm); Bm = sum(ct / np.trace(ct) for ct, _ in mm) / len(mm)
+            lam, V = eigh(A, Bm); lam, V = lam[::-1], V[:, ::-1]      # slowest first; lam = corpus R8 along the axis
+            if os.environ.get("AIMO_SAVE_AXES"):
+                np.savez(os.environ["AIMO_SAVE_AXES"], lam=lam, V=V)
         Q = {k: np.linalg.qr(V[:, :k])[0] for k in KS}
         print("pass 1 %.0fs, slowest axes R8:" % (time.time() - t0), np.round(lam[:10], 2), "median axis", round(float(np.median(lam)), 2), flush=True)
         res = pool.map(work2, [(p, sys.argv[2], V, Q) for p in files])
@@ -171,6 +176,8 @@ if __name__ == "__main__":
     keys = ["i", "task_id"] + [k for k in rows[0] if k not in ("i", "task_id")]
     with open(sys.argv[3], "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, keys); w.writeheader(); w.writerows(rows)
+    if os.environ.get("AIMO_SLOW_AXES"):              # new tasks: no corpus picture (few tasks, nothing to read)
+        sys.exit(0)
     # corpus picture of the slow axes: tokens with the most extreme mean position, and token-type means
     vocab = {i: s for s, i in json.load(open(TOK_JSON, encoding="utf-8"))["model"]["vocab"].items()}
     tot = {}; cnt = {}

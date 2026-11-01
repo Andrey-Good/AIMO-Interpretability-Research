@@ -103,10 +103,16 @@ def main(gdir, f13, out_csv, modes_json):
     X = np.concatenate([d[0] for d in data]); off = np.cumsum([0] + [len(d[0]) for d in data])
     print("steps %d from %d tasks, %.0fs" % (len(X), len(files), time.time() - t0), flush=True)
     labs, cents = {}, {}
+    fixed = np.load(os.environ["AIMO_KM_CENTERS"]) if os.environ.get("AIMO_KM_CENTERS") else None
     for K in KS:
+        if fixed is not None:                         # new tasks (submission): the nearest centre of the training k-means
+            C = fixed["K%d" % K]; labs[K] = np.argmin((X ** 2).sum(1)[:, None] - 2 * X @ C.T + (C ** 2).sum(1)[None], 1); cents[K] = C
+            continue
         km = MiniBatchKMeans(K, batch_size=8192, n_init=3, random_state=0).fit(X)
         labs[K] = km.labels_; cents[K] = km.cluster_centers_
         print("k-means K=%d inertia %.0f  %.0fs" % (K, km.inertia_, time.time() - t0), flush=True)
+    if os.environ.get("AIMO_SAVE_KM"):
+        np.savez(os.environ["AIMO_SAVE_KM"], **{"K%d" % K: cents[K] for K in KS})
     idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
     F13 = {r["task_id"]: r for r in csv.DictReader(open(f13, encoding="utf-8"))}
     rows = []; rng = np.random.default_rng(0)

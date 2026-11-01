@@ -51,17 +51,20 @@ def main():
     a = ap.parse_args()
     files = sorted(glob.glob(os.path.join(a.dir, "*.npz")))
     print(len(files), "tasks", flush=True)
-    with ProcessPoolExecutor(a.workers) as ex:
-        cal = list(ex.map(calib_one, files))
-    eps = {}
-    for q, _ in cal:
-        for k, v in q.items():
-            eps.setdefault(k, []).append(v)
-    eps = {k: np.median(np.array(v), 0).tolist() for k, v in eps.items()}
-    allD = np.concatenate([t for _, t in cal]); dev_q95 = np.quantile(allD, 0.95, axis=0).tolist() if len(allD) else []
-    calib = dict(eps=eps, dev_q95=dev_q95)
+    if os.environ.get("AIMO_CALIB_JSON"):             # new tasks (submission): the RQA thresholds of the training corpus
+        calib = json.load(open(os.environ["AIMO_CALIB_JSON"]))
+    else:
+        with ProcessPoolExecutor(a.workers) as ex:
+            cal = list(ex.map(calib_one, files))
+        eps = {}
+        for q, _ in cal:
+            for k, v in q.items():
+                eps.setdefault(k, []).append(v)
+        eps = {k: np.median(np.array(v), 0).tolist() for k, v in eps.items()}
+        allD = np.concatenate([t for _, t in cal]); dev_q95 = np.quantile(allD, 0.95, axis=0).tolist() if len(allD) else []
+        calib = dict(eps=eps, dev_q95=dev_q95)
     json.dump(calib, open(a.out + "_calib.json", "w"), indent=1)
-    print("calibrated", {k: np.round(v, 3).tolist() for k, v in eps.items()}, flush=True)
+    print("calibrated", {k: np.round(v, 3).tolist() for k, v in calib["eps"].items()}, flush=True)
     with ProcessPoolExecutor(a.workers) as ex:
         real = list(ex.map(feat_one, [(p, calib, False, 0) for p in files]))
     write(real, a.out + "_real.csv"); print("real done", flush=True)

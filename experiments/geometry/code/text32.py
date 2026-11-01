@@ -1,6 +1,6 @@
 """Exp 32, new label-free features: what kind of problem and what kind of answer (none of them were in exps 19-31).
-Why: 10 of the 12 Olmo-fragile tasks (.20) are easy MATH-style problems, five of them about decimals or money ('Add 313.9 to 12.6.
-Express the result as a decimal', 'Write 3/20 as a decimal', lire and dollars), and the organizers' perturbations include
+Why: 10 of the 12 Olmo-fragile tasks (.20) are easy MATH-style problems, five of them about decimals or money (adding or converting
+decimals, currencies), and the organizers' perturbations include
 'domain' (the same numbers become kg / m / scores) and 'distract'. So the form of the problem and of the answer may decide how
 easily a variant breaks the grading. The idea came from looking at Olmo's own fragile tasks, so it is checked first on the other
 models' fragile tasks that are NOT Olmo-fragile (and not copies of them), see text32_check.json.

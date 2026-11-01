@@ -1,0 +1,20 @@
+qwen: prompt_ids == saved prompt ids: [True, True]
+{"method": "geometry-final-41", "stage": "features", "net": "qwen", "batch": 2, "max_new": 100000, "done": 0, "longest": 0}
+  (1) _generate ran: 2 rows, finished 0
+{"method": "geometry-final-41", "stage": "features", "net": "qwen", "problems": 2, "with_features": 2}
+  (2) extract: features for [True, True]; 3 columns, with nan: none; 106s
+skywork: prompt_ids == saved prompt ids: [True, True]
+{"method": "geometry-final-41", "stage": "features", "net": "skywork", "batch": 2, "max_new": 100000, "done": 0, "longest": 0}
+  (1) _generate ran: 2 rows, finished 0
+{"method": "geometry-final-41", "stage": "features", "net": "skywork", "problems": 2, "with_features": 2}
+  (2) extract: features for [True, True]; 50 columns, with nan: {'A36_msd_lag1024': 1, 'K200_avg_path': 2, 'R8_after1024': 1, 'p32_hd_max_place_share': 1, 'p32_hd_tr_new': 1, 'p32_sp1_mom_new_after': 2, 'p32_sp1_mom_new_after_dsur': 2, 'p32_sp1_mom_tr_per1k': 2, 'pc1': 2, 'pc1_ex': 2}; 118s
+olmo: prompt_ids == saved prompt ids: [True, True]
+{"method": "geometry-final-41", "stage": "features", "net": "olmo", "batch": 2, "max_new": 92782, "done": 0, "longest": 0}
+  (1) _generate ran: 2 rows, finished 0
+{"method": "geometry-final-41", "stage": "features", "net": "olmo", "problems": 2, "with_features": 2}
+  (2) extract: features for [True, True]; 54 columns, with nan: {'p256_sp1_n_transits': 1, 'p256_sp_n_places': 1}; 116s
+deepseek: prompt_ids == saved prompt ids: [True, True]
+{"method": "geometry-final-41", "stage": "features", "net": "deepseek", "batch": 2, "max_new": 100000, "done": 0, "longest": 0}
+  (1) _generate ran: 2 rows, finished 0
+{"method": "geometry-final-41", "stage": "features", "net": "deepseek", "problems": 2, "with_features": 2}
+  (2) extract: features for [True, True]; 9 columns, with nan: none; 92s
