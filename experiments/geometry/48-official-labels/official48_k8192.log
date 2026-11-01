@@ -1,0 +1,95 @@
+
+== deepseek K=8192: 9 features; official labelled 137 (nonrobust 101), dev 103 holdout 34; stable 7 (label-permuted: [0, 8, 0, 1, 0])
+   R8_noop_off1                                 cv 0.605 share 0.82  [f12b.csv]
+   R8_noop_off0                                 cv 0.604 share 0.82  [f12b.csv]
+   R8_noop_off2                                 cv 0.598 share 0.80  [f12b.csv]
+   R8_noop_off7                                 cv 0.598 share 0.80  [f12b.csv]
+   R8_noop_off6                                 cv 0.594 share 0.82  [f12b.csv]
+   R8_noop_off5                                 cv 0.588 share 0.80  [f12b.csv]
+   R8_noop_off4                                 cv 0.587 share 0.80  [f12b.csv]
+   S1   cv 0.605 | ours .10 0.279 .20 0.210  <- choice
+   S2   cv 0.601 | ours .10 0.279 .20 0.213
+   S5   cv 0.600 | ours .10 0.278 .20 0.211
+   S3   cv 0.599 | ours .10 0.280 .20 0.213
+   L3   cv 0.579 | ours .10 0.279 .20 0.210
+   L5   cv 0.574 | ours .10 0.278 .20 0.210
+   CHOICE S1: cv 0.605 | official holdout 0.738 | exp 46 model on official holdout 0.276
+   final -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix-official\final_deepseek_k8192.pkl  columns 1  round trip 0  in-sample AUC .20 0.634  flagged 0.50
+
+== qwen K=8192: 2644 features; official labelled 137 (nonrobust 101), dev 103 holdout 34; stable 778 (label-permuted: [736, 434, 409, 358, 688])
+   prompt_chars_log                             cv 0.752 share 1.00  [fx_text.csv]
+   logprompt                                    cv 0.744 share 0.97  [f209_real.csv]
+   prompt_tok_log                               cv 0.744 share 0.97  [fx_text.csv]
+   ent_acf1                                     cv 0.734 share 0.97  [f10.csv]
+   gmm_dist_max_o3                              cv 0.733 share 1.00  [f16.csv]
+   gmm_sep_o3                                   cv 0.727 share 0.97  [f16.csv]
+   gmm_dist_mean_o3                             cv 0.725 share 0.97  [f16.csv]
+   gmm_dist_mean_o5                             cv 0.720 share 0.97  [f16.csv]
+   sent_sp1_tr_new_per1k_dsur                   cv 0.711 share 0.97  [f14_sent.csv]
+   sent_sp1_tr_same_share_dsur                  cv 0.710 share 0.97  [f14_sent.csv]
+   ent_R4                                       cv 0.709 share 0.95  [fx_logits.csv]
+   sent_sp1_places_per1k_dsur                   cv 0.709 share 1.00  [f14_sent.csv]
+   S12  cv 0.884 | ours .10 0.418 .20 0.518  <- choice
+   L12  cv 0.841 | ours .10 0.413 .20 0.513
+   S5   cv 0.837 | ours .10 0.217 .20 0.303
+   L5   cv 0.830 | ours .10 0.315 .20 0.376
+   S8   cv 0.826 | ours .10 0.338 .20 0.432
+   L8   cv 0.799 | ours .10 0.342 .20 0.409
+   S1   cv 0.752 | ours .10 0.134 .20 0.177
+   S2   cv 0.750 | ours .10 0.140 .20 0.200
+   S3   cv 0.749 | ours .10 0.146 .20 0.213
+   L3   cv 0.743 | ours .10 0.140 .20 0.200
+   CHOICE S12: cv 0.884 | official holdout 0.711 | exp 46 model on official holdout -
+   final -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix-official\final_qwen_k8192.pkl  columns 12  round trip 0  in-sample AUC .20 0.843  flagged 0.49
+
+== olmo K=8192: 2931 features; official labelled 137 (nonrobust 101), dev 103 holdout 34; stable 973 (label-permuted: [388, 306, 558, 431, 427])
+   Dp36_min_pos                                 cv 0.762 share 0.97  [f209_real.csv]
+   prompt_chars_log                             cv 0.751 share 1.00  [fx_text.csv]
+   prompt_tok_log                               cv 0.726 share 1.00  [fx_text.csv]
+   logprompt                                    cv 0.726 share 1.00  [f209_real.csv]
+   p8_sp_radius_visit_rel_dsur                  cv 0.712 share 0.90  [f14_L36.csv]
+   K200_len_path_dsur                           cv 0.705 share 1.00  [f14_graph.csv]
+   st_sp1_tr_new_per1k                          cv 0.704 share 0.97  [f14_L36.csv]
+   st_sp1_time_in_places                        cv 0.703 share 1.00  [f14_L36.csv]
+   mode9_share                                  cv 0.702 share 0.90  [f14_graph.csv]
+   st_sp1_n_places                              cv 0.701 share 1.00  [f14_L36.csv]
+   st_sp1_tr_new                                cv 0.701 share 1.00  [f14_L36.csv]
+   st_sp1_ans_others_after                      cv 0.701 share 0.97  [f14_L36.csv]
+   S8   cv 0.873 | ours .10 0.375 .20 0.501  <- choice
+   L8   cv 0.847 | ours .10 0.397 .20 0.528
+   S2   cv 0.833 | ours .10 0.381 .20 0.466
+   L12  cv 0.831 | ours .10 0.400 .20 0.535
+   L5   cv 0.830 | ours .10 0.360 .20 0.514
+   S12  cv 0.830 | ours .10 0.410 .20 0.536
+   S5   cv 0.829 | ours .10 0.317 .20 0.463
+   S3   cv 0.821 | ours .10 0.337 .20 0.434
+   L3   cv 0.817 | ours .10 0.355 .20 0.446
+   S1   cv 0.762 | ours .10 0.517 .20 0.592
+   CHOICE S8: cv 0.873 | official holdout 0.662 | exp 46 model on official holdout -
+   final -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix-official\final_olmo_k8192.pkl  columns 8  round trip 0  in-sample AUC .20 0.817  flagged 0.46
+
+== skywork K=8192: 2697 features; official labelled 137 (nonrobust 101), dev 103 holdout 34; stable 729 (label-permuted: [611, 536, 650, 713, 498])
+   prompt_chars_log                             cv 0.754 share 0.97  [fx_text.csv]
+   sent_sp1_separation                          cv 0.740 share 1.00  [f14_sent.csv]
+   prompt_tok_log                               cv 0.722 share 0.97  [fx_text.csv]
+   logprompt                                    cv 0.722 share 0.97  [f209_real.csv]
+   start_var36                                  cv 0.714 share 1.00  [f08.csv]
+   T: pq_words                                  cv 0.712 share 1.00  [text32]
+   start_step36                                 cv 0.711 share 1.00  [f08.csv]
+   st_sp1_ans_time_after_dsur                   cv 0.702 share 1.00  [f14_L36.csv]
+   B36_pr_iqr_w256                              cv 0.702 share 1.00  [f209_real.csv]
+   sent_sp1_ans_time_after                      cv 0.701 share 0.97  [f14_sent.csv]
+   st_sp1_jitter_in_rel_dsur                    cv 0.700 share 1.00  [f14_L36.csv]
+   p8_sp1_R8_in_over_tr_dsur                    cv 0.699 share 1.00  [f14_L36.csv]
+   S12  cv 0.898 | ours .10 0.233 .20 0.186  <- choice
+   L12  cv 0.862 | ours .10 0.265 .20 0.236
+   S8   cv 0.848 | ours .10 0.207 .20 0.117
+   L8   cv 0.845 | ours .10 0.262 .20 0.198
+   S2   cv 0.828 | ours .10 0.294 .20 0.249
+   L5   cv 0.825 | ours .10 0.246 .20 0.180
+   L3   cv 0.816 | ours .10 0.285 .20 0.232
+   S5   cv 0.806 | ours .10 0.213 .20 0.126
+   S3   cv 0.806 | ours .10 0.248 .20 0.165
+   S1   cv 0.754 | ours .10 0.204 .20 0.128
+   CHOICE S12: cv 0.898 | official holdout 0.533 | exp 46 model on official holdout -
+   final -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix-official\final_skywork_k8192.pkl  columns 12  round trip 0  in-sample AUC .20 0.815  flagged 0.42

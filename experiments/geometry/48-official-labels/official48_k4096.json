@@ -1,0 +1,152 @@
+{
+ "qwen": {
+  "net": "qwen",
+  "K": 4096,
+  "choice": "S12",
+  "cv": 0.899874686716792,
+  "official_holdout": 0.6577777777777778,
+  "columns": [
+   "prompt_chars_log",
+   "logprompt",
+   "prompt_tok_log",
+   "p32_rqa10_TT_dsur",
+   "sent_rqa5_Lmax_rel_dsur",
+   "ent_acf1",
+   "nll_R8",
+   "sur_acf1",
+   "sur_R4",
+   "gmm_dist_mean_o3",
+   "jkurt_w8_x",
+   "gmm_dist_min_o0"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_qwen_k4096.pkl",
+   "columns": {
+    "ent_acf1": "f10.csv",
+    "gmm_dist_mean_o3": "f16.csv",
+    "gmm_dist_min_o0": "f16.csv",
+    "jkurt_w8_x": "f08.csv",
+    "logprompt": "f209_real.csv",
+    "nll_R8": "f10.csv",
+    "p32_rqa10_TT_dsur": "f14_L36.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "sent_rqa5_Lmax_rel_dsur": "f14_sent.csv",
+    "sur_R4": "fx_logits.csv",
+    "sur_acf1": "fx_logits.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8366
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": 0.27111111111111114,
+  "stable": 741,
+  "null_stable": [
+   605,
+   386,
+   435,
+   708,
+   757
+  ]
+ },
+ "olmo": {
+  "net": "olmo",
+  "K": 4096,
+  "choice": "S12",
+  "cv": 0.8549185463659148,
+  "official_holdout": 0.6622222222222223,
+  "columns": [
+   "prompt_chars_log",
+   "logprompt",
+   "prompt_tok_log",
+   "K50_len_path_dsur",
+   "K200_len_path_dsur",
+   "K12_len_path_dsur",
+   "K12_cycle_count_dsur",
+   "gmm_wid_cv_o1",
+   "st_rqa10_DET",
+   "st_sp1_ans_others_after",
+   "p8_sp_radius_visit_rel_dsur",
+   "p32_rqa5_rec_time_med_rel_dsur"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_olmo_k4096.pkl",
+   "columns": {
+    "K12_cycle_count_dsur": "f14_graph.csv",
+    "K12_len_path_dsur": "f14_graph.csv",
+    "K200_len_path_dsur": "f14_graph.csv",
+    "K50_len_path_dsur": "f14_graph.csv",
+    "gmm_wid_cv_o1": "f16.csv",
+    "logprompt": "f209_real.csv",
+    "p32_rqa5_rec_time_med_rel_dsur": "f14_L36.csv",
+    "p8_sp_radius_visit_rel_dsur": "f14_L36.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "st_rqa10_DET": "f14_L36.csv",
+    "st_sp1_ans_others_after": "f14_L36.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8108
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": null,
+  "stable": 661,
+  "null_stable": [
+   396,
+   385,
+   635,
+   486,
+   441
+  ]
+ },
+ "skywork": {
+  "net": "skywork",
+  "K": 4096,
+  "choice": "S12",
+  "cv": 0.9067982456140351,
+  "official_holdout": 0.6622222222222223,
+  "columns": [
+   "sent_sp1_separation",
+   "prompt_chars_log",
+   "prompt_tok_log",
+   "logprompt",
+   "p32_sp_tr_old_per1k_dsur",
+   "start_var36",
+   "T: pq_words",
+   "p32_sp_tr_old_dsur",
+   "st_sp1_jitter_in_rel_dsur",
+   "p8_sp1_R8_in_over_tr_dsur",
+   "st_sp1_tr_speed_dsur",
+   "st_sp1_radius_visit_rel_dsur"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_skywork_k4096.pkl",
+   "columns": {
+    "T: pq_words": "text32",
+    "logprompt": "f209_real.csv",
+    "p32_sp_tr_old_dsur": "f14_L36.csv",
+    "p32_sp_tr_old_per1k_dsur": "f14_L36.csv",
+    "p8_sp1_R8_in_over_tr_dsur": "f14_L36.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "sent_sp1_separation": "f14_sent.csv",
+    "st_sp1_jitter_in_rel_dsur": "f14_L36.csv",
+    "st_sp1_radius_visit_rel_dsur": "f14_L36.csv",
+    "st_sp1_tr_speed_dsur": "f14_L36.csv",
+    "start_var36": "f08.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8498
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": null,
+  "stable": 646,
+  "null_stable": [
+   666,
+   629,
+   618,
+   659,
+   521
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "deepseek": {
+  "net": "deepseek",
+  "K": 8192,
+  "choice": "S1",
+  "cv": 0.6051065162907269,
+  "official_holdout": 0.7377777777777778,
+  "columns": [
+   "R8_noop_off1"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_deepseek_k8192.pkl",
+   "columns": {
+    "R8_noop_off1": "f12b.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.6342
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": 0.27555555555555555,
+  "stable": 7,
+  "null_stable": [
+   0,
+   8,
+   0,
+   1,
+   0
+  ]
+ },
+ "qwen": {
+  "net": "qwen",
+  "K": 8192,
+  "choice": "S12",
+  "cv": 0.8836466165413533,
+  "official_holdout": 0.7111111111111111,
+  "columns": [
+   "prompt_chars_log",
+   "logprompt",
+   "prompt_tok_log",
+   "ent_acf1",
+   "gmm_dist_max_o3",
+   "gmm_sep_o3",
+   "gmm_dist_mean_o3",
+   "gmm_dist_mean_o5",
+   "sent_sp1_tr_new_per1k_dsur",
+   "sent_sp1_tr_same_share_dsur",
+   "ent_R4",
+   "sent_sp1_places_per1k_dsur"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_qwen_k8192.pkl",
+   "columns": {
+    "ent_R4": "fx_logits.csv",
+    "ent_acf1": "f10.csv",
+    "gmm_dist_max_o3": "f16.csv",
+    "gmm_dist_mean_o3": "f16.csv",
+    "gmm_dist_mean_o5": "f16.csv",
+    "gmm_sep_o3": "f16.csv",
+    "logprompt": "f209_real.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "sent_sp1_places_per1k_dsur": "f14_sent.csv",
+    "sent_sp1_tr_new_per1k_dsur": "f14_sent.csv",
+    "sent_sp1_tr_same_share_dsur": "f14_sent.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8427
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": null,
+  "stable": 778,
+  "null_stable": [
+   736,
+   434,
+   409,
+   358,
+   688
+  ]
+ },
+ "olmo": {
+  "net": "olmo",
+  "K": 8192,
+  "choice": "S8",
+  "cv": 0.8727443609022556,
+  "official_holdout": 0.6622222222222223,
+  "columns": [
+   "Dp36_min_pos",
+   "prompt_chars_log",
+   "prompt_tok_log",
+   "logprompt",
+   "p8_sp_radius_visit_rel_dsur",
+   "K200_len_path_dsur",
+   "st_sp1_tr_new_per1k",
+   "st_sp1_time_in_places"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_olmo_k8192.pkl",
+   "columns": {
+    "Dp36_min_pos": "f209_real.csv",
+    "K200_len_path_dsur": "f14_graph.csv",
+    "logprompt": "f209_real.csv",
+    "p8_sp_radius_visit_rel_dsur": "f14_L36.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "st_sp1_time_in_places": "f14_L36.csv",
+    "st_sp1_tr_new_per1k": "f14_L36.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8166
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": null,
+  "stable": 973,
+  "null_stable": [
+   388,
+   306,
+   558,
+   431,
+   427
+  ]
+ },
+ "skywork": {
+  "net": "skywork",
+  "K": 8192,
+  "choice": "S12",
+  "cv": 0.8978383458646617,
+  "official_holdout": 0.5333333333333333,
+  "columns": [
+   "prompt_chars_log",
+   "sent_sp1_separation",
+   "prompt_tok_log",
+   "logprompt",
+   "start_var36",
+   "T: pq_words",
+   "start_step36",
+   "st_sp1_ans_time_after_dsur",
+   "B36_pr_iqr_w256",
+   "sent_sp1_ans_time_after",
+   "st_sp1_jitter_in_rel_dsur",
+   "p8_sp1_R8_in_over_tr_dsur"
+  ],
+  "final": {
+   "path": "experiments\\geometry\\final-models\\prefix-official\\final_skywork_k8192.pkl",
+   "columns": {
+    "B36_pr_iqr_w256": "f209_real.csv",
+    "T: pq_words": "text32",
+    "logprompt": "f209_real.csv",
+    "p8_sp1_R8_in_over_tr_dsur": "f14_L36.csv",
+    "prompt_chars_log": "fx_text.csv",
+    "prompt_tok_log": "fx_text.csv",
+    "sent_sp1_ans_time_after": "f14_sent.csv",
+    "sent_sp1_separation": "f14_sent.csv",
+    "st_sp1_ans_time_after_dsur": "f14_L36.csv",
+    "st_sp1_jitter_in_rel_dsur": "f14_L36.csv",
+    "start_step36": "f08.csv",
+    "start_var36": "f08.csv"
+   },
+   "prior": 0.7372262773722628,
+   "in_sample_auc20": 0.8152
+  },
+  "labels": "official agg (qwen3-8b:low, problem level)",
+  "ours_on_official_holdout": null,
+  "stable": 729,
+  "null_stable": [
+   611,
+   536,
+   650,
+   713,
+   498
+  ]
+ }
+}
