@@ -1,0 +1,70 @@
+Exp 44: 50 outer runs (K = 5 x 10), labels of the search .10; levels on part A (features): {40: 5.88, 35: 23.88, 30: 73.9, 25: 204.04, 20: 426.68}
+path: mean criterion on A / AUC on V by step (runs that reached the step)
+  step 0 (50 runs): criterion 0.705, V 0.592, set size 1.0; {'L40 best combination': 50}
+  step 1 (50 runs): criterion 0.942, V 0.685, set size 3.5; {'L35 triple': 26, 'L35 pair': 12, 'L35 single': 7}
+  step 2 (48 runs): criterion 0.974, V 0.711, set size 6.0; {'L30 triple': 25, 'L35 triple': 7, 'L35 pair': 7}
+  step 3 (43 runs): criterion 0.984, V 0.729, set size 8.5; {'L30 triple': 28, 'L25 triple': 6, 'L30 pair': 5}
+  step 4 (40 runs): criterion 0.991, V 0.737, set size 11.0; {'L25 triple': 12, 'L30 triple': 11, 'L25 pair': 5}
+  step 5 (29 runs): criterion 0.994, V 0.766, set size 13.6; {'L25 triple': 15, 'L30 triple': 4, 'L25 pair': 4}
+  step 6 (16 runs): criterion 0.995, V 0.769, set size 16.1; {'L25 triple': 7, 'L25 pair': 3, 'L20 pair': 3}
+  step 7 ( 6 runs): criterion 0.996, V 0.795, set size 18.7; {'L25 triple': 2, 'L25 pair': 2, 'L20 triple': 2}
+  step 8 ( 2 runs): criterion 0.997, V 0.776, set size 21.0; {'L25 triple': 1, 'L20 pair': 1}
+  step 9 ( 1 runs): criterion 0.999, V 0.792, set size 24.0; {'L20 triple': 1}
+chosen step: {0: 9, 3: 8, 6: 5, 5: 4, 1: 9, 2: 7, 4: 7, 8: 1}; chosen set size 7.9
+
+outer test folds, Skywork labels 0.10: AUC (pairs inside a test fold, summed over the K folds), mean over 10 partitions [min; max]
+  chosen         0.657 [0.572; 0.770]
+  end of path    0.651 [0.545; 0.753]
+  start          0.580 [0.490; 0.705]
+  sum3           0.823 [0.808; 0.844]
+  L3 .20         0.720 [0.650; 0.774]
+  T20 own .10    0.780 [0.732; 0.830]
+  chosen + sum3  0.770 [0.730; 0.831]
+  chosen         - sum3         -0.166 (better in 0/10)
+  chosen         - T20 own .10  -0.123 (better in 0/10)
+  chosen + sum3  - sum3         -0.053 (better in 1/10)
+  chosen         - end of path  +0.005 (better in 4/10)
+
+outer test folds, Skywork labels 0.20: AUC (pairs inside a test fold, summed over the K folds), mean over 10 partitions [min; max]
+  chosen         0.647 [0.561; 0.756]
+  end of path    0.611 [0.415; 0.758]
+  start          0.544 [0.412; 0.714]
+  sum3           0.786 [0.740; 0.832]
+  L3 .20         0.787 [0.569; 0.886]
+  T20 own .10    0.724 [0.645; 0.792]
+  chosen + sum3  0.731 [0.650; 0.815]
+  chosen         - sum3         -0.139 (better in 1/10)
+  chosen         - T20 own .10  -0.077 (better in 2/10)
+  chosen + sum3  - sum3         -0.055 (better in 1/10)
+  chosen         - end of path  +0.036 (better in 8/10)
+
+features most often chosen: K50_mv_new_share 12, p32_hd_n_visits 9, K100_small_world 9, K100_mv_back_share 8, sfa_R8_k1 8, p8_sp1_separation 7, group: p8_sp_n_visits_dsur (+2) 7, K12_diameter_w_dsur 6, st_sp1_n_places_dsur 6, A36_msd_lag1024 6, p8_sp1_R8_in_over_tr 6, group: p8_sp1_R8_in (+1) 6, group: straight (+1) 5, R8_last3 5, p8_sp_n_visits_dsur 5
+
+leave-one-block-out (176 blocks), Skywork labels 0.10: pooled AUC of the z scores [95%]
+  chosen         0.696 [0.538; 0.838]
+  end of path    0.721 [0.582; 0.845]
+  start          0.547 [0.407; 0.674]
+  sum3           0.834 [0.740; 0.906]
+  L3 .20         0.716 [0.596; 0.824]
+  T20 own .10    0.788 [0.665; 0.894]
+  chosen + sum3  0.787 [0.671; 0.890]
+
+leave-one-block-out (176 blocks), Skywork labels 0.20: pooled AUC of the z scores [95%]
+  chosen         0.736 [0.477; 0.958]
+  end of path    0.633 [0.327; 0.943]
+  start          0.490 [0.192; 0.796]
+  sum3           0.794 [0.673; 0.908]
+  L3 .20         0.717 [0.518; 0.921]
+  T20 own .10    0.727 [0.438; 0.984]
+  chosen + sum3  0.794 [0.607; 0.964]
+
+final (all tasks): levels {40: 0, 35: 4, 30: 71, 25: 125, 20: 251}; path:
+  step 0 L40 best combination criterion 0.500 V 0.500  []
+  step 1 L35 pair         criterion 0.890 V 0.810  ['K50_mv_new_share', 'sent_rqa5_far_share']
+  step 2 L30 triple       criterion 0.962 V 0.779  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share']
+  step 3 L30 single       criterion 0.970 V 0.790  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share', 'p8_sp1_R8_in_over_tr']
+  step 4 L25 triple       criterion 0.991 V 0.728  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share', 'p8_sp1_R8_in_over_tr', 'U: size_sent', 'sent_sp1_mom_tr_per1k', 'U: decision_rel']
+  step 5 L25 triple       criterion 0.995 V 0.682  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share', 'p8_sp1_R8_in_over_tr', 'U: size_sent', 'sent_sp1_mom_tr_per1k', 'U: decision_rel', 'U: st_sp_mom_places_after_dsur', 'group: sent_st_t_new_share (+2)', 'U: km4n_wid_max_o5']
+  step 6 L25 pair         criterion 0.997 V 0.646  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share', 'p8_sp1_R8_in_over_tr', 'U: size_sent', 'sent_sp1_mom_tr_per1k', 'U: decision_rel', 'U: st_sp_mom_places_after_dsur', 'group: sent_st_t_new_share (+2)', 'U: km4n_wid_max_o5', 'p8_sp1_R8_in_over_tr_dsur', 'sent_sp_n_visits_dsur']
+  step 7 L20 triple       criterion 1.000 V 0.656  ['K50_mv_new_share', 'sent_rqa5_far_share', 'sent_sp1_tr_turn_cos', 'U: p32_rqa5_DET_dsur', 'K100_mv_back_share', 'p8_sp1_R8_in_over_tr', 'U: size_sent', 'sent_sp1_mom_tr_per1k', 'U: decision_rel', 'U: st_sp_mom_places_after_dsur', 'group: sent_st_t_new_share (+2)', 'U: km4n_wid_max_o5', 'p8_sp1_R8_in_over_tr_dsur', 'sent_sp_n_visits_dsur', 'U: hes_maybe', 'U: km4n_wid_max_o0', 'cumturns_ex']
+  chosen step 1: ['K50_mv_new_share', 'sent_rqa5_far_share']
