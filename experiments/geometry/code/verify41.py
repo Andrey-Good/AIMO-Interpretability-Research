@@ -5,7 +5,9 @@ origin), the generated text decoded as the server does it, logits from the saved
 every needed raw column of the main model is compared with the table; the files get the training numbers (same surrogate seeds) or
 other numbers (seeds as on the server).
 DeepSeek: no raw states on disk (x7k on Kaggle); main_model.inputs on the training g npz and the decoded text against the training X8.
-usage: verify41.py <net> [n_tasks] [seeds: train|server]"""
+Options as name=value: model=<pkl> another artifact than solutions/geometry-final/artifacts/final_<net>.pkl (e.g. the sum3 version of
+Skywork in final-models); device=cpu everything on the CPU (logits: the fp16 head product of the GPU emulated in float32, rounded to fp16).
+usage: verify41.py <net> [n_tasks] [seeds: train|server] [model=<pkl>] [device=cuda|cpu]"""
 import os, sys, json, glob, time, shutil, pickle, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -22,17 +24,20 @@ def decode(net, tok_json, ids, meta):
     return Tokenizer.from_file(tok_json).decode(ids.tolist(), skip_special_tokens=False)
 
 
-def logits_fn_of(net):
+def logits_fn_of(net, device="cuda"):
     import torch
     lm = os.path.join(B, net + "-lmhead"); f = os.path.join(lm, "lm_head_bf16.npy")
     f = f if os.path.exists(f) else os.path.join(lm, "embed_tokens_bf16.npy")
-    E = torch.from_numpy(np.load(f).view(np.int16)).view(torch.bfloat16).to("cuda").half()
-    w = torch.from_numpy((np.load(os.path.join(lm, "norm_bf16.npy")).astype(np.uint32) << 16).view(np.float32)).to("cuda")
+    E = torch.from_numpy(np.load(f).view(np.int16)).view(torch.bfloat16).to(device).half()
+    E = E if device == "cuda" else E.float()
+    w = torch.from_numpy((np.load(os.path.join(lm, "norm_bf16.npy")).astype(np.uint32) << 16).view(np.float32)).to(device)
     w = (1 + w) if PLUS[net] else w
 
     def fn(x):
         x = x.float() * torch.rsqrt(x.float().pow(2).mean(-1, keepdim=True) + 1e-6) * w
-        return (x.half() @ E.T).float()
+        if device == "cuda":
+            return (x.half() @ E.T).float()
+        return (x.half().float() @ E.T).half().float()
     return fn
 
 
@@ -47,10 +52,11 @@ def table_values(net, ids, cols):
     return out
 
 
-def main(net, n=6, seeds="train"):
+def main(net, n=6, seeds="train", model=None, device="cuda"):
     import featpipe
     t0 = time.time(); n = int(n)
-    fm = pickle.load(open(os.path.join(SOL, "artifacts", "final_%s.pkl" % net), "rb"))["model"]; cols = fm.raw_columns()
+    fm = pickle.load(open(model or os.path.join(SOL, "artifacts", "final_%s.pkl" % net), "rb"))["model"]; cols = fm.raw_columns()
+    print("%s %s: %d columns, device %s" % (net, fm.version, len(cols), device), flush=True)
     tok = C.tok_json(net); corpus = os.path.join(SOL, "corpus", net)
     lab = {r["task_id"]: r for r in __import__("csv").DictReader(open(os.path.join(ROOT, "experiments", "labels", "02-regraded-20261031", "org-style", "org-%s.csv" % net), encoding="utf-8"))}
     if net == "deepseek":
@@ -68,7 +74,7 @@ def main(net, n=6, seeds="train"):
         traces.append(dict(task_id=r["task_id"], problem=T[r["task_id"]], ids=z["token_ids"], origin=z["origin"], bits=z["final_bits"],
                            generated_text=text))
     work = tempfile.mkdtemp(prefix="feat41_%s_" % net)
-    raw = featpipe.features(net, traces, cols, corpus, tok, logits_fn_of(net), work, jobs=8, device="cuda",
+    raw = featpipe.features(net, traces, cols, corpus, tok, logits_fn_of(net, device), work, jobs=8, device=device,
                             indices=[r["i"] for r in pick] if seeds == "train" else None,
                             log=lambda **k: print("  LOG", k, flush=True))
     ids = [r["task_id"] for r in pick]; ref = table_values(net, ids, cols)
@@ -80,6 +86,10 @@ def main(net, n=6, seeds="train"):
     pa, pb = fm.proba(raw), fm.proba(ref)
     print("%s: %d tasks (%d nonrobust), %d columns, equal %d, different %d; %.0fs" % (net, len(ids), len(non[:max(2, n // 3)]), len(cols),
           len(cols) - len(bad), len(bad), time.time() - t0))
+    dev = {c: np.nanmax(np.abs(raw[c] - ref[c]) / np.maximum(1, np.abs(ref[c]))) if np.isfinite(raw[c] - ref[c]).any() else np.nan for c in cols}
+    nan_same = all((np.isnan(raw[c]) == np.isnan(ref[c])).all() for c in cols)
+    print("  max |pipeline - table| / max(1, |table|) over the columns %.1e (%s); nan in the same places: %s" % (
+        np.nanmax(list(dev.values())), max(dev, key=lambda c: -1 if np.isnan(dev[c]) else dev[c]), nan_same))
     for c, a, b in bad:
         print("  DIFF %-40s pipeline %s | table %s" % (c, a, b))
     print("  P(nonrobust) pipeline %s\n  P(nonrobust) table    %s\n  answers equal %d / %d" % (np.round(pa, 3).tolist(), np.round(pb, 3).tolist(),
@@ -102,4 +112,4 @@ def deepseek(n, fm, tok, lab):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main(*[a for a in sys.argv[1:] if "=" not in a], **dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a))

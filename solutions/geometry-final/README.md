@@ -1,6 +1,7 @@
 # geometry-final: отправка финальных моделей эксп. 41 (Small Model Track)
 
 ZIP: `python experiments/geometry/code/pack41.py pack` → `dist/geometry-final.zip` (вне Git), затем `check`.
+Вторая сборка с моделью Skywork `sum3` вместо L3: `pack41.py pack skywork=sum3` → `dist/geometry-final-sum3.zip`, затем `check skywork=sum3`.
 
 ## Как работает на сервере
 1. **`solution.py`.** `are_robust(model_id, reasoning_effort, problems)` берёт модель сети `artifacts/final_<net>.pkl`.
@@ -31,6 +32,7 @@ ZIP: `python experiments/geometry/code/pack41.py pack` → `dist/geometry-final.
   - Qwen 3/3, Olmo 54/54, Skywork 49/50.
   - У Skywork `K50_mv_back_share_dsur` берёт случайные числа подряд по задачам корпуса — это другой суррогат; P сдвигается ≤ 0.008.
   - P(хрупкая) и ответы совпадают 6/6 у каждой сети.
+  - Skywork `sum3` (на CPU, `device=cpu`): 15/15 столбцов точно на 18 трассах, ответы 18/18. С сидами суррогатов как на сервере три столбца Olmo fix (`*_dsur`, `coherence_ex`) берут другую выборку суррогата: P сдвигается до 0.07, ответы 5/6.
   - DeepSeek: признаки по g npz обучения и декодированному тексту совпадают точно (8/8). Сырых состояний DeepSeek на диске нет, поэтому шаг «слой → проекция» проверен на трёх других сетях.
 - **Код сервера** (`smoke41.py`): каждая сеть заменена случайной двухслойной моделью той же архитектуры, ширины и словаря.
   - Промпты совпадают с сохранёнными.
@@ -39,7 +41,8 @@ ZIP: `python experiments/geometry/code/pack41.py pack` → `dist/geometry-final.
 - **ZIP** (`pack41.py check`):
   - импорт в чистом интерпретаторе;
   - bool-ответы, False для чужой сети;
-  - на признаках таблиц ответы равны обучению 209/209 у каждой сети.
+  - на признаках таблиц ответы равны обучению 209/209 у каждой сети;
+  - скан утечек: в ZIP только файлы списка, ни одного 25-символьного окна закрытых условий (`texts.json`).
 
 ## Что не проверено
 - **Настоящие веса и GPU сервера:** скорость генерации, память, сколько трасс успеет закончиться. У Qwen3.5 в контейнере нет быстрого пути линейного внимания (замечание напарника, E011b), он будет медленнее.
@@ -47,4 +50,11 @@ ZIP: `python experiments/geometry/code/pack41.py pack` → `dist/geometry-final.
 - **Первая проверка на сервере** — отправка на текущем этапе (14 задач малого трека). В журнале видно, сколько трасс дошло до EOS (`with_features`) и не упал ли какой-то скрипт.
 
 ## Замена модели
-Положить другой pkl из `experiments/geometry/final-models` под именем `artifacts/final_<net>.pkl`; например, `final_<net>_alt.pkl`. Столбцы обеих версий каждой сети уже есть в `corpus/<net>/columns.json` (проверено). Для модели с новыми столбцами — перезапустить `corpus41.py <net>` после `final_models41.py`.
+Положить другой pkl из `experiments/geometry/final-models` под именем `artifacts/final_<net>.pkl`; например, `final_<net>_alt.pkl`. Столбцы всех версий каждой сети уже есть в `corpus/<net>/columns.json` (проверено), у Skywork — и `sum3`. Для модели с новыми столбцами — `corpus41.py <net> columns` (только `columns.json`, объединение столбцов всех версий сети в `final_models.json`).
+
+`featpipe` запускает только скрипты таблиц, нужных столбцам самой модели, поэтому лишние строки `columns.json` время не добавляют.
+- У Skywork `sum3` 9 таблиц (с `f13` для кучек) вместо 12 у L3 .20.
+- Новые для Skywork — `f12b` (`mathop12.py`) и `fx_text` (`extra19.py`, у Olmo он уже работает). Отпадают `f07`, `f12`, `f14_graph`, `f16`, `f16_noop`.
+- На 6 трассах на CPU (по одному скрипту): сумма 54 с против 70 с; при параллельном запуске самый долгий скрипт 10 с против 8 с (`extra19`).
+
+**Вторая сборка `sum3`.** `pack41.py pack skywork=sum3` берёт `final-models/final_skywork_sum3.pkl` прямо в ZIP как `artifacts/final_skywork.pkl`; три другие сети — их основные pkl. Папка `artifacts/` и `dist/geometry-final.zip` при этом не меняются. Что такое `sum3` и его числа — `experiments/geometry/final-models/README.md`.

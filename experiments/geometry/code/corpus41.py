@@ -6,7 +6,9 @@ network, so that the server computes the features of new tasks against the same 
   axes.npz    slow axes of feats10.py (generalised eigenvectors of the corpus slow / total covariance)
   km.npz      centres of the k-means of graph14.py over the steps of all training tasks (K = 12 / 50 / 100 / 200)
   columns.json  for every raw column of the final models: the table file it is read from (first file, as screen19.load_tables)
-usage: corpus41.py <net> [out_root]      (olmo / skywork / qwen: everything; deepseek: aux only)"""
+usage: corpus41.py <net> [out_root]      (olmo / skywork / qwen: everything; deepseek: aux only)
+       corpus41.py <net> columns          only columns.json again (after a new model version of the net in final_models.json; the
+                                          union of the columns of all its versions, so that swapping the pkl needs nothing else)"""
 import os, sys, json, glob, shutil, csv, subprocess
 import numpy as np
 
@@ -92,4 +94,8 @@ def main(net, out_root=os.path.join(ROOT, "solutions", "geometry-final", "corpus
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[2:3] == ["columns"]:
+        f = os.path.join(ROOT, "solutions", "geometry-final", "corpus", sys.argv[1], "columns.json")
+        json.dump(columns(sys.argv[1]), open(f, "w"), indent=0); print(sys.argv[1], "->", f)
+    else:
+        main(*sys.argv[1:])

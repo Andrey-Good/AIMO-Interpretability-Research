@@ -1357,6 +1357,127 @@
      ]
     }
    ]
+  },
+  "sum3 .20": {
+   "version": "sum3 .20",
+   "labels": "DeepSeek model (DeepSeek org .20 v2) + Qwen model (Qwen org .20 v2) + Olmo fix (no fit) on Skywork's features; calibration on Skywork org .20 v2",
+   "raw_columns": [
+    "A36_msd_lag128",
+    "R8_noop_off0",
+    "R8_noop_off1",
+    "R8_noop_off2",
+    "R8_noop_off3",
+    "R8_noop_off4",
+    "R8_noop_off5",
+    "R8_noop_off6",
+    "R8_noop_off7",
+    "af_final_first_rel",
+    "coherence_ex",
+    "final_first_rel",
+    "p32_sp1_n_places_dsur",
+    "p8_st_hd_k",
+    "sent_rqa5_far_share_dsur"
+   ],
+   "calibration": [
+    -3.261380434805907,
+    1.0323754219597627
+   ],
+   "prior": 0.062111801242236024,
+   "z": [
+    -4.4133089177645974e-16,
+    2.072777889131568
+   ],
+   "threshold_z": 0.5295415595493862,
+   "round_trip_max_diff": 7.268236945634499e-08,
+   "round_trip_parts": {
+    "deepseek": 0.0,
+    "qwen": 9.535710132624331e-08,
+    "olmo_fix": 1.344201159270142e-07
+   },
+   "n_train_20": 161,
+   "n_nonrobust_20": 10,
+   "flagged_share_all_tasks": 0.3349282296650718,
+   "flagged_nonrobust_20": 7,
+   "flagged_robust_20": 28,
+   "balanced_accuracy_in_sample_20": 0.7572847682119206,
+   "balanced_accuracy_in_sample_20_L3": 0.7341059602649007,
+   "parts": [
+    {
+     "key": "deepseek",
+     "kind": "boost",
+     "inputs": [
+      "R8_noop_off0",
+      "R8_noop_off1",
+      "R8_noop_off2",
+      "R8_noop_off3",
+      "R8_noop_off4",
+      "R8_noop_off5",
+      "R8_noop_off6",
+      "R8_noop_off7",
+      "final_first_rel"
+     ],
+     "weight": 1.0,
+     "mu": -3.635658345292874,
+     "sd": 1.6215709230832565,
+     "fitted_on": "DeepSeek org .20 v2, 16 nonrobust / 156 robust",
+     "n_models": 8,
+     "params": {
+      "max_depth": 2,
+      "max_iter": 80,
+      "learning_rate": 0.05,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "random_state": 0
+     }
+    },
+    {
+     "key": "qwen",
+     "kind": "lr",
+     "inputs": [
+      "A36_msd_lag128",
+      "af_final_first_rel",
+      "p8_st_hd_k"
+     ],
+     "weight": 1.0,
+     "mu": -5.09574293854216,
+     "sd": 1.7210983887997284,
+     "fitted_on": "Qwen org .20 v2, 5 nonrobust / 174 robust",
+     "coef": [
+      -1.036495368261364,
+      0.8291323568278316,
+      0.9897322839908951
+     ],
+     "intercept": -4.586827479504848
+    },
+    {
+     "key": "olmo_fix",
+     "kind": "zsum",
+     "inputs": [
+      "p32_sp1_n_places_dsur",
+      "coherence_ex",
+      "sent_rqa5_far_share_dsur"
+     ],
+     "weight": 1.0,
+     "mu": -2.2066544588822986e-17,
+     "sd": 1.2577724976084936,
+     "fitted_on": "nothing (signs of the Olmo model)",
+     "coef": [
+      -1.0,
+      0.5,
+      0.5
+     ],
+     "zmu": [
+      0.1813418707722861,
+      -0.14434915952724606,
+      -0.17177361133132407
+     ],
+     "zsd": [
+      0.8038240420247008,
+      0.597151703898303,
+      0.9831924360880778
+     ]
+    }
+   ]
   }
  }
 }

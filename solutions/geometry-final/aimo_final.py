@@ -3,7 +3,8 @@ Standalone (numpy, scipy, scikit-learn), so that it can sit next to solution.py 
 refer to these classes as aimo_final.*.
 
 Raw features: a dict {column name: array over tasks}; a missing column or a nan value is treated as in training (median for the
-logistic regression of Qwen, normal score 0 for the sums, the boosting's own missing branch for DeepSeek).
+logistic regression of Qwen, normal score 0 for the sums and for the parts of Skywork's sum3, the boosting's own missing branch for
+DeepSeek).
 Answer: False (nonrobust) when the calibrated P(nonrobust) > prior, the share of .20 nonrobust among the training tasks; this is the
 balanced decision (the 'platt' rule of exp 41): right for a test that is about half robust, half nonrobust."""
 import warnings
@@ -110,6 +111,39 @@ class LRCore:
         X = np.column_stack([np.asarray(raw.get(c, np.full(n, np.nan)), float) for c in self.cols])
         p = np.clip(self.lr.predict_proba(self._z(X))[:, 1], 1e-6, 1 - 1e-6)
         return np.log(p / (1 - p))
+
+
+class ModelSumCore:
+    """Skywork sum3 (exp 42): a weighted sum of standardised scores of small models; every model reads normal scores of the network's
+    own raw columns (Input), the models were fitted on other networks' rows. A part: dict(key, kind, inputs [input names], weight, mu, sd)
+      boost  models: one boosting per input but the last, each on [that input, the last input]; score = logit of the mean probability
+      lr     model: a fitted LogisticRegression on the inputs; score = its decision function
+      zsum   coef, zmu, zsd (one per input); score = sum of coef x (normal score - zmu) / zsd"""
+    def __init__(self, inputs, parts):
+        self.inputs, self.parts = inputs, parts
+
+    def raw_columns(self):
+        return sorted({c for p in self.parts for nm in p["inputs"] for c in self.inputs[nm].cols})
+
+    def part_values(self, raw):
+        n = len(next(iter(raw.values())))
+        used = {nm for p in self.parts for nm in p["inputs"]}
+        Z = {nm: self.inputs[nm]([np.asarray(raw.get(c, np.full(n, np.nan)), float) for c in self.inputs[nm].cols]) for nm in used}
+        out = {}
+        for p in self.parts:
+            X = np.column_stack([Z[nm] for nm in p["inputs"]])
+            if p["kind"] == "boost":
+                q = np.mean([m.predict_proba(np.c_[X[:, s], X[:, -1]])[:, 1] for s, m in enumerate(p["models"])], 0)
+                out[p["key"]] = np.log(np.clip(q, 1e-6, 1) / np.clip(1 - q, 1e-6, 1))
+            elif p["kind"] == "lr":
+                out[p["key"]] = p["model"].decision_function(X)
+            else:
+                out[p["key"]] = sum(c * (X[:, j] - m) / s for j, (c, m, s) in enumerate(zip(p["coef"], p["zmu"], p["zsd"])))
+        return out
+
+    def score(self, raw):
+        v = self.part_values(raw)
+        return sum(p["weight"] * (v[p["key"]] - p["mu"]) / p["sd"] for p in self.parts)
 
 
 class Final:

@@ -4,13 +4,19 @@
   check  (1) the ZIP unpacked into a temporary folder imports in a clean interpreter and answers False for every problem while
              server_features is not implemented, and False for an unknown model_id;
          (2) with server_features replaced by the feature tables of the 209 training tasks, are_robust gives the answers of
-             final-models/final_predictions.csv for every network (the model layer of the submission = the fitted models).
-usage: pack41.py pack | check"""
-import os, sys, shutil, zipfile, tempfile, subprocess, csv, json
+             final-models/final_predictions.csv for every network (the model layer of the submission = the fitted models);
+         (3) leak scan: the ZIP holds the allowlist only, and no 25-character window of a closed problem text (texts.json) occurs in
+             any of its files.
+  skywork=<tag>  another Skywork model: final-models/final_skywork_<tag>.pkl (e.g. sum3 of final_sum3.py) goes into the ZIP as
+         artifacts/final_skywork.pkl, the ZIP is dist/geometry-final-<tag>.zip; the main ZIP, the folder's artifacts/ and
+         final_skywork.pkl stay as they are (the other three networks: their main pickles). Without it: the main models (L3 for Skywork).
+usage: pack41.py pack [skywork=<tag>] | check [skywork=<tag>]"""
+import os, sys, shutil, zipfile, tempfile, subprocess, csv, json, re
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FM = os.path.join(ROOT, "experiments", "geometry", "final-models"); SOL = os.path.join(ROOT, "solutions", "geometry-final")
 ZIP = os.path.join(ROOT, "dist", "geometry-final.zip")
+TEXTS = r"A:\Datasets\AIMO\lastlayer\texts.json"
 NETS = ("deepseek", "qwen", "olmo", "skywork")
 FEATCODE = ["build_table.py", "new_feats04.py", "shape05.py", "text_units07.py", "feats08.py", "feats10.py", "junk12.py", "mathop12.py",
             "answer13.py", "clusters14.py", "static14.py", "graph14.py", "split16.py", "noopwidth16.py", "features.py", "text32.py",
@@ -27,17 +33,31 @@ def copy_featcode():
         shutil.copy(os.path.join(HERE, f), os.path.join(SOL, "featcode", os.path.basename(f)))
 
 
-def pack():
+def zip_of(skywork=None):
+    return ZIP if skywork is None else os.path.join(ROOT, "dist", "geometry-final-%s.zip" % skywork)
+
+
+def source(f, skywork=None):
+    """the file packed as f: the folder's file; with a Skywork variant the artifacts come from final-models directly"""
+    if skywork is not None and f.startswith("artifacts/"):
+        t = f[len("artifacts/final_"):-len(".pkl")]
+        return os.path.join(FM, "final_%s%s.pkl" % (t, "_" + skywork if t == "skywork" else ""))
+    return os.path.join(SOL, f)
+
+
+def pack(skywork=None):
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
     shutil.copy(os.path.join(FM, "aimo_final.py"), os.path.join(SOL, "aimo_final.py"))
-    for t in NETS:
-        shutil.copy(os.path.join(FM, "final_%s.pkl" % t), os.path.join(SOL, "artifacts", "final_%s.pkl" % t))
+    if skywork is None:
+        for t in NETS:
+            shutil.copy(os.path.join(FM, "final_%s.pkl" % t), os.path.join(SOL, "artifacts", "final_%s.pkl" % t))
     open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
-    os.makedirs(os.path.dirname(ZIP), exist_ok=True)
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+    zp = zip_of(skywork); os.makedirs(os.path.dirname(zp), exist_ok=True)
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in FILES:
-            z.write(os.path.join(SOL, f), f)
-    print("packed %s: %s (%.0f KB)" % (ZIP, ", ".join(FILES), os.path.getsize(ZIP) / 1024))
+            z.write(source(f, skywork), f)
+    print("packed %s: %s (%.0f KB)" % (zp, ", ".join(FILES), os.path.getsize(zp) / 1024))
+    print("artifacts/final_skywork.pkl <- %s" % os.path.relpath(source("artifacts/final_skywork.pkl", skywork), ROOT))
 
 
 def table_raw():
@@ -66,8 +86,24 @@ print("RESULT " + json.dumps(r))
 '''
 
 
-def check():
-    d = tempfile.mkdtemp(prefix="geomfinal_")
+def leak_scan(zp, width=25):
+    """-> (closed texts, windows, hits): 25-character windows (>= 10 letters) of the closed problem texts found in a file of the ZIP"""
+    T = json.load(open(TEXTS, encoding="utf-8")); win = set()
+    for t in T.values():
+        for k in range(max(0, len(t) - width + 1)):
+            u = t[k:k + width]
+            if len(re.findall(r"[A-Za-z]", u)) >= 10:
+                win.add(u)
+    hits = []
+    with zipfile.ZipFile(zp) as z:
+        for f in z.namelist():
+            s = z.read(f).decode("utf-8", errors="replace")
+            hits += [(f, k) for k in range(max(0, len(s) - width + 1)) if s[k:k + width] in win]
+    return len(T), len(win), hits
+
+
+def check(skywork=None):
+    d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork); print("checking", ZIP)
     zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(FILES)
     p = subprocess.run([sys.executable, "-I", "-c", PROBE, d], capture_output=True, text=True, cwd=d)
     res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
@@ -86,9 +122,12 @@ def check():
         ok2 &= same == len(ids)
         print("(2) %-8s %-18s answers equal to final_predictions.csv: %d / %d; answered True %d" % (t, v, same, len(ids), sum(ans)))
     server_features.extract = real
-    print("check", "OK" if ok1 and ok2 else "FAIL")
+    nt, nw, hits = leak_scan(ZIP); ok3 = not hits
+    print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
+        len(FILES), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+    print("check", "OK" if ok1 and ok2 and ok3 else "FAIL")
     shutil.rmtree(d, ignore_errors=True)
 
 
 if __name__ == "__main__":
-    {"pack": pack, "check": check, "featcode": copy_featcode}[sys.argv[1]]()
+    {"pack": pack, "check": check, "featcode": copy_featcode}[sys.argv[1]](**dict(a.split("=", 1) for a in sys.argv[2:]))
