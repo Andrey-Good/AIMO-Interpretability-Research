@@ -1,0 +1,108 @@
+rows 49, strict 43 (N 12), problems 23; n_perm 40 nrep 3/2
+[A/A] features 1841 (+tm)
+[A/A] OUTER pooled: pooled AUC 0.552 per net {'qwen': 0.81, 'skywork': 0.41, 'olmo': 0.43, 'deepseek': 0.57} | acc half 0.56 {'qwen': 0.67, 'skywork': 0.42, 'olmo': 0.56, 'deepseek': 0.6} | inner CV mean 0.703 | kinds {'D50': 6, 'P': 2, 'D20': 3, 'D20+S2': 1, 'L8': 1, 'S1': 2, 'S2': 2, 'G': 1, 'L3': 1, 'L5': 2} (53s)
+      most chosen: [('sfa_R8_k1', 7), ('<unit D50>', 6), ('T: pq_words', 6), ('sfa_share_k1', 5), ('<unit D20>', 4), ('st_sp1_max_place_share', 3), ('share_op_eq', 2), ('p8_hd_n_visits', 2)]
+      grey_N49 0.658, grey_R49 0.651
+[A/A] OUTER net: pooled AUC 0.583 per net {'qwen': 0.78, 'skywork': 0.41, 'olmo': 0.5, 'deepseek': 0.67} | acc half 0.60 {'qwen': 0.67, 'skywork': 0.58, 'olmo': 0.56, 'deepseek': 0.6} | inner CV mean 0.908 | kinds {'S1': 19, 'D20+S2': 1, 'D50': 7, 'X+S2': 1, 'S5': 1, 'X': 4, 'D20': 3, 'S8': 2, 'S2': 1, 'X+D20': 2, 'DL2': 1, 'L8': 1} (60s)
+      most chosen: [('<unit D50>', 7), ('<unit X>', 7), ('<unit D20>', 6), ('A36_Rwin_w8', 2), ('A36_R_w128', 2), ('km4n_wid_mean_o0', 1), ('km2_in_o5', 1), ('km4_wid_mean_o0', 1)]
+[A/A] final refit pooled   S1 inner CV 0.697 columns ['T: pq_words'] units [] lr False
+[A/A] final refit qwen     S1 inner CV 1.000 columns ['km4n_wid_mean_o4'] units [] lr False
+[A/A] final refit skywork  D20+S2 inner CV 0.833 columns ['st_sp1_R8_in', 'km3_in_o0'] units ['D20'] lr False
+[A/A] final refit olmo     X+D20 inner CV 0.750 columns [] units ['X', 'D20'] lr False
+[A/A] final refit deepseek X+D20 inner CV 1.000 columns [] units ['X', 'D20'] lr False
+[A/A] NULL pooled-model pooled      obs 0.552 | null 0.497 +- 0.125 (95% 0.694) p = 0.366
+[A/A] NULL pooled-model qwen        obs 0.812 | null 0.471 +- 0.206 (95% 0.723) p = 0.073
+[A/A] NULL pooled-model skywork     obs 0.407 | null 0.507 +- 0.197 (95% 0.783) p = 0.707
+[A/A] NULL pooled-model olmo        obs 0.429 | null 0.485 +- 0.292 (95% 0.929) p = 0.585
+[A/A] NULL pooled-model deepseek    obs 0.571 | null 0.511 +- 0.219 (95% 0.857) p = 0.415
+[A/A] NULL net-models pooled        obs 0.583 | null 0.486 +- 0.102 (95% 0.644) p = 0.171
+[A/A] NULL net-model qwen           obs 0.781 | null 0.541 +- 0.207 (95% 0.817) p = 0.146
+[A/A] NULL net-model skywork        obs 0.407 | null 0.472 +- 0.239 (95% 0.928) p = 0.610
+[A/A] NULL net-model olmo           obs 0.500 | null 0.471 +- 0.272 (95% 0.861) p = 0.463
+[A/A] NULL net-model deepseek       obs 0.667 | null 0.442 +- 0.226 (95% 0.812) p = 0.195
+[A/A] null: 40 permutations of the whole nested pipeline (166s)
+[A/B] features 1841 (+tm)
+[A/B] OUTER pooled: pooled AUC 0.837 per net {'qwen': 0.84, 'skywork': 0.74, 'olmo': 0.86, 'deepseek': 1.0} | acc half 0.70 {'qwen': 0.67, 'skywork': 0.58, 'olmo': 0.78, 'deepseek': 0.8} | inner CV mean 0.880 | kinds {'S2': 1, 'L3': 1, 'T0': 16, 'S1': 1, 'P': 1, 'tm+D20': 1} (281s)
+      most chosen: [('share_op_pm', 4), ('km4_dist_max_o2', 1), ('p32_hd_tr_old_per1k', 1), ('C36_RR_q0.2', 1), ('mode_at_moment', 1), ('<unit D20>', 1)]
+      grey_N49 0.739, grey_R49 0.736
+[A/B] OUTER net: pooled AUC 0.833 per net {'qwen': 0.84, 'skywork': 0.85, 'olmo': 0.71, 'deepseek': 1.0} | acc half 0.65 {'qwen': 0.67, 'skywork': 0.58, 'olmo': 0.56, 'deepseek': 0.8} | inner CV mean 0.981 | kinds {'S1': 15, 'X+S2': 1, 'tm+D50': 1, 'T0': 16, 'tm+D20': 5, 'D20+S2': 1, 'tm+X+D20': 2, 'P': 1, 'S3': 1} (287s)
+      most chosen: [('<unit D20>', 8), ('<unit X>', 3), ('A36_Rwin_w128', 2), ('A36_Rwin_w32', 2), ('km6_r8c_wmean_o5', 1), ('st_sp1_R8_tr', 1), ('km4n_wid_max_o2', 1), ('<unit D50>', 1)]
+[A/B] final refit pooled   T0 inner CV 0.861 columns [] units [] lr False
+[A/B] final refit qwen     S1 inner CV 1.000 columns ['A36_R_w64'] units [] lr False
+[A/B] final refit skywork  tm+D20 inner CV 1.000 columns [] units ['D20'] lr False
+[A/B] final refit olmo     T0 inner CV 0.750 columns [] units [] lr False
+[A/B] final refit deepseek T0 inner CV 1.000 columns [] units [] lr False
+[A/B] NULL pooled-model pooled      obs 0.837 | null 0.464 +- 0.132 (95% 0.642) p = 0.024
+[A/B] NULL pooled-model qwen        obs 0.844 | null 0.448 +- 0.187 (95% 0.753) p = 0.049
+[A/B] NULL pooled-model skywork     obs 0.741 | null 0.431 +- 0.189 (95% 0.743) p = 0.098
+[A/B] NULL pooled-model olmo        obs 0.857 | null 0.541 +- 0.252 (95% 0.929) p = 0.146
+[A/B] NULL pooled-model deepseek    obs 1.000 | null 0.467 +- 0.197 (95% 0.715) p = 0.024
+[A/B] NULL net-models pooled        obs 0.833 | null 0.499 +- 0.122 (95% 0.662) p = 0.024
+[A/B] NULL net-model qwen           obs 0.844 | null 0.483 +- 0.222 (95% 0.784) p = 0.073
+[A/B] NULL net-model skywork        obs 0.852 | null 0.510 +- 0.205 (95% 0.854) p = 0.098
+[A/B] NULL net-model olmo           obs 0.714 | null 0.546 +- 0.251 (95% 0.932) p = 0.415
+[A/B] NULL net-model deepseek       obs 1.000 | null 0.461 +- 0.216 (95% 0.762) p = 0.049
+[A/B] null: 40 permutations of the whole nested pipeline (162s)
+[B/A] features 1861 (+tm)
+[B/A] OUTER pooled: pooled AUC 0.551 per net {'qwen': 0.75, 'skywork': 0.41, 'olmo': 0.5, 'deepseek': 0.33} | acc half 0.49 {'qwen': 0.67, 'skywork': 0.42, 'olmo': 0.44, 'deepseek': 0.4} | inner CV mean 0.676 | kinds {'DL2': 9, 'G': 4, 'S2': 1, 'L5': 1, 'P': 2, 'L8': 1, 'D50': 1, 'S1': 2} (508s)
+      most chosen: [('<unit DL2>', 9), ('T: pq_words', 9), ('sfa_R8_k1', 3), ('sfa_share_k1', 3), ('p32_rqa5_Lmax_rel', 3), ('share_op_eq', 3), ('share_op_pm', 2), ('sfa_share_k3', 2)]
+      grey_N49 0.568, grey_R49 0.541
+[B/A] OUTER net: pooled AUC 0.593 per net {'qwen': 0.88, 'skywork': 0.81, 'olmo': 0.43, 'deepseek': 0.38} | acc half 0.56 {'qwen': 0.67, 'skywork': 0.58, 'olmo': 0.56, 'deepseek': 0.4} | inner CV mean 0.918 | kinds {'S1': 17, 'D20+S2': 2, 'D50': 6, 'X+D20': 2, 'S5': 2, 'S8': 2, 'X': 5, 'S3': 1, 'L8': 1, 'S2': 2, 'DL1': 1, 'X+S2': 1, 'D20': 1} (515s)
+      most chosen: [('<unit X>', 8), ('<unit D50>', 6), ('<unit D20>', 5), ('verbal_run_max_share', 4), ('A36_R_w8', 2), ('st_sp_tr_tok', 2), ('A36_Rwin_w64', 2), ('A36_Rwin_w256', 2)]
+[B/A] final refit pooled   DL2 inner CV 0.579 columns [] units ['DL2'] lr False
+[B/A] final refit qwen     S1 inner CV 1.000 columns ['A36_R_w32'] units [] lr False
+[B/A] final refit skywork  D20+S2 inner CV 0.833 columns ['km3_in_o2', 'km3_in_o3'] units ['D20'] lr False
+[B/A] final refit olmo     X inner CV 0.625 columns [] units ['X'] lr False
+[B/A] final refit deepseek L5 inner CV 1.000 columns ['C36_DET_q0.05', 'Cp36_LAM_q0.05', 'km2_wid_cv_o3', 'km2_wid_cv_o4', 'K12_cycle_count'] units [] lr True
+[B/A] NULL pooled-model pooled      obs 0.551 | null 0.491 +- 0.122 (95% 0.690) p = 0.323
+[B/A] NULL pooled-model qwen        obs 0.750 | null 0.470 +- 0.198 (95% 0.816) p = 0.161
+[B/A] NULL pooled-model skywork     obs 0.407 | null 0.495 +- 0.215 (95% 0.852) p = 0.677
+[B/A] NULL pooled-model olmo        obs 0.500 | null 0.452 +- 0.242 (95% 0.841) p = 0.419
+[B/A] NULL pooled-model deepseek    obs 0.333 | null 0.513 +- 0.244 (95% 0.979) p = 0.774
+[B/A] NULL net-models pooled        obs 0.593 | null 0.488 +- 0.102 (95% 0.631) p = 0.194
+[B/A] NULL net-model qwen           obs 0.875 | null 0.510 +- 0.212 (95% 0.875) p = 0.161
+[B/A] NULL net-model skywork        obs 0.815 | null 0.510 +- 0.235 (95% 0.872) p = 0.161
+[B/A] NULL net-model olmo           obs 0.429 | null 0.443 +- 0.244 (95% 0.857) p = 0.548
+[B/A] NULL net-model deepseek       obs 0.381 | null 0.462 +- 0.231 (95% 0.810) p = 0.613
+[B/A] null: 30 permutations of the whole nested pipeline (125s)
+[B/B] features 1861 (+tm)
+[B/B] OUTER pooled: pooled AUC 0.825 per net {'qwen': 0.84, 'skywork': 0.74, 'olmo': 0.86, 'deepseek': 1.0} | acc half 0.70 {'qwen': 0.67, 'skywork': 0.58, 'olmo': 0.78, 'deepseek': 0.8} | inner CV mean 0.877 | kinds {'tm+D20': 2, 'T0': 17, 'tm+D50': 1, 'tm+DL2': 1} (694s)
+      most chosen: [('<unit D20>', 2), ('<unit D50>', 1), ('<unit DL2>', 1)]
+      grey_N49 0.683, grey_R49 0.810
+[B/B] OUTER net: pooled AUC 0.813 per net {'qwen': 0.88, 'skywork': 0.59, 'olmo': 0.64, 'deepseek': 1.0} | acc half 0.60 {'qwen': 0.67, 'skywork': 0.42, 'olmo': 0.56, 'deepseek': 0.8} | inner CV mean 0.979 | kinds {'S1': 15, 'X+S2': 1, 'tm+D50': 1, 'T0': 17, 'tm+D20': 5, 'D20+S2': 1, 'tm+X': 1, 'P': 1, 'S3': 1} (701s)
+      most chosen: [('<unit D20>', 6), ('A36_Rwin_w16', 2), ('<unit X>', 2), ('p8_sp1_radius_visit_rel', 2), ('km8_r8c_min_o6', 1), ('A36_Rwin_w128', 1), ('<unit D50>', 1), ('R8_dec6', 1)]
+[B/B] final refit pooled   T0 inner CV 0.861 columns [] units [] lr False
+[B/B] final refit qwen     S1 inner CV 1.000 columns ['A36_Rwin_w128'] units [] lr False
+[B/B] final refit skywork  tm+D20 inner CV 1.000 columns [] units ['D20'] lr False
+[B/B] final refit olmo     T0 inner CV 0.750 columns [] units [] lr False
+[B/B] final refit deepseek T0 inner CV 1.000 columns [] units [] lr False
+[B/B] NULL pooled-model pooled      obs 0.825 | null 0.493 +- 0.139 (95% 0.730) p = 0.032
+[B/B] NULL pooled-model qwen        obs 0.844 | null 0.481 +- 0.225 (95% 0.759) p = 0.065
+[B/B] NULL pooled-model skywork     obs 0.741 | null 0.467 +- 0.219 (95% 0.835) p = 0.194
+[B/B] NULL pooled-model olmo        obs 0.857 | null 0.582 +- 0.286 (95% 0.929) p = 0.258
+[B/B] NULL pooled-model deepseek    obs 1.000 | null 0.468 +- 0.227 (95% 0.862) p = 0.065
+[B/B] NULL net-models pooled        obs 0.813 | null 0.505 +- 0.106 (95% 0.645) p = 0.032
+[B/B] NULL net-model qwen           obs 0.875 | null 0.491 +- 0.220 (95% 0.861) p = 0.097
+[B/B] NULL net-model skywork        obs 0.593 | null 0.501 +- 0.208 (95% 0.761) p = 0.484
+[B/B] NULL net-model olmo           obs 0.643 | null 0.568 +- 0.258 (95% 0.929) p = 0.548
+[B/B] NULL net-model deepseek       obs 1.000 | null 0.495 +- 0.207 (95% 0.775) p = 0.065
+[B/B] null: 30 permutations of the whole nested pipeline (124s)
+[config A] cycB_net       AUC 0.833 per net {'qwen': 0.84, 'skywork': 0.85, 'olmo': 0.71, 'deepseek': 1.0} acc 0.65 | CI 0.65-0.96 vs tm512 -0.035 [-0.15, +0.07]
+[config A] cycB_pooled    AUC 0.837 per net {'qwen': 0.84, 'skywork': 0.74, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.67-0.96 vs tm512 -0.031 [-0.09, +0.02]
+[config A] cycA_net       AUC 0.583 per net {'qwen': 0.78, 'skywork': 0.41, 'olmo': 0.5, 'deepseek': 0.67} acc 0.60 | CI 0.39-0.77 vs tm512 -0.276 [-0.53, +0.01]
+[config A] cycA_pooled    AUC 0.552 per net {'qwen': 0.81, 'skywork': 0.41, 'olmo': 0.43, 'deepseek': 0.57} acc 0.56 | CI 0.37-0.77 vs tm512 -0.297 [-0.54, +0.00]
+[config A] e46            AUC 0.675 per net {'qwen': 0.59, 'skywork': 0.63, 'olmo': 1.0, 'deepseek': 0.67} acc 0.60 | CI 0.45-0.95 vs tm512 -0.174 [-0.44, +0.14]
+[config A] tm512          AUC 0.867 per net {'qwen': 0.84, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.70-0.98 vs tm512 +0.000 [+0.00, +0.00]
+[config A] tm2048         AUC 0.879 per net {'qwen': 0.81, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.74 | CI 0.68-1.00 vs tm512 +0.008 [-0.08, +0.08]
+[config A] e46+tm512      AUC 0.816 per net {'qwen': 0.78, 'skywork': 0.74, 'olmo': 0.93, 'deepseek': 0.86} acc 0.70 | CI 0.63-0.99 vs tm512 -0.037 [-0.21, +0.18]
+[config A] e46+tm2048     AUC 0.875 per net {'qwen': 0.78, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.74-0.99 vs tm512 +0.017 [-0.08, +0.18]
+[config B] cycB_net       AUC 0.813 per net {'qwen': 0.88, 'skywork': 0.59, 'olmo': 0.64, 'deepseek': 1.0} acc 0.60 | CI 0.63-0.95 vs tm512 -0.053 [-0.14, +0.02]
+[config B] cycB_pooled    AUC 0.825 per net {'qwen': 0.84, 'skywork': 0.74, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.64-0.96 vs tm512 -0.042 [-0.10, -0.00]
+[config B] cycA_net       AUC 0.593 per net {'qwen': 0.88, 'skywork': 0.81, 'olmo': 0.43, 'deepseek': 0.38} acc 0.56 | CI 0.39-0.79 vs tm512 -0.269 [-0.48, -0.05]
+[config B] cycA_pooled    AUC 0.551 per net {'qwen': 0.75, 'skywork': 0.41, 'olmo': 0.5, 'deepseek': 0.33} acc 0.49 | CI 0.32-0.79 vs tm512 -0.312 [-0.57, -0.02]
+[config B] e46            AUC 0.656 per net {'qwen': 0.59, 'skywork': 0.63, 'olmo': 1.0, 'deepseek': 0.48} acc 0.56 | CI 0.43-0.92 vs tm512 -0.198 [-0.46, +0.13]
+[config B] tm512          AUC 0.867 per net {'qwen': 0.84, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.69-0.98 vs tm512 +0.000 [+0.00, +0.00]
+[config B] tm2048         AUC 0.879 per net {'qwen': 0.81, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.74 | CI 0.67-1.00 vs tm512 +0.009 [-0.07, +0.08]
+[config B] e46+tm512      AUC 0.809 per net {'qwen': 0.78, 'skywork': 0.74, 'olmo': 0.93, 'deepseek': 0.81} acc 0.70 | CI 0.62-0.98 vs tm512 -0.048 [-0.23, +0.18]
+[config B] e46+tm2048     AUC 0.863 per net {'qwen': 0.78, 'skywork': 0.81, 'olmo': 0.86, 'deepseek': 1.0} acc 0.70 | CI 0.73-0.98 vs tm512 +0.001 [-0.11, +0.17]
+done 828s
