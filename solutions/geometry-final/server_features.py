@@ -26,6 +26,7 @@ EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
 MAX_NEW = 100000
 POST = 25.0                         # seconds kept after a problem's generation for its teacher-forced pass and feature scripts
+TM_S = 20.0                         # v9: seconds kept (before POST) for the teammate's score on the first 2048 generated tokens (tm2048.py)
 LOOKUP = 0                          # prompt lookup off: on the server (v3, 01.11) it was slower than plain sampling (Skywork 35-50 vs 68 tok/s, DeepSeek 34-37), and Olmo's sliding-window cache cannot be rolled back
 
 
@@ -161,9 +162,11 @@ def _states(model, layer, seq):
     return x.view(torch.int16).cpu().numpy().view(np.uint16)
 
 
-def extract(net, model_id, problems, variants, deadline):
+def extract(net, model_id, problems, variants, deadline, tm_k=0):
     """variants: {"full": (columns, corpus dir), K: (columns, corpus dir) for the prefix models} ->
-    per problem (the variant its features were computed for, or None; {column: value})"""
+    per problem (the variant its features were computed for, or None; {column: value}). tm_k > 0 (v9): the teammate's perturbation score on
+    the first tm_k generated tokens is computed right after the generation, on the loaded model, and returned as the extra entry "_tm2048"
+    (nan when it failed), also for a problem without features"""
     n = len(problems); res = [(None, {})] * n; t_start = time.monotonic()
     if deadline - t_start < POST + 30:
         _log(net=net, skipped="time", left=round(deadline - t_start)); return res
@@ -190,16 +193,26 @@ def extract(net, model_id, problems, variants, deadline):
         for k in range(n):                                       # one problem per call on the server; equal parts otherwise
             end = time.monotonic() + (deadline - time.monotonic()) / (n - k)
             try:
-                gen, done = _generate(model, net, P[k], end - POST, max_new)
+                gen, done = _generate(model, net, P[k], end - POST - (TM_S if tm_k else 0.0), max_new)
             except torch.OutOfMemoryError:
                 _log(net=net, failed="cuda_oom"); gc.collect(); torch.cuda.empty_cache(); continue
-            t_gen = time.monotonic()
+            t_gen = time.monotonic(); extra = {}
+            if tm_k:
+                try:
+                    import tm2048
+                    gc.collect(); torch.cuda.empty_cache()
+                    tmv, info = tm2048.tm_score(net, model_id, model, tk, problems[k] if isinstance(problems[k], str) else "", P[k], gen,
+                                                deadline=end - POST, k=tm_k)
+                    extra = {"_tm2048": tmv}; _log(net=net, tm2048=None if tmv != tmv else round(tmv, 2), **info)
+                except Exception as error:
+                    extra = {"_tm2048": float("nan")}; _log(net=net, tm2048_failed=type(error).__name__, error=str(error)[:160])
+                    gc.collect(); torch.cuda.empty_cache()
             if done and "full" in variants:
                 var = "full"
             else:                   # the longest K reached; a reasoning that ended before every K: the smallest K, whole (as in training)
                 var = max([K for K in ks if len(gen) >= K], default=min(ks) if (done and ks) else None)
             if var is None:
-                _log(net=net, no_variant=len(gen)); continue
+                res[k] = (None, extra); _log(net=net, no_variant=len(gen)); continue
             body = gen if var == "full" else gen[:var]
             seq = P[k] + body; columns, corpus = variants[var]
             trace = dict(task_id="p%03d" % k, problem=problems[k], ids=np.array(seq, np.int32),
@@ -207,7 +220,7 @@ def extract(net, model_id, problems, variants, deadline):
                          generated_text=tk.decode(body, skip_special_tokens=False))
             r = featpipe.features(net, [trace], columns, corpus, tj, logits_fn, os.path.join(work, "p%03d" % k), jobs=32, device="cuda",
                                   deadline=deadline - 10, log=_log)
-            res[k] = (var, {c: r[c][0] for c in columns})
+            res[k] = (var, {c: r[c][0] for c in columns} | extra)
             _log(net=net, variant=var, features_s=round(time.monotonic() - t_gen, 1))
     except Exception as error:
         _log(net=net, failed=True, error_type=type(error).__name__, error=str(error)[:200])

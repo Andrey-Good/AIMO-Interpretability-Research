@@ -31,8 +31,32 @@ FEATCODE = ["build_table.py", "new_feats04.py", "shape05.py", "text_units07.py",
 CORPUS = {"deepseek": ["stats.npz", "types6.npy"]}
 CORPUS.update({t: ["stats.npz", "types6.npy", "calib.json", "axes.npz", "km.npz", "columns.json"] for t in ("olmo", "skywork", "qwen")})
 FILES = (["solution.py", "aimo_final.py", "server_features.py", "featpipe.py", "olmo_prompt.json", "small.txt"] + ["artifacts/final_%s.pkl" % t for t in NETS]
-         + ["tm/__init__.py", "tm/head.py", "tm/transport.py", "artifacts/tm_head.json"]       # the teammate's perturbation score (v8)
+         + ["tm/__init__.py", "tm/head.py", "tm/transport.py", "artifacts/tm_head.json"]       # the teammate's perturbation rules and constants (v8)
+         + ["tm2048.py", "artifacts/tm2048_norm.json"]             # v9: his score on the first 2048 tokens of our trace and its per-network standardization
          + ["featcode/" + os.path.basename(f) for f in FEATCODE] + ["corpus/%s/%s" % (t, f) for t in NETS for f in CORPUS[t]])
+
+
+PERT = r"A:\Datasets\AIMO\lastlayer\%s-pert\pert47.csv"
+
+
+def pert_tm2048(t):
+    """{task id: p47_tm_k2048} of the exp 47 table of network t (finite values only)"""
+    out = {}
+    for r in csv.DictReader(open(PERT % t, encoding="utf-8")):
+        try:
+            v = float(r["p47_tm_k2048"])
+        except ValueError:
+            continue
+        if np.isfinite(v):
+            out[r["task_id"]] = v
+    return out
+
+
+def write_tm_norm():
+    """artifacts/tm2048_norm.json: mean and sd (ddof 0) of p47_tm_k2048 over the network's training tasks of the exp 47 table"""
+    norm = {t: {"mean": float(np.mean(list(v.values()))), "sd": float(np.std(list(v.values()))), "n": len(v)} for t in NETS for v in [pert_tm2048(t)]}
+    json.dump(norm | {"source": "exp 47 pert47.csv, column p47_tm_k2048 (higher = more robust)"}, open(os.path.join(SOL, "artifacts", "tm2048_norm.json"), "w"), indent=1)
+    return norm
 
 
 def copy_featcode():
@@ -41,7 +65,7 @@ def copy_featcode():
         shutil.copy(os.path.join(HERE, f), os.path.join(SOL, "featcode", os.path.basename(f)))
 
 
-def zip_of(skywork=None, scale=None, v=None):
+def zip_of(skywork=None, scale=None, v=None):          # scale "t2048": v9, the teammate's score on 2048 tokens combined with the prefix model (flag share .45)
     if skywork is None and scale is None and v is None:
         return ZIP
     return os.path.join(ROOT, "dist", "geometry-final%s%s%s.zip" % ("" if skywork is None else "-" + skywork, "" if scale is None else "-x" + scale,
@@ -122,7 +146,8 @@ def put_prefix(ks):
 
 def pack(skywork=None, scale=None, v=None, cases=None, ks=None, q=None):
     pk = prefix_map(ks)
-    os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
+    os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode(); write_tm_norm()
+    tmk = int(scale[1:]) if scale and scale[0] == "t" else 0; flag = 0.45 if tmk else None
     if ks is not None:
         put_prefix(ks)
     shutil.rmtree(os.path.join(SOL, "vendor"), ignore_errors=True)
@@ -136,10 +161,12 @@ def pack(skywork=None, scale=None, v=None, cases=None, ks=None, q=None):
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in base_files(pk) + extra_files():
             z.write(source(f, skywork), f)
-        if scale is not None and scale[0] in "foc":          # o<share>: the cuts of f<share> as the first case's reference, then the online cut
+        if scale is not None and scale[0] in "foct":          # o<share>: the cuts of f<share> as the first case's reference, then the online cut
             # c<share>: as o<share> plus "combine": true (v8: our online score combined with the teammate's perturbation score)
-            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork, pk),
-                                                     "online": scale[0] in "oc"} | ({"combine": True} if scale[0] == "c" else {}) | ({"prefix_k": pk} if pk else {})
+            fs = flag or float(scale[1:])
+            z.writestr("threshold.json", json.dumps({"flag_share": fs, "cut": cuts(fs, skywork, pk),
+                                                     "online": scale[0] in "oct"} | ({"combine": True} if scale[0] in "ct" else {})
+                                                    | ({"tm_k": tmk} if tmk else {}) | ({"prefix_k": pk} if pk else {})
                                                     | ({} if q is None else {"online_q": float(q)}), indent=1))
         elif scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
@@ -195,39 +222,12 @@ def leak_scan(zp, width=25):
     return len(T), len(win), hits
 
 
-def check_combine(solution, server_features, d, tables):
-    """(4) the combination rule of v8 on synthetic numbers, then are_robust with a stubbed teammate's score on one-task cases"""
-    nan = float("nan"); ok = True
-    # c = .5 (-tm) + .5 (u - ref) <= 0 -> robust; tm nan -> u <= ref; u missing -> tm > 0; both missing -> None
-    rules = [((1.0, 0.0, 0.0), True), ((-1.0, 0.0, 0.0), False), ((0.0, 0.0, 0.0), True),               # tm alone decides when u = ref
-             ((0.0, 1.0, 0.0), False), ((0.0, -1.0, 0.0), True), ((0.0, 0.5, 0.5), True),             # u alone when tm = 0
-             ((1.0, 0.9, 0.0), True), ((-1.0, -0.9, 0.0), False), ((0.5, 1.5, 0.0), False), ((2.0, 1.5, 0.0), True),   # sum of the two parts
-             ((nan, 0.3, 0.5), True), ((nan, 0.7, 0.5), False), ((nan, -9.0, 0.5), True),                         # tm missing: u <= ref
-             ((float("inf"), 0.7, 0.5), False), ((float("inf"), 0.3, 0.5), True),                                 # an infinite tm is missing
-             ((0.4, nan, 0.0), True), ((-0.4, nan, 0.0), False), ((0.0, None, 0.0), False), ((nan, nan, 0.0), None)]
-    bad = [(a, want, solution.decide(*a)) for a, want in rules if solution.decide(*a) is not want]
-    print("(4) decide(): %d synthetic cases, wrong %d %s" % (len(rules), len(bad), bad)); ok &= not bad
-    t = "olmo"; ids, raw = tables[t]; pos = {x: j for j, x in enumerate(ids)}; mid = {v: k for k, v in solution.NETS.items()}[t]
-    server_features.extract = lambda net, mid_, probs, variants, dl: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]}) for p in probs]
-    sub = ids[:40]; real_tm = solution._tm_score; solution.BUDGET.update(total_s=1e9); got = {}
-    for name, f in (("tm=+9", lambda *a: 9.0), ("tm=-9", lambda *a: -9.0), ("tm=nan", lambda *a: nan)):
-        solution._tm_score = f; solution.CLOCK = os.path.join(d, "clock_c_%s.json" % name)
-        got[name] = [solution.are_robust(mid, "default", [i])[0] for i in sub]
-    solution._tm_score = real_tm
-    # a tm of +-9 outweighs any u in the history of one network (u ~ N(0,1)): all True / all False; nan = the online rule (about half True)
-    good = all(got["tm=+9"][2:]) and not any(got["tm=-9"][2:]) and 5 <= sum(got["tm=nan"]) <= 35
-    print("    are_robust, %d one-task cases with a stubbed teammate's score: tm=+9 True %d, tm=-9 True %d, tm=nan True %d -> %s" % (
-        len(sub), sum(got["tm=+9"]), sum(got["tm=-9"]), sum(got["tm=nan"]), "OK" if good else "FAIL")); ok &= good
-    return ok
-
-
 def check_prefix(ZIP, d, pk, scale, cases, ok1, solution, server_features):
     """check (2) and (4) for prefix-only submissions: the tables of the full-trace models do not apply to the cut traces, so the raw columns
     are drawn from the training reference values stored in each prefix model's inputs (independently per column, seed 0); are_robust must
     equal P <= the packed cut for every network; no full-trace model may be loaded"""
     ok2 = True; rng = np.random.default_rng(0); nan = float("nan"); real = server_features.extract; samples = {}
     assert solution._PK == pk and not any(os.path.exists(os.path.join(d, "artifacts", "final_%s.pkl" % t)) for t in NETS)
-    solution._tm_score = lambda *a: nan
     for t in NETS:
         names = solution._variants(t); assert list(names) == [pk[t]], names
         m = solution._model(names[pk[t]]); ref = {}
@@ -235,18 +235,18 @@ def check_prefix(ZIP, d, pk, scale, cases, ok1, solution, server_features):
             for c, r in zip(inp.cols, inp.ref):
                 ref.setdefault(c, r)
         n = 200; raw = {c: ref[c][rng.integers(0, len(ref[c]), n)] for c in m.raw_columns()}; samples[t] = raw
-        server_features.extract = lambda net, mid, probs, variants, dl, raw=raw, K=pk[t]: [(K, {c: raw[c][int(p)] for c in variants[K][0]}) for p in probs]
+        server_features.extract = lambda net, mid, probs, variants, dl, tm_k=0, raw=raw, K=pk[t]: [(K, {c: raw[c][int(p)] for c in variants[K][0]}) for p in probs]
         solution.BUDGET.update(total_s=1e9); solution.CLOCK = os.path.join(d, "clock_%s.json" % t)
         mid = {v: k for k, v in solution.NETS.items()}[t]; cut = solution._CUT[names[pk[t]]]
         ans = solution.are_robust(mid, "default", [str(i) for i in range(n)])
-        want = list(m.proba(raw) <= cut); same = sum(a == b for a, b in zip(ans, want)); ok2 &= same == n and solution._COMBINE == (scale[0] == "c")
+        want = list(m.proba(raw) <= cut); same = sum(a == b for a, b in zip(ans, want)); ok2 &= same == n and solution._COMBINE == (scale[0] in "ct")
         print("(2) %-8s prefix K=%-5d %-12s answers equal to P <= cut %.4f: %d / %d; answered True %d; z mean %.2f sd %.2f" % (
             t, pk[t], m.version, cut, same, n, sum(ans), m.z(raw).mean(), m.z(raw).std()))
         solution.CLOCK = os.path.join(d, "clock_%s_run.json" % t)
         on = [solution.are_robust(mid, "default", [str(i)])[0] for i in range(40)]
         print("    online, 40 one-task cases in a row: answered True %d" % sum(on))
     server_features.extract = real
-    ok4 = check_combine_prefix(solution, server_features, d, pk, samples) if scale[0] == "c" else True
+    ok4 = check_tm2048(solution, server_features, d, pk) if scale[0] == "t" else True
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
         len(files_of(scale, cases, pk)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
@@ -254,24 +254,67 @@ def check_prefix(ZIP, d, pk, scale, cases, ok1, solution, server_features):
     shutil.rmtree(d, ignore_errors=True)
 
 
-def check_combine_prefix(solution, server_features, d, pk, samples):
-    """(4) the combination rule on synthetic numbers, then are_robust with a stubbed teammate's score on the Olmo prefix model's drawn columns"""
-    nan = float("nan"); t = "olmo"; raw = samples[t]; mid = {v: k for k, v in solution.NETS.items()}[t]
-    server_features.extract = lambda net, mid_, probs, variants, dl: [(pk[t], {c: raw[c][int(p)] for c in variants[pk[t]][0]}) for p in probs]
-    ok, got = True, {}; real_tm = solution._tm_score; solution.BUDGET.update(total_s=1e9)
-    rules = [((1.0, 0.0, 0.0), True), ((-1.0, 0.0, 0.0), False), ((0.0, 0.0, 0.0), True), ((0.0, 1.0, 0.0), False), ((0.0, -1.0, 0.0), True),
-             ((0.0, 0.5, 0.5), True), ((1.0, 0.9, 0.0), True), ((-1.0, -0.9, 0.0), False), ((0.5, 1.5, 0.0), False), ((2.0, 1.5, 0.0), True),
-             ((nan, 0.3, 0.5), True), ((nan, 0.7, 0.5), False), ((float("inf"), 0.7, 0.5), False), ((float("inf"), 0.3, 0.5), True),
-             ((0.4, nan, 0.0), True), ((-0.4, nan, 0.0), False), ((0.0, None, 0.0), False), ((nan, nan, 0.0), None)]
-    bad = [(a, want, solution.decide(*a)) for a, want in rules if solution.decide(*a) is not want]
+def check_tm2048(solution, server_features, d, pk):
+    """(4) v9: the decision rule on synthetic numbers, the standardization file, then are_robust end to end on the stored training values:
+    for each network the tasks with a p47_tm_k2048 and a prefix-model P (record p_in_sample, K = pk) are served one after the other as one-task
+    cases of a fresh run; the stub of server_features.extract returns the stored raw tm (and dummy features), solution._u returns the u stored
+    for the task (u = sign(b) (logit P - a) / b, the inverse of the calibration); the answers must equal an independent re-implementation of
+    c = .5 (-tm_z) + .5 u <= the median of the network's earlier c (0 for the first case; with one earlier case the mean of it and the median of
+    all). The fallbacks (tm missing, features missing) are served from the same tasks"""
+    nan = float("nan"); ok = True; sig = lambda p: float(np.log(p / (1 - p)))
+    rules = [((1.0, 0.0, 0.0, 0.0), True), ((-1.0, 0.0, 0.0, 0.0), False), ((0.0, 0.0, 0.0, 0.0), True), ((0.0, 1.0, 0.0, 0.0), False),
+             ((0.0, -1.0, 0.0, 0.0), True), ((1.0, 0.9, 0.0, 0.0), True), ((-1.0, -0.9, 0.0, 0.0), False), ((0.5, 1.5, 0.0, 0.0), False),
+             ((2.0, 1.5, 0.0, 0.0), True), ((1.0, 0.0, -0.6, 0.0), False), ((1.0, 0.0, -0.4, 0.0), True),           # ref_c shifts the cut
+             ((nan, 0.3, 9.0, 0.5), True), ((nan, 0.7, 9.0, 0.5), False), ((float("inf"), 0.7, 9.0, 0.5), False),   # tm missing: u <= ref_u
+             ((0.4, nan, 9.0, 9.0), True), ((0.0, None, 9.0, 9.0), True), ((-0.4, nan, 9.0, 9.0), False), ((nan, nan, 0.0, 0.0), None)]
+    bad = [(a, want, solution.decide(*a)[0]) for a, want in rules if solution.decide(*a)[0] is not want]
     print("(4) decide(): %d synthetic cases, wrong %d %s" % (len(rules), len(bad), bad)); ok &= not bad
-    for name, f in (("tm=+9", lambda *a: 9.0), ("tm=-9", lambda *a: -9.0), ("tm=nan", lambda *a: nan)):
-        solution._tm_score = f; solution.CLOCK = os.path.join(d, "clock_c_%s.json" % name)
-        got[name] = [solution.are_robust(mid, "default", [str(i)])[0] for i in range(40)]
-    solution._tm_score = real_tm
-    good = all(got["tm=+9"][2:]) and not any(got["tm=-9"][2:]) and 5 <= sum(got["tm=nan"]) <= 35
-    print("    are_robust, 40 one-task cases with a stubbed teammate's score: tm=+9 True %d, tm=-9 True %d, tm=nan True %d -> %s" % (
-        sum(got["tm=+9"]), sum(got["tm=-9"]), sum(got["tm=nan"]), "OK" if good else "FAIL")); ok &= good
+    norm = json.load(open(os.path.join(d, "artifacts", "tm2048_norm.json")))
+    for t in NETS:
+        v = np.array(list(pert_tm2048(t).values())); okn = abs(norm[t]["mean"] - v.mean()) < 1e-9 and abs(norm[t]["sd"] - v.std()) < 1e-9 and norm[t]["n"] == len(v)
+        z = np.array([solution.tm_standardized(t, x) for x in v]); okn &= abs(z.mean()) < 1e-9 and abs(z.std() - 1) < 1e-9
+        ok &= okn; print("    tm2048_norm %-8s mean %.3f sd %.3f n %d: standardized mean %.1e sd %.4f -> %s" % (t, norm[t]["mean"], norm[t]["sd"], norm[t]["n"], z.mean(), z.std(), "OK" if okn else "FAIL"))
+    ok &= solution.tm_standardized("qwen", nan) != solution.tm_standardized("qwen", nan) and solution.tm_standardized("nope", 1.0) != solution.tm_standardized("nope", 1.0)
+    real_ex, real_u = server_features.extract, solution._u; solution.BUDGET.update(total_s=1e9)
+    for t in NETS:
+        mid = {v: k for k, v in solution.NETS.items()}[t]; name = solution._variants(t)[pk[t]]; m = solution._model(name)
+        rec = pickle.load(open(os.path.join(d, "artifacts", name + ".pkl"), "rb"))["record"]; P = dict(zip(rec["p_in_sample_task_ids"], rec["p_in_sample"]))
+        tm = pert_tm2048(t); ids = [i for i in P if i in tm]; a, b = m.calib; s = 1.0 if b >= 0 else -1.0
+        U = np.array([s * (sig(min(max(P[i], 1e-9), 1 - 1e-9)) - a) / b for i in ids]); TMZ = np.array([solution.tm_standardized(t, tm[i]) for i in ids])
+        C = 0.5 * (-TMZ) + 0.5 * U; u0 = s * (sig(solution._CUT[name]) - a) / b
+        cur = {}; cols = m.raw_columns()
+        server_features.extract = lambda net, mid_, probs, variants, dl, tm_k=0: [(pk[t], {c: float(probs[0]) for c in variants[pk[t]][0]} | cur) for _ in probs]
+        solution._u = lambda mm, raw, cut: (U[int(raw[cols[0]][0])], u0)
+        modes = {"both": (True, True), "tm missing": (False, True), "features missing": (True, False)}
+        for mode, (has_tm, has_u) in modes.items():
+            solution.CLOCK = os.path.join(d, "clock_%s_%s.json" % (t, mode.replace(" ", "_")))
+            ans = []; hc = []; hu = []
+            for j in range(len(ids)):
+                cur.clear(); cur["_tm2048"] = tm[ids[j]] if has_tm else nan
+                if has_u:
+                    server_features.extract = lambda net, mid_, probs, variants, dl, tm_k=0, j=j: [(pk[t], {c: float(j) for c in variants[pk[t]][0]} | cur)]
+                else:
+                    server_features.extract = lambda net, mid_, probs, variants, dl, tm_k=0: [(None, dict(cur))]
+                ans.append(solution.are_robust(mid, "default", [str(j)])[0])
+            want = []
+            for j in range(len(ids)):                            # independent re-implementation of the online rule (q = .5)
+                ref = lambda own, v0: float(np.median(own)) if len(own) >= 2 else (own[0] + float(np.median(own))) / 2 if own else v0
+                if has_tm and has_u:
+                    want.append(bool(C[j] <= ref(hc, 0.0))); hc.append(C[j]); hu.append(U[j])
+                elif has_u:
+                    want.append(bool(U[j] <= ref(hu, u0))); hu.append(U[j])
+                else:
+                    want.append(bool(TMZ[j] >= 0))
+            same = sum(x == y for x, y in zip(ans, want)); ok &= same == len(ids)
+            print("    %-8s K=%-5d %-17s %3d tasks: answers equal to the rule %d / %d; answered True %d" % (t, pk[t], mode, len(ids), same, len(ids), sum(ans)))
+        print("      training c: median %.2f, share c <= 0 %.2f; u mean %.2f sd %.2f; tm_z mean %.2f" % (np.median(C), (C <= 0).mean(), U.mean(), U.std(), TMZ.mean()))
+    server_features.extract, solution._u = real_ex, real_u
+    # time: the worst case of the public mix (qwen 5, skywork 3, olmo 3, deepseek 3) at the server speeds, every case generating its K tokens
+    speed = {"qwen": 67, "skywork": 74, "olmo": 47, "deepseek": 61}; mix = {"qwen": 5, "skywork": 3, "olmo": 3, "deepseek": 3}
+    est = {t: pk[t] / speed[t] + 60 + server_features.TM_S for t in NETS}; cap = {t: solution.SHARE[t] for t in NETS}
+    print("    time: per case at the server speeds (K tokens + 60 s load/features + %.0f s score): %s; shares %s; public mix 14 cases: expected %.0f s, "
+          "every share used %.0f s (14 x 10 s overhead included) vs the 4200 s limit" % (server_features.TM_S, {t: round(v) for t, v in est.items()}, cap,
+          sum(mix[t] * est[t] for t in NETS) + 140, sum(mix[t] * cap[t] for t in NETS) + 140))
     return ok
 
 
@@ -291,9 +334,8 @@ def check(skywork=None, scale=None, v=None, cases=None, q=None, ks=None):
         pred.setdefault(r["network"], {}).setdefault(r["version"], {})[r["task_id"]] = r["answer_is_robust"] == "True"
     ok2 = True
     real = server_features.extract
-    solution._tm_score = lambda *a: float("nan")          # no GPU here: the teammate's score is missing, answers = the online rule
     for t, (ids, raw) in table_raw().items():
-        server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][i] for c in variants["full"][0]})
+        server_features.extract = lambda net, mid, probs, variants, dl, tm_k=0, raw=raw: [("full", {c: raw[c][i] for c in variants["full"][0]})
                                                                                   for i in range(len(probs))]
         solution.BUDGET.update(total_s=1e9)              # the clock is checked by the smoke test, not here
         solution.CLOCK = os.path.join(d, "clock_%s.json" % t)   # a fresh run per network: the online cut is the training cut here
@@ -312,14 +354,12 @@ def check(skywork=None, scale=None, v=None, cases=None, q=None, ks=None):
         if scale is not None and scale[0] in "oc":       # one task per case as on the server: the online cut answers about half True
             solution.CLOCK = os.path.join(d, "clock_%s_run.json" % t); sub = ids[:40]
             pos = {x: j for j, x in enumerate(ids)}
-            server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]})
+            server_features.extract = lambda net, mid, probs, variants, dl, tm_k=0, raw=raw: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]})
                                                                                       for p in probs]
             on = [solution.are_robust(mid, "default", [i])[0] for i in sub]
             print("    online, %d one-task cases in a row: answered True %d" % (len(sub), sum(on)))
     server_features.extract = real
     ok4 = True
-    if scale is not None and scale[0] == "c":
-        ok4 = check_combine(solution, server_features, d, table_raw())
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
         len(files_of(scale, cases, pk)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))

@@ -16,12 +16,16 @@ Time (v3, 01.11): the server runs every case alone in a fresh process (Small Tra
 run's clock lives in a file of the temp directory named after the parent process (the ingestion): its first case writes the start,
 every case counts itself. A case gets the time left divided by the cases expected to be left (budget.json: total_s, cases; after the
 expected number, a quarter of the time left); with less than MIN_CASE seconds it answers at once, so that no case is skipped.
-v8 (threshold.json {"combine": true, "online": true}): before our generation the teammate's perturbation score tm (twirlz-17, aimo-whitebox:
-tm/, artifacts/tm_head.json; higher = more robust) is computed on the same model (~30 s) and the model is freed; the answer is robust when
-c = .5 (-tm) + .5 (u - ref) <= 0 with u our online score and ref its online reference (decide); tm missing -> the online rule alone,
-our features missing -> tm > 0."""
+v9 (threshold.json {"combine": true, "online": true, "tm_k": 2048}): the teammate's perturbation score (twirlz-17, aimo-whitebox: tm/,
+artifacts/tm_head.json) is computed by server_features.extract right after our generation, on the same loaded model, on the first 2048
+generated tokens of OUR sampled reasoning (tm2048.py = exp 47 p47_tm_k2048), standardized per network (artifacts/tm2048_norm.json: mean and
+sd over the training tasks) to tm_z (higher = more robust). Our part: the prefix model at K = 8192 (generation stops there), u = sign(b) z
+(higher = nonrobust). c = .5 (-tm_z) + .5 u; the answer is robust when c <= ref, the online reference = the median c of this network's
+earlier cases of the run (decide, _online_cut; the run's first case: 0 = the training median of c). tm missing -> u <= the online u reference;
+our features missing -> tm_z >= 0."""
 import hashlib
 import json
+import math
 import os
 import pickle
 import sys
@@ -39,17 +43,12 @@ NETS = {"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": "deepseek", "Qwen/Qwen3.5-4B": 
 BUDGET = {"total_s": 3700.0, "cases": 14}           # the server's job limit is 4200 s with a 180 s margin (log of 01.11; the FAQ says 3600)
 if os.path.exists(os.path.join(HERE, "budget.json")):
     BUDGET.update(json.load(open(os.path.join(HERE, "budget.json"))))
-# seconds per case by network (v4): Olmo samples at ~30 tok/s on the server against ~65 for the others (log of 01.11) and needs ~300 s to
-# reach K = 8192; the public mix (Qwen 5, Skywork 3, Olmo 3, DeepSeek 3 cases) then takes 3655 s
-# v8 (02.11): the teammate's perturbation score takes TM_S s per case (model load + 512 greedy tokens + the perturbed passes) outside the
-# generation share; shares reduced by that and by ~10 s of import/overhead per case: worst case (every share used) for the public mix
-# v8 prefix-only models (threshold.json "prefix_k"): generation stops at K = 12288 (qwen, skywork) / 8192 (olmo, deepseek) tokens; at the
-# server speeds qwen ~67, skywork ~74, olmo ~47, deepseek ~61 tok/s that is 183 / 166 / 174 / 134 s, plus ~60 s of model load, the
-# teacher-forced pass and features: shares 245 / 225 / 235 / 195 s. Public mix (qwen 5, skywork 3, olmo 3, deepseek 3), every share used:
-# 5 x 245 + 3 x 225 + 3 x 235 + 3 x 195 = 3190 s + 14 x (30 + 10) = 3750 s <= 3800 s (total_s 3700 + the margin of the 4200 s job limit)
-SHARE = {"qwen": 245.0, "skywork": 225.0, "deepseek": 195.0, "olmo": 235.0}
-TM_S = 30.0                                         # expected seconds of the teammate's score per case (to be measured on the server)
-TM_LEFT = 60.0                                      # the score is skipped when less than this of the case's share would be left after it
+# seconds per case by network (v9): the whole time of a case = import/overhead (~10 s, outside) + model load + generation to K = 8192 tokens
+# (or EOS) + the teammate's score on 2048 tokens (TM_S of server_features, ~10 forward passes of ~2.3k tokens) + the teacher-forced pass and features.
+# Server speeds qwen ~67, skywork ~74, olmo ~47, deepseek ~61 tok/s: 122 / 111 / 174 / 134 s of generation, plus ~60 s of load, pass and features
+# and 20 s for the score: 202 / 191 / 254 / 214 s. Shares (every share used) for the public mix (qwen 5, skywork 3, olmo 3, deepseek 3):
+# 5 x 235 + 3 x 215 + 3 x 270 + 3 x 230 = 3320 s + 14 x 10 = 3460 s <= 3800 s (the 4200 s job limit; total_s 3700 + the margin)
+SHARE = {"qwen": 235.0, "skywork": 215.0, "deepseek": 230.0, "olmo": 270.0}
 MIN_CASE = 75.0                                     # less than this left for a case -> answer without the model
 # v3 on the server: ppid 1 and a fresh temp directory per case (every case counted itself first: a fixed share total / cases), while
 # ~/.triton/cache lived from case to case. The clock goes to the home cache, named after this unpacked copy of the ZIP (its path and
@@ -67,9 +66,10 @@ _CUT = {}                                           # model name -> P(nonrobust)
 if os.path.exists(os.path.join(HERE, "threshold.json")):
     _t = json.load(open(os.path.join(HERE, "threshold.json")))
     _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {}); _ONLINE = bool(_t.get("online", False)); _Q = float(_t.get("online_q", 0.5))
-    _COMBINE = bool(_t.get("combine", False)); _PK = {n: int(k) for n, k in _t.get("prefix_k", {}).items()}
+    _COMBINE = bool(_t.get("combine", False)); _PK = {n: int(k) for n, k in _t.get("prefix_k", {}).items()}; _TMK = int(_t.get("tm_k", 0))
 else:
-    _ONLINE = False; _Q = 0.5; _COMBINE = False; _PK = {}
+    _ONLINE = False; _Q = 0.5; _COMBINE = False; _PK = {}; _TMK = 0
+_NORM = json.load(open(os.path.join(HERE, "artifacts", "tm2048_norm.json"))) if _TMK and os.path.exists(os.path.join(HERE, "artifacts", "tm2048_norm.json")) else {}
 # online cut (v5, 02.11): in v3 and v4 the server problems ran 2-3 times longer than the training traces (Qwen and DeepSeek no EOS by
 # 13-14.5k tokens against training medians of 7-8k; Olmo 7-12k against 4.5k) and the training cuts answered 12-13 of 14 cases False,
 # while the public test is half robust. With "online": the score u = sign(b) z (the model's standardized score towards nonrobust, ~N(0, 1)
@@ -103,16 +103,18 @@ def _clock():
 
 
 def _history():
+    """[[net, c or None, u or None]] of the run's earlier cases"""
     try:
         return json.load(open(CLOCK)).get("u", [])
     except Exception:
         return []
 
 
-def _remember(net, us):
+def _remember(net, c, u):
+    fin = lambda x: float(x) if x is not None and math.isfinite(x) else None
     try:
-        c = json.load(open(CLOCK)); c["u"] = c.get("u", []) + [[net, float(u)] for u in us]
-        tmp = CLOCK + ".%d" % os.getpid(); json.dump(c, open(tmp, "w")); os.replace(tmp, CLOCK)
+        h = json.load(open(CLOCK)); h["u"] = h.get("u", []) + [[net, fin(c), fin(u)]]
+        tmp = CLOCK + ".%d" % os.getpid(); json.dump(h, open(tmp, "w")); os.replace(tmp, CLOCK)
     except Exception:
         pass
 
@@ -131,46 +133,27 @@ def _online_cut(net, hist, u0):
     return float(np.quantile(own, _Q)) if len(own) >= 2 else (own[0] + ref) / 2 if own else ref
 
 
-def decide(tm, u, ref):
-    """v8 combination: tm = the teammate's score (higher = more robust; nan = missing), u = our score towards nonrobust, ref = the online
-    reference of u. c = .5 (-tm) + .5 (u - ref), robust when c <= 0; tm missing -> the online rule u <= ref; u missing -> tm > 0;
-    both missing -> None (the caller answers False)"""
-    import math
-    tm_ok = tm is not None and math.isfinite(tm); u_ok = u is not None and math.isfinite(u)
-    if tm_ok and u_ok:
-        return bool(0.5 * (-tm) + 0.5 * (u - ref) <= 0)
-    if u_ok:
-        return bool(u <= ref)
-    if tm_ok:
-        return bool(tm > 0)
-    return None
+def decide(tm_z, u, ref_c, ref_u):
+    """v9 combination: tm_z = the teammate's score on 2048 tokens, standardized (higher = more robust; nan = missing), u = our score towards
+    nonrobust, ref_c / ref_u = the online references of c / of u. c = .5 (-tm_z) + .5 u, robust when c <= ref_c; tm missing -> u <= ref_u;
+    u missing -> tm_z >= 0; both missing -> None (the caller answers False). -> (answer or None, c or None)"""
+    ok = lambda x: x is not None and math.isfinite(x)
+    if ok(tm_z) and ok(u):
+        c = 0.5 * (-tm_z) + 0.5 * u; return bool(c <= ref_c), c
+    if ok(u):
+        return bool(u <= ref_u), None
+    if ok(tm_z):
+        return bool(tm_z >= 0), None
+    return None, None
 
 
-def _tm_score(model_id, problem):
-    """The teammate's (twirlz-17, aimo-whitebox) perturbation score of one problem: his loader, Transport.measure(tokens 512, batch 32,
-    profile v1null), his head. The model and the CUDA memory are freed before returning. nan on any failure (or an infinite score)."""
-    import math
-    t0 = time.monotonic(); val = float("nan"); model = tok = meter = None
+def tm_standardized(net, tm):
+    """the raw score of tm2048.py -> (tm - mean) / sd of the network's training tasks (artifacts/tm2048_norm.json); nan when missing"""
     try:
-        from tm import head, transport
-        if model_id not in head.HEAD["models"]:
-            raise ValueError("unsupported model")
-        model, tok = head.load(model_id)
-        meter = transport.Transport(model, tok)
-        rec = meter.measure([problem], tokens=head.HEAD["tokens"], batch=head.HEAD["batch"], profile=head.HEAD["profile"])[0]
-        s = head.score(model_id, rec, meter.layers)
-        val = float(s) if math.isfinite(s) else float("nan")
-    except Exception as error:
-        _report(stage="tm", failed=True, error_type=type(error).__name__, error=str(error)[:200])
-    finally:
-        model = tok = meter = None
-        try:
-            import gc, torch
-            gc.collect(); torch.cuda.empty_cache()
-        except Exception:
-            pass
-    _report(stage="tm", seconds=round(time.monotonic() - t0, 1), tm=None if math.isnan(val) else round(val, 2))
-    return val
+        s = _NORM[net]; v = (float(tm) - s["mean"]) / s["sd"]
+        return v if math.isfinite(v) else float("nan")
+    except Exception:
+        return float("nan")
 
 
 def _model(name):
@@ -206,46 +189,40 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
     expected = BUDGET["cases"] - served
     net = NETS.get(model_id)
     fair = left / expected if expected >= 1 else left / 4          # with a working clock: never more than the fair part of what is left
-    tm_s = TM_S if _COMBINE else 0.0                                 # the teammate's score is outside the generation share
-    tot = {k: v + tm_s for k, v in SHARE.items()}
-    cap = min(tot.get(net, 245.0), fair * tot.get(net, 245.0) / (sum(tot.values()) / len(tot)))     # this case's whole time
-    share = cap - tm_s
+    share = min(SHARE.get(net, 245.0), fair * SHARE.get(net, 245.0) / (sum(SHARE.values()) / len(SHARE)))      # this case's whole time
     if net is None:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="unsupported_model")
         return out
-    if share < (TM_LEFT if _COMBINE else MIN_CASE):
+    if share < MIN_CASE:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="time", case=served + 1, left_s=round(left), share_s=round(share))
         return out
-    t_case = time.monotonic(); tm = float("nan")
-    if _COMBINE and len(problems) == 1:                               # one problem per call on the server; the model is freed inside
-        tm = _tm_score(model_id, problems[0])
-        share = min(share, cap - (time.monotonic() - t_case))
     try:
         names = _variants(net); models = {k: _model(v) for k, v in names.items()}
         corpus = os.path.join(HERE, "corpus", net)
         variants = {k: (m.raw_columns(), corpus if k == "full" else os.path.join(corpus, "k%d" % k)) for k, m in models.items()}
-        if share >= MIN_CASE:
-            res = server_features.extract(net, model_id, problems, variants, time.monotonic() + share)
-        else:                                                         # no time left for ours after the teammate's score
-            res = [(None, {})] * len(problems); _report(model_id=model_id, fallback="time_after_tm", share_s=round(share))
-        used = []; us = []; hist = _history() if _ONLINE else []
+        res = server_features.extract(net, model_id, problems, variants, time.monotonic() + share, tm_k=_TMK)
+        used = []; us = []; cs = []; tms = []; hist = _history() if _ONLINE else []
+        hc = [(n, c) for n, c, _ in hist if c is not None]; hu = [(n, u) for n, _, u in hist if u is not None]
         for i, (var, raw) in enumerate(res):
-            tmi = tm if i == 0 else float("nan")
+            tmz = tm_standardized(net, raw["_tm2048"]) if _TMK and "_tm2048" in raw else float("nan"); tms.append(tmz)
             if var is None:
-                d = decide(tmi, None, 0.0) if _COMBINE else None      # our features missing: the teammate's score alone
+                d = decide(tmz, None, 0.0, 0.0)[0] if _COMBINE else None      # our features missing: the teammate's score alone
                 out[i] = bool(d); used.append(None); continue
             m = models[var]; r1 = {c: [raw[c]] for c in m.raw_columns()}
             if _ONLINE:
-                u, u0 = _u(m, r1, _cut(names[var], m)); ref = _online_cut(net, hist, u0)
-                out[i] = decide(tmi, u, ref) if _COMBINE else u <= ref; us.append(u)
+                u, u0 = _u(m, r1, _cut(names[var], m))
+                if _COMBINE:
+                    d, c = decide(tmz, u, _online_cut(net, hc, 0.0), _online_cut(net, hu, u0)); out[i] = bool(d); cs.append(c)
+                else:
+                    out[i] = u <= _online_cut(net, hu, u0)
+                us.append(u); _remember(net, c if _COMBINE else None, u)
             else:
                 out[i] = bool(m.is_robust(r1, prior=_cut(names[var], m))[0])
             used.append(var)
-        if us:
-            _remember(net, us)
+        rd = lambda x: None if x is None or x != x else round(x, 2)
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), case=served + 1, share_s=round(share),
                 learned=sum(v is not None for v in used), variants=used, answered_true=int(sum(out)), threshold_scale=_SCALE,
-                online=_ONLINE, combine=_COMBINE, tm=None if tm != tm else round(tm, 2), q=_Q, u=[round(u, 1) for u in us], earlier=len(hist))
+                online=_ONLINE, combine=_COMBINE, tm_z=[rd(x) for x in tms], q=_Q, u=[round(u, 1) for u in us], c=[rd(c) for c in cs], earlier=len(hist))
     except Exception as error:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="error", error_type=type(error).__name__, error=str(error)[:200])
     return out
