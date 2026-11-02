@@ -11,3 +11,6 @@ solutions/*.zip
 !.env.example
 .pytest_cache/
 solutions/geometry-final/vendor/
+solutions/geometry-final/artifacts/prefix/
+solutions/geometry-final/corpus/*/k*/
+solutions/geometry-final/dl3.log
