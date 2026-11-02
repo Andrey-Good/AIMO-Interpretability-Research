@@ -1,0 +1,31 @@
+skywork 4096 -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix\corpus\skywork\k4096 {'axes.npz': 526830, 'calib.json': 216, 'columns.json': 123218, 'km.npz': 371666, 'stats.npz': 29166, 'types6.npy': 152817} 3448 columns
+exact pass 257s
+Timeout (0:10:00)!
+Thread 0x0000b694 (most recent call first):
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featcode\to_geom.py", line 68 in one
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 83 in write_inputs
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 165 in features
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 88 in check
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 134 in <module>
+server pass 756s
+  f04.csv            32 columns: exact   32, server(i=0)   32 reproduced
+  f05.csv            26 columns: exact   26, server(i=0)   18 reproduced
+  f07.csv            20 columns: exact   20, server(i=0)   14 reproduced
+  f08.csv            48 columns: exact   48, server(i=0)   42 reproduced
+  f10.csv            30 columns: exact   25, server(i=0)   25 reproduced
+  f12.csv            55 columns: exact   55, server(i=0)   38 reproduced
+  f12b.csv           61 columns: exact   61, server(i=0)   41 reproduced
+  f13.csv            42 columns: exact   42, server(i=0)   42 reproduced
+  f14_L36.csv      1204 columns: exact 1204, server(i=0)  948 reproduced
+  f14_graph.csv     122 columns: exact  122, server(i=0)   82 reproduced
+  f14_sent.csv      320 columns: exact  320, server(i=0)  206 reproduced
+  f14_static.csv    168 columns: exact  168, server(i=0)  115 reproduced
+  f16.csv          1000 columns: exact 1000, server(i=0)  959 reproduced
+  f16_noop.csv      152 columns: exact  152, server(i=0)  152 reproduced
+  f209_real.csv     107 columns: exact  107, server(i=0)  107 reproduced
+  fx_R.csv            5 columns: exact    5, server(i=0)    5 reproduced
+  fx_logits.csv      24 columns: exact   23, server(i=0)   23 reproduced
+  fx_text.csv        32 columns: exact   32, server(i=0)   32 reproduced
+  text32             21 columns: exact   21, server(i=0)   21 reproduced
+  final_skywork_k4096.pkl [prefix]: 5 cols, bad exact 0, bad server 0 | z table [0.529, 1.31] exact [0.53, 1.302] server [0.53, 1.302]
+  final_skywork_k4096.pkl [prefix-official]: 12 cols, bad exact 0, bad server 6 | z table [0.325, -0.837] exact [0.34, -0.854] server [0.34, -1.001]

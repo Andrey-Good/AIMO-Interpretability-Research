@@ -1,0 +1,143 @@
+
+==== K=4096  nets with tables: ['deepseek', 'qwen', 'olmo', 'skywork']  (20s)
+
+== deepseek K=4096: 2646 features, y10 30/156 (tv 16/78), y20 16/156; stable 1224, confirmed on test 862
+   km3_wid_max_o7                                cv 0.835 share 1.00 test 0.711 sign +1  [f16.csv]
+   km2_wid_max_o4                                cv 0.827 share 1.00 test 0.667 sign +1  [f16.csv]
+   km3_wid_max_o5                                cv 0.821 share 1.00 test 0.659 sign +1  [f16.csv]
+   km2_wid_max_o0                                cv 0.820 share 1.00 test 0.656 sign +1  [f16.csv]
+   km4n_wid_max_o3                               cv 0.816 share 1.00 test 0.703 sign +1  [f16_noop.csv]
+   km4n_wid_max_o6                               cv 0.815 share 1.00 test 0.652 sign +1  [f16_noop.csv]
+   km2_wid_max_o6                                cv 0.812 share 1.00 test 0.674 sign +1  [f16.csv]
+   km2_wid_max_o7                                cv 0.812 share 1.00 test 0.678 sign +1  [f16.csv]
+   R8_first3                                     cv 0.807 share 0.97 test 0.678 sign +1  [f04.csv]
+   km2_wid_max_o2                                cv 0.805 share 1.00 test 0.645 sign +1  [f16.csv]
+   km2_wid_max_o5                                cv 0.803 share 1.00 test 0.678 sign +1  [f16.csv]
+   km4_wid_max_o7                                cv 0.803 share 1.00 test 0.700 sign +1  [f16.csv]
+   km3_wid_max_o6                                cv 0.801 share 1.00 test 0.689 sign +1  [f16.csv]
+   R8_dec0                                       cv 0.801 share 1.00 test 0.769 sign +1  [f04.csv]
+   km4_wid_max_o6                                cv 0.800 share 1.00 test 0.700 sign +1  [f16.csv]
+   GB5 cv 0.720 (not kept)
+   G     cv 0.890 test .10 0.773 .20 0.788  terms 4  <- choice
+   P     cv 0.858 test .10 0.718 .20 0.737  terms 2
+   S5    cv 0.850 test .10 0.692 .20 0.705  terms 5
+   S2    cv 0.847 test .10 0.696 .20 0.724  terms 2
+   S12   cv 0.846 test .10 0.674 .20 0.673  terms 12
+   S8    cv 0.843 test .10 0.696 .20 0.705  terms 8
+   S3    cv 0.842 test .10 0.692 .20 0.705  terms 3
+   L3    cv 0.838 test .10 0.700 .20 0.718  terms 3
+   L5    cv 0.837 test .10 0.692 .20 0.705  terms 5
+   S1    cv 0.835 test .10 0.711 .20 0.750  terms 1
+   L8    cv 0.828 test .10 0.692 .20 0.705  terms 8
+   L12   cv 0.825 test .10 0.685 .20 0.667  terms 12
+   X3    cv 0.726 test .10 0.780 .20 0.724  terms 1
+   CHOICE G: cv 0.890 | test .10 0.773 .20 0.788 | holdout .10 0.766 .20 0.865 | BA(prior 0.093, calib .20) test .20 0.772 .10 0.755 holdout .20 0.923 .10 0.780
+   transfer X3: {'tv10': 0.7212, 'test10': 0.7802, 'test20': 0.7244, 'holdout10': 0.6154, 'holdout20': 0.6731}
+   transfer X4: {'tv10': 0.8918, 'test10': 0.8278, 'test20': 0.7949, 'holdout10': 0.7253, 'holdout20': 0.8526}
+   final: the choice G needs the transfer model / boosting; the final pkl is the best buildable one: P
+   RULE 2 -> S8: cv 0.843 | test .10 0.696 .20 0.705 | holdout .10 0.714 .20 0.782 | BA test .20 0.622 holdout .20 0.734 .10 0.645
+
+== qwen K=4096: 2545 features, y10 16/174 (tv 8/88), y20 5/174; stable 1036, confirmed on test 662
+   hes_check                                     cv 0.928 share 1.00 test 0.860 sign -1  [fx_text.csv]
+   n46_steps_per1k                               cv 0.905 share 1.00 test 0.799 sign -1  [n46.csv]
+   steps_per1k                                   cv 0.905 share 1.00 test 0.799 sign -1  [fx_text.csv]
+   hes_rate                                      cv 0.903 share 1.00 test 0.759 sign +1  [f08.csv]
+   size_par                                      cv 0.885 share 1.00 test 0.802 sign +1  [f07.csv]
+   st_sp_tr_old_per1k_dsur                       cv 0.883 share 1.00 test 0.718 sign -1  [f14_L36.csv]
+   n46_margin_m1024                              cv 0.878 share 1.00 test 0.791 sign -1  [n46.csv]
+   prompt_chars_log                              cv 0.878 share 0.97 test 0.872 sign +1  [fx_text.csv]
+   R_par                                         cv 0.877 share 1.00 test 0.866 sign +1  [f07.csv]
+   n_par                                         cv 0.876 share 0.97 test 0.782 sign -1  [f07.csv]
+   n_blank_tok                                   cv 0.876 share 0.97 test 0.782 sign -1  [f12.csv]
+   km6_wid_max_o7                                cv 0.874 share 1.00 test 0.596 sign -1  [f16.csv]
+   margin_mean                                   cv 0.873 share 0.97 test 0.701 sign -1  [fx_logits.csv]
+   n46_margin_mall                               cv 0.873 share 0.97 test 0.701 sign -1  [n46.csv]
+   st_sp_max_place_share_dsur                    cv 0.872 share 1.00 test 0.593 sign +1  [f14_L36.csv]
+   GB5 cv 0.900 (not kept)
+   G     cv 0.999 test .10 0.820 .20 0.884  terms 5  <- choice
+   P     cv 0.960 test .10 0.837 .20 0.919  terms 2
+   S8    cv 0.957 test .10 0.866 .20 0.954  terms 8
+   S12   cv 0.951 test .10 0.843 .20 0.895  terms 12
+   S5    cv 0.945 test .10 0.855 .20 0.919  terms 5
+   S2    cv 0.941 test .10 0.866 .20 0.965  terms 2
+   L3    cv 0.939 test .10 0.878 .20 0.977  terms 3
+   L5    cv 0.931 test .10 0.849 .20 0.919  terms 5
+   S3    cv 0.928 test .10 0.855 .20 0.942  terms 3
+   S1    cv 0.928 test .10 0.861 .20 0.942  terms 1
+   L8    cv 0.921 test .10 0.855 .20 0.942  terms 8
+   L12   cv 0.916 test .10 0.820 .20 0.884  terms 12
+   X3    cv 0.850 test .10 0.785 .20 0.861  terms 1
+   CHOICE G: cv 0.999 | test .10 0.820 .20 0.884 | holdout .10 0.692 .20 0.884 | BA(prior 0.022, calib .20) test .20 0.884 .10 0.759 holdout .20 0.884 .10 0.759
+   transfer X3: {'tv10': 0.848, 'test10': 0.7849, 'test20': 0.8605, 'holdout10': 0.7267, 'holdout20': 0.9535}
+   transfer X4: {'tv10': 0.9602, 'test10': 0.7035, 'test20': 0.7558, 'holdout10': 0.7674, 'holdout20': 0.8837}
+   RULE 2 -> S8: cv 0.957 | test .10 0.866 .20 0.953 | holdout .10 0.715 .20 0.674 | BA test .20 0.814 holdout .20 0.837 .10 0.712
+
+== olmo K=4096: 2789 features, y10 43/120 (tv 22/60), y20 8/120; stable 618, confirmed on test 295
+   st4096_rqa5_LAM                               cv 0.727 share 0.95 test 0.667 sign -1  [f14_L36.csv]
+   st4096_rqa5_L                                 cv 0.711 share 0.97 test 0.730 sign -1  [f14_L36.csv]
+   sent_sp1_tr_turn_cos_dsur                     cv 0.709 share 0.93 test 0.597 sign +1  [f14_sent.csv]
+   jkurt_w8_x                                    cv 0.700 share 0.97 test 0.664 sign -1  [f08.csv]
+   n46_numbers_per1k                             cv 0.699 share 0.97 test 0.794 sign -1  [n46.csv]
+   sent_sp1_tr_turn_cos                          cv 0.694 share 0.90 test 0.685 sign +1  [f14_sent.csv]
+   p32_sp1_jitter_in_over_tr_dsur                cv 0.686 share 0.93 test 0.618 sign +1  [f14_L36.csv]
+   st_hd_visit_tok                               cv 0.685 share 0.97 test 0.652 sign -1  [f14_L36.csv]
+   st_hd_visit_len                               cv 0.683 share 0.95 test 0.648 sign -1  [f14_L36.csv]
+   K200_avg_path                                 cv 0.682 share 0.93 test 0.711 sign -1  [f14_graph.csv]
+   st4096_rqa10_ENTR                             cv 0.681 share 0.93 test 0.661 sign -1  [f14_L36.csv]
+   p8_sp_R8_in_dsur                              cv 0.681 share 0.95 test 0.788 sign +1  [f14_L36.csv]
+   D36_rho_time                                  cv 0.681 share 0.88 test 0.636 sign -1  [f209_real.csv]
+   st4096_rqa10_L                                cv 0.679 share 1.00 test 0.709 sign -1  [f14_L36.csv]
+   sent_sp_R8_in_over_tr_dsur                    cv 0.678 share 0.95 test 0.582 sign +1  [f14_sent.csv]
+   GB5 cv 0.709 (not kept)
+   G     cv 0.945 test .10 0.903 .20 0.750  terms 8  <- choice
+   S12   cv 0.842 test .10 0.852 .20 0.767  terms 12
+   S8    cv 0.838 test .10 0.827 .20 0.733  terms 8
+   L12   cv 0.831 test .10 0.885 .20 0.767  terms 12
+   S3    cv 0.809 test .10 0.758 .20 0.783  terms 3
+   L8    cv 0.806 test .10 0.839 .20 0.800  terms 8
+   P     cv 0.805 test .10 0.706 .20 0.967  terms 2
+   S5    cv 0.803 test .10 0.754 .20 0.750  terms 5
+   L3    cv 0.796 test .10 0.727 .20 0.783  terms 3
+   L5    cv 0.791 test .10 0.794 .20 0.833  terms 5
+   S2    cv 0.748 test .10 0.739 .20 0.700  terms 2
+   S1    cv 0.727 test .10 0.667 .20 0.633  terms 1
+   X3    cv 0.469 test .10 0.846 .20 0.783  terms 1
+   CHOICE G: cv 0.945 | test .10 0.903 .20 0.750 | holdout .10 0.653 .20 0.833 | BA(prior 0.062, calib .20) test .20 0.583 .10 0.788 holdout .20 0.817 .10 0.667
+   transfer X3: {'tv10': 0.5371, 'test10': 0.8455, 'test20': 0.7833, 'holdout10': 0.72, 'holdout20': 0.6}
+   transfer X4: {'tv10': 0.7864, 'test10': 0.7879, 'test20': 0.85, 'holdout10': 0.8667, 'holdout20': 0.8167}
+   RULE 2 -> L12: cv 0.831 | test .10 0.885 .20 0.767 | holdout .10 0.613 .20 0.800 | BA test .20 0.817 holdout .20 0.800 .10 0.600
+
+== skywork K=4096: 2676 features, y10 27/151 (tv 14/76), y20 10/151; stable 1247, confirmed on test 938
+   p32_sp_ans_first_rel                          cv 0.830 share 1.00 test 0.759 sign +1  [f14_L36.csv]
+   p32_sp_radius_place_rel                       cv 0.823 share 1.00 test 0.724 sign -1  [f14_L36.csv]
+   prompt_chars_log                              cv 0.823 share 1.00 test 0.721 sign +1  [fx_text.csv]
+   p8_sp1_R8_in_over_tr                          cv 0.820 share 1.00 test 0.575 sign +1  [f14_L36.csv]
+   p32_sp_tr_new                                 cv 0.806 share 1.00 test 0.818 sign +1  [f14_L36.csv]
+   p32_sp_n_places                               cv 0.806 share 1.00 test 0.818 sign +1  [f14_L36.csv]
+   st_sp_radius_visit_rel                        cv 0.798 share 1.00 test 0.579 sign -1  [f14_L36.csv]
+   p32_st_gmm_bic_gain                           cv 0.792 share 0.95 test 0.761 sign +1  [f14_static.csv]
+   p32_st_gmm_bic_gain_dsur                      cv 0.792 share 0.95 test 0.761 sign +1  [f14_static.csv]
+   p32_rqa10_rec_time_med_rel                    cv 0.792 share 0.97 test 0.860 sign -1  [f14_L36.csv]
+   p32_sp1_radius_visit_rel                      cv 0.787 share 1.00 test 0.601 sign -1  [f14_L36.csv]
+   p32_rqa10_TT                                  cv 0.787 share 0.97 test 0.794 sign +1  [f14_L36.csv]
+   p32_st_gmm_w_max_dsur                         cv 0.785 share 0.97 test 0.739 sign -1  [f14_static.csv]
+   p32_st_gmm_w_max                              cv 0.785 share 0.97 test 0.739 sign -1  [f14_static.csv]
+   p32_sp_max_place_share                        cv 0.783 share 0.97 test 0.761 sign -1  [f14_L36.csv]
+   GB5 cv 0.911 (not kept)
+   G     cv 0.953 test .10 0.860 .20 0.750  terms 4  <- choice
+   S3    cv 0.913 test .10 0.767 .20 0.684  terms 3
+   S5    cv 0.907 test .10 0.807 .20 0.697  terms 5
+   L5    cv 0.907 test .10 0.811 .20 0.684  terms 5
+   P     cv 0.895 test .10 0.767 .20 0.592  terms 2
+   L3    cv 0.894 test .10 0.759 .20 0.658  terms 3
+   L8    cv 0.891 test .10 0.807 .20 0.684  terms 8
+   L12   cv 0.886 test .10 0.816 .20 0.697  terms 12
+   S8    cv 0.882 test .10 0.789 .20 0.776  terms 8
+   S2    cv 0.871 test .10 0.724 .20 0.697  terms 2
+   S12   cv 0.867 test .10 0.803 .20 0.803  terms 12
+   S1    cv 0.830 test .10 0.759 .20 0.737  terms 1
+   X3    cv 0.705 test .10 0.829 .20 0.855  terms 1
+   CHOICE G: cv 0.953 | test .10 0.860 .20 0.750 | holdout .10 0.876 .20 0.973 | BA(prior 0.062, calib .20) test .20 0.658 .10 0.741 holdout .20 0.824 .10 0.753
+   transfer X3: {'tv10': 0.7143, 'test10': 0.8289, 'test20': 0.8553, 'holdout10': 0.7954, 'holdout20': 0.8288}
+   transfer X4: {'tv10': 0.8891, 'test10': 0.8289, 'test20': 0.8684, 'holdout10': 0.9344, 'holdout20': 0.973}
+done K=4096 149s

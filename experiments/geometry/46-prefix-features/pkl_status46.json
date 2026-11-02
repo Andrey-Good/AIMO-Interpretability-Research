@@ -1,0 +1,426 @@
+{
+ "final_deepseek_k12288.pkl": {
+  "columns": [
+   "R8_noop_off0",
+   "R8_noop_off1",
+   "R8_noop_off2",
+   "R8_noop_off3",
+   "R8_noop_off4",
+   "R8_noop_off5",
+   "R8_noop_off6",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 209
+ },
+ "final_deepseek_k12288_cv.pkl": {
+  "columns": [
+   "R8_noop_off0",
+   "R8_noop_off1",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S3",
+  "n_p": 209
+ },
+ "final_deepseek_k2048.pkl": {
+  "columns": [
+   "R8_noop_off0",
+   "R8_noop_off1",
+   "R8_noop_off2",
+   "R8_noop_off3",
+   "R8_noop_off4",
+   "R8_noop_off5",
+   "R8_noop_off6",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 209
+ },
+ "final_deepseek_k2048_cv.pkl": {
+  "columns": [
+   "R8_noop_off0"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S1",
+  "n_p": 209
+ },
+ "final_deepseek_k4096.pkl": {
+  "columns": [
+   "R8_noop_off0",
+   "R8_noop_off1",
+   "R8_noop_off2",
+   "R8_noop_off3",
+   "R8_noop_off4",
+   "R8_noop_off5",
+   "R8_noop_off6",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 209
+ },
+ "final_deepseek_k4096_cv.pkl": {
+  "columns": [
+   "R8_noop_off1"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S1",
+  "n_p": 209
+ },
+ "final_deepseek_k8192.pkl": {
+  "columns": [
+   "R8_noop_off0",
+   "R8_noop_off1",
+   "R8_noop_off2",
+   "R8_noop_off3",
+   "R8_noop_off4",
+   "R8_noop_off5",
+   "R8_noop_off6",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 209
+ },
+ "final_deepseek_k8192_cv.pkl": {
+  "columns": [
+   "R8_noop_off1",
+   "R8_noop_off7"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S2",
+  "n_p": 209
+ },
+ "final_olmo_k2048.pkl": {
+  "columns": [
+   "K50_avg_path",
+   "K50_diameter_hop",
+   "K50_diameter_w",
+   "p8_sp_n_transits",
+   "p8_sp_n_visits",
+   "p8_sp_radius_visit_rel",
+   "p8_sp_tr_same",
+   "p8_sp_tr_same_per1k",
+   "p8_sp_transits_per1k",
+   "p8_sp_visit_len",
+   "p8_sp_visit_tok",
+   "p8_sp_visits_per1k"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 209
+ },
+ "final_olmo_k2048_cv.pkl": {
+  "columns": [
+   "K200_small_world",
+   "K50_diameter_hop",
+   "gmm_dist_min_o0",
+   "p8_sp_n_visits",
+   "st_sp_tr_straight"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_olmo_k4096.pkl": {
+  "columns": [
+   "D36_rho_time",
+   "K200_avg_path",
+   "km6_dist_nn_o7",
+   "mode11_share",
+   "mode4_share",
+   "sent_sp1_tr_turn_cos",
+   "st4096_rqa10_ENTR",
+   "st4096_rqa10_L",
+   "st4096_rqa5_L",
+   "st4096_rqa5_LAM",
+   "st_hd_visit_len",
+   "st_hd_visit_tok"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 209
+ },
+ "final_olmo_k4096_cv.pkl": {
+  "columns": [
+   "D36_rho_time",
+   "K200_avg_path",
+   "p256_sp_R8_in",
+   "sent_sp1_tr_turn_cos",
+   "st4096_rqa5_L",
+   "st4096_rqa5_LAM",
+   "st_hd_exit_cos",
+   "st_hd_visit_tok",
+   "st_sp1_tr_new_share"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_olmo_k8192.pkl": {
+  "columns": [
+   "Dp36_rho_time",
+   "K100_diameter_w",
+   "K100_mv_back_share",
+   "gmm_dist_max_o7",
+   "km4n_wid_big_o3",
+   "mode6_share",
+   "p256_sp_R8_in",
+   "p32_hd_places_per1k",
+   "p32_hd_tr_new_per1k",
+   "st4096_rqa5_L",
+   "st_hd_ans_exits",
+   "st_sp1_tr_speed"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 209
+ },
+ "final_olmo_k8192_cv.pkl": {
+  "columns": [
+   "K100_diameter_w",
+   "km4n_wid_min_o5",
+   "p256_sp_R8_in",
+   "p256_sp_exit_cos",
+   "p32_hd_tr_new_per1k",
+   "p8_st_hd_noise",
+   "st4096_rqa5_L",
+   "st_hd_ans_exits",
+   "st_sp1_tr_speed"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_qwen_k12288.pkl": {
+  "columns": [
+   "A36_msd_lag256",
+   "R_par",
+   "R_par_wmed",
+   "Req_par",
+   "cl3_switch",
+   "ent_last64",
+   "hes_rate",
+   "p256_sp1_exit_cos",
+   "p256_sp_radius_visit_rel",
+   "p32_rqa10_rec_time_med_rel",
+   "steps_per1k",
+   "sur_last64"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 207
+ },
+ "final_qwen_k12288_cv.pkl": {
+  "columns": [
+   "R_par",
+   "cl3_switch",
+   "ent_last64",
+   "hes_rate",
+   "sent_sp_n_transits"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 207
+ },
+ "final_qwen_k2048.pkl": {
+  "columns": [
+   "ent_median",
+   "ent_top5_share64",
+   "gmm_wid_max_o2",
+   "gmm_wid_max_o3",
+   "hes_rate",
+   "km8_wid_max_o1",
+   "margin_mean",
+   "margin_median",
+   "prompt_chars_log",
+   "sur_mean",
+   "sur_median",
+   "sur_top5_share64"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 207
+ },
+ "final_qwen_k2048_cv.pkl": {
+  "columns": [
+   "gmm_wid_max_o2",
+   "km4n_wid_cv_o5",
+   "km8_dist_max_o3",
+   "margin_mean"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 207
+ },
+ "final_qwen_k4096.pkl": {
+  "columns": [
+   "R_par",
+   "hes_check",
+   "hes_rate",
+   "n_blank_tok",
+   "n_par",
+   "prompt_chars_log",
+   "size_par",
+   "steps_per1k"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 207
+ },
+ "final_qwen_k4096_cv.pkl": {
+  "columns": [
+   "R_par",
+   "hes_check",
+   "hes_rate",
+   "km6_wid_cv_o0",
+   "km6_wid_max_o7"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 207
+ },
+ "final_qwen_k8192.pkl": {
+  "columns": [
+   "A36_R_w512",
+   "A36_msd_lag256",
+   "R_par",
+   "R_par_wmed",
+   "Req_par",
+   "hes_check",
+   "lin_r2",
+   "n_blank_tok",
+   "n_par",
+   "p256_sp_radius_place_rel",
+   "size_par",
+   "steps_per1k"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 207
+ },
+ "final_qwen_k8192_cv.pkl": {
+  "columns": [
+   "R_par",
+   "lin_r2"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 P",
+  "n_p": 207
+ },
+ "final_skywork_k12288.pkl": {
+  "columns": [
+   "A36_msd_lag1024",
+   "p32_sp_n_places",
+   "p32_sp_radius_place_rel",
+   "p32_sp_radius_visit_rel",
+   "p32_sp_tr_new",
+   "p32_st_gmm_bic_gain",
+   "p8_sp_n_visits",
+   "p8_sp_tr_same",
+   "prompt_chars_log",
+   "sent_rqa5_rec_time_med_rel",
+   "sfa1_math_corr",
+   "st_sp_radius_place_rel"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 L12",
+  "n_p": 209
+ },
+ "final_skywork_k12288_cv.pkl": {
+  "columns": [
+   "A36_msd_lag1024",
+   "p32_sp_radius_place_rel",
+   "p8_sp1_R8_in_over_tr",
+   "prompt_chars_log",
+   "sfa1_math_corr"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_skywork_k2048.pkl": {
+  "columns": [
+   "C36_DET_trend_q0.05",
+   "Cp36_DET_trend_q0.05",
+   "logprompt",
+   "p32_sp_radius_place_rel",
+   "p8_st_gmm_w_max",
+   "prompt_chars_log",
+   "prompt_tok_log",
+   "sfa_R8_k3"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 S8",
+  "n_p": 209
+ },
+ "final_skywork_k2048_cv.pkl": {
+  "columns": [
+   "A36_msd_lag256",
+   "C36_DET_trend_q0.05",
+   "K50_mv_back_share",
+   "p32_st_gmm_w_entropy",
+   "prompt_chars_log",
+   "sent_st_t_moves_per1k",
+   "st4096_rqa10_L"
+  ],
+  "status": "no round trip",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_skywork_k4096.pkl": {
+  "columns": [
+   "mode1_share",
+   "p32_sp_ans_first_rel",
+   "p32_sp_radius_place_rel",
+   "p8_sp1_R8_in_over_tr",
+   "prompt_chars_log"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ },
+ "final_skywork_k8192.pkl": {
+  "columns": [
+   "A36_msd_lag1024",
+   "km6_sep_o5",
+   "p32_sp_radius_place_rel",
+   "p8_sp1_R8_in_over_tr",
+   "prompt_chars_log"
+  ],
+  "status": "exact bad [], server bad []",
+  "missing_in_columns_json": [],
+  "version": "exp46 G",
+  "n_p": 209
+ }
+}

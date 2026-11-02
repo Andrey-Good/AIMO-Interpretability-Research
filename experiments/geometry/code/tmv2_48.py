@@ -27,7 +27,7 @@ def main():
              "prefix exp46": lambda net, K: os.path.join(FM, "prefix", "final_%s_k%d.pkl" % (net, K)),
              "prefix exp48 official": lambda net, K: os.path.join(FM, "prefix-official", "final_%s_k%d.pkl" % (net, K))}
     out = {}
-    for K in (4096, 8192):
+    for K in (4096, 8192, 12288):
         tabs = {}
         for net in NET.values():
             try:

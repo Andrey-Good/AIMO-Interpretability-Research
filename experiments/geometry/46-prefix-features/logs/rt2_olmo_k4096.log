@@ -1,0 +1,25 @@
+olmo 4096 -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix\corpus\olmo\k4096 {'axes.npz': 526830, 'calib.json': 217, 'columns.json': 121507, 'km.npz': 371666, 'stats.npz': 33262, 'types6.npy': 101430} 3411 columns
+exact pass 313s
+server pass 496s
+  f04.csv            32 columns: exact   32, server(i=0)   32 reproduced
+  f05.csv            26 columns: exact   26, server(i=0)   14 reproduced
+  f07.csv            20 columns: exact   20, server(i=0)   14 reproduced
+  f08.csv            48 columns: exact   48, server(i=0)   42 reproduced
+  f10.csv            30 columns: exact   29, server(i=0)   29 reproduced
+  f12.csv            55 columns: exact   55, server(i=0)   35 reproduced
+  f12b.csv           61 columns: exact   61, server(i=0)   39 reproduced
+  f13.csv            42 columns: exact   42, server(i=0)   42 reproduced
+  f14_L36.csv      1190 columns: exact 1190, server(i=0)  931 reproduced
+  f14_graph.csv     122 columns: exact  122, server(i=0)   80 reproduced
+  f14_sent.csv      306 columns: exact  306, server(i=0)  229 reproduced
+  f14_static.csv    159 columns: exact  159, server(i=0)  107 reproduced
+  f16.csv          1000 columns: exact 1000, server(i=0)  952 reproduced
+  f16_noop.csv      152 columns: exact  152, server(i=0)  152 reproduced
+  f209_real.csv     107 columns: exact  107, server(i=0)  107 reproduced
+  fx_R.csv            5 columns: exact    5, server(i=0)    5 reproduced
+  fx_logits.csv      24 columns: exact   22, server(i=0)   22 reproduced
+  fx_text.csv        32 columns: exact   32, server(i=0)   32 reproduced
+  text32             21 columns: exact   21, server(i=0)   21 reproduced
+  final_olmo_k4096.pkl [prefix]: 12 cols, bad exact 0, bad server 0 | z table [-0.222, 0.577] exact [-0.216, 0.576] server [-0.216, 0.576]
+  final_olmo_k4096_cv.pkl [prefix]: 9 cols, bad exact 0, bad server 0 | z table [0.068, -0.108] exact [0.074, -0.114] server [0.074, -0.114]
+  final_olmo_k4096.pkl [prefix-official]: 12 cols, bad exact 0, bad server 5 | z table [0.412, -0.606] exact [0.415, -0.605] server [0.415, -0.737]

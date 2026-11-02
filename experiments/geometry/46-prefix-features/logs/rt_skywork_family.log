@@ -1,0 +1,25 @@
+skywork 4096 -> A:\Datasets\AIMO\prefix46\skywork-k4096\corpus_check {'axes.npz': 526830, 'calib.json': 216, 'columns.json': 123218, 'km.npz': 371666, 'stats.npz': 29166, 'types6.npy': 152817}
+Traceback (most recent call last):
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 110, in <module>
+    check(net, K, int(sys.argv[3]) if len(sys.argv) > 3 else 3, family="family" in sys.argv)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 74, in check
+    r = FP.features(net, traces, cols, corpus, tj, logits_fn_of(net), work, jobs=4, device="cpu", indices=ii)
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 165, in features
+    write_inputs(net, traces, work, corpus, tok_json, logits_fn, start, device, indices, deadline)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 84, in write_inputs
+    np.savez(os.path.join(G, "g%03d.npz" % i), **gz)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 673, in savez
+    _savez(file, args, kwds, False, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "A:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\zipfile\__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\urako\\AppData\\Local\\Temp\\rt46_87nzc6i2\\geom\\g000.npz'

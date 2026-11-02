@@ -1,0 +1,25 @@
+olmo 8192 -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix\corpus\olmo\k8192 {'axes.npz': 526830, 'calib.json': 219, 'columns.json': 124122, 'km.npz': 371666, 'stats.npz': 33262, 'types6.npy': 101430} 3472 columns
+exact pass 131s
+server pass 296s
+  f04.csv            32 columns: exact   32, server(i=0)   32 reproduced
+  f05.csv            26 columns: exact   26, server(i=0)   15 reproduced
+  f07.csv            20 columns: exact   20, server(i=0)   14 reproduced
+  f08.csv            48 columns: exact   48, server(i=0)   42 reproduced
+  f10.csv            30 columns: exact   28, server(i=0)   28 reproduced
+  f12.csv            55 columns: exact   55, server(i=0)   33 reproduced
+  f12b.csv           61 columns: exact   61, server(i=0)   39 reproduced
+  f13.csv            42 columns: exact   42, server(i=0)   42 reproduced
+  f14_L36.csv      1204 columns: exact 1204, server(i=0)  845 reproduced
+  f14_graph.csv     122 columns: exact   78, server(i=0)   78 reproduced
+  f14_sent.csv      320 columns: exact  320, server(i=0)  238 reproduced
+  f14_static.csv    192 columns: exact  192, server(i=0)  142 reproduced
+  f16.csv          1000 columns: exact 1000, server(i=0)  952 reproduced
+  f16_noop.csv      152 columns: exact  152, server(i=0)  152 reproduced
+  f209_real.csv     107 columns: exact  107, server(i=0)  107 reproduced
+  fx_R.csv            5 columns: exact    5, server(i=0)    5 reproduced
+  fx_logits.csv      24 columns: exact   20, server(i=0)   20 reproduced
+  fx_text.csv        32 columns: exact   32, server(i=0)   32 reproduced
+  text32             21 columns: exact   21, server(i=0)   21 reproduced
+  final_olmo_k8192.pkl [prefix]: 12 cols, bad exact 0, bad server 0 | z table [-0.279, -0.478] exact [-0.284, -0.448] server [-0.284, -0.448]
+  final_olmo_k8192_cv.pkl [prefix]: 9 cols, bad exact 0, bad server 0 | z table [-1.099, -1.857] exact [-1.105, -1.834] server [-1.105, -1.834]
+  final_olmo_k8192.pkl [prefix-official]: 8 cols, bad exact 1, bad server 2 | z table [-1.171, 0.925] exact [-1.18, 0.993] server [-1.207, 0.955]

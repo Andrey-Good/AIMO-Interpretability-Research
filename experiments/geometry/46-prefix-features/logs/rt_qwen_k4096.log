@@ -1,0 +1,25 @@
+qwen 4096 -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix\corpus\qwen\k4096 {'axes.npz': 526830, 'calib.json': 219, 'columns.json': 116708, 'km.npz': 371666, 'stats.npz': 20974, 'types6.npy': 249222} 3296 columns
+exact pass 106s
+server pass 244s
+  f04.csv            32 columns: exact   32, server(i=0)   32 reproduced
+  f05.csv            26 columns: exact   26, server(i=0)   14 reproduced
+  f07.csv            20 columns: exact   20, server(i=0)   17 reproduced
+  f08.csv            48 columns: exact   48, server(i=0)   42 reproduced
+  f10.csv            30 columns: exact   30, server(i=0)   30 reproduced
+  f12.csv            55 columns: exact   55, server(i=0)   36 reproduced
+  f12b.csv           61 columns: exact   61, server(i=0)   44 reproduced
+  f13.csv            41 columns: exact   41, server(i=0)   41 reproduced
+  f14_L36.csv      1085 columns: exact 1085, server(i=0)  887 reproduced
+  f14_graph.csv     122 columns: exact  122, server(i=0)  121 reproduced
+  f14_sent.csv      306 columns: exact  306, server(i=0)  243 reproduced
+  f14_static.csv    150 columns: exact  150, server(i=0)  120 reproduced
+  f16.csv          1000 columns: exact 1000, server(i=0)  959 reproduced
+  f16_noop.csv      152 columns: exact  152, server(i=0)  152 reproduced
+  f209_real.csv     107 columns: exact  107, server(i=0)  107 reproduced
+  fx_R.csv            5 columns: exact    5, server(i=0)    5 reproduced
+  fx_logits.csv      24 columns: exact   21, server(i=0)   21 reproduced
+  fx_text.csv        32 columns: exact   32, server(i=0)   32 reproduced
+  text32             21 columns: exact   21, server(i=0)   21 reproduced
+  final_qwen_k4096.pkl [prefix]: 8 cols, bad exact 0, bad server 0 | z table [0.361, 2.148] exact [0.362, 2.136] server [0.362, 2.136]
+  final_qwen_k4096_cv.pkl [prefix]: 5 cols, bad exact 0, bad server 0 | z table [0.522, 1.556] exact [0.519, 1.545] server [0.519, 1.545]
+  final_qwen_k4096.pkl [prefix-official]: 12 cols, bad exact 0, bad server 3 | z table [-1.637, -0.828] exact [-1.617, -0.834] server [-1.617, -1.175]

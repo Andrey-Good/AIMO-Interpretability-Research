@@ -1,0 +1,25 @@
+{
+ "id": "46-prefix-features",
+ "question": "models that read only the prompt + first K generated tokens (server time limit)",
+ "labels": "org-style v2 (labels/02-regraded-20261031); selection/fit on .10, calibration .20",
+ "split": "split46.json, seed 46, 4 parts per network (train/val/test/holdout), stratified by class x source",
+ "K": [2048, 4096, 8192, 12288],
+ "final_pkls": "experiments/geometry/final-models/prefix/final_<net>_k<K>.pkl (rule 2) and final_<net>_k<K>_cv.pkl (CV choice)",
+ "server_refs": "experiments/geometry/final-models/prefix/corpus/<net>/k<K>/",
+ "summary": "summary46.json (per K, per net: combos with cv/test/holdout AUC, BA, terms)",
+ "exp41_comparison": "compare46.json",
+ "roundtrip": "roundtrip46_<net>_k<K>.json, pkl_status46.json, roundtrip46_deepseek_inputs.json",
+ "excluded_columns": "exclude46_<net>_k<K>.json (seed-dependent / not reproduced by featpipe)",
+ "official_agg_labels": "official46.json",
+ "headline": {
+  "test10_test20_holdout10_holdout20 (final pkl)": {
+   "deepseek_k4096": [0.60, 0.60, 0.76, 0.85], "deepseek_k8192": [0.59, 0.60, 0.75, 0.89], "deepseek_k12288": [0.65, 0.66, 0.73, 0.90],
+   "qwen_k4096": [0.87, 0.95, 0.68, 0.49], "qwen_k8192": [0.86, 0.97, 0.63, 0.53], "qwen_k12288": [0.87, 0.94, 0.65, 0.30],
+   "olmo_k4096": [0.91, 0.85, 0.63, 0.92], "olmo_k8192": [0.84, 0.87, 0.78, 0.48],
+   "skywork_k4096": [0.86, 0.75, 0.88, 0.97], "skywork_k8192": [0.86, 0.82, 0.82, 0.95], "skywork_k12288": [0.91, 0.91, 0.80, 0.98]
+  },
+  "train_main_v2_pooled_auc": {"full_exp41": 0.741, "prefix_k4096": 0.633, "prefix_k8192": 0.721, "prefix_k12288_no_olmo": 0.574},
+  "roundtrip": "all columns of all prefix pkls of qwen/olmo/skywork reproduced by featpipe (exact and server i=0); z diff <= 0.04; DeepSeek only inputs check"
+ },
+ "not_verified": ["DeepSeek x7k-geom slice vs server to_geom (no DeepSeek last-layer states)", "holdout .20 has 1-4 nonrobust per network", "logits on server in bf16 vs fp32 here"]
+}

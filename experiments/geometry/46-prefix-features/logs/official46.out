@@ -1,0 +1,93 @@
+official agg: 137 tasks (101 nonrobust), 0 conflicting excluded; val: 8 tasks (not used)
+
+== deepseek: 137 official-labelled tasks (101 nonrobust); agreement .10 {'n': 131, 'equal': 0.305, 'table': [[32, 4], [87, 8]]} .20 {'n': 126, 'equal': 0.294, 'table': [[32, 2], [87, 5]]}; AUC of our 1-org_score .10 0.398 .20 0.458; exp 41 P -> official AUC 0.418
+   features 3069: stable on official 1503 (null mean 475.6, p95 934), on our .10 2067, on both (same sign) 78
+   off R8_dec9                                  0.744 (1.00) -1 | our .10 0.780 +1
+   off K200_revisit_share                       0.744 (1.00) -1 | our .10 0.784 +1
+   off K100_revisit_share                       0.739 (1.00) -1 | our .10 0.751 +1
+   off K200_mv_new_share                        0.738 (1.00) +1 | our .10 0.783 -1
+   off K200_cycle_count                         0.736 (1.00) -1 | our .10 0.770 +1
+   off K100_mv_new_share                        0.732 (1.00) +1 | our .10 0.744 -1
+   off sent_hd_n_visits_dsur                    0.727 (1.00) -1 | our .10 0.593 +1
+   off K50_revisit_share                        0.725 (1.00) -1 | our .10 0.766 +1
+   off K100_cycle_count                         0.722 (1.00) -1 | our .10 0.784 +1
+   off n_blank_tok                              0.721 (1.00) -1 | our .10 0.780 +1
+   BOTH p256_sp_jitter_in_over_tr                off 0.681 our .10 0.676 sign -1
+   BOTH p256_sp_tr_same_dsur                     off 0.675 our .10 0.693 sign +1
+   BOTH p256_sp1_tr_old_per1k_dsur               off 0.674 our .10 0.650 sign +1
+   BOTH p256_sp_tr_same_per1k_dsur               off 0.672 our .10 0.628 sign +1
+   BOTH p256_sp1_tr_old_dsur                     off 0.667 our .10 0.673 sign +1
+   BOTH sent_st_gmm_db_dsur                      off 0.656 our .10 0.647 sign +1
+   BOTH p256_sp1_tr_same_per1k_dsur              off 0.655 our .10 0.611 sign +1
+   BOTH p256_sp1_tr_same_dsur                    off 0.647 our .10 0.672 sign +1
+   BOTH p256_sp1_ans_gap_rel                     off 0.646 our .10 0.598 sign -1
+   BOTH D36_min_pos                              off 0.638 our .10 0.617 sign +1
+
+== qwen: 137 official-labelled tasks (101 nonrobust); agreement .10 {'n': 131, 'equal': 0.275, 'table': [[34, 1], [94, 2]]} .20 {'n': 129, 'equal': 0.271, 'table': [[34, 0], [94, 1]]}; AUC of our 1-org_score .10 0.540 .20 0.534; exp 41 P -> official AUC 0.484
+   features 2909: stable on official 944 (null mean 492.4, p95 818), on our .10 1908, on both (same sign) 105
+   off prompt_chars_log                         0.734 (1.00) -1 | our .10 0.868 +1
+   off logprompt                                0.723 (1.00) -1 | our .10 0.847 +1
+   off prompt_tok_log                           0.723 (1.00) -1 | our .10 0.847 +1
+   off p8_sp1_radius_visit_rel                  0.693 (1.00) +1 | our .10 0.647 -1
+   off p32_sp_place_entropy_dsur                0.686 (0.97) -1 | our .10 0.614 -1
+   off A36_Rwin_w64                             0.681 (0.93) -1 | our .10 0.630 -1
+   off R8_only_bracket                          0.681 (0.97) -1 | our .10 0.833 +1
+   off prompt_latex_share                       0.681 (0.95) +1 | our .10 0.441 +1
+   off km6_dist_min_o2                          0.674 (0.95) +1 | our .10 0.744 -1
+   off lin_r2_ex                                0.673 (0.97) +1 | our .10 0.647 +1
+   BOTH p32_sp_place_entropy_dsur                off 0.686 our .10 0.614 sign -1
+   BOTH A36_Rwin_w64                             off 0.681 our .10 0.630 sign -1
+   BOTH lin_r2_ex                                off 0.673 our .10 0.647 sign +1
+   BOTH ent_acf1                                 off 0.662 our .10 0.673 sign -1
+   BOTH sent_sp1_ret                             off 0.661 our .10 0.733 sign +1
+   BOTH sent_sp1_tr_new_share                    off 0.661 our .10 0.733 sign -1
+   BOTH sent_sp1_tr_new_per1k_dsur               off 0.656 our .10 0.797 sign -1
+   BOTH lin_r2                                   off 0.655 our .10 0.640 sign +1
+   BOTH sent_sp1_places_per1k                    off 0.650 our .10 0.734 sign -1
+   BOTH p32_sp_max_place_share_dsur              off 0.649 our .10 0.771 sign +1
+
+== olmo: 137 official-labelled tasks (101 nonrobust); agreement .10 {'n': 116, 'equal': 0.379, 'table': [[27, 4], [68, 17]]} .20 {'n': 99, 'equal': 0.313, 'table': [[27, 0], [68, 4]]}; AUC of our 1-org_score .10 0.499 .20 0.482; exp 41 P -> official AUC 0.531
+   features 3064: stable on official 991 (null mean 578.6, p95 868), on our .10 1416, on both (same sign) 49
+   off prompt_chars_log                         0.734 (1.00) -1 | our .10 0.684 +1
+   off logprompt                                0.723 (1.00) -1 | our .10 0.690 +1
+   off prompt_tok_log                           0.723 (1.00) -1 | our .10 0.690 +1
+   off st_hd_mom_new_after                      0.716 (1.00) -1 | our .10 0.652 -1
+   off p32_sp1_ans_time_after                   0.699 (0.97) +1 | our .10 0.571 -1
+   off K200_diameter_w_dsur                     0.692 (0.90) -1 | our .10 0.402 -1
+   off K50_len_path_dsur                        0.692 (0.97) +1 | our .10 0.597 -1
+   off st_sp1_ans_others_after                  0.690 (0.97) -1 | our .10 0.565 +1
+   off K12_mv_new_share                         0.690 (1.00) +1 | our .10 0.633 -1
+   off p32_sp1_ans_others_after                 0.690 (1.00) -1 | our .10 0.575 +1
+   BOTH st_hd_mom_new_after                      off 0.716 our .10 0.652 sign -1
+   BOTH p32_rqa5_rec_time_med_rel_dsur           off 0.670 our .10 0.571 sign -1
+   BOTH K200_diameter_hop_dsur                   off 0.668 our .10 0.606 sign -1
+   BOTH st_sp1_places_per1k                      off 0.658 our .10 0.602 sign -1
+   BOTH sent_sp_mom_tr_per1k_dsur                off 0.656 our .10 0.613 sign -1
+   BOTH sent_sp_mom_tr_per1k                     off 0.652 our .10 0.585 sign -1
+   BOTH sent_sp_visits_per1k_dsur                off 0.646 our .10 0.586 sign -1
+   BOTH sent_sp_transits_per1k_dsur              off 0.646 our .10 0.586 sign -1
+   BOTH K200_diameter_hop                        off 0.642 our .10 0.670 sign -1
+   BOTH sent_sp_visit_tok_dsur                   off 0.634 our .10 0.574 sign +1
+
+== skywork: 137 official-labelled tasks (101 nonrobust); agreement .10 {'n': 131, 'equal': 0.267, 'table': [[29, 3], [93, 6]]} .20 {'n': 123, 'equal': 0.244, 'table': [[29, 0], [93, 1]]}; AUC of our 1-org_score .10 0.519 .20 0.602; exp 41 P -> official AUC 0.553
+   features 2721: stable on official 509 (null mean 471.6, p95 816), on our .10 1989, on both (same sign) 81
+   off prompt_chars_log                         0.734 (1.00) -1 | our .10 0.799 +1
+   off logprompt                                0.720 (1.00) -1 | our .10 0.760 +1
+   off prompt_tok_log                           0.720 (1.00) -1 | our .10 0.760 +1
+   off st_sp1_mom_tr_per1k_dsur                 0.708 (0.97) +1 | our .10 0.433 +1
+   off p32_sp_tr_straight_dsur                  0.689 (1.00) +1 | our .10 0.578 -1
+   off prompt_latex_share                       0.681 (0.95) +1 | our .10 0.622 -1
+   off R8_raw                                   0.678 (0.97) -1 | our .10 0.581 +1
+   off p32_sp1_jitter_in_over_tr_dsur           0.676 (0.93) +1 | our .10 0.582 -1
+   off st_sp1_ans_time_after_dsur               0.674 (0.90) +1 | our .10 0.570 +1
+   off st_sp1_time_in_places_dsur               0.666 (0.95) +1 | our .10 0.435 -1
+   BOTH st_sp1_ans_time_after_dsur               off 0.674 our .10 0.570 sign +1
+   BOTH p32_sp1_old_dsur                         off 0.656 our .10 0.691 sign +1
+   BOTH p32_sp_tr_old_share_dsur                 off 0.644 our .10 0.665 sign +1
+   BOTH p32_sp_mom_tr_old_share_dsur             off 0.642 our .10 0.613 sign +1
+   BOTH p32_sp_tr_old_per1k_dsur                 off 0.641 our .10 0.643 sign +1
+   BOTH gmm_in_o3                                off 0.635 our .10 0.572 sign +1
+   BOTH p32_sp_tr_old_dsur                       off 0.633 our .10 0.636 sign +1
+   BOTH gmm_r8c_wmean_o3                         off 0.626 our .10 0.586 sign +1
+   BOTH km4n_dist_max_o4                         off 0.619 our .10 0.658 sign -1
+   BOTH p32_sp1_old_z                            off 0.619 our .10 0.675 sign +1

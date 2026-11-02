@@ -1,0 +1,175 @@
+[olmo 22:01:58 188s] stats [4096, 8192, 2048]
+Process SpawnPoolWorker-5:
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+Process SpawnPoolWorker-6:
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\queues.py", line 394, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\multiprocessing\connection.py", line 289, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 232] The pipe is being closed
+[olmo 22:11:55 3s] K=4096: texts of 20 earlier cut files repaired
+[olmo 22:43:02 1869s] cut K=4096
+[olmo 22:58:03 2770s] table f209_real.csv rc=0 901s
+[olmo 22:58:03 2770s] table f04.csv rc=0 901s
+[olmo 22:58:03 2770s] table f05.csv rc=0 901s
+[olmo 22:58:03 2770s] table f07.csv rc=0 901s
+[olmo 22:58:03 2770s] table f08.csv rc=0 696s
+[olmo 22:58:03 2770s] table f10.csv rc=0 688s
+[olmo 22:58:03 2770s] table f12.csv rc=0 640s
+[olmo 22:58:03 2770s] table f12b.csv rc=0 608s
+[olmo 22:58:03 2770s] table f13.csv rc=0 484s
+[olmo 22:58:32 2800s] table f14_static.csv rc=0 494s
+[olmo 23:04:14 3142s] table f16.csv rc=0 708s
+[olmo 23:04:14 3142s] table f16_noop.csv rc=0 586s
+[olmo 23:28:35 4603s] table fx_R.csv rc=0 2002s
+[olmo 23:34:27 4955s] table f14_L36.csv rc=0 352s
+[olmo 23:34:38 4966s] table f14_sent.csv rc=0 363s
+[olmo 23:34:38 4966s] table f14_graph.csv rc=0 363s
+[olmo 23:34:46 4974s] text32 rc=0 
+[olmo 23:34:46 4974s] tables K=4096 done
+[olmo 23:34:48 4975s] K=8192: texts of 0 earlier cut files repaired
+[olmo 00:14:43 7371s] cut K=8192
+[olmo 00:21:29 7776s] table f209_real.csv rc=0 405s
+[olmo 00:21:29 7776s] table f04.csv rc=0 405s
+[olmo 00:21:29 7776s] table f05.csv rc=0 405s
+[olmo 00:21:29 7776s] table f07.csv rc=0 405s
+[olmo 00:21:29 7776s] table f08.csv rc=0 352s
+[olmo 00:21:29 7776s] table f10.csv rc=0 348s
+[olmo 00:21:29 7776s] table f12.csv rc=0 342s
+[olmo 00:21:29 7776s] table f12b.csv rc=0 307s
+[olmo 00:21:29 7776s] table f13.csv rc=0 305s
+[olmo 00:22:36 7843s] table f14_static.csv rc=0 352s
+[olmo 00:26:21 8069s] table f16.csv rc=0 463s
+[olmo 00:26:21 8069s] table f16_noop.csv rc=0 461s
+[olmo 00:47:12 9319s] table fx_R.csv rc=0 1604s
+[olmo 00:49:36 9464s] table f14_L36.csv rc=0 145s
+[olmo 00:49:36 9464s] table f14_sent.csv rc=0 145s
+[olmo 00:49:36 9464s] table f14_graph.csv rc=0 145s
+[olmo 00:49:38 9466s] text32 rc=0 
+[olmo 00:49:38 9466s] tables K=8192 done
+[olmo 00:49:38 9466s] K=2048: texts of 0 earlier cut files repaired
+[olmo 00:56:14 9862s] cut K=2048
+[olmo 00:58:19 9987s] table f209_real.csv rc=0 125s
+[olmo 00:58:19 9987s] table f04.csv rc=0 125s
+[olmo 00:58:19 9987s] table f05.csv rc=0 125s
+[olmo 00:58:19 9987s] table f07.csv rc=0 125s
+[olmo 00:58:19 9987s] table f08.csv rc=0 117s
+[olmo 00:58:19 9987s] table f10.csv rc=0 111s
+[olmo 00:58:19 9987s] table f12.csv rc=0 109s
+[olmo 00:58:19 9987s] table f12b.csv rc=0 100s
+[olmo 00:58:19 9987s] table f13.csv rc=0 96s
+[olmo 00:58:39 10006s] table f14_static.csv rc=0 112s
+[olmo 00:59:43 10071s] table f16.csv rc=0 144s
+[olmo 00:59:43 10071s] table f16_noop.csv rc=0 108s
+[olmo 01:02:31 10238s] table fx_R.csv rc=0 276s
+[olmo 01:03:20 10287s] table f14_L36.csv rc=0 49s
+[olmo 01:03:26 10293s] table f14_sent.csv rc=0 55s
+[olmo 01:03:26 10293s] table f14_graph.csv rc=0 55s
+[olmo 01:03:27 10295s] text32 rc=0 
+[olmo 01:03:27 10295s] tables K=2048 done

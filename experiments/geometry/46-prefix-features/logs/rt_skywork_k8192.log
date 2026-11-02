@@ -1,0 +1,39 @@
+skywork 8192 -> A:\Dev\AIMO-experiments\experiments\geometry\final-models\prefix\corpus\skywork\k8192 {'axes.npz': 526830, 'calib.json': 222, 'columns.json': 125819, 'km.npz': 371666, 'stats.npz': 29166, 'types6.npy': 152817} 3509 columns
+exact pass 276s
+Timeout (0:10:00)!
+Thread 0x00001904 (most recent call first):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\subprocess.py", line 1615 in _readerthread
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\threading.py", line 994 in run
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\threading.py", line 1043 in _bootstrap_inner
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\threading.py", line 1014 in _bootstrap
+
+Thread 0x00004ea8 (most recent call first):
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\threading.py", line 1094 in join
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\subprocess.py", line 1648 in _communicate
+  File "C:\Users\urako\AppData\Roaming\uv\python\cpython-3.13.5-windows-x86_64-none\Lib\subprocess.py", line 1222 in communicate
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 142 in run_scripts
+  File "A:\Dev\AIMO-experiments\solutions\geometry-final\featpipe.py", line 182 in features
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 88 in check
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\rt46.py", line 134 in <module>
+server pass 619s
+  f04.csv            32 columns: exact   32, server(i=0)   32 reproduced
+  f05.csv            26 columns: exact   26, server(i=0)   15 reproduced
+  f07.csv            20 columns: exact   20, server(i=0)   14 reproduced
+  f08.csv            48 columns: exact   48, server(i=0)   42 reproduced
+  f10.csv            30 columns: exact   28, server(i=0)   28 reproduced
+  f12.csv            55 columns: exact   55, server(i=0)   33 reproduced
+  f12b.csv           61 columns: exact   61, server(i=0)   40 reproduced
+  f13.csv            42 columns: exact   42, server(i=0)   42 reproduced
+  f14_L36.csv      1232 columns: exact 1232, server(i=0)  811 reproduced
+  f14_graph.csv     122 columns: exact   78, server(i=0)   80 reproduced
+  f14_sent.csv      320 columns: exact  320, server(i=0)  208 reproduced
+  f14_static.csv    201 columns: exact  201, server(i=0)  123 reproduced
+  f16.csv          1000 columns: exact 1000, server(i=0)  952 reproduced
+  f16_noop.csv      152 columns: exact  152, server(i=0)  152 reproduced
+  f209_real.csv     107 columns: exact  107, server(i=0)  107 reproduced
+  fx_R.csv            5 columns: exact    5, server(i=0)    5 reproduced
+  fx_logits.csv      24 columns: exact   22, server(i=0)   22 reproduced
+  fx_text.csv        32 columns: exact   32, server(i=0)   32 reproduced
+  text32             21 columns: exact   21, server(i=0)   21 reproduced
+  final_skywork_k8192.pkl [prefix]: 5 cols, bad exact 0, bad server 0 | z table [2.031, 2.172] exact [2.022, 2.167] server [2.022, 2.167]
+  final_skywork_k8192.pkl [prefix-official]: 12 cols, bad exact 0, bad server 2 | z table [-1.487, -1.257] exact [-1.461, -1.261] server [-1.432, -1.411]
