@@ -1,0 +1,45 @@
+[A/B] features 1841 (+tm)
+[A/B] OUTER pooled: pooled AUC 0.852 per net {'qwen': 0.97, 'skywork': 0.81, 'olmo': 1.0, 'deepseek': 0.71} | acc half 0.74 {'qwen': 0.83, 'skywork': 0.58, 'olmo': 0.78, 'deepseek': 0.8} | inner CV mean 0.899 | kinds {'T0': 19, 'L3': 1, 'L5': 1} (72s)
+      most chosen: [('K12_avg_path', 2), ('p32_hd_place_entropy', 1), ('dir_pr_o4', 1), ('K12_clustering', 1), ('sent_sp_radius_visit_rel', 1), ('mode_at_moment', 1), ('st_sp1_tr_len', 1)]
+      grey_N49 0.843, grey_R49 0.805
+[A/B] OUTER net: pooled AUC 0.761 per net {'qwen': 0.97, 'skywork': 0.63, 'olmo': 1.0, 'deepseek': 0.38} | acc half 0.65 {'qwen': 0.83, 'skywork': 0.58, 'olmo': 0.78, 'deepseek': 0.4} | inner CV mean 0.970 | kinds {'S2': 5, 'S1': 8, 'T0': 23, 'tm+X+D20': 1, 'S8': 2, 'tm+D20': 1, 'S3': 2, 'L8': 1} (81s)
+      most chosen: [('A36_Rwin_w4', 3), ('<unit D20>', 2), ('st_sp_R8_in', 2), ('C36_DET_q0.05', 2), ('C36_DET_q0.1', 2), ('km4n_wid_cv_o0', 2), ('start_step36', 2), ('R8n_o0', 1)]
+[A/B] final refit pooled   T0 inner CV 0.860 columns [] units [] lr False
+[A/B] final refit qwen     S1 inner CV 1.000 columns ['turn_deg'] units [] lr False
+[A/B] final refit skywork  S2 inner CV 1.000 columns ['A36_Rwin_w512', 'A36_Rwin_w32'] units [] lr False
+[A/B] final refit olmo     T0 inner CV 1.000 columns [] units [] lr False
+[A/B] final refit deepseek tm+X+DL2 inner CV 0.833 columns [] units ['X', 'DL2'] lr False
+[A/B] NULL pooled-model pooled      obs 0.852 | null 0.491 +- 0.124 (95% 0.678) p = 0.032
+[A/B] NULL pooled-model qwen        obs 0.969 | null 0.516 +- 0.212 (95% 0.854) p = 0.032
+[A/B] NULL pooled-model skywork     obs 0.815 | null 0.443 +- 0.217 (95% 0.780) p = 0.065
+[A/B] NULL pooled-model olmo        obs 1.000 | null 0.536 +- 0.234 (95% 0.896) p = 0.032
+[A/B] NULL pooled-model deepseek    obs 0.714 | null 0.513 +- 0.221 (95% 0.886) p = 0.226
+[A/B] NULL net-models pooled        obs 0.761 | null 0.480 +- 0.099 (95% 0.637) p = 0.032
+[A/B] NULL net-model qwen           obs 0.969 | null 0.485 +- 0.216 (95% 0.743) p = 0.032
+[A/B] NULL net-model skywork        obs 0.630 | null 0.474 +- 0.188 (95% 0.836) p = 0.194
+[A/B] NULL net-model olmo           obs 1.000 | null 0.500 +- 0.274 (95% 0.880) p = 0.065
+[A/B] NULL net-model deepseek       obs 0.381 | null 0.515 +- 0.208 (95% 0.833) p = 0.710
+[A/B] null: 30 permutations of the whole nested pipeline (225s)
+[B/B] features 1861 (+tm)
+[B/B] OUTER pooled: pooled AUC 0.870 per net {'qwen': 0.97, 'skywork': 0.85, 'olmo': 1.0, 'deepseek': 0.71} | acc half 0.79 {'qwen': 0.83, 'skywork': 0.75, 'olmo': 0.78, 'deepseek': 0.8} | inner CV mean 0.897 | kinds {'T0': 20, 'tm+DL2': 1} (386s)
+      most chosen: [('<unit DL2>', 1)]
+      grey_N49 0.787, grey_R49 0.810
+[B/B] OUTER net: pooled AUC 0.866 per net {'qwen': 0.97, 'skywork': 0.89, 'olmo': 1.0, 'deepseek': 0.71} | acc half 0.79 {'qwen': 0.83, 'skywork': 0.75, 'olmo': 0.78, 'deepseek': 0.8} | inner CV mean 0.974 | kinds {'S2': 4, 'S1': 7, 'T0': 23, 'tm+X': 2, 'tm+X+D20': 2, 'L8': 1, 'X+S2': 1, 'tm+D50': 1, 'tm+D20': 2} (397s)
+      most chosen: [('<unit X>', 5), ('<unit D20>', 4), ('A36_Rwin_w32', 2), ('type2_var_share', 1), ('turn_deg', 1), ('K100_n_nodes', 1), ('km3_in_o2', 1), ('p32_sp_R8_in', 1)]
+[B/B] final refit pooled   T0 inner CV 0.860 columns [] units [] lr False
+[B/B] final refit qwen     S1 inner CV 1.000 columns ['turn_deg'] units [] lr False
+[B/B] final refit skywork  S2 inner CV 1.000 columns ['share_other', 'share_op_pm'] units [] lr False
+[B/B] final refit olmo     T0 inner CV 1.000 columns [] units [] lr False
+[B/B] final refit deepseek tm+X inner CV 0.833 columns [] units ['X'] lr False
+[B/B] NULL pooled-model pooled      obs 0.870 | null 0.467 +- 0.136 (95% 0.723) p = 0.032
+[B/B] NULL pooled-model qwen        obs 0.969 | null 0.457 +- 0.202 (95% 0.769) p = 0.032
+[B/B] NULL pooled-model skywork     obs 0.852 | null 0.462 +- 0.236 (95% 0.881) p = 0.129
+[B/B] NULL pooled-model olmo        obs 1.000 | null 0.536 +- 0.278 (95% 0.948) p = 0.065
+[B/B] NULL pooled-model deepseek    obs 0.714 | null 0.479 +- 0.227 (95% 0.894) p = 0.194
+[B/B] NULL net-models pooled        obs 0.866 | null 0.493 +- 0.097 (95% 0.644) p = 0.032
+[B/B] NULL net-model qwen           obs 0.969 | null 0.499 +- 0.207 (95% 0.783) p = 0.032
+[B/B] NULL net-model skywork        obs 0.889 | null 0.483 +- 0.179 (95% 0.854) p = 0.065
+[B/B] NULL net-model olmo           obs 1.000 | null 0.515 +- 0.260 (95% 0.880) p = 0.065
+[B/B] NULL net-model deepseek       obs 0.714 | null 0.502 +- 0.164 (95% 0.751) p = 0.161
+[B/B] null: 30 permutations of the whole nested pipeline (239s)
+done 638s

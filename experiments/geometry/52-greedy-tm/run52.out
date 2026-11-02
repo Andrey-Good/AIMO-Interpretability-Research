@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:   0%|          | 1/723 [00:00<11:10,  1.08it/s]Loading weights:   3%|▎         | 22/723 [00:01<00:24, 28.93it/s]Loading weights:   5%|▍         | 35/723 [00:01<00:15, 43.86it/s]Loading weights:   7%|▋         | 47/723 [00:01<00:12, 54.45it/s]Loading weights:   9%|▉         | 66/723 [00:01<00:08, 78.84it/s]Loading weights:  12%|█▏        | 89/723 [00:01<00:05, 109.04it/s]Loading weights:  15%|█▍        | 105/723 [00:01<00:05, 114.13it/s]Loading weights:  18%|█▊        | 127/723 [00:01<00:04, 134.53it/s]Loading weights:  20%|█▉        | 144/723 [00:01<00:04, 142.06it/s]Loading weights:  22%|██▏       | 161/723 [00:02<00:05, 110.11it/s]Loading weights:  24%|██▍       | 175/723 [00:02<00:05, 109.30it/s]Loading weights:  26%|██▌       | 188/723 [00:02<00:05, 104.58it/s]Loading weights:  65%|██████▌   | 470/723 [00:02<00:00, 711.52it/s]Loading weights:  77%|███████▋  | 560/723 [00:02<00:00, 623.02it/s]Loading weights:  88%|████████▊ | 637/723 [00:02<00:00, 575.13it/s]Loading weights:  98%|█████████▊| 705/723 [00:02<00:00, 550.68it/s]Loading weights: 100%|██████████| 723/723 [00:03<00:00, 239.62it/s]
+Some parameters are on the meta device because they were offloaded to the cpu.
+qwen loaded 7s todo 14
+qwen text_2ca83 score 1.464 ylen 512 eos False nfam 8  416s
+qwen text_d06c3 score 0.721 ylen 512 eos False nfam 9  418s
+qwen text_8cfb5 score 0.729 ylen 512 eos False nfam 9  425s
+qwen src_15b1fb score 2.345 ylen 512 eos False nfam 7  407s
+qwen text_f3d7b score 1.172 ylen 512 eos False nfam 8  449s
+qwen text_f862f score 1.208 ylen 512 eos False nfam 9  429s

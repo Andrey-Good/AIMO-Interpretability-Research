@@ -1,0 +1,2 @@
+search with greedy tm: outer AUC 0.800 per net {'qwen': 0.8, 'skywork': 0.8, 'olmo': 1.0, 'deepseek': 0.71} acc_half 0.698 | picks {'T0': 19, 'H3': 1, 'G': 1} | terms [('R8_tokid|mean', 2), ('R8_start512_36|mx', 1), ('sfa_R8_k3|cn', 1), ('share_op_cmp|mean', 1)]
+search: observed 0.800 null 0.485 +- 0.146 p 0.032 ; greedy alone 0.882 ; diff {'obs': -0.081989247311828, 'ci': [-0.241405433646813, 0.004764808362369332], 'p_win': 0.0345}

@@ -1,0 +1,3 @@
+{"id":"52-greedy-tm","tm512_alone":{"auc":0.882,"acc":0.814,"ba":0.820},"tm2048_raw":{"auc":0.844,"acc":0.814},"tm2048_std":{"auc":0.874,"acc":0.814},"noisy_k512":{"auc":0.831,"acc":0.674},
+"step3a":{"prefix8192":{"auc":0.876,"acc":0.791},"prefix4096":{"auc":0.882,"acc":0.791},"exp41":{"auc":0.898,"acc":0.744}},"step3b_exp51":{"auc":0.800,"p":0.032},"off52_pooled_B":0.870,"off52_net_B":0.866,
+"conclusion":"nothing adds to greedy tm512 beyond noise","uncommitted":true}
