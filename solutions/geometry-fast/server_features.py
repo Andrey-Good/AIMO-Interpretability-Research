@@ -13,12 +13,14 @@ PROMPT = {"deepseek": ("<｜begin▁of▁sentence｜><｜User｜>", "<｜Assista
 _o = json.load(open(os.path.join(HERE, "olmo_prompt.json"), encoding="utf-8")); PROMPT["olmo"] = (_o["prefix"], _o["suffix"])
 EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
-K = int(json.load(open(os.path.join(HERE, "fast_k.json")))["k"]) if os.path.exists(os.path.join(HERE, "fast_k.json")) else 2048     # v12: 512
+_FK = json.load(open(os.path.join(HERE, "fast_k.json"))) if os.path.exists(os.path.join(HERE, "fast_k.json")) else {}
+K = int(_FK.get("k", 2048))     # v12: 512
+METHOD = "geometry-fast-13" if _FK.get("rule") == "raw" else "geometry-fast-10"
 TM_S = 15.0                         # seconds kept after the generation for the score (~10 forward passes of ~2.3k tokens; not measured on the server)
 
 
 def _log(**k):
-    print(json.dumps({"method": "geometry-fast-10", "stage": "features", **k}), flush=True)
+    print(json.dumps({"method": METHOD, "stage": "features", **k}), flush=True)
 
 
 def tok_json(model_id):

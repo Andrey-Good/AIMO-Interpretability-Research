@@ -42,13 +42,17 @@ try:
 except Exception:
     pass
 CLOCK = os.path.join(_HOME if os.access(_HOME, os.W_OK) else tempfile.gettempdir(), "geometry_fast_clock_%s.json" % _KEY)
-_K = int(json.load(open(os.path.join(HERE, "fast_k.json")))["k"]) if os.path.exists(os.path.join(HERE, "fast_k.json")) else 2048     # v12: 512
+_FK = json.load(open(os.path.join(HERE, "fast_k.json"))) if os.path.exists(os.path.join(HERE, "fast_k.json")) else {}
+_K = int(_FK.get("k", 2048))     # v12: 512
+RAW_RULE = _FK.get("rule") == "raw"     # v13: the teammate's own rule on the raw score: robust when tm > his threshold (artifacts/tm_head.json, 0); no history
+METHOD = "geometry-fast-13" if RAW_RULE else "geometry-fast-10"
+THRESHOLD = float(json.load(open(os.path.join(HERE, "artifacts", "tm_head.json")))["threshold"]) if RAW_RULE else 0.0
 _NORM = json.load(open(os.path.join(HERE, "artifacts", "tm%d_norm.json" % _K)))
 
 
 def _report(**info):
     # no problem text, features or scores of other cases in the logs
-    print(json.dumps({"method": "geometry-fast-10", **info}), flush=True)
+    print(json.dumps({"method": METHOD, **info}), flush=True)
 
 
 def _load_run():
@@ -89,6 +93,13 @@ def decide(tm_z, earlier):
     return bool(-tm_z <= ref_c), ref_c
 
 
+def decide_raw(tm):
+    """v13: his rule bool(s > threshold) on the raw score; nan / None / inf -> True (fallback)"""
+    if tm is None or not math.isfinite(tm):
+        return True
+    return bool(tm > THRESHOLD)
+
+
 def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> list[bool]:
     out = [True] * len(problems)
     if not problems:
@@ -104,15 +115,17 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
     try:
         import server_features
         res = server_features.extract(net, model_id, problems, time.monotonic() + case_s)
-        earlier = [z for n, z in run["tm"] if n == net]; n_earlier = len(earlier); zs = []; tims = []
+        earlier = [z for n, z in run["tm"] if n == net]; n_earlier = len(earlier); zs = []; tims = []; raws = []
         for i, (raw, tim) in enumerate(res):
             z = tm_standardized(net, raw); ans, ref_c = decide(z, earlier)
-            out[i] = ans; zs.append(z); tims.append(tim)
-            if math.isfinite(z):
+            if RAW_RULE:
+                ans = decide_raw(raw)
+            out[i] = ans; raws.append(raw if isinstance(raw, float) else float("nan")); zs.append(z); tims.append(tim)
+            if math.isfinite(z) and not RAW_RULE:
                 earlier = earlier + [z]; run["tm"].append([net, z])
         rd = lambda x: None if x is None or x != x else round(x, 2)
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), earlier_same_net=n_earlier,
-                tm_z=[rd(z) for z in zs], answered_true=int(sum(out)), fallback_true=int(sum(z != z for z in zs)), ref_c=rd(ref_c), timing=tims,
+                tm_z=[rd(z) for z in zs], tm_raw=[rd(r) for r in raws], rule="raw>%g" % THRESHOLD if RAW_RULE else "online median", answered_true=int(sum(out)), fallback_true=int(sum(z != z for z in zs)), ref_c=rd(ref_c), timing=tims,
                 extract_s=round(time.monotonic() - t_ext, 1), case_seconds=round(time.time() - T_IMPORT, 1), elapsed_run_s=round(elapsed))
     except Exception as error:
         _report(model_id=model_id, cases=len(problems), fallback="error", error_type=type(error).__name__, error=str(error)[:200],
