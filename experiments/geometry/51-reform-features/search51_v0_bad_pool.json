@@ -1,0 +1,655 @@
+{
+ "n_columns": 735,
+ "tracks": {
+  "tm": {
+   "eval": {
+    "n": 43,
+    "N": 12,
+    "pooled_auc": 0.7419354838709677,
+    "within_auc": 0.723404255319149,
+    "per_net": {
+     "qwen": 0.53125,
+     "skywork": 0.6666666666666666,
+     "olmo": 0.8571428571428571,
+     "deepseek": 1.0
+    },
+    "acc_half_pop": 0.6744186046511628,
+    "ba_half_pop": 0.6720430107526881,
+    "acc_half": 0.6511627906976745,
+    "ba_half": 0.6814516129032258,
+    "acc_half_net": {
+     "qwen": 0.5,
+     "skywork": 0.5833333333333334,
+     "olmo": 0.7777777777777778,
+     "deepseek": 0.8
+    }
+   },
+   "picks": [
+    "P",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "S1",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "T0",
+    "H3",
+    "H3",
+    "T0",
+    "L3",
+    "T0",
+    "T0",
+    "T0"
+   ],
+   "terms": [
+    [
+     "share_mathop|sd",
+     "km4_r8c_wmean_o2|mx"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "R8_no_muldiv|cn"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "share_mathop|sd"
+    ],
+    [
+     "R8_tokid|mean",
+     "sfa_R8_k3|cn",
+     "R8_start512_36|mx"
+    ],
+    [],
+    [
+     "R8_tokid|mean",
+     "share_op_pm|sd",
+     "share_mathop|mean"
+    ],
+    [],
+    [],
+    []
+   ],
+   "oof": [
+    0.25,
+    0.10714285714285714,
+    0.5,
+    0.5357142857142857,
+    0.32142857142857145,
+    0.03571428571428571,
+    0.6071428571428571,
+    0.6785714285714286,
+    NaN,
+    NaN,
+    0.2857142857142857,
+    0.4642857142857143,
+    0.8214285714285714,
+    0.17857142857142858,
+    0.23333333333333334,
+    0.43333333333333335,
+    0.6333333333333333,
+    0.15,
+    0.05,
+    0.35,
+    0.45,
+    0.55,
+    0.25,
+    0.85,
+    NaN,
+    0.65,
+    0.75,
+    0.05,
+    0.45,
+    0.35,
+    0.15,
+    0.15,
+    0.25,
+    0.55,
+    0.95,
+    0.75,
+    0.75,
+    0.16666666666666666,
+    0.9666666666666667,
+    0.03333333333333333,
+    0.9,
+    NaN,
+    0.4,
+    0.8333333333333334,
+    0.7666666666666667,
+    0.9,
+    0.36666666666666664,
+    NaN,
+    NaN
+   ],
+   "term_counts": [
+    [
+     "R8_tokid|mean",
+     3
+    ],
+    [
+     "share_mathop|sd",
+     2
+    ],
+    [
+     "km4_r8c_wmean_o2|mx",
+     1
+    ],
+    [
+     "R8_no_muldiv|cn",
+     1
+    ],
+    [
+     "share_op_pm|mean",
+     1
+    ],
+    [
+     "sfa_R8_k3|cn",
+     1
+    ],
+    [
+     "R8_start512_36|mx",
+     1
+    ],
+    [
+     "share_op_pm|sd",
+     1
+    ],
+    [
+     "share_mathop|mean",
+     1
+    ]
+   ],
+   "null": {
+    "mean": 0.5450268817204301,
+    "sd": 0.1353238328768408,
+    "q95": 0.7227822580645161,
+    "n": 30,
+    "p": 0.06451612903225806,
+    "values": [
+     0.6397849462365591,
+     0.5268817204301075,
+     0.4327956989247312,
+     0.5591397849462365,
+     0.5013440860215054,
+     0.678763440860215,
+     0.6276881720430108,
+     0.5161290322580645,
+     0.32526881720430106,
+     0.6344086021505376,
+     0.7258064516129032,
+     0.3064516129032258,
+     0.6196236559139785,
+     0.7123655913978495,
+     0.7190860215053764,
+     0.6129032258064516,
+     0.2674731182795699,
+     0.6532258064516129,
+     0.603494623655914,
+     0.47446236559139787,
+     0.4543010752688172,
+     0.6209677419354839,
+     0.6209677419354839,
+     0.4435483870967742,
+     0.4650537634408602,
+     0.7997311827956989,
+     0.26881720430107525,
+     0.5685483870967742,
+     0.44623655913978494,
+     0.5255376344086021
+    ]
+   }
+  },
+  "notm": {
+   "eval": {
+    "n": 43,
+    "N": 12,
+    "pooled_auc": 0.7741935483870968,
+    "within_auc": 0.8138297872340425,
+    "per_net": {
+     "qwen": 0.703125,
+     "skywork": 0.7962962962962963,
+     "olmo": 0.8214285714285714,
+     "deepseek": 1.0
+    },
+    "acc_half_pop": 0.5348837209302325,
+    "ba_half_pop": 0.6263440860215054,
+    "acc_half": 0.6744186046511628,
+    "ba_half": 0.6975806451612903,
+    "acc_half_net": {
+     "qwen": 0.5833333333333334,
+     "skywork": 0.5833333333333334,
+     "olmo": 0.7777777777777778,
+     "deepseek": 0.8
+    }
+   },
+   "picks": [
+    "RF10",
+    "S5",
+    "RF10",
+    "RF10",
+    "RF10",
+    "RF10",
+    "RF10",
+    "RF10",
+    "RF10",
+    "L3",
+    "L8",
+    "RF10",
+    "RF10",
+    "S5",
+    "RF10",
+    "RF10",
+    "S5",
+    "L8",
+    "RF10",
+    "S5",
+    "H3"
+   ],
+   "terms": [
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "share_op_pm|mean",
+     "share_op_pm|sd",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd",
+     "R8_tokid|mean",
+     "p32_sp1_R8_tr|sd"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "p32_sp1_R8_tr|mx"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd",
+     "share_op_pm|mean",
+     "R8_tokid|mean",
+     "share_mathop|mean",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "share_op_pm|sd",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "R8n_o1|mx",
+     "R8_noop_off1|mx",
+     "p32_sp1_R8_tr|mx",
+     "A36_Rwin_w128|mx",
+     "R8_tokid|mean"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "share_op_pm|sd",
+     "share_op_pm|mean",
+     "R8_tokid|mean",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd",
+     "share_mathop|mean"
+    ],
+    [
+     "share_op_pm|sd",
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd",
+     "p32_sp1_R8_tr|mx"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "share_op_pm|sd",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "A36_Rwin_w128|mx",
+     "share_op_pm|mean",
+     "share_mathop|sd",
+     "R8_tokid|mean",
+     "R8_start512_36|sd"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd",
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "A36_Rwin_w128|mx",
+     "sfa_R8_rest10|sd",
+     "sfa_R8_rest10|mx"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|mean",
+     "share_op_pm|sd",
+     "p32_sp1_R8_tr|mx",
+     "R8_tokid|mean",
+     "R8_start512_36|sd",
+     "A36_Rwin_w128|mx"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "share_op_pm|sd"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd",
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "A36_Rwin_w128|mx"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "share_op_pm|sd",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|mean",
+     "R8_tokid|mean",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd",
+     "share_mixed|mean"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd",
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "A36_Rwin_w128|mx",
+     "B36_top1_med_w1024|sd",
+     "share_mathop|sd"
+    ],
+    [
+     "R8_tokid|mean",
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_stored2048",
+     "pert|tm_v1"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "share_op_pm|sd",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "R8_tokid|mean",
+     "share_mixed|mean",
+     "share_op_pm|mean",
+     "share_mathop|sd",
+     "A36_Rwin_w128|mx"
+    ],
+    [
+     "pert|tm_v2",
+     "pert|tm_all",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd",
+     "share_op_pm|mean",
+     "R8_tokid|mean",
+     "A36_Rwin_w128|mx",
+     "share_mathop|sd",
+     "p32_sp1_R8_tr|mx"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "share_op_pm|sd"
+    ],
+    [
+     "R8_tokid|mean",
+     "pert|tm_v2",
+     "pert|tm_all",
+     "share_op_pm|sd",
+     "A36_Rwin_w128|mx",
+     "sfa_R8_rest10|sd",
+     "pert|tm_v1",
+     "pert|tm_stored2048"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_v1",
+     "pert|tm_stored2048",
+     "share_op_pm|sd",
+     "A36_Rwin_w128|mx",
+     "R8_tokid|mean",
+     "share_op_pm|mean",
+     "share_mathop|sd",
+     "p32_sp1_R8_tr|mx"
+    ],
+    [
+     "pert|tm_all",
+     "pert|tm_v2",
+     "pert|tm_stored2048",
+     "pert|tm_v1",
+     "share_op_pm|sd"
+    ],
+    [
+     "R8_tokid|mean",
+     "pert|distract_hid",
+     "share_op_pm|mean"
+    ]
+   ],
+   "oof": [
+    0.03571428571428571,
+    0.10714285714285714,
+    0.32142857142857145,
+    0.6071428571428571,
+    0.39285714285714285,
+    0.32142857142857145,
+    0.5357142857142857,
+    0.6785714285714286,
+    NaN,
+    NaN,
+    0.9642857142857143,
+    0.39285714285714285,
+    0.8214285714285714,
+    0.25,
+    0.43333333333333335,
+    0.16666666666666666,
+    0.6333333333333333,
+    0.55,
+    0.45,
+    0.65,
+    0.55,
+    0.55,
+    0.45,
+    0.85,
+    NaN,
+    0.65,
+    0.75,
+    0.55,
+    0.65,
+    0.35,
+    0.55,
+    0.65,
+    0.35,
+    0.55,
+    0.75,
+    0.75,
+    0.85,
+    0.5,
+    0.9666666666666667,
+    0.5666666666666667,
+    0.9,
+    NaN,
+    0.8333333333333334,
+    0.8333333333333334,
+    0.7,
+    0.7,
+    0.5,
+    NaN,
+    NaN
+   ],
+   "term_counts": [
+    [
+     "pert|tm_v2",
+     20
+    ],
+    [
+     "pert|tm_all",
+     20
+    ],
+    [
+     "pert|tm_stored2048",
+     19
+    ],
+    [
+     "pert|tm_v1",
+     19
+    ],
+    [
+     "share_op_pm|sd",
+     18
+    ],
+    [
+     "R8_tokid|mean",
+     17
+    ],
+    [
+     "A36_Rwin_w128|mx",
+     15
+    ],
+    [
+     "share_op_pm|mean",
+     14
+    ],
+    [
+     "share_mathop|sd",
+     10
+    ],
+    [
+     "p32_sp1_R8_tr|mx",
+     6
+    ],
+    [
+     "share_mathop|mean",
+     2
+    ],
+    [
+     "R8_start512_36|sd",
+     2
+    ],
+    [
+     "sfa_R8_rest10|sd",
+     2
+    ],
+    [
+     "share_mixed|mean",
+     2
+    ],
+    [
+     "p32_sp1_R8_tr|sd",
+     1
+    ],
+    [
+     "R8n_o1|mx",
+     1
+    ],
+    [
+     "R8_noop_off1|mx",
+     1
+    ],
+    [
+     "sfa_R8_rest10|mx",
+     1
+    ],
+    [
+     "B36_top1_med_w1024|sd",
+     1
+    ],
+    [
+     "pert|distract_hid",
+     1
+    ]
+   ],
+   "null": {
+    "mean": 0.5664426523297491,
+    "sd": 0.15642092660134954,
+    "q95": 0.7930107526881718,
+    "n": 30,
+    "p": 0.0967741935483871,
+    "values": [
+     0.4422043010752688,
+     0.6397849462365591,
+     0.3790322580645161,
+     0.6989247311827957,
+     0.543010752688172,
+     0.5,
+     0.657258064516129,
+     0.7325268817204301,
+     0.6599462365591398,
+     0.571236559139785,
+     0.4852150537634409,
+     0.7056451612903226,
+     0.4798387096774194,
+     0.34408602150537637,
+     0.6102150537634409,
+     0.353494623655914,
+     0.2620967741935484,
+     0.7163978494623656,
+     0.5564516129032258,
+     0.7432795698924731,
+     0.45026881720430106,
+     0.7258064516129032,
+     0.7486559139784946,
+     0.46236559139784944,
+     0.3024193548387097,
+     0.5201612903225806,
+     0.4435483870967742,
+     0.8293010752688172,
+     0.5551075268817204,
+     0.875
+    ]
+   }
+  }
+ }
+}

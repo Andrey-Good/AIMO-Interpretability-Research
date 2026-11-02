@@ -1,0 +1,14 @@
+matrix: 49 rows x 735 columns (decisive 43, nonrobust 12)
+tm: outer AUC 0.727 per net {'qwen': 0.47, 'skywork': 0.67, 'olmo': 0.86, 'deepseek': 1.0} acc_half 0.628 | picks {'P': 1, 'T0': 17, 'S1': 1, 'H3': 1, 'G': 1} | 97s
+   frequent terms: [('R8_tokid|mean', 2), ('share_mathop|sd', 1), ('km4_r8c_wmean_o2|mx', 1), ('R8_no_muldiv|cn', 1), ('sfa_R8_k3|cn', 1), ('pert|distract_hid', 1), ('A36_Rwin_w16|cn', 1)]
+notm: outer AUC 0.610 per net {'qwen': 0.45, 'skywork': 0.94, 'olmo': 0.54, 'deepseek': 0.71} acc_half 0.605 | picks {'RF10': 10, 'H3': 2, 'S1': 1, 'HG5': 3, 'GB5': 2, 'S5': 2, 'L8': 1} | 195s
+   frequent terms: [('R8_tokid|mean', 20), ('share_op_pm|sd', 19), ('share_op_pm|mean', 16), ('A36_Rwin_w128|mx', 14), ('p32_sp1_R8_tr|mx', 13), ('share_mathop|sd', 11), ('p32_sp1_R8_tr|sd', 10), ('sfa_R8_rest10|mx', 6)]
+  null 10/60 394s
+  null 20/60 580s
+  null 30/60 769s
+  null 40/60 962s
+  null 50/60 1141s
+  null 60/60 1265s
+tm: observed 0.727 null 0.544 +- 0.141 (95% 0.733) p 0.097
+notm: observed 0.610 null 0.581 +- 0.154 (95% 0.809) p 0.419
+done 1265s
