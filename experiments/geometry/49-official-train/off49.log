@@ -1,0 +1,107 @@
+rows: 49 on 23 problems; strict 43 (N 12, R 31), grey 6
+by network: {'qwen': {'n': 12, 'N': 4, 'grey': 2}, 'skywork': {'n': 12, 'N': 3, 'grey': 3}, 'olmo': {'n': 9, 'N': 2, 'grey': 1}, 'deepseek': {'n': 10, 'N': 3, 'grey': 0}}
+our labels as a score for the official (strict): {'y10': {'n': 32, 'auc': 0.5428571428571428, 'ours_excluded': 11}, 'y20': {'n': 29, 'auc': 0.5181159420289855, 'ours_excluded': 14}}
+population (tasks with all main scores): {'qwen': 207, 'skywork': 209, 'olmo': 209, 'deepseek': 209}
+WARNING: eval rows outside the common population: 1
+strict rows used: 43 (N 12)
+prefix K=8192: 1832 shared columns after exclusions
+prefix K=4096: 1745 shared columns after exclusions
+perturbation family: 172 shared columns
+null c4_k8192_m3_pool       observed 0.602 | null (20 perms) 0.531 +- 0.165 | null (200) 0.500 +- 0.163, 95% 0.753, p 0.289 (27s)
+null c4_k4096_m3_pool       observed 0.844 | null (20 perms) 0.529 +- 0.161 | null (200) 0.524 +- 0.170, 95% 0.782, p 0.010 (42s)
+null c4_k8192_m3_net        observed 0.790 | null (20 perms) 0.513 +- 0.106 | null (200) 0.528 +- 0.132, 95% 0.724, p 0.015 (58s)
+null c4_k8192_m1_pool       observed 0.407 | null (20 perms) 0.508 +- 0.169 | null (200) 0.486 +- 0.168, 95% 0.748, p 0.637 (73s)
+null c3n_pert_m3_pool       observed 0.841 | null (20 perms) 0.533 +- 0.162 | null (200) 0.508 +- 0.155, 95% 0.745, p 0.010 (78s)
+null c3n_pert_m1_pool       observed 0.786 | null (20 perms) 0.547 +- 0.158 | null (200) 0.520 +- 0.168, 95% 0.785, p 0.055 (82s)
+
+c1 out of fold (exp 41 CV, mean of 8 repeats; rows with our labels only): n 29 N 6 pooled AUC 0.855 | per net {'qwen': 0.72, 'skywork': 1.0, 'olmo': None, 'deepseek': 0.5}
+   same rows: c1_exp41           pooled AUC 0.848
+   same rows: c2_k8192           pooled AUC 0.739
+   same rows: c3_tm512           pooled AUC 0.957
+   same rows: c3_tm2048          pooled AUC 0.993
+   same rows: c5_exp41+tm512     pooled AUC 0.957
+   same rows: c5_exp41+tm2048    pooled AUC 1.000
+picked on all rows at K=4096: ['km8_wid_big_o7', 'km8_r8c_big_o7', 'share_op_pm'] signs [1, 1, -1] -> in-sample pooled AUC by K {'K4096': 0.8978494623655914, 'K8192': 0.6276881720430108}
+picked on all rows at K=8192: ['R8_tokid', 'T: pq_words', 'sfa_R8_k1'] signs [1, -1, -1] -> in-sample pooled AUC by K {'K8192': 0.9233870967741935, 'K4096': 0.8951612903225806}
+
+STRICT 43 rows (12 nonrobust): pooled AUC (within-network pairs) | per network qw sk ol de | accuracy at half, balanced accuracy
+c1_exp41                   0.817 (w 0.798) | qw 0.62 sk 0.89 ol 1.00 de 0.81 | acc 0.70 BA 0.74 (pop 0.56/0.69) | CI 0.65-0.95 | vs tm512 -0.042 [-0.23, +0.16]
+c2_k4096                   0.672 (w 0.713) | qw 0.72 sk 0.70 ol 0.86 de 0.62 | acc 0.65 BA 0.68 (pop 0.51/0.64) | CI 0.46-0.91 | vs tm512 -0.174 [-0.41, +0.09]
+c2_k8192                   0.762 (w 0.766) | qw 0.81 sk 0.67 ol 1.00 de 0.67 | acc 0.65 BA 0.68 (pop 0.49/0.62) | CI 0.58-0.97 | vs tm512 -0.087 [-0.31, +0.18]
+c3_tm512                   0.867 (w 0.872) | qw 0.84 sk 0.81 ol 0.86 de 1.00 | acc 0.70 BA 0.74 (pop 0.67/0.75) | CI 0.67-0.98 | vs tm512 +0.000 [+0.00, +0.00]
+c3_tm2048                  0.879 (w 0.862) | qw 0.81 sk 0.81 ol 0.86 de 1.00 | acc 0.74 BA 0.80 (pop 0.74/0.80) | CI 0.65-0.99 | vs tm512 +0.007 [-0.07, +0.08]
+c3_dhid512                 0.806 (w 0.798) | qw 0.69 sk 0.78 ol 0.93 de 0.90 | acc 0.70 BA 0.74 (pop 0.53/0.63) | CI 0.59-0.99 | vs tm512 -0.055 [-0.16, +0.06]
+c3_dhid2048                0.866 (w 0.862) | qw 0.75 sk 0.89 ol 0.86 de 1.00 | acc 0.74 BA 0.80 (pop 0.60/0.73) | CI 0.68-1.00 | vs tm512 +0.004 [-0.08, +0.10]
+c3_typos2048               0.685 (w 0.638) | qw 0.84 sk 0.33 ol 1.00 de 0.48 | acc 0.53 BA 0.55 (pop 0.67/0.65) | CI 0.47-0.94 | vs tm512 -0.163 [-0.48, +0.19]
+c5_exp41+tm512             0.880 (w 0.883) | qw 0.88 sk 0.81 ol 0.93 de 0.95 | acc 0.74 BA 0.80 (pop 0.58/0.71) | CI 0.74-0.98 | vs tm512 +0.019 [-0.06, +0.12]
+c5_k8192+tm512             0.871 (w 0.904) | qw 1.00 sk 0.81 ol 0.93 de 0.86 | acc 0.74 BA 0.80 (pop 0.53/0.68) | CI 0.74-0.98 | vs tm512 +0.013 [-0.09, +0.16]
+c5_exp41+tm2048            0.914 (w 0.915) | qw 0.91 sk 0.89 ol 0.86 de 1.00 | acc 0.74 BA 0.80 (pop 0.58/0.71) | CI 0.78-0.99 | vs tm512 +0.049 [-0.02, +0.14]
+c5_k8192+tm2048            0.919 (w 0.936) | qw 1.00 sk 0.85 ol 0.86 de 1.00 | acc 0.79 BA 0.85 (pop 0.56/0.69) | CI 0.81-0.99 | vs tm512 +0.060 [-0.02, +0.19]
+c4_k8192_m3_pool           0.602 (w 0.596) | qw 0.66 sk 0.56 ol 1.00 de 0.29 | acc 0.56 BA 0.57 (pop 0.58/0.63) | CI 0.36-0.81 | vs tm512 -0.265 [-0.57, +0.04]
+c4_k8192_m3_net            0.790 (w 0.830) | qw 0.91 sk 0.85 ol 0.79 de 0.71 | acc 0.70 BA 0.74 (pop 0.56/0.64) | CI 0.63-0.96 | vs tm512 -0.061 [-0.31, +0.21]
+c4_k8192_m2_pool           0.562 (w 0.574) | qw 0.66 sk 0.48 ol 0.86 de 0.38 | acc 0.60 BA 0.62 (pop 0.56/0.59) | CI 0.32-0.79 | vs tm512 -0.301 [-0.62, +0.03]
+c4_k8192_m2_net            0.770 (w 0.771) | qw 0.89 sk 0.78 ol 0.71 de 0.62 | acc 0.65 BA 0.68 (pop 0.60/0.65) | CI 0.58-0.97 | vs tm512 -0.079 [-0.35, +0.21]
+c4_k8192_m1_pool           0.407 (w 0.415) | qw 0.47 sk 0.44 ol 0.36 de 0.33 | acc 0.47 BA 0.45 (pop 0.44/0.46) | CI 0.17-0.74 | vs tm512 -0.432 [-0.73, -0.06]
+c4_k8192_m1_net            0.612 (w 0.633) | qw 0.75 sk 0.76 ol 0.64 de 0.29 | acc 0.56 BA 0.57 (pop 0.56/0.59) | CI 0.40-0.89 | vs tm512 -0.231 [-0.52, +0.13]
+c4_k4096_m3_pool           0.844 (w 0.862) | qw 0.88 sk 0.81 ol 0.86 de 0.90 | acc 0.79 BA 0.85 (pop 0.74/0.82) | CI 0.72-0.96 | vs tm512 -0.011 [-0.19, +0.22]
+c4_k4096_m3_net            0.618 (w 0.628) | qw 0.62 sk 0.93 ol 0.93 de 0.05 | acc 0.56 BA 0.57 (pop 0.49/0.57) | CI 0.48-0.81 | vs tm512 -0.233 [-0.46, +0.10]
+c4_k4096_m2_pool           0.812 (w 0.824) | qw 0.83 sk 0.74 ol 0.93 de 0.86 | acc 0.74 BA 0.80 (pop 0.72/0.78) | CI 0.68-0.94 | vs tm512 -0.041 [-0.25, +0.21]
+c4_k4096_m2_net            0.620 (w 0.654) | qw 0.59 sk 0.89 ol 0.86 de 0.31 | acc 0.60 BA 0.62 (pop 0.47/0.55) | CI 0.49-0.80 | vs tm512 -0.232 [-0.45, +0.09]
+c4_k4096_m1_pool           0.624 (w 0.606) | qw 0.47 sk 0.67 ol 0.50 de 0.81 | acc 0.56 BA 0.57 (pop 0.47/0.50) | CI 0.42-0.89 | vs tm512 -0.219 [-0.47, +0.10]
+c4_k4096_m1_net            0.608 (w 0.606) | qw 0.53 sk 0.89 ol 0.86 de 0.19 | acc 0.56 BA 0.57 (pop 0.51/0.58) | CI 0.47-0.81 | vs tm512 -0.241 [-0.47, +0.08]
+c3n_pert_m3_pool           0.841 (w 0.819) | qw 0.72 sk 0.81 ol 0.79 de 1.00 | acc 0.74 BA 0.80 (pop 0.63/0.72) | CI 0.60-0.98 | vs tm512 -0.029 [-0.14, +0.06]
+c3n_pert_m1_pool           0.786 (w 0.771) | qw 0.66 sk 0.85 ol 0.54 de 1.00 | acc 0.65 BA 0.68 (pop 0.63/0.69) | CI 0.54-0.95 | vs tm512 -0.080 [-0.19, +0.01]
+combo vs tm512: c5_exp41+tm512   diff +0.019 95% [-0.059, +0.115] P(diff>0) 0.64
+combo vs tm512: c5_k8192+tm512   diff +0.013 95% [-0.093, +0.157] P(diff>0) 0.53
+combo vs tm2048: c5_exp41+tm2048  diff +0.040 95% [-0.032, +0.146] P(diff>0) 0.80
+combo vs tm2048: c5_k8192+tm2048  diff +0.050 95% [-0.040, +0.214] P(diff>0) 0.74
+fixed-candidate permutation p (within network, 5000): {'c1_exp41': 0.001, 'c2_k4096': 0.031, 'c2_k8192': 0.002, 'c3_tm512': 0.0, 'c3_tm2048': 0.0, 'c3_dhid512': 0.001, 'c3_dhid2048': 0.0, 'c3_typos2048': 0.039, 'c5_exp41+tm512': 0.0, 'c5_k8192+tm512': 0.0, 'c5_exp41+tm2048': 0.0, 'c5_k8192+tm2048': 0.0} best-of-12 null mean 0.610, 95% 0.734
+
+grey_N49 (49 rows): pooled AUC
+c1_exp41                   0.772 (w 0.757) | qw 0.65 sk 0.72 ol 1.00 de 0.81 | acc 0.71 BA 0.72 (pop 0.58/0.66)
+c2_k4096                   0.649 (w 0.669) | qw 0.72 sk 0.63 ol 0.71 de 0.62 | acc 0.62 BA 0.63 (pop 0.54/0.62)
+c2_k8192                   0.747 (w 0.699) | qw 0.75 sk 0.56 ol 1.00 de 0.67 | acc 0.62 BA 0.63 (pop 0.54/0.63)
+c3_tm512                   0.840 (w 0.809) | qw 0.85 sk 0.67 ol 0.90 de 1.00 | acc 0.71 BA 0.72 (pop 0.69/0.73)
+c3_tm2048                  0.841 (w 0.801) | qw 0.85 sk 0.65 ol 0.90 de 1.00 | acc 0.75 BA 0.77 (pop 0.75/0.78)
+c3_dhid512                 0.759 (w 0.750) | qw 0.70 sk 0.67 ol 0.90 de 0.90 | acc 0.75 BA 0.77 (pop 0.56/0.62)
+c3_dhid2048                0.776 (w 0.750) | qw 0.78 sk 0.59 ol 0.86 de 1.00 | acc 0.75 BA 0.77 (pop 0.60/0.67)
+c3_typos2048               0.602 (w 0.581) | qw 0.72 sk 0.41 ol 0.86 de 0.48 | acc 0.50 BA 0.49 (pop 0.62/0.59)
+c5_exp41+tm512             0.842 (w 0.838) | qw 0.90 sk 0.70 ol 0.95 de 0.95 | acc 0.71 BA 0.72 (pop 0.60/0.68)
+c5_k8192+tm512             0.843 (w 0.809) | qw 1.00 sk 0.59 ol 0.95 de 0.86 | acc 0.71 BA 0.72 (pop 0.58/0.68)
+c5_exp41+tm2048            0.868 (w 0.846) | qw 0.93 sk 0.70 ol 0.90 de 1.00 | acc 0.75 BA 0.77 (pop 0.62/0.71)
+c5_k8192+tm2048            0.882 (w 0.868) | qw 1.00 sk 0.70 ol 0.90 de 1.00 | acc 0.79 BA 0.81 (pop 0.58/0.66)
+c4_k8192_m3_pool           0.789 (w 0.765) | qw 0.85 sk 0.70 ol 0.90 de 0.62 | acc 0.67 BA 0.68 (pop 0.62/0.70)
+c4_k8192_m3_net            0.722 (w 0.721) | qw 0.93 sk 0.51 ol 0.88 de 0.71 | acc 0.71 BA 0.72 (pop 0.52/0.59)
+c4_k8192_m1_pool           0.621 (w 0.632) | qw 0.78 sk 0.56 ol 0.76 de 0.43 | acc 0.54 BA 0.54 (pop 0.60/0.67)
+c4_k4096_m3_pool           0.640 (w 0.654) | qw 0.78 sk 0.52 ol 0.57 de 0.86 | acc 0.67 BA 0.68 (pop 0.65/0.67)
+c3n_pert_m3_pool           0.729 (w 0.688) | qw 0.60 sk 0.56 ol 0.86 de 1.00 | acc 0.58 BA 0.58 (pop 0.56/0.62)
+c3n_pert_m1_pool           0.586 (w 0.529) | qw 0.35 sk 0.50 ol 0.71 de 0.76 | acc 0.54 BA 0.54 (pop 0.56/0.59)
+
+grey_R49 (49 rows): pooled AUC
+c1_exp41                   0.778 (w 0.761) | qw 0.56 sk 0.89 ol 0.88 de 0.81 | acc 0.69 BA 0.74 (pop 0.52/0.68)
+c2_k4096                   0.662 (w 0.706) | qw 0.72 sk 0.67 ol 0.88 de 0.62 | acc 0.60 BA 0.62 (pop 0.48/0.62)
+c2_k8192                   0.731 (w 0.752) | qw 0.81 sk 0.69 ol 0.88 de 0.67 | acc 0.65 BA 0.68 (pop 0.44/0.60)
+c3_tm512                   0.839 (w 0.862) | qw 0.83 sk 0.83 ol 0.81 de 1.00 | acc 0.69 BA 0.74 (pop 0.62/0.72)
+c3_tm2048                  0.862 (w 0.853) | qw 0.81 sk 0.86 ol 0.75 de 1.00 | acc 0.73 BA 0.79 (pop 0.69/0.76)
+c3_dhid512                 0.808 (w 0.789) | qw 0.69 sk 0.78 ol 0.88 de 0.90 | acc 0.69 BA 0.74 (pop 0.50/0.61)
+c3_dhid2048                0.840 (w 0.835) | qw 0.72 sk 0.89 ol 0.75 de 1.00 | acc 0.73 BA 0.79 (pop 0.58/0.72)
+c3_typos2048               0.690 (w 0.651) | qw 0.86 sk 0.39 ol 1.00 de 0.48 | acc 0.56 BA 0.57 (pop 0.69/0.65)
+c5_exp41+tm512             0.844 (w 0.844) | qw 0.81 sk 0.83 ol 0.81 de 0.95 | acc 0.69 BA 0.74 (pop 0.54/0.69)
+c5_k8192+tm512             0.845 (w 0.899) | qw 1.00 sk 0.86 ol 0.81 de 0.86 | acc 0.73 BA 0.79 (pop 0.48/0.65)
+c5_exp41+tm2048            0.885 (w 0.881) | qw 0.83 sk 0.92 ol 0.75 de 1.00 | acc 0.73 BA 0.79 (pop 0.52/0.68)
+c5_k8192+tm2048            0.881 (w 0.890) | qw 0.94 sk 0.83 ol 0.75 de 1.00 | acc 0.77 BA 0.85 (pop 0.52/0.68)
+c4_k8192_m3_pool           0.622 (w 0.578) | qw 0.58 sk 0.58 ol 0.81 de 0.38 | acc 0.60 BA 0.62 (pop 0.58/0.58)
+c4_k8192_m3_net            0.752 (w 0.766) | qw 0.74 sk 0.78 ol 0.88 de 0.71 | acc 0.69 BA 0.74 (pop 0.48/0.60)
+c4_k8192_m1_pool           0.547 (w 0.550) | qw 0.53 sk 0.58 ol 0.69 de 0.43 | acc 0.48 BA 0.46 (pop 0.58/0.53)
+c4_k4096_m3_pool           0.873 (w 0.899) | qw 0.89 sk 0.94 ol 0.81 de 0.90 | acc 0.77 BA 0.85 (pop 0.81/0.88)
+c3n_pert_m3_pool           0.804 (w 0.817) | qw 0.78 sk 0.83 ol 0.69 de 0.95 | acc 0.69 BA 0.74 (pop 0.62/0.72)
+c3n_pert_m1_pool           0.819 (w 0.830) | qw 0.72 sk 0.86 ol 0.78 de 1.00 | acc 0.69 BA 0.74 (pop 0.67/0.75)
+selected columns (top 4 by frequency over folds):
+   c4_k8192_m3_pool [('R8_tokid', 19), ('T: pq_words', 18), ('share_op_eq', 6), ('sfa_R8_k1', 5)]
+   c4_k8192_m3_net []
+   c4_k8192_m1_pool [('R8_tokid', 12), ('T: pq_words', 4), ('share_op_eq', 3), ('km3_sep_o3', 1)]
+   c4_k4096_m3_pool [('km8_r8c_big_o7', 22), ('km8_wid_big_o7', 22), ('share_op_pm', 18), ('T: pq_words', 4)]
+   c3n_pert_m3_pool [('p47_diff_hid0_k2048', 23), ('p47_tm_k512', 17), ('p47_diff_dnll_pos_k2048', 11), ('p47_null_dnll_k512', 8)]
+   c3n_pert_m1_pool [('p47_diff_hid0_k2048', 20), ('p47_null_dnll_k512', 2), ('p47_tm_k512', 1)]
+tm among its siblings: {'p47_tm_k512': {'abs_dev': 0.37234042553191493, 'rank': 2, 'of': 172}, 'p47_tm_k2048': {'abs_dev': 0.36170212765957444, 'rank': 3, 'of': 172}, 'p47_diff_hid_k512': {'abs_dev': 0.2978723404255319, 'rank': 20, 'of': 172}, 'p47_diff_hid_k2048': {'abs_dev': 0.36170212765957444, 'rank': 3, 'of': 172}, 'p47_typos_hid2_k2048': {'abs_dev': 0.1382978723404255, 'rank': 95, 'of': 172}}
+done 82s
