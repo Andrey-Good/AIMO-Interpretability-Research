@@ -53,6 +53,9 @@ def model_config(net, model_id):
 def load_model(net, model_id):
     """Qwen3.5: the checkpoint's own class (its weights are model.language_model.*), the others: AutoModelForCausalLM"""
     import torch, transformers
+    # quiet stderr (v4 log of 02.11): the fla notice (Qwen3.5's layers are patched later by fast_qwen), DeepSeek's attn_factor notice
+    # (model_config replaces the key) and the weight-loading bars
+    transformers.logging.set_verbosity_error(); transformers.logging.disable_progress_bar()
     cfg = model_config(net, model_id); arch = (cfg.architectures or [""])[0]
     cls = getattr(transformers, arch) if arch.endswith("ForConditionalGeneration") else transformers.AutoModelForCausalLM
     model = cls.from_pretrained(model_id, config=cfg, dtype=torch.bfloat16, device_map="cuda", local_files_only=True).eval()

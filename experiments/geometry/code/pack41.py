@@ -122,8 +122,9 @@ def pack(skywork=None, scale=None, v=None, cases=None, ks=None):
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in FILES + extra_files():
             z.write(source(f, skywork), f)
-        if scale is not None and scale.startswith("f"):
-            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork)}, indent=1))
+        if scale is not None and scale[0] in "fo":           # o<share>: the cuts of f<share> as the first case's reference, then the online cut
+            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork),
+                                                     "online": scale[0] == "o"}, indent=1))
         elif scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
         if cases is not None:
@@ -195,18 +196,26 @@ def check(skywork=None, scale=None, v=None, cases=None):
         server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][i] for c in variants["full"][0]})
                                                                                   for i in range(len(probs))]
         solution.BUDGET.update(total_s=1e9)              # the clock is checked by the smoke test, not here
+        solution.CLOCK = os.path.join(d, "clock_%s.json" % t)   # a fresh run per network: the online cut is the training cut here
         mid = {v: k for k, v in solution.NETS.items()}[t]; ans = solution.are_robust(mid, "default", ids)
         m = solution._model("final_%s" % t); v = m.version
         if scale is None:
             ref = [pred[t][v][i] for i in ids]; what = "final_predictions.csv"
-        elif scale.startswith("f"):
+        elif scale[0] in "fo":
             src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]; cut = solution._CUT["final_%s" % t]
             ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= cut); what = "P <= cut %.4f (flag %s)" % (cut, scale[1:])
         else:
             src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
             ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= src.prior * float(scale)); what = "P <= %s * prior" % scale
-        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == (1.0 if scale is None or scale.startswith("f") else float(scale))
+        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == (1.0 if scale is None or scale[0] in "fo" else float(scale))
         print("(2) %-8s %-18s answers equal to %s: %d / %d; answered True %d" % (t, v, what, same, len(ids), sum(ans)))
+        if scale is not None and scale[0] == "o":       # one task per case as on the server: the online cut answers about half True
+            solution.CLOCK = os.path.join(d, "clock_%s_run.json" % t); sub = ids[:40]
+            pos = {x: j for j, x in enumerate(ids)}
+            server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]})
+                                                                                      for p in probs]
+            on = [solution.are_robust(mid, "default", [i])[0] for i in sub]
+            print("    online, %d one-task cases in a row: answered True %d" % (len(sub), sum(on)))
     server_features.extract = real
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (

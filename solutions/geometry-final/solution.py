@@ -54,7 +54,14 @@ _SCALE = 1.0
 _CUT = {}                                           # model name -> P(nonrobust) cut (threshold.json "cut"; replaces scale x prior)
 if os.path.exists(os.path.join(HERE, "threshold.json")):
     _t = json.load(open(os.path.join(HERE, "threshold.json")))
-    _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {})
+    _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {}); _ONLINE = bool(_t.get("online", False))
+else:
+    _ONLINE = False
+# online cut (v5, 02.11): in v3 and v4 the server problems ran 2-3 times longer than the training traces (Qwen and DeepSeek no EOS by
+# 13-14.5k tokens against training medians of 7-8k; Olmo 7-12k against 4.5k) and the training cuts answered 12-13 of 14 cases False,
+# while the public test is half robust. With "online": the score u = sign(b) z (the model's standardized score towards nonrobust, ~N(0, 1)
+# on its training tasks) is compared with the median u of this network's earlier cases of the run (one earlier case: its mean with the
+# reference; none: the reference = the median u of all earlier cases, or the training cut for the run's first case).
 
 
 def _report(**info):
@@ -79,6 +86,35 @@ def _clock():
     except Exception:
         pass
     return time.time() - c["t0"], served
+
+
+def _history():
+    try:
+        return json.load(open(CLOCK)).get("u", [])
+    except Exception:
+        return []
+
+
+def _remember(net, us):
+    try:
+        c = json.load(open(CLOCK)); c["u"] = c.get("u", []) + [[net, float(u)] for u in us]
+        tmp = CLOCK + ".%d" % os.getpid(); json.dump(c, open(tmp, "w")); os.replace(tmp, CLOCK)
+    except Exception:
+        pass
+
+
+def _u(m, raw, cut):
+    """(the problem's u, the training cut's u) of model m"""
+    import numpy as np
+    a, b = m.calib; s = 1.0 if b >= 0 else -1.0
+    return s * float(m.z(raw)[0]), s * (float(np.log(cut / (1 - cut))) - a) / b
+
+
+def _online_cut(net, hist, u0):
+    import numpy as np
+    own = [u for n, u in hist if n == net]
+    ref = float(np.median([u for _, u in hist])) if hist else u0
+    return float(np.median(own)) if len(own) >= 2 else (own[0] + ref) / 2 if own else ref
 
 
 def _model(name):
@@ -123,15 +159,21 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
         corpus = os.path.join(HERE, "corpus", net)
         variants = {k: (m.raw_columns(), corpus if k == "full" else os.path.join(corpus, "k%d" % k)) for k, m in models.items()}
         res = server_features.extract(net, model_id, problems, variants, time.monotonic() + share)
-        used = []
+        used = []; us = []; hist = _history() if _ONLINE else []
         for i, (var, raw) in enumerate(res):
             if var is None:
                 used.append(None); continue
-            m = models[var]
-            ans = m.is_robust({c: [raw[c]] for c in m.raw_columns()}, prior=_cut(names[var], m))
-            out[i] = bool(ans[0]); used.append(var)
+            m = models[var]; r1 = {c: [raw[c]] for c in m.raw_columns()}
+            if _ONLINE:
+                u, u0 = _u(m, r1, _cut(names[var], m)); out[i] = u <= _online_cut(net, hist, u0); us.append(u)
+            else:
+                out[i] = bool(m.is_robust(r1, prior=_cut(names[var], m))[0])
+            used.append(var)
+        if us:
+            _remember(net, us)
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), case=served + 1, share_s=round(share),
-                learned=sum(v is not None for v in used), variants=used, answered_true=int(sum(out)), threshold_scale=_SCALE)
+                learned=sum(v is not None for v in used), variants=used, answered_true=int(sum(out)), threshold_scale=_SCALE,
+                online=_ONLINE, u=[round(u, 1) for u in us], earlier=len(hist))
     except Exception as error:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="error", error_type=type(error).__name__, error=str(error)[:200])
     return out
