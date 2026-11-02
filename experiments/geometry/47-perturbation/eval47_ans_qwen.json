@@ -1,0 +1,206 @@
+{
+ "n_tasks_with_columns": 207,
+ "base": "Qwen .20",
+ "columns": {
+  "a47_changed": {
+   "y20": {
+    "auc": 0.4969,
+    "auc_sd": 0.0024,
+    "gain": -0.0062,
+    "gain_sd": 0.0048,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.4971,
+    "auc_sd": 0.0022,
+    "gain": -0.0062,
+    "gain_sd": 0.0048,
+    "base": 0.9333
+   }
+  },
+  "a47_ent_mean": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   }
+  },
+  "a47_len": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   }
+  },
+  "a47_lp_first": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   }
+  },
+  "a47_lp_mean": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   }
+  },
+  "a47_lp_min": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   }
+  },
+  "a47_lp_sum": {
+   "y20": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": NaN,
+    "auc_sd": NaN,
+    "gain": -0.0087,
+    "gain_sd": 0.0078,
+    "base": 0.9333
+   }
+  },
+  "a47_nboxed": {
+   "y20": {
+    "auc": 0.5012,
+    "auc_sd": 0.0074,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.5011,
+    "auc_sd": 0.0069,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   }
+  },
+  "a47_ndistinct": {
+   "y20": {
+    "auc": 0.5012,
+    "auc_sd": 0.0074,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.5011,
+    "auc_sd": 0.0069,
+    "gain": -0.005,
+    "gain_sd": 0.0087,
+    "base": 0.9333
+   }
+  },
+  "a47_tr_ent": {
+   "y20": {
+    "auc": 0.6955,
+    "auc_sd": 0.025,
+    "gain": 0.0123,
+    "gain_sd": 0.0161,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.3342,
+    "auc_sd": 0.0773,
+    "gain": -0.2217,
+    "gain_sd": 0.0645,
+    "base": 0.9333
+   }
+  },
+  "a47_tr_lp": {
+   "y20": {
+    "auc": 0.6944,
+    "auc_sd": 0.0313,
+    "gain": 0.0185,
+    "gain_sd": 0.018,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.407,
+    "auc_sd": 0.0298,
+    "gain": -0.1634,
+    "gain_sd": 0.0351,
+    "base": 0.9333
+   }
+  },
+  "a47_tr_lp_q10": {
+   "y20": {
+    "auc": 0.7018,
+    "auc_sd": 0.0279,
+    "gain": 0.016,
+    "gain_sd": 0.0202,
+    "base": 0.9333
+   },
+   "y10": {
+    "auc": 0.4116,
+    "auc_sd": 0.0277,
+    "gain": -0.2155,
+    "gain_sd": 0.0303,
+    "base": 0.9333
+   }
+  }
+ },
+ "n_y20": {
+  "nonrobust": 5,
+  "robust": 173
+ },
+ "n_y10": {
+  "nonrobust": 15,
+  "robust": 173
+ }
+}
