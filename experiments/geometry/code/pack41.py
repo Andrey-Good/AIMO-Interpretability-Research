@@ -392,7 +392,7 @@ def probe():
 
 
 # ---- v10-fast: the teammate's score on the first 2048 tokens of our own trace, nothing else (solutions/geometry-fast) ----
-FAST = os.path.join(ROOT, "solutions", "geometry-fast"); FAST_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast-v10.zip"); FAST512_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast512-v12.zip"); FAST13_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast512fix-v13.zip")
+FAST = os.path.join(ROOT, "solutions", "geometry-fast"); FAST_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast-v10.zip"); FAST512_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast512-v12.zip"); FAST13_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast512fix-v13.zip"); FAST14_ZIP = os.path.join(ROOT, "dist", "geometry-final-xgreedy512-v14.zip")
 FAST_SRC = {"solution.py": FAST, "server_features.py": FAST}          # the rest comes from solutions/geometry-final (v9 files as they are)
 FAST_FILES = (["solution.py", "server_features.py", "tm2048.py", "olmo_prompt.json", "small.txt", "tm/__init__.py", "tm/head.py", "tm/transport.py",
                "artifacts/tm_head.json"])
@@ -410,13 +410,13 @@ def fast_vendor():
     return out
 
 
-def pack_fast(k="2048", rule=None):
-    k = int(k); zp = FAST13_ZIP if rule == "raw" else FAST_ZIP if k == 2048 else FAST512_ZIP; write_tm_norm(k); open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
+def pack_fast(k="2048", rule=None, greedy=None):
+    k = int(k); zp = FAST14_ZIP if greedy else FAST13_ZIP if rule == "raw" else FAST_ZIP if k == 2048 else FAST512_ZIP; write_tm_norm(k); open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
     os.makedirs(os.path.dirname(zp), exist_ok=True)
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in fast_files(k):
             if f == "fast_k.json":
-                z.writestr(f, json.dumps({"k": k} | ({"rule": "raw"} if rule == "raw" else {})))
+                z.writestr(f, json.dumps({"k": k} | ({"rule": "raw"} if rule == "raw" else {}) | ({"greedy": True} if greedy else {})))
             else:
                 z.write(os.path.join(FAST_SRC.get(f, SOL), f), f)
         for f in fast_vendor():
@@ -434,8 +434,8 @@ print("RESULT " + json.dumps(r))
 """
 
 
-def check_fast(k="2048", rule=None):
-    k = int(k); FZ = FAST13_ZIP if rule == "raw" else FAST_ZIP if k == 2048 else FAST512_ZIP
+def check_fast(k="2048", rule=None, greedy=None):
+    k = int(k); FZ = FAST14_ZIP if greedy else FAST13_ZIP if rule == "raw" else FAST_ZIP if k == 2048 else FAST512_ZIP
     d = tempfile.mkdtemp(prefix="geomfast_"); print("checking", FZ)
     zipfile.ZipFile(FZ).extractall(d)
     ok = sorted(zipfile.ZipFile(FZ).namelist()) == sorted(fast_files(k) + fast_vendor())
@@ -451,7 +451,7 @@ def check_fast(k="2048", rule=None):
     ok &= solution._K == k and server_features.K == k; print("    K in solution / server_features: %d / %d" % (solution._K, server_features.K))
     nan = float("nan")
     if rule == "raw":                                  # v13: his rule on the raw score, no history
-        ok &= solution.RAW_RULE and solution.METHOD == "geometry-fast-13" and server_features.METHOD == "geometry-fast-13" and solution.THRESHOLD == 0.0
+        ok &= solution.RAW_RULE and solution.METHOD == ("geometry-fast-14" if greedy else "geometry-fast-13") and server_features.METHOD == solution.METHOD and server_features.GREEDY == bool(greedy) and solution.THRESHOLD == 0.0
         rr = [(0.5, True), (1e-9, True), (0.0, False), (-1e-9, False), (-2.0, False), (nan, True), (None, True), (float("inf"), True), (float("-inf"), True)]
         bad = [(x, w, solution.decide_raw(x)) for x, w in rr if solution.decide_raw(x) is not w]
         print("(2r) decide_raw(): raw > 0 -> True, = 0 -> False, nan/None/inf -> True: %d cases, wrong %d %s; method %s, threshold %s" % (len(rr), len(bad), bad, solution.METHOD, solution.THRESHOLD)); ok &= not bad

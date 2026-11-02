@@ -15,7 +15,8 @@ EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
 _FK = json.load(open(os.path.join(HERE, "fast_k.json"))) if os.path.exists(os.path.join(HERE, "fast_k.json")) else {}
 K = int(_FK.get("k", 2048))     # v12: 512
-METHOD = "geometry-fast-13" if _FK.get("rule") == "raw" else "geometry-fast-10"
+GREEDY = bool(_FK.get("greedy"))     # v14: his greedy start, his prompt (chat template), his Transport rules
+METHOD = "geometry-fast-14" if GREEDY else "geometry-fast-13" if _FK.get("rule") == "raw" else "geometry-fast-10"
 TM_S = 15.0                         # seconds kept after the generation for the score (~10 forward passes of ~2.3k tokens; not measured on the server)
 
 
@@ -121,7 +122,84 @@ def _generate(model, net, prompt, deadline, max_new=K):
     return g, done, time.monotonic() - t0
 
 
+def tm_greedy(model, tokenizer, model_id, text, deadline, tokens=K, profile="v1null"):
+    """v14: the teammate's Transport.measure for one problem (tm/transport.py as it is: prompt_ids = apply_chat_template, greedy start, stop ids =
+    generation_config eos + tokenizer eos, body = generated[:-1] if it ended with a stop id, reference / compare / the variants of the profile),
+    his score() on the record. Ours: the generation also stops at the deadline, and the loop over the variants checks the deadline.
+    -> (score or nan, {"eos", "ylen", "plen", "families", "seconds_gen", "seconds_tm"}); his empty-content score (inf) is returned as is"""
+    import torch
+    from tm import transport as TR, head
+    t0 = time.monotonic(); tr = TR.Transport(model, tokenizer); prompt = TR.prompt_ids(tokenizer, text)
+    pad = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    from transformers import StoppingCriteriaList
+    ids = torch.tensor([prompt], device=model.device)
+    with torch.inference_mode():
+        seq = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=tokens, do_sample=False, pad_token_id=pad, use_cache=True,
+                             stopping_criteria=StoppingCriteriaList([_TimeStop(deadline - TM_S)]))
+    generated = seq[0, len(prompt):].tolist(); end = next((p + 1 for p, t in enumerate(generated) if t in tr.stops), len(generated)); generated = generated[:end]
+    t1 = time.monotonic(); gc.collect(); torch.cuda.empty_cache()
+    record = {"eos": bool(generated and generated[-1] in tr.stops), "ylen": len(generated), "plen": len(prompt), "families": []}
+    body = generated[:-1] if record["eos"] else generated
+    info = {"eos": record["eos"], "ylen": len(generated), "plen": len(prompt), "gen_s": round(t1 - t0, 1)}
+    if len(body) < 16:
+        return float("nan"), dict(info, why="short")
+    with torch.inference_mode():
+        ref = tr.reference(prompt, body); body_text = tokenizer.decode(body, skip_special_tokens=False)
+        for family, changed, mapping in TR.PROFILES[profile](text):
+            if time.monotonic() > deadline:
+                return float("nan"), dict(info, why="deadline")
+            changed_body = body
+            if mapping:
+                changed_body = tokenizer(TR.apply_names(body_text, mapping), add_special_tokens=False).input_ids
+            m = tr.compare(ref, TR.prompt_ids(tokenizer, changed), changed_body)
+            if m:
+                record["families"].append({"family": family, **m})
+        del ref
+    sc = head.score(model_id, record, tr.layers)
+    return float(sc), dict(info, families=len(record["families"]), tm_s=round(time.monotonic() - t1, 1))
+
+
+def extract_greedy(net, model_id, problems, deadline):
+    nan = float("nan"); n = len(problems); res = [(nan, {})] * n; t_start = time.monotonic(); model = None
+    if deadline - t_start < TM_S + 30:
+        _log(net=net, skipped="time", left=round(deadline - t_start)); return res
+    try:
+        import torch
+        from transformers import AutoTokenizer
+        tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
+        model = load_model(net, model_id)
+        from tm import transport as TR
+        fla = fast_qwen(model, TR.prompt_ids(tokenizer, problems[0] if isinstance(problems[0], str) else "")) if net == "qwen" else None
+        load_s = round(time.monotonic() - t_start, 1); _log(net=net, load_s=load_s, fast_path=fla)
+        for k in range(n):
+            end = time.monotonic() + (deadline - time.monotonic()) / (n - k)
+            try:
+                tmv, info = tm_greedy(model, tokenizer, model_id, problems[k] if isinstance(problems[k], str) else "", end)
+            except torch.OutOfMemoryError:
+                _log(net=net, failed="cuda_oom"); gc.collect(); torch.cuda.empty_cache(); continue
+            except Exception as error:
+                _log(net=net, failed=type(error).__name__, error=str(error)[:160]); gc.collect(); torch.cuda.empty_cache(); continue
+            info = dict(load_s=load_s, **info, tok_s=round(info["ylen"] / max(info["gen_s"], 1e-6), 1)); res[k] = (tmv, info)
+            _log(net=net, tm=None if tmv != tmv else round(tmv, 2), **info)
+    except Exception as error:
+        _log(net=net, failed=True, error_type=type(error).__name__, error=str(error)[:200])
+    finally:
+        del model
+        try:
+            import torch
+            gc.collect(); torch.cuda.empty_cache()
+        except Exception:
+            pass
+    return res
+
+
 def extract(net, model_id, problems, deadline):
+    if GREEDY:
+        return extract_greedy(net, model_id, problems, deadline)
+    return extract_sampled(net, model_id, problems, deadline)
+
+
+def extract_sampled(net, model_id, problems, deadline):
     """-> per problem (tm or nan, {timings}); the score of the first K generated tokens of the model's own sampled reasoning"""
     nan = float("nan"); n = len(problems); res = [(nan, {})] * n; t_start = time.monotonic()
     if deadline - t_start < TM_S + 30:

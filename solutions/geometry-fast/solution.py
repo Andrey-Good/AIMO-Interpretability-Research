@@ -45,7 +45,7 @@ CLOCK = os.path.join(_HOME if os.access(_HOME, os.W_OK) else tempfile.gettempdir
 _FK = json.load(open(os.path.join(HERE, "fast_k.json"))) if os.path.exists(os.path.join(HERE, "fast_k.json")) else {}
 _K = int(_FK.get("k", 2048))     # v12: 512
 RAW_RULE = _FK.get("rule") == "raw"     # v13: the teammate's own rule on the raw score: robust when tm > his threshold (artifacts/tm_head.json, 0); no history
-METHOD = "geometry-fast-13" if RAW_RULE else "geometry-fast-10"
+METHOD = "geometry-fast-14" if _FK.get("greedy") else "geometry-fast-13" if RAW_RULE else "geometry-fast-10"
 THRESHOLD = float(json.load(open(os.path.join(HERE, "artifacts", "tm_head.json")))["threshold"]) if RAW_RULE else 0.0
 _NORM = json.load(open(os.path.join(HERE, "artifacts", "tm%d_norm.json" % _K)))
 
