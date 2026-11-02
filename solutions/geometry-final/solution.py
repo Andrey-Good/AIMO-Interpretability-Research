@@ -16,6 +16,7 @@ Time (v3, 01.11): the server runs every case alone in a fresh process (Small Tra
 run's clock lives in a file of the temp directory named after the parent process (the ingestion): its first case writes the start,
 every case counts itself. A case gets the time left divided by the cases expected to be left (budget.json: total_s, cases; after the
 expected number, a quarter of the time left); with less than MIN_CASE seconds it answers at once, so that no case is skipped."""
+import hashlib
 import json
 import os
 import pickle
@@ -31,15 +32,29 @@ import server_features
 
 NETS = {"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": "deepseek", "Qwen/Qwen3.5-4B": "qwen", "allenai/Olmo-3-7B-Think": "olmo",
         "Skywork/Skywork-OR1-Math-7B": "skywork"}
-BUDGET = {"total_s": 3420.0, "cases": 14}           # 3600 s of the FAQ minus 180 s for the ingestion around us
+BUDGET = {"total_s": 3700.0, "cases": 14}           # the server's job limit is 4200 s with a 180 s margin (log of 01.11; the FAQ says 3600)
 if os.path.exists(os.path.join(HERE, "budget.json")):
     BUDGET.update(json.load(open(os.path.join(HERE, "budget.json"))))
+# seconds per case by network (v4): Olmo samples at ~30 tok/s on the server against ~65 for the others (log of 01.11) and needs ~300 s to
+# reach K = 8192; the public mix (Qwen 5, Skywork 3, Olmo 3, DeepSeek 3 cases) then takes 3655 s
+SHARE = {"qwen": 245.0, "skywork": 245.0, "deepseek": 245.0, "olmo": 320.0}
 MIN_CASE = 75.0                                     # less than this left for a case -> answer without the model
-CLOCK = os.path.join(tempfile.gettempdir(), "geometry_final_clock_%d.json" % os.getppid())
+# v3 on the server: ppid 1 and a fresh temp directory per case (every case counted itself first: a fixed share total / cases), while
+# ~/.triton/cache lived from case to case. The clock goes to the home cache, named after this unpacked copy of the ZIP (its path and
+# the time solution.py was written), so that two submissions run one after the other on one worker do not share a clock.
+_KEY = hashlib.md5(("%s|%d" % (HERE, os.stat(os.path.abspath(__file__)).st_mtime_ns)).encode()).hexdigest()[:12]
+_HOME = os.path.join(os.path.expanduser("~"), ".cache")
+try:
+    os.makedirs(_HOME, exist_ok=True)
+except Exception:
+    pass
+CLOCK = os.path.join(_HOME if os.access(_HOME, os.W_OK) else tempfile.gettempdir(), "geometry_final_clock_%s.json" % _KEY)
 _models = {}
 _SCALE = 1.0
+_CUT = {}                                           # model name -> P(nonrobust) cut (threshold.json "cut"; replaces scale x prior)
 if os.path.exists(os.path.join(HERE, "threshold.json")):
-    _SCALE = float(json.load(open(os.path.join(HERE, "threshold.json")))["scale"])
+    _t = json.load(open(os.path.join(HERE, "threshold.json")))
+    _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {})
 
 
 def _report(**info):
@@ -47,7 +62,7 @@ def _report(**info):
     print(json.dumps({"method": "geometry-final-41", **info}), flush=True)
 
 
-_report(stage="import", threshold_scale=_SCALE, budget=BUDGET, ppid=os.getppid(),
+_report(stage="import", threshold_scale=_SCALE, cuts=len(_CUT), budget=BUDGET, clock_dir=os.path.dirname(CLOCK), clock_seen=os.path.exists(CLOCK),
         env=sorted(k for k in os.environ if any(s in k.upper() for s in ("CASE", "BUDGET", "TIME", "DEADLINE", "CODA", "AIMO", "TRACK"))))
 
 
@@ -68,19 +83,23 @@ def _clock():
 
 def _model(name):
     if name not in _models:
-        art = pickle.load(open(os.path.join(HERE, "artifacts", name + ".pkl"), "rb"))
+        art = pickle.load(open(os.path.join(HERE, "artifacts", *name.split("/")) + ".pkl", "rb"))
         _models[name] = art["model"]
     return _models[name]
 
 
 def _variants(net):
-    """{"full": final model, K: prefix model} of the packed artifacts"""
-    out = {"full": _model("final_%s" % net)}
+    """{"full": name of the final model, K: name of the prefix model} of the packed artifacts"""
+    out = {"full": "final_%s" % net} if os.path.exists(os.path.join(HERE, "artifacts", "final_%s.pkl" % net)) else {}
     pdir = os.path.join(HERE, "artifacts", "prefix")
     for f in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
         if f.startswith("final_%s_k" % net) and f.endswith(".pkl"):
-            out[int(f[len("final_%s_k" % net):-4])] = _model(os.path.join("prefix", f[:-4]))
+            out[int(f[len("final_%s_k" % net):-4])] = "prefix/" + f[:-4]
     return out
+
+
+def _cut(name, m):
+    return float(_CUT[name]) if name in _CUT else m.prior * _SCALE
 
 
 def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> list[bool]:
@@ -90,8 +109,9 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
     elapsed, served = _clock()
     left = BUDGET["total_s"] - elapsed
     expected = BUDGET["cases"] - served
-    share = left / expected if expected >= 1 else left / 4
     net = NETS.get(model_id)
+    fair = left / expected if expected >= 1 else left / 4          # with a working clock: never more than the fair part of what is left
+    share = min(SHARE.get(net, 245.0), fair * SHARE.get(net, 245.0) / (sum(SHARE.values()) / len(SHARE)))
     if net is None:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="unsupported_model")
         return out
@@ -99,7 +119,7 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="time", case=served + 1, left_s=round(left), share_s=round(share))
         return out
     try:
-        models = _variants(net)
+        names = _variants(net); models = {k: _model(v) for k, v in names.items()}
         corpus = os.path.join(HERE, "corpus", net)
         variants = {k: (m.raw_columns(), corpus if k == "full" else os.path.join(corpus, "k%d" % k)) for k, m in models.items()}
         res = server_features.extract(net, model_id, problems, variants, time.monotonic() + share)
@@ -108,7 +128,7 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
             if var is None:
                 used.append(None); continue
             m = models[var]
-            ans = m.is_robust({c: [raw[c]] for c in m.raw_columns()}, prior=m.prior * _SCALE)
+            ans = m.is_robust({c: [raw[c]] for c in m.raw_columns()}, prior=_cut(names[var], m))
             out[i] = bool(ans[0]); used.append(var)
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), case=served + 1, share_s=round(share),
                 learned=sum(v is not None for v in used), variants=used, answered_true=int(sum(out)), threshold_scale=_SCALE)

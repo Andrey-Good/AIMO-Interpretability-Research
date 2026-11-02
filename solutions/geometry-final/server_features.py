@@ -25,8 +25,8 @@ _o = json.load(open(os.path.join(HERE, "olmo_prompt.json"), encoding="utf-8")); 
 EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
 MAX_NEW = 100000
-POST = 45.0                         # seconds kept after a problem's generation for its teacher-forced pass and feature scripts
-LOOKUP = 10                         # prompt lookup candidates per step (not for Qwen: its linear-attention state cannot be rolled back)
+POST = 25.0                         # seconds kept after a problem's generation for its teacher-forced pass and feature scripts
+LOOKUP = 0                          # prompt lookup off: on the server (v3, 01.11) it was slower than plain sampling (Skywork 35-50 vs 68 tok/s, DeepSeek 34-37), and Olmo's sliding-window cache cannot be rolled back
 
 
 def _log(**k):
@@ -188,10 +188,13 @@ def extract(net, model_id, problems, variants, deadline):
             except torch.OutOfMemoryError:
                 _log(net=net, failed="cuda_oom"); gc.collect(); torch.cuda.empty_cache(); continue
             t_gen = time.monotonic()
-            var ="full" if done else max([K for K in ks if len(gen) >= K], default=None)
+            if done and "full" in variants:
+                var = "full"
+            else:                   # the longest K reached; a reasoning that ended before every K: the smallest K, whole (as in training)
+                var = max([K for K in ks if len(gen) >= K], default=min(ks) if (done and ks) else None)
             if var is None:
                 _log(net=net, no_variant=len(gen)); continue
-            body = gen if done else gen[:var]
+            body = gen if var == "full" else gen[:var]
             seq = P[k] + body; columns, corpus = variants[var]
             trace = dict(task_id="p%03d" % k, problem=problems[k], ids=np.array(seq, np.int32),
                          origin=np.r_[np.zeros(len(P[k]), np.uint8), np.ones(len(body), np.uint8)], bits=_states(model, layer, seq),

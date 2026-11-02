@@ -17,7 +17,7 @@
          and its check (clean import, all True, leak scan).
   v=<n>  a version suffix -v<n> of the ZIP name (v=2: the server code with the deadline-bounded steps of 01.11, evening).
 usage: pack41.py pack [skywork=<tag>] [scale=<s>] [v=<n>] | check [skywork=<tag>] [scale=<s>] [v=<n>] | probe"""
-import os, sys, shutil, zipfile, tempfile, subprocess, csv, json, re, pickle
+import os, sys, glob, shutil, zipfile, tempfile, subprocess, csv, json, re, pickle
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FM = os.path.join(ROOT, "experiments", "geometry", "final-models"); SOL = os.path.join(ROOT, "solutions", "geometry-final")
@@ -74,8 +74,43 @@ def source(f, skywork=None):
     return os.path.join(SOL, f)
 
 
-def pack(skywork=None, scale=None, v=None, cases=None):
+def cuts(flag, skywork=None):
+    """{model name: P(nonrobust) cut} so that each model flags the share flag of its training tasks as nonrobust (in-sample P;
+    full models: the 209 tasks of the training tables; prefix models: record p_in_sample of exp 46)"""
+    out = {}
+    for t, (ids, raw) in table_raw().items():
+        m = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
+        out["final_%s" % t] = float(np.quantile(m.proba({c: raw[c] for c in m.raw_columns()}), 1 - flag))
+    pdir = os.path.join(SOL, "artifacts", "prefix")
+    for f in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
+        rec = pickle.load(open(os.path.join(pdir, f), "rb")).get("record", {})
+        if "p_in_sample" in rec:
+            out["prefix/" + f[:-4]] = float(np.quantile(np.asarray(rec["p_in_sample"], float), 1 - flag))
+        else:
+            print("WARNING: %s has no p_in_sample: prior threshold" % f)
+    return out
+
+
+def put_prefix(ks):
+    """artifacts/prefix/final_<net>_k<K>.pkl and corpus/<net>/k<K>/ from final-models/prefix (exp 46) for K in ks ("" = none)"""
+    shutil.rmtree(os.path.join(SOL, "artifacts", "prefix"), ignore_errors=True)
+    for t in NETS:
+        for d in glob.glob(os.path.join(SOL, "corpus", t, "k*")):
+            shutil.rmtree(d, ignore_errors=True)
+    for K in [int(k) for k in ks.split(",") if k]:
+        for t in NETS:
+            f = os.path.join(FM, "prefix", "final_%s_k%d.pkl" % (t, K)); c = os.path.join(FM, "prefix", "corpus", t, "k%d" % K)
+            if os.path.exists(f) and os.path.isdir(c):
+                os.makedirs(os.path.join(SOL, "artifacts", "prefix"), exist_ok=True)
+                shutil.copy(f, os.path.join(SOL, "artifacts", "prefix")); shutil.copytree(c, os.path.join(SOL, "corpus", t, "k%d" % K))
+            else:
+                print("WARNING: no prefix model or corpus for %s K=%d" % (t, K))
+
+
+def pack(skywork=None, scale=None, v=None, cases=None, ks=None):
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
+    if ks is not None:
+        put_prefix(ks)
     shutil.rmtree(os.path.join(SOL, "vendor"), ignore_errors=True)
     shutil.copytree(VENDOR, os.path.join(SOL, "vendor"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copy(os.path.join(FM, "aimo_final.py"), os.path.join(SOL, "aimo_final.py"))
@@ -87,7 +122,9 @@ def pack(skywork=None, scale=None, v=None, cases=None):
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for f in FILES + extra_files():
             z.write(source(f, skywork), f)
-        if scale is not None:
+        if scale is not None and scale.startswith("f"):
+            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork)}, indent=1))
+        elif scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
         if cases is not None:
             z.writestr("budget.json", json.dumps({"cases": int(cases)}))
@@ -162,10 +199,13 @@ def check(skywork=None, scale=None, v=None, cases=None):
         m = solution._model("final_%s" % t); v = m.version
         if scale is None:
             ref = [pred[t][v][i] for i in ids]; what = "final_predictions.csv"
+        elif scale.startswith("f"):
+            src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]; cut = solution._CUT["final_%s" % t]
+            ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= cut); what = "P <= cut %.4f (flag %s)" % (cut, scale[1:])
         else:
             src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
             ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= src.prior * float(scale)); what = "P <= %s * prior" % scale
-        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == float(scale or 1)
+        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == (1.0 if scale is None or scale.startswith("f") else float(scale))
         print("(2) %-8s %-18s answers equal to %s: %d / %d; answered True %d" % (t, v, what, same, len(ids), sum(ans)))
     server_features.extract = real
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
