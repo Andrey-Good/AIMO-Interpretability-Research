@@ -15,6 +15,7 @@
          pickles' own P against s * prior (final_predictions.csv holds the answers at s = 1 only).
   probe  dist/probe-all-true.zip from solutions/probe-all-true (every answer True: its score is the share of robust cases in the test)
          and its check (clean import, all True, leak scan).
+  scale=c<share>  v8: as o<share> plus "combine": true (our online score + the teammate's perturbation score, tm/); the CPU check stubs his score (nan, then synthetic).
   v=<n>  a version suffix -v<n> of the ZIP name (v=2: the server code with the deadline-bounded steps of 01.11, evening).
 usage: pack41.py pack [skywork=<tag>] [scale=<s>] [v=<n>] | check [skywork=<tag>] [scale=<s>] [v=<n>] | probe"""
 import os, sys, glob, shutil, zipfile, tempfile, subprocess, csv, json, re, pickle
@@ -30,6 +31,7 @@ FEATCODE = ["build_table.py", "new_feats04.py", "shape05.py", "text_units07.py",
 CORPUS = {"deepseek": ["stats.npz", "types6.npy"]}
 CORPUS.update({t: ["stats.npz", "types6.npy", "calib.json", "axes.npz", "km.npz", "columns.json"] for t in ("olmo", "skywork", "qwen")})
 FILES = (["solution.py", "aimo_final.py", "server_features.py", "featpipe.py", "olmo_prompt.json", "small.txt"] + ["artifacts/final_%s.pkl" % t for t in NETS]
+         + ["tm/__init__.py", "tm/head.py", "tm/transport.py", "artifacts/tm_head.json"]       # the teammate's perturbation score (v8)
          + ["featcode/" + os.path.basename(f) for f in FEATCODE] + ["corpus/%s/%s" % (t, f) for t in NETS for f in CORPUS[t]])
 
 
@@ -62,23 +64,33 @@ def extra_files():
     return out
 
 
-def files_of(scale=None, cases=None):
-    return FILES + extra_files() + ([] if scale is None else ["threshold.json"]) + ([] if cases is None else ["budget.json"])
+def prefix_map(ks):
+    """ks "qwen:12288,skywork:12288,olmo:8192,deepseek:8192" -> {net: K} (v8: prefix models only, no full-trace model); a plain list -> None"""
+    return {a.split(":")[0]: int(a.split(":")[1]) for a in ks.split(",")} if ks and ":" in ks else None
+
+
+def base_files(pk=None):
+    """FILES; with a prefix map without the full-trace models and their corpus references"""
+    return [f for f in FILES if not (pk and (f.startswith("artifacts/final_") or (f.startswith("corpus/") and f.count("/") == 2)))]
+
+
+def files_of(scale=None, cases=None, pk=None):
+    return base_files(pk) + extra_files() + ([] if scale is None else ["threshold.json"]) + ([] if cases is None else ["budget.json"])
 
 
 def source(f, skywork=None):
     """the file packed as f: the folder's file; with a Skywork variant the artifacts come from final-models directly"""
-    if skywork is not None and f.startswith("artifacts/"):
+    if skywork is not None and f.startswith("artifacts/final_"):
         t = f[len("artifacts/final_"):-len(".pkl")]
         return os.path.join(FM, "final_%s%s.pkl" % (t, "_" + skywork if t == "skywork" else ""))
     return os.path.join(SOL, f)
 
 
-def cuts(flag, skywork=None):
+def cuts(flag, skywork=None, pk=None):
     """{model name: P(nonrobust) cut} so that each model flags the share flag of its training tasks as nonrobust (in-sample P;
     full models: the 209 tasks of the training tables; prefix models: record p_in_sample of exp 46)"""
-    out = {}
-    for t, (ids, raw) in table_raw().items():
+    out = {}; sys.path.insert(0, FM)       # aimo_final for the pickles
+    for t, (ids, raw) in ({} if pk else table_raw()).items():
         m = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
         out["final_%s" % t] = float(np.quantile(m.proba({c: raw[c] for c in m.raw_columns()}), 1 - flag))
     pdir = os.path.join(SOL, "artifacts", "prefix")
@@ -97,8 +109,9 @@ def put_prefix(ks):
     for t in NETS:
         for d in glob.glob(os.path.join(SOL, "corpus", t, "k*")):
             shutil.rmtree(d, ignore_errors=True)
-    for K in [int(k) for k in ks.split(",") if k]:
-        for t in NETS:
+    pk = prefix_map(ks)
+    for K, t in [(K, t) for K in ([] if pk else [int(k) for k in ks.split(",") if k]) for t in NETS] + [(K, t) for t, K in (pk or {}).items()]:
+        if True:
             f = os.path.join(FM, "prefix", "final_%s_k%d.pkl" % (t, K)); c = os.path.join(FM, "prefix", "corpus", t, "k%d" % K)
             if os.path.exists(f) and os.path.isdir(c):
                 os.makedirs(os.path.join(SOL, "artifacts", "prefix"), exist_ok=True)
@@ -108,29 +121,32 @@ def put_prefix(ks):
 
 
 def pack(skywork=None, scale=None, v=None, cases=None, ks=None, q=None):
+    pk = prefix_map(ks)
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
     if ks is not None:
         put_prefix(ks)
     shutil.rmtree(os.path.join(SOL, "vendor"), ignore_errors=True)
     shutil.copytree(VENDOR, os.path.join(SOL, "vendor"), ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copy(os.path.join(FM, "aimo_final.py"), os.path.join(SOL, "aimo_final.py"))
-    if skywork is None:
+    if skywork is None and not pk:
         for t in NETS:
             shutil.copy(os.path.join(FM, "final_%s.pkl" % t), os.path.join(SOL, "artifacts", "final_%s.pkl" % t))
     open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
     zp = zip_of(skywork, scale, v); os.makedirs(os.path.dirname(zp), exist_ok=True)
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in FILES + extra_files():
+        for f in base_files(pk) + extra_files():
             z.write(source(f, skywork), f)
-        if scale is not None and scale[0] in "fo":           # o<share>: the cuts of f<share> as the first case's reference, then the online cut
-            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork),
-                                                     "online": scale[0] == "o"} | ({} if q is None else {"online_q": float(q)}), indent=1))
+        if scale is not None and scale[0] in "foc":          # o<share>: the cuts of f<share> as the first case's reference, then the online cut
+            # c<share>: as o<share> plus "combine": true (v8: our online score combined with the teammate's perturbation score)
+            z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork, pk),
+                                                     "online": scale[0] in "oc"} | ({"combine": True} if scale[0] == "c" else {}) | ({"prefix_k": pk} if pk else {})
+                                                    | ({} if q is None else {"online_q": float(q)}), indent=1))
         elif scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
         if cases is not None:
             z.writestr("budget.json", json.dumps({"cases": int(cases)}))
     ex = extra_files()
-    print("packed %s: %d files (%d vendor, prefix: %s; budget cases %s) (%.0f KB)" % (zp, len(files_of(scale, cases)), sum(f.startswith("vendor/") for f in ex),
+    print("packed %s: %d files (%d vendor, prefix: %s; budget cases %s) (%.0f KB)" % (zp, len(files_of(scale, cases, pk)), sum(f.startswith("vendor/") for f in ex),
           [f for f in ex if f.startswith("artifacts/prefix/")], cases or 14, os.path.getsize(zp) / 1024))
     print("artifacts/final_skywork.pkl <- %s; threshold scale %s" % (os.path.relpath(source("artifacts/final_skywork.pkl", skywork), ROOT), scale or 1))
 
@@ -179,19 +195,103 @@ def leak_scan(zp, width=25):
     return len(T), len(win), hits
 
 
-def check(skywork=None, scale=None, v=None, cases=None, q=None):
+def check_combine(solution, server_features, d, tables):
+    """(4) the combination rule of v8 on synthetic numbers, then are_robust with a stubbed teammate's score on one-task cases"""
+    nan = float("nan"); ok = True
+    # c = .5 (-tm) + .5 (u - ref) <= 0 -> robust; tm nan -> u <= ref; u missing -> tm > 0; both missing -> None
+    rules = [((1.0, 0.0, 0.0), True), ((-1.0, 0.0, 0.0), False), ((0.0, 0.0, 0.0), True),               # tm alone decides when u = ref
+             ((0.0, 1.0, 0.0), False), ((0.0, -1.0, 0.0), True), ((0.0, 0.5, 0.5), True),             # u alone when tm = 0
+             ((1.0, 0.9, 0.0), True), ((-1.0, -0.9, 0.0), False), ((0.5, 1.5, 0.0), False), ((2.0, 1.5, 0.0), True),   # sum of the two parts
+             ((nan, 0.3, 0.5), True), ((nan, 0.7, 0.5), False), ((nan, -9.0, 0.5), True),                         # tm missing: u <= ref
+             ((float("inf"), 0.7, 0.5), False), ((float("inf"), 0.3, 0.5), True),                                 # an infinite tm is missing
+             ((0.4, nan, 0.0), True), ((-0.4, nan, 0.0), False), ((0.0, None, 0.0), False), ((nan, nan, 0.0), None)]
+    bad = [(a, want, solution.decide(*a)) for a, want in rules if solution.decide(*a) is not want]
+    print("(4) decide(): %d synthetic cases, wrong %d %s" % (len(rules), len(bad), bad)); ok &= not bad
+    t = "olmo"; ids, raw = tables[t]; pos = {x: j for j, x in enumerate(ids)}; mid = {v: k for k, v in solution.NETS.items()}[t]
+    server_features.extract = lambda net, mid_, probs, variants, dl: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]}) for p in probs]
+    sub = ids[:40]; real_tm = solution._tm_score; solution.BUDGET.update(total_s=1e9); got = {}
+    for name, f in (("tm=+9", lambda *a: 9.0), ("tm=-9", lambda *a: -9.0), ("tm=nan", lambda *a: nan)):
+        solution._tm_score = f; solution.CLOCK = os.path.join(d, "clock_c_%s.json" % name)
+        got[name] = [solution.are_robust(mid, "default", [i])[0] for i in sub]
+    solution._tm_score = real_tm
+    # a tm of +-9 outweighs any u in the history of one network (u ~ N(0,1)): all True / all False; nan = the online rule (about half True)
+    good = all(got["tm=+9"][2:]) and not any(got["tm=-9"][2:]) and 5 <= sum(got["tm=nan"]) <= 35
+    print("    are_robust, %d one-task cases with a stubbed teammate's score: tm=+9 True %d, tm=-9 True %d, tm=nan True %d -> %s" % (
+        len(sub), sum(got["tm=+9"]), sum(got["tm=-9"]), sum(got["tm=nan"]), "OK" if good else "FAIL")); ok &= good
+    return ok
+
+
+def check_prefix(ZIP, d, pk, scale, cases, ok1, solution, server_features):
+    """check (2) and (4) for prefix-only submissions: the tables of the full-trace models do not apply to the cut traces, so the raw columns
+    are drawn from the training reference values stored in each prefix model's inputs (independently per column, seed 0); are_robust must
+    equal P <= the packed cut for every network; no full-trace model may be loaded"""
+    ok2 = True; rng = np.random.default_rng(0); nan = float("nan"); real = server_features.extract; samples = {}
+    assert solution._PK == pk and not any(os.path.exists(os.path.join(d, "artifacts", "final_%s.pkl" % t)) for t in NETS)
+    solution._tm_score = lambda *a: nan
+    for t in NETS:
+        names = solution._variants(t); assert list(names) == [pk[t]], names
+        m = solution._model(names[pk[t]]); ref = {}
+        for inp in m.core.inputs.values():
+            for c, r in zip(inp.cols, inp.ref):
+                ref.setdefault(c, r)
+        n = 200; raw = {c: ref[c][rng.integers(0, len(ref[c]), n)] for c in m.raw_columns()}; samples[t] = raw
+        server_features.extract = lambda net, mid, probs, variants, dl, raw=raw, K=pk[t]: [(K, {c: raw[c][int(p)] for c in variants[K][0]}) for p in probs]
+        solution.BUDGET.update(total_s=1e9); solution.CLOCK = os.path.join(d, "clock_%s.json" % t)
+        mid = {v: k for k, v in solution.NETS.items()}[t]; cut = solution._CUT[names[pk[t]]]
+        ans = solution.are_robust(mid, "default", [str(i) for i in range(n)])
+        want = list(m.proba(raw) <= cut); same = sum(a == b for a, b in zip(ans, want)); ok2 &= same == n and solution._COMBINE == (scale[0] == "c")
+        print("(2) %-8s prefix K=%-5d %-12s answers equal to P <= cut %.4f: %d / %d; answered True %d; z mean %.2f sd %.2f" % (
+            t, pk[t], m.version, cut, same, n, sum(ans), m.z(raw).mean(), m.z(raw).std()))
+        solution.CLOCK = os.path.join(d, "clock_%s_run.json" % t)
+        on = [solution.are_robust(mid, "default", [str(i)])[0] for i in range(40)]
+        print("    online, 40 one-task cases in a row: answered True %d" % sum(on))
+    server_features.extract = real
+    ok4 = check_combine_prefix(solution, server_features, d, pk, samples) if scale[0] == "c" else True
+    nt, nw, hits = leak_scan(ZIP); ok3 = not hits
+    print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
+        len(files_of(scale, cases, pk)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+    print("check", "OK" if ok1 and ok2 and ok3 and ok4 else "FAIL")
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def check_combine_prefix(solution, server_features, d, pk, samples):
+    """(4) the combination rule on synthetic numbers, then are_robust with a stubbed teammate's score on the Olmo prefix model's drawn columns"""
+    nan = float("nan"); t = "olmo"; raw = samples[t]; mid = {v: k for k, v in solution.NETS.items()}[t]
+    server_features.extract = lambda net, mid_, probs, variants, dl: [(pk[t], {c: raw[c][int(p)] for c in variants[pk[t]][0]}) for p in probs]
+    ok, got = True, {}; real_tm = solution._tm_score; solution.BUDGET.update(total_s=1e9)
+    rules = [((1.0, 0.0, 0.0), True), ((-1.0, 0.0, 0.0), False), ((0.0, 0.0, 0.0), True), ((0.0, 1.0, 0.0), False), ((0.0, -1.0, 0.0), True),
+             ((0.0, 0.5, 0.5), True), ((1.0, 0.9, 0.0), True), ((-1.0, -0.9, 0.0), False), ((0.5, 1.5, 0.0), False), ((2.0, 1.5, 0.0), True),
+             ((nan, 0.3, 0.5), True), ((nan, 0.7, 0.5), False), ((float("inf"), 0.7, 0.5), False), ((float("inf"), 0.3, 0.5), True),
+             ((0.4, nan, 0.0), True), ((-0.4, nan, 0.0), False), ((0.0, None, 0.0), False), ((nan, nan, 0.0), None)]
+    bad = [(a, want, solution.decide(*a)) for a, want in rules if solution.decide(*a) is not want]
+    print("(4) decide(): %d synthetic cases, wrong %d %s" % (len(rules), len(bad), bad)); ok &= not bad
+    for name, f in (("tm=+9", lambda *a: 9.0), ("tm=-9", lambda *a: -9.0), ("tm=nan", lambda *a: nan)):
+        solution._tm_score = f; solution.CLOCK = os.path.join(d, "clock_c_%s.json" % name)
+        got[name] = [solution.are_robust(mid, "default", [str(i)])[0] for i in range(40)]
+    solution._tm_score = real_tm
+    good = all(got["tm=+9"][2:]) and not any(got["tm=-9"][2:]) and 5 <= sum(got["tm=nan"]) <= 35
+    print("    are_robust, 40 one-task cases with a stubbed teammate's score: tm=+9 True %d, tm=-9 True %d, tm=nan True %d -> %s" % (
+        sum(got["tm=+9"]), sum(got["tm=-9"]), sum(got["tm=nan"]), "OK" if good else "FAIL")); ok &= good
+    return ok
+
+
+def check(skywork=None, scale=None, v=None, cases=None, q=None, ks=None):
+    pk = prefix_map(ks)
     d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork, scale, v); print("checking", ZIP)
-    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale, cases))
+    zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale, cases, pk))
     p = subprocess.run([sys.executable, "-I", "-c", PROBE, d], capture_output=True, text=True, cwd=d)
     res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
     ok1 = res["unknown"] == [False] and res["empty"] == [] and len(res["deepseek"]) == 2 and all(type(x) is bool for x in res["deepseek"])
     print("(1) clean import from the ZIP (no GPU model here: the feature step fails and answers False):", res, "->", "OK" if ok1 else "FAIL")
     sys.path.insert(0, d); import solution, server_features
+    if pk:
+        return check_prefix(ZIP, d, pk, scale, cases, ok1, solution, server_features)
     pred = {}
     for r in csv.DictReader(open(os.path.join(FM, "final_predictions.csv"), encoding="utf-8")):
         pred.setdefault(r["network"], {}).setdefault(r["version"], {})[r["task_id"]] = r["answer_is_robust"] == "True"
     ok2 = True
     real = server_features.extract
+    solution._tm_score = lambda *a: float("nan")          # no GPU here: the teammate's score is missing, answers = the online rule
     for t, (ids, raw) in table_raw().items():
         server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][i] for c in variants["full"][0]})
                                                                                   for i in range(len(probs))]
@@ -201,15 +301,15 @@ def check(skywork=None, scale=None, v=None, cases=None, q=None):
         m = solution._model("final_%s" % t); v = m.version
         if scale is None:
             ref = [pred[t][v][i] for i in ids]; what = "final_predictions.csv"
-        elif scale[0] in "fo":
+        elif scale[0] in "foc":
             src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]; cut = solution._CUT["final_%s" % t]
             ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= cut); what = "P <= cut %.4f (flag %s)" % (cut, scale[1:])
         else:
             src = pickle.load(open(source("artifacts/final_%s.pkl" % t, skywork), "rb"))["model"]
             ref = list(src.proba({c: raw[c] for c in src.raw_columns()}) <= src.prior * float(scale)); what = "P <= %s * prior" % scale
-        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == (1.0 if scale is None or scale[0] in "fo" else float(scale))
+        same = sum(a == b for a, b in zip(ans, ref)); ok2 &= same == len(ids) and solution._SCALE == (1.0 if scale is None or scale[0] in "foc" else float(scale))
         print("(2) %-8s %-18s answers equal to %s: %d / %d; answered True %d" % (t, v, what, same, len(ids), sum(ans)))
-        if scale is not None and scale[0] == "o":       # one task per case as on the server: the online cut answers about half True
+        if scale is not None and scale[0] in "oc":       # one task per case as on the server: the online cut answers about half True
             solution.CLOCK = os.path.join(d, "clock_%s_run.json" % t); sub = ids[:40]
             pos = {x: j for j, x in enumerate(ids)}
             server_features.extract = lambda net, mid, probs, variants, dl, raw=raw: [("full", {c: raw[c][pos[p]] for c in variants["full"][0]})
@@ -217,10 +317,13 @@ def check(skywork=None, scale=None, v=None, cases=None, q=None):
             on = [solution.are_robust(mid, "default", [i])[0] for i in sub]
             print("    online, %d one-task cases in a row: answered True %d" % (len(sub), sum(on)))
     server_features.extract = real
+    ok4 = True
+    if scale is not None and scale[0] == "c":
+        ok4 = check_combine(solution, server_features, d, table_raw())
     nt, nw, hits = leak_scan(ZIP); ok3 = not hits
     print("(3) leak scan: %d files = the allowlist; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
-        len(files_of(scale, cases)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
-    print("check", "OK" if ok1 and ok2 and ok3 else "FAIL")
+        len(files_of(scale, cases, pk)), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+    print("check", "OK" if ok1 and ok2 and ok3 and ok4 else "FAIL")
     shutil.rmtree(d, ignore_errors=True)
 
 

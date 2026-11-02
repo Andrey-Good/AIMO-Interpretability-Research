@@ -122,12 +122,12 @@ class _TimeStop:
         return torch.full((input_ids.shape[0],), time.monotonic() >= self.deadline, dtype=torch.bool, device=input_ids.device)
 
 
-def _generate(model, net, prompt, deadline):
+def _generate(model, net, prompt, deadline, max_new=MAX_NEW):
     """one problem -> (generated ids, incl. the EOS if reached, cut there; reached EOS)"""
     import torch
     from transformers import StoppingCriteriaList
     eos = EOS[net]; t0 = time.monotonic(); ids = torch.tensor([prompt], device="cuda")
-    kw = dict(GEN, input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=MAX_NEW, eos_token_id=eos, pad_token_id=eos,
+    kw = dict(GEN, input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=max_new, eos_token_id=eos, pad_token_id=eos,
               use_cache=True)                            # Olmo's generation config turns the cache off; prompt lookup needs it
     mode = "plain"
     with torch.inference_mode():
@@ -168,6 +168,9 @@ def extract(net, model_id, problems, variants, deadline):
     if deadline - t_start < POST + 30:
         _log(net=net, skipped="time", left=round(deadline - t_start)); return res
     ks = sorted(k for k in variants if k != "full")
+    if not variants:
+        return res
+    max_new = MAX_NEW if "full" in variants else max(ks)         # prefix models only (v8): no need to generate beyond the longest K
     model = None; work = tempfile.mkdtemp(prefix="geomfeat_")
     try:
         import torch
@@ -187,7 +190,7 @@ def extract(net, model_id, problems, variants, deadline):
         for k in range(n):                                       # one problem per call on the server; equal parts otherwise
             end = time.monotonic() + (deadline - time.monotonic()) / (n - k)
             try:
-                gen, done = _generate(model, net, P[k], end - POST)
+                gen, done = _generate(model, net, P[k], end - POST, max_new)
             except torch.OutOfMemoryError:
                 _log(net=net, failed="cuda_oom"); gc.collect(); torch.cuda.empty_cache(); continue
             t_gen = time.monotonic()
