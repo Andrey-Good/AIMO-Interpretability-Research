@@ -31,7 +31,7 @@ NETS = {"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": "deepseek", "Qwen/Qwen3.5-4B": 
         "Skywork/Skywork-OR1-Math-7B": "skywork"}
 TOTAL_S = 3700.0                    # the job limit is 4200 s with a margin (log of 01.11)
 CASE_S = 240.0                      # one case never takes more (estimates: 45-60 s); 14 x 250 s = 3500 s even if every case hits it
-MIN_CASE = 60.0
+MIN_CASE = 60.0                     # (v12: generation stops at K = 512 tokens, fast_k.json; norms artifacts/tm512_norm.json)
 RUN_GAP = 900.0
 if os.path.exists(os.path.join(HERE, "budget.json")):
     _b = json.load(open(os.path.join(HERE, "budget.json"))); TOTAL_S = float(_b.get("total_s", TOTAL_S)); CASE_S = float(_b.get("case_s", CASE_S))
@@ -42,7 +42,8 @@ try:
 except Exception:
     pass
 CLOCK = os.path.join(_HOME if os.access(_HOME, os.W_OK) else tempfile.gettempdir(), "geometry_fast_clock_%s.json" % _KEY)
-_NORM = json.load(open(os.path.join(HERE, "artifacts", "tm2048_norm.json")))
+_K = int(json.load(open(os.path.join(HERE, "fast_k.json")))["k"]) if os.path.exists(os.path.join(HERE, "fast_k.json")) else 2048     # v12: 512
+_NORM = json.load(open(os.path.join(HERE, "artifacts", "tm%d_norm.json" % _K)))
 
 
 def _report(**info):

@@ -1,4 +1,4 @@
-"""v10-fast: the only thing computed on the server is the teammate's perturbation score (tm2048.py, twirlz-17) on the first K = 2048 tokens
+"""v10-fast: the only thing computed on the server is the teammate's perturbation score (tm2048.py, twirlz-17) on the first K tokens (2048; v12: 512, fast_k.json)
 of the model's own sampled reasoning. No feature pipeline, no prefix model, no teacher-forced pass over the whole trace.
 Generation: the organizers' settings (sampling, temperature 1.0, top_k 40, top_p 0.95, EOS of the model's config), stopped after K new
 tokens (or at EOS: the whole short trace is scored) or at the case's deadline; the prompt is written out as in the training traces.
@@ -13,7 +13,7 @@ PROMPT = {"deepseek": ("<｜begin▁of▁sentence｜><｜User｜>", "<｜Assista
 _o = json.load(open(os.path.join(HERE, "olmo_prompt.json"), encoding="utf-8")); PROMPT["olmo"] = (_o["prefix"], _o["suffix"])
 EOS = {"deepseek": 151645, "skywork": 151643, "qwen": 248044, "olmo": 100257}
 GEN = dict(do_sample=True, temperature=1.0, top_k=40, top_p=0.95)
-K = 2048
+K = int(json.load(open(os.path.join(HERE, "fast_k.json")))["k"]) if os.path.exists(os.path.join(HERE, "fast_k.json")) else 2048     # v12: 512
 TM_S = 15.0                         # seconds kept after the generation for the score (~10 forward passes of ~2.3k tokens; not measured on the server)
 
 
