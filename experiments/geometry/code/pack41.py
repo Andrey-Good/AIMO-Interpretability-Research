@@ -17,6 +17,7 @@
          and its check (clean import, all True, leak scan).
   scale=c<share>  v8: as o<share> plus "combine": true (our online score + the teammate's perturbation score, tm/); the CPU check stubs his score (nan, then synthetic).
   v=<n>  a version suffix -v<n> of the ZIP name (v=2: the server code with the deadline-bounded steps of 01.11, evening).
+  packfast / checkfast  v10-fast (solutions/geometry-fast): the teammate's score on 2048 tokens only -> dist/geometry-final-xfast-v10.zip
 usage: pack41.py pack [skywork=<tag>] [scale=<s>] [v=<n>] | check [skywork=<tag>] [scale=<s>] [v=<n>] | probe"""
 import os, sys, glob, shutil, zipfile, tempfile, subprocess, csv, json, re, pickle
 import numpy as np
@@ -390,5 +391,102 @@ def probe():
     shutil.rmtree(d, ignore_errors=True)
 
 
+# ---- v10-fast: the teammate's score on the first 2048 tokens of our own trace, nothing else (solutions/geometry-fast) ----
+FAST = os.path.join(ROOT, "solutions", "geometry-fast"); FAST_ZIP = os.path.join(ROOT, "dist", "geometry-final-xfast-v10.zip")
+FAST_SRC = {"solution.py": FAST, "server_features.py": FAST}          # the rest comes from solutions/geometry-final (v9 files as they are)
+FAST_FILES = (["solution.py", "server_features.py", "tm2048.py", "olmo_prompt.json", "small.txt", "tm/__init__.py", "tm/head.py", "tm/transport.py",
+               "artifacts/tm_head.json", "artifacts/tm2048_norm.json"])
+
+
+def fast_vendor():
+    out = []
+    for dp, dn, fn in os.walk(VENDOR):
+        dn[:] = sorted(d for d in dn if d != "__pycache__")
+        out += ["vendor/" + os.path.relpath(os.path.join(dp, f), VENDOR).replace(os.sep, "/") for f in sorted(fn) if not f.endswith(".pyc")]
+    return out
+
+
+def pack_fast():
+    write_tm_norm(); open(os.path.join(SOL, "small.txt"), "w").write("Small Model Track\n")
+    os.makedirs(os.path.dirname(FAST_ZIP), exist_ok=True)
+    with zipfile.ZipFile(FAST_ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in FAST_FILES:
+            z.write(os.path.join(FAST_SRC.get(f, SOL), f), f)
+        for f in fast_vendor():
+            z.write(os.path.join(VENDOR, f[len("vendor/"):]), f)
+    print("packed %s: %d files (%d vendor) (%.0f KB)" % (FAST_ZIP, len(FAST_FILES) + len(fast_vendor()), len(fast_vendor()), os.path.getsize(FAST_ZIP) / 1024))
+
+
+FAST_PROBE = r"""
+import sys, json
+sys.path.insert(0, sys.argv[1]); import solution
+heavy = sorted(m for m in ("torch", "numpy", "transformers", "featpipe", "pickle", "aimo_final", "tokenizers", "server_features") if m in sys.modules)
+r = {"deepseek": solution.are_robust("deepseek-ai/DeepSeek-R1-0528-Qwen3-8B", "default", ["p1", "p2"]),
+     "unknown": solution.are_robust("someone/else", "default", ["p1"]), "empty": solution.are_robust("Qwen/Qwen3.5-4B", "low", []), "heavy_at_import": heavy}
+print("RESULT " + json.dumps(r))
+"""
+
+
+def check_fast():
+    d = tempfile.mkdtemp(prefix="geomfast_"); print("checking", FAST_ZIP)
+    zipfile.ZipFile(FAST_ZIP).extractall(d)
+    ok = sorted(zipfile.ZipFile(FAST_ZIP).namelist()) == sorted(FAST_FILES + fast_vendor())
+    env = dict(os.environ, HOME=d, USERPROFILE=d); env.pop("HF_HOME", None)
+    p = subprocess.run([sys.executable, "-I", "-c", FAST_PROBE, d], capture_output=True, text=True, cwd=d, env=env)
+    res = json.loads([l for l in p.stdout.splitlines() if l.startswith("RESULT ")][0][7:])
+    ok1 = res["unknown"] == [True] and res["empty"] == [] and res["deepseek"] == [True, True] and res["heavy_at_import"] == []
+    print("(1) clean import from the ZIP (-I, no weights: tm missing -> True); heavy modules loaded by the import alone: %s; %s -> %s" % (
+        res["heavy_at_import"] or "none", {k: v for k, v in res.items() if k != "heavy_at_import"}, "OK" if ok1 else "FAIL"))
+    ok &= ok1
+    sys.path.insert(0, d); sys.modules.pop("solution", None); sys.modules.pop("server_features", None)
+    import solution, server_features
+    nan = float("nan")
+    rules = [((1.0, []), True), ((-1.0, []), False), ((0.0, []), True), ((nan, []), True), ((None, []), True), ((float("inf"), []), True),
+             ((0.5, [0.2]), True), ((0.1, [0.2]), False), ((0.2, [0.2]), True), ((-0.3, [-1.0, 0.5, 0.4]), False), ((0.4, [-1.0, 0.5, 0.4]), True),
+             ((0.39, [-1.0, 0.5, 0.4]), False), ((0.5, [-1.0, 0.5, 0.4]), True), ((0.2, [0.1, 0.3]), True), ((0.19, [0.1, 0.3]), False), ((nan, [0.3]), True)]
+    bad = [(a, want, solution.decide(*a)[0]) for a, want in rules if solution.decide(*a)[0] is not want]
+    print("(2) decide(): %d synthetic cases (median reference, ties robust, tm missing True), wrong %d %s" % (len(rules), len(bad), bad)); ok &= not bad
+    norm = json.load(open(os.path.join(d, "artifacts", "tm2048_norm.json")))
+    for t in NETS:
+        v = np.array(list(pert_tm2048(t).values())); z = np.array([solution.tm_standardized(t, x) for x in v])
+        okn = abs(norm[t]["mean"] - v.mean()) < 1e-9 and abs(z.mean()) < 1e-9 and abs(z.std() - 1) < 1e-9; ok &= okn
+        print("    tm2048_norm %-8s mean %.3f sd %.3f n %d: standardized mean %.1e sd %.4f -> %s" % (t, norm[t]["mean"], norm[t]["sd"], norm[t]["n"], z.mean(), z.std(), "OK" if okn else "FAIL"))
+    ok &= solution.tm_standardized("qwen", nan) != solution.tm_standardized("qwen", nan) and solution.tm_standardized("nope", 1.0) != solution.tm_standardized("nope", 1.0)
+    # end to end: the stored raw tm of the training tasks, served as one-task cases of a fresh run (server_features.extract stubbed), against an independent rule
+    real = server_features.extract; solution.TOTAL_S = 1e9; share = {}
+    for t in NETS:
+        mid = {v: k for k, v in solution.NETS.items()}[t]; tm = pert_tm2048(t); ids = sorted(tm); cur = {}
+        server_features.extract = lambda net, m, probs, dl: [(cur["tm"], {"tokens": 2048}) for _ in probs]
+        solution.CLOCK = os.path.join(d, "clock_%s.json" % t); ans = []
+        for i in ids:
+            cur["tm"] = tm[i]; ans.append(solution.are_robust(mid, "default", [i])[0])
+        Z = [solution.tm_standardized(t, tm[i]) for i in ids]; want = []; hist = []
+        for z in Z:
+            ref = float(np.median(hist)) if hist else 0.0; want.append(bool(z >= ref)); hist.append(z)
+        same = sum(a == b for a, b in zip(ans, want)); ok &= same == len(ids); share[t] = sum(ans) / len(ans)
+        server_features.extract = lambda net, m, probs, dl: [(nan, {}) for _ in probs]          # tm missing for every case -> True
+        solution.CLOCK = os.path.join(d, "clock_%s_nan.json" % t); fb = [solution.are_robust(mid, "default", [i])[0] for i in ids[:20]]
+        server_features.extract = lambda net, m, probs, dl: (_ for _ in ()).throw(RuntimeError("boom"))   # an exception -> True
+        solution.CLOCK = os.path.join(d, "clock_%s_err.json" % t); er = [solution.are_robust(mid, "default", [i])[0] for i in ids[:5]]
+        ok &= all(fb) and all(er)
+        print("(3) %-8s %3d one-task cases in a row: answers equal to the rule %d / %d; answered True %.2f; tm missing -> all True %s; extract error -> all True %s" % (
+            t, len(ids), same, len(ids), share[t], all(fb), all(er)))
+    solution.TOTAL_S = 100.0; solution.CLOCK = os.path.join(d, "clock_time.json")           # out of time: answers True at once, no model
+    server_features.extract = lambda *a: (_ for _ in ()).throw(AssertionError("must not run"))
+    okt = solution.are_robust("Qwen/Qwen3.5-4B", "default", ["x"]) == [True]; ok &= okt; print("    out of time (TOTAL_S 100 s): True at once, no extract -> %s" % okt)
+    server_features.extract = real
+    # time at the server speeds: tokens / speed + load (5 s after the first case) + the score + the fla check for qwen; ~10 s of process start per case
+    speed = {"qwen": 67, "skywork": 74, "olmo": 47, "deepseek": 61}; mix = {"qwen": 5, "skywork": 3, "olmo": 3, "deepseek": 3}
+    for tm_s in (8.0, 15.0):
+        est = {t: 2048 / speed[t] + 5 + tm_s + (4 if t == "qwen" else 0) + 10 for t in NETS}
+        print("    time, score %.0f s: per case incl. 10 s start %s; public mix 14 cases %.0f s (+ ~40 s cold first load) vs v9 ~3460 s, limit 4200 s" % (
+            tm_s, {t: round(v) for t, v in est.items()}, sum(mix[t] * est[t] for t in NETS)))
+    nt, nw, hits = leak_scan(FAST_ZIP); ok3 = not hits
+    print("(4) leak scan: %d files; %d closed texts, %d windows of 25 characters; found %d%s -> %s" % (
+        len(FAST_FILES) + len(fast_vendor()), nt, nw, len(hits), "" if ok3 else " in " + ", ".join(sorted({f for f, _ in hits})), "OK" if ok3 else "FAIL"))
+    print("check", "OK" if ok and ok3 else "FAIL")
+    shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
-    {"pack": pack, "check": check, "featcode": copy_featcode, "probe": probe}[sys.argv[1]](**dict(a.split("=", 1) for a in sys.argv[2:]))
+    {"pack": pack, "check": check, "featcode": copy_featcode, "probe": probe, "packfast": pack_fast, "checkfast": check_fast}[sys.argv[1]](**dict(a.split("=", 1) for a in sys.argv[2:]))
