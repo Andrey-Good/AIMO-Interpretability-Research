@@ -107,7 +107,7 @@ def put_prefix(ks):
                 print("WARNING: no prefix model or corpus for %s K=%d" % (t, K))
 
 
-def pack(skywork=None, scale=None, v=None, cases=None, ks=None):
+def pack(skywork=None, scale=None, v=None, cases=None, ks=None, q=None):
     os.makedirs(os.path.join(SOL, "artifacts"), exist_ok=True); copy_featcode()
     if ks is not None:
         put_prefix(ks)
@@ -124,7 +124,7 @@ def pack(skywork=None, scale=None, v=None, cases=None, ks=None):
             z.write(source(f, skywork), f)
         if scale is not None and scale[0] in "fo":           # o<share>: the cuts of f<share> as the first case's reference, then the online cut
             z.writestr("threshold.json", json.dumps({"flag_share": float(scale[1:]), "cut": cuts(float(scale[1:]), skywork),
-                                                     "online": scale[0] == "o"}, indent=1))
+                                                     "online": scale[0] == "o"} | ({} if q is None else {"online_q": float(q)}), indent=1))
         elif scale is not None:
             z.writestr("threshold.json", json.dumps({"scale": float(scale)}))
         if cases is not None:
@@ -179,7 +179,7 @@ def leak_scan(zp, width=25):
     return len(T), len(win), hits
 
 
-def check(skywork=None, scale=None, v=None, cases=None):
+def check(skywork=None, scale=None, v=None, cases=None, q=None):
     d = tempfile.mkdtemp(prefix="geomfinal_"); ZIP = zip_of(skywork, scale, v); print("checking", ZIP)
     zipfile.ZipFile(ZIP).extractall(d); assert sorted(zipfile.ZipFile(ZIP).namelist()) == sorted(files_of(scale, cases))
     p = subprocess.run([sys.executable, "-I", "-c", PROBE, d], capture_output=True, text=True, cwd=d)

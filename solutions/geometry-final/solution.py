@@ -54,14 +54,15 @@ _SCALE = 1.0
 _CUT = {}                                           # model name -> P(nonrobust) cut (threshold.json "cut"; replaces scale x prior)
 if os.path.exists(os.path.join(HERE, "threshold.json")):
     _t = json.load(open(os.path.join(HERE, "threshold.json")))
-    _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {}); _ONLINE = bool(_t.get("online", False))
+    _SCALE = float(_t.get("scale", 1.0)); _CUT = _t.get("cut", {}); _ONLINE = bool(_t.get("online", False)); _Q = float(_t.get("online_q", 0.5))
 else:
-    _ONLINE = False
+    _ONLINE = False; _Q = 0.5
 # online cut (v5, 02.11): in v3 and v4 the server problems ran 2-3 times longer than the training traces (Qwen and DeepSeek no EOS by
 # 13-14.5k tokens against training medians of 7-8k; Olmo 7-12k against 4.5k) and the training cuts answered 12-13 of 14 cases False,
 # while the public test is half robust. With "online": the score u = sign(b) z (the model's standardized score towards nonrobust, ~N(0, 1)
 # on its training tasks) is compared with the median u of this network's earlier cases of the run (one earlier case: its mean with the
 # reference; none: the reference = the median u of all earlier cases, or the training cut for the run's first case).
+# "online_q" (v6): the quantile q of the earlier cases instead of the median (q > .5 answers more cases True).
 
 
 def _report(**info):
@@ -113,8 +114,8 @@ def _u(m, raw, cut):
 def _online_cut(net, hist, u0):
     import numpy as np
     own = [u for n, u in hist if n == net]
-    ref = float(np.median([u for _, u in hist])) if hist else u0
-    return float(np.median(own)) if len(own) >= 2 else (own[0] + ref) / 2 if own else ref
+    ref = float(np.quantile([u for _, u in hist], _Q)) if hist else u0
+    return float(np.quantile(own, _Q)) if len(own) >= 2 else (own[0] + ref) / 2 if own else ref
 
 
 def _model(name):
@@ -173,7 +174,7 @@ def are_robust(model_id: str, reasoning_effort: str, problems: list[str]) -> lis
             _remember(net, us)
         _report(model_id=model_id, reasoning_effort=reasoning_effort, cases=len(problems), case=served + 1, share_s=round(share),
                 learned=sum(v is not None for v in used), variants=used, answered_true=int(sum(out)), threshold_scale=_SCALE,
-                online=_ONLINE, u=[round(u, 1) for u in us], earlier=len(hist))
+                online=_ONLINE, q=_Q, u=[round(u, 1) for u in us], earlier=len(hist))
     except Exception as error:
         _report(model_id=model_id, cases=len(problems), learned=0, fallback="error", error_type=type(error).__name__, error=str(error)[:200])
     return out
