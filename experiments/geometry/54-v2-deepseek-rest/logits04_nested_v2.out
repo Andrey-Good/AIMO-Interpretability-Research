@@ -1,0 +1,3 @@
+picked: [('wrong_taken', 23), ('check_taken', 8), ('dmass_nondigit_top', 7), ('check_mass', 3), ('Therefore_taken', 3), ('But_mass', 3), ('Therefore_consider', 1), ('verify_taken', 1)]
+LL len 0.2226 nested 0.2237 dLL +0.0011 CI95 [-0.0049; +0.0078]
+rho len +0.156 nested +0.195

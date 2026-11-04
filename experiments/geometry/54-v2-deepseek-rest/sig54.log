@@ -1,0 +1,11 @@
+[   29s] signature ours v2 len+R8 {'auc': 0.872, 'll': 0.1881, 'dll': 0.0, 'ci': [0.0, 0.0]}
+[  128s] signature ours v2 len+R8+signature (39) {'auc': 0.863, 'll': 0.1932, 'dll': 0.0051, 'ci': [-0.007, 0.0179]}
+[  236s] signature ours v2 len+R8+signature over surrogate (39) {'auc': 0.88, 'll': 0.1925, 'dll': 0.0044, 'ci': [-0.0068, 0.0165]}
+[  297s] null ours v2 {'risk_n': 53, 'risk_nr': 11, 'observed_max': 0.727, 'null_mean': 0.704, 'null_p95': 0.786, 'p': 0.318, 'n_numbers': 33}
+[  328s] signature ours v1 len+R8 {'auc': 0.822, 'll': 0.2087, 'dll': 0.0, 'ci': [0.0, 0.0]}
+[  430s] signature ours v1 len+R8+signature (39) {'auc': 0.768, 'll': 0.2241, 'dll': 0.0154, 'ci': [0.0024, 0.0308]}
+[  523s] signature ours v1 len+R8+signature over surrogate (39) {'auc': 0.809, 'll': 0.2203, 'dll': 0.0116, 'ci': [0.0001, 0.0257]}
+[  580s] null ours v1 {'risk_n': 53, 'risk_nr': 12, 'observed_max': 0.745, 'null_mean': 0.698, 'null_p95': 0.776, 'p': 0.166, 'n_numbers': 33}
+[  648s] moment pair ours v2 [-0.014, -0.0312, 0.003]
+[  700s] moment pair ours v1 [-0.0172, -0.0356, 0.0004]
+[  700s] done

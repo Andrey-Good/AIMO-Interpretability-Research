@@ -1,0 +1,17 @@
+[    8s] R8 all tokens stumps {'ll': 0.1895, 'auc': 0.89, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 39, 'n_neg': 181, 'auc_zone': 0.597, 'note': 'mean of 8 offsets, 20 reps'}
+[   15s] R8 all tokens gb2 {'ll': 0.1839, 'auc': 0.914, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 16, 'n_neg': 181, 'auc_zone': 0.66, 'note': 'mean of 8 offsets, 20 reps'}
+[   23s] R8 all tokens gb3 {'ll': 0.1838, 'auc': 0.914, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 16, 'n_neg': 181, 'auc_zone': 0.662, 'note': 'mean of 8 offsets, 20 reps'}
+[   23s] R8 all tokens tree2 {'ll': 0.1862, 'auc': 0.916, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 20, 'n_neg': 181, 'auc_zone': 0.706, 'note': 'mean of 8 offsets, 20 reps'}
+[   24s] R8 all tokens tree3 {'ll': 0.1934, 'auc': 0.892, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 21, 'n_neg': 181, 'auc_zone': 0.639, 'note': 'mean of 8 offsets, 20 reps'}
+[   27s] R8 all tokens lr {'ll': 0.2003, 'auc': 0.888, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 32, 'n_neg': 181, 'auc_zone': 0.699, 'note': 'mean of 8 offsets, 20 reps'}
+[   28s] R8 all tokens lr_inter {'ll': 0.2059, 'auc': 0.896, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 31, 'n_neg': 181, 'auc_zone': 0.725, 'note': 'mean of 8 offsets, 20 reps'}
+[   46s] R8 all tokens mlp {'ll': 0.1914, 'auc': 0.918, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 18, 'n_neg': 181, 'auc_zone': 0.736, 'note': 'offset 0, 10 reps, numpy replica'}
+[   49s] R8 without signs stumps {'ll': 0.1822, 'auc': 0.924, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 22, 'n_neg': 181, 'auc_zone': 0.719, 'note': 'mean of 8 offsets, 20 reps'}
+[   54s] R8 without signs gb2 {'ll': 0.1729, 'auc': 0.95, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 12, 'n_neg': 181, 'auc_zone': 0.803, 'note': 'mean of 8 offsets, 20 reps'}
+[   60s] R8 without signs gb3 {'ll': 0.1737, 'auc': 0.946, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 12, 'n_neg': 181, 'auc_zone': 0.788, 'note': 'mean of 8 offsets, 20 reps'}
+[   60s] R8 without signs tree2 {'ll': 0.1809, 'auc': 0.933, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 14, 'n_neg': 181, 'auc_zone': 0.74, 'note': 'mean of 8 offsets, 20 reps'}
+[   61s] R8 without signs tree3 {'ll': 0.1812, 'auc': 0.933, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 15, 'n_neg': 181, 'auc_zone': 0.747, 'note': 'mean of 8 offsets, 20 reps'}
+[   62s] R8 without signs lr {'ll': 0.1985, 'auc': 0.905, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 28, 'n_neg': 181, 'auc_zone': 0.723, 'note': 'mean of 8 offsets, 20 reps'}
+[   64s] R8 without signs lr_inter {'ll': 0.205, 'auc': 0.912, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 30, 'n_neg': 181, 'auc_zone': 0.753, 'note': 'mean of 8 offsets, 20 reps'}
+[   94s] R8 without signs mlp {'ll': 0.1859, 'auc': 0.933, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 14, 'n_neg': 181, 'auc_zone': 0.786, 'note': 'offset 0, 10 reps, numpy replica'}
+[  202s] shuffle {'real': {'auc': 0.886, 'k': 9, 'n_pos': 12, 'caught': 9, 'FP': 14, 'n_neg': 181, 'auc_zone': 0.632, 'll': 0.1845}, 'shuf_FP_min_median_max': [9, 33.0, 39], 'p_FP': 0.03, 'shuf_ll_median': 0.2015, 'p_ll': 0.01, 'shuf_auc_zone_median': 0.474, 'p_auc_zone': 0.079, 'shuf_FP_percentiles_5_95': [18.95, 36.0]}

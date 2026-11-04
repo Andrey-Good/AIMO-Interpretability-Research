@@ -1,0 +1,1169 @@
+{
+ "ours v2": {
+  "R8 by offset": [
+   {
+    "ll": 0.1845,
+    "auc": 0.886,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 14,
+    "n_neg": 181,
+    "auc_zone": 0.632
+   },
+   {
+    "ll": 0.1929,
+    "auc": 0.877,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 16,
+    "n_neg": 181,
+    "auc_zone": 0.626
+   },
+   {
+    "ll": 0.1975,
+    "auc": 0.862,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 19,
+    "n_neg": 181,
+    "auc_zone": 0.61
+   },
+   {
+    "ll": 0.1967,
+    "auc": 0.889,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 21,
+    "n_neg": 181,
+    "auc_zone": 0.636
+   },
+   {
+    "ll": 0.1846,
+    "auc": 0.913,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 15,
+    "n_neg": 181,
+    "auc_zone": 0.632
+   },
+   {
+    "ll": 0.1804,
+    "auc": 0.916,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 13,
+    "n_neg": 181,
+    "auc_zone": 0.697
+   },
+   {
+    "ll": 0.1834,
+    "auc": 0.925,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 15,
+    "n_neg": 181,
+    "auc_zone": 0.74
+   },
+   {
+    "ll": 0.178,
+    "auc": 0.928,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 12,
+    "n_neg": 181,
+    "auc_zone": 0.736
+   }
+  ],
+  "R8 offset ensemble": {
+   "ll": 0.1839,
+   "auc": 0.914,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 16,
+   "n_neg": 181,
+   "auc_zone": 0.66
+  },
+  "R8 offsets 1..7: LL range, FP range, AUC range": {
+   "ll": [
+    0.178,
+    0.1975
+   ],
+   "FP": [
+    12,
+    21
+   ],
+   "auc": [
+    0.862,
+    0.928
+   ]
+  },
+  "R8 offsets 0..7: LL range, FP range": {
+   "ll": [
+    0.178,
+    0.1975
+   ],
+   "FP": [
+    12,
+    21
+   ]
+  },
+  "R8_noop by offset": [
+   {
+    "ll": 0.1648,
+    "auc": 0.926,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 6,
+    "n_neg": 181,
+    "auc_zone": 0.853
+   },
+   {
+    "ll": 0.1866,
+    "auc": 0.907,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 14,
+    "n_neg": 181,
+    "auc_zone": 0.71
+   },
+   {
+    "ll": 0.1862,
+    "auc": 0.918,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 15,
+    "n_neg": 181,
+    "auc_zone": 0.745
+   },
+   {
+    "ll": 0.1786,
+    "auc": 0.939,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 16,
+    "n_neg": 181,
+    "auc_zone": 0.792
+   },
+   {
+    "ll": 0.1854,
+    "auc": 0.919,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 17,
+    "n_neg": 181,
+    "auc_zone": 0.723
+   },
+   {
+    "ll": 0.1812,
+    "auc": 0.919,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 10,
+    "n_neg": 181,
+    "auc_zone": 0.719
+   },
+   {
+    "ll": 0.1755,
+    "auc": 0.946,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 15,
+    "n_neg": 181,
+    "auc_zone": 0.784
+   },
+   {
+    "ll": 0.1694,
+    "auc": 0.925,
+    "k": 9,
+    "n_pos": 12,
+    "caught": 9,
+    "FP": 10,
+    "n_neg": 181,
+    "auc_zone": 0.844
+   }
+  ],
+  "R8_noop offset ensemble": {
+   "ll": 0.1729,
+   "auc": 0.95,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 12,
+   "n_neg": 181,
+   "auc_zone": 0.803
+  },
+  "R8_noop offsets 1..7: LL range, FP range, AUC range": {
+   "ll": [
+    0.1694,
+    0.1866
+   ],
+   "FP": [
+    10,
+    17
+   ],
+   "auc": [
+    0.907,
+    0.946
+   ]
+  },
+  "R8_noop offsets 0..7: LL range, FP range": {
+   "ll": [
+    0.1648,
+    0.1866
+   ],
+   "FP": [
+    6,
+    17
+   ]
+  },
+  "offsets where noop beats all-tokens: by LL / by AUC (of 8)": [
+   6,
+   7
+  ],
+  "token class map ([variant, moment], offset 0)": {
+   "R8_without_mathop": {
+    "ll": 0.1648,
+    "auc": 0.926,
+    "auc_zone": 0.853,
+    "FP": 6,
+    "single_auc": 0.901
+   },
+   "R8_without_word": {
+    "ll": 0.1982,
+    "auc": 0.87,
+    "auc_zone": 0.658,
+    "FP": 32,
+    "single_auc": 0.846
+   },
+   "R8_without_digit": {
+    "ll": 0.2147,
+    "auc": 0.741,
+    "auc_zone": 0.595,
+    "FP": 92,
+    "single_auc": 0.824
+   },
+   "R8_without_bracket": {
+    "ll": 0.1963,
+    "auc": 0.891,
+    "auc_zone": 0.656,
+    "FP": 25,
+    "single_auc": 0.876
+   },
+   "R8_without_latex": {
+    "ll": 0.1873,
+    "auc": 0.884,
+    "auc_zone": 0.639,
+    "FP": 15,
+    "single_auc": 0.877
+   },
+   "R8_without_mixed": {
+    "ll": 0.2022,
+    "auc": 0.833,
+    "auc_zone": 0.6,
+    "FP": 27,
+    "single_auc": 0.853
+   },
+   "R8_without_punct": {
+    "ll": 0.2023,
+    "auc": 0.849,
+    "auc_zone": 0.636,
+    "FP": 22,
+    "single_auc": 0.865
+   },
+   "R8_without_space": {
+    "ll": 0.193,
+    "auc": 0.904,
+    "auc_zone": 0.665,
+    "FP": 22,
+    "single_auc": 0.869
+   },
+   "R8_noblank_glue": {
+    "ll": 0.1746,
+    "auc": 0.936,
+    "auc_zone": 0.727,
+    "FP": 12,
+    "single_auc": 0.883
+   },
+   "R8_blank_tok": {
+    "ll": 0.2157,
+    "auc": 0.704,
+    "auc_zone": 0.68,
+    "FP": 84,
+    "single_auc": 0.747
+   },
+   "R8_only_mathop": {
+    "ll": 0.2254,
+    "auc": 0.613,
+    "auc_zone": 0.587,
+    "FP": 91,
+    "single_auc": 0.578
+   },
+   "R8_only_word": {
+    "ll": 0.2118,
+    "auc": 0.706,
+    "auc_zone": 0.617,
+    "FP": 97,
+    "single_auc": 0.799
+   },
+   "R8_only_digit": {
+    "ll": 0.2146,
+    "auc": 0.754,
+    "auc_zone": 0.662,
+    "FP": 65,
+    "single_auc": 0.755
+   },
+   "R8_only_bracket": {
+    "ll": 0.2261,
+    "auc": 0.628,
+    "auc_zone": 0.634,
+    "FP": 81,
+    "single_auc": 0.599
+   },
+   "R8_only_latex": {
+    "ll": 0.2283,
+    "auc": 0.568,
+    "auc_zone": 0.608,
+    "FP": 91,
+    "single_auc": 0.3
+   },
+   "R8_only_mixed": {
+    "ll": 0.2257,
+    "auc": 0.57,
+    "auc_zone": 0.571,
+    "FP": 99,
+    "single_auc": 0.645
+   },
+   "R8_only_punct": {
+    "ll": 0.2176,
+    "auc": 0.68,
+    "auc_zone": 0.662,
+    "FP": 83,
+    "single_auc": 0.733
+   },
+   "R8_only_space": {
+    "ll": 0.2278,
+    "auc": 0.632,
+    "auc_zone": 0.647,
+    "FP": 74,
+    "single_auc": 0.706
+   },
+   "R8_all": {
+    "ll": 0.1845,
+    "auc": 0.886,
+    "auc_zone": 0.632,
+    "FP": 14,
+    "single_auc": 0.876
+   }
+  },
+  "random removal": {
+   "rand0_noop": {
+    "ll": 0.1965,
+    "auc": 0.884,
+    "auc_zone": 0.589,
+    "FP": 17
+   },
+   "rand1_noop": {
+    "ll": 0.2003,
+    "auc": 0.885,
+    "auc_zone": 0.604,
+    "FP": 26
+   },
+   "rand2_noop": {
+    "ll": 0.1936,
+    "auc": 0.891,
+    "auc_zone": 0.608,
+    "FP": 16
+   },
+   "rand3_noop": {
+    "ll": 0.2004,
+    "auc": 0.891,
+    "auc_zone": 0.639,
+    "FP": 22
+   },
+   "rand4_noop": {
+    "ll": 0.1928,
+    "auc": 0.895,
+    "auc_zone": 0.628,
+    "FP": 16
+   },
+   "rand5_noop": {
+    "ll": 0.1865,
+    "auc": 0.893,
+    "auc_zone": 0.593,
+    "FP": 16
+   },
+   "rand6_noop": {
+    "ll": 0.201,
+    "auc": 0.868,
+    "auc_zone": 0.563,
+    "FP": 18
+   },
+   "rand7_noop": {
+    "ll": 0.192,
+    "auc": 0.902,
+    "auc_zone": 0.669,
+    "FP": 24
+   },
+   "rand8_noop": {
+    "ll": 0.1927,
+    "auc": 0.899,
+    "auc_zone": 0.634,
+    "FP": 17
+   },
+   "rand9_noop": {
+    "ll": 0.1967,
+    "auc": 0.875,
+    "auc_zone": 0.6,
+    "FP": 16
+   },
+   "rand0_noop_ph": {
+    "ll": 0.193,
+    "auc": 0.91,
+    "auc_zone": 0.686,
+    "FP": 19
+   },
+   "rand1_noop_ph": {
+    "ll": 0.1934,
+    "auc": 0.901,
+    "auc_zone": 0.652,
+    "FP": 19
+   },
+   "rand2_noop_ph": {
+    "ll": 0.1958,
+    "auc": 0.9,
+    "auc_zone": 0.643,
+    "FP": 21
+   },
+   "rand3_noop_ph": {
+    "ll": 0.1958,
+    "auc": 0.905,
+    "auc_zone": 0.654,
+    "FP": 20
+   },
+   "rand4_noop_ph": {
+    "ll": 0.192,
+    "auc": 0.899,
+    "auc_zone": 0.643,
+    "FP": 19
+   },
+   "rand5_noop_ph": {
+    "ll": 0.1964,
+    "auc": 0.902,
+    "auc_zone": 0.654,
+    "FP": 19
+   },
+   "rand6_noop_ph": {
+    "ll": 0.1935,
+    "auc": 0.903,
+    "auc_zone": 0.645,
+    "FP": 21
+   },
+   "rand7_noop_ph": {
+    "ll": 0.1964,
+    "auc": 0.896,
+    "auc_zone": 0.643,
+    "FP": 22
+   },
+   "rand8_noop_ph": {
+    "ll": 0.1941,
+    "auc": 0.908,
+    "auc_zone": 0.665,
+    "FP": 19
+   },
+   "rand9_noop_ph": {
+    "ll": 0.1919,
+    "auc": 0.906,
+    "auc_zone": 0.66,
+    "FP": 19
+   },
+   "R8_ph": {
+    "ll": 0.1915,
+    "auc": 0.883,
+    "auc_zone": 0.623,
+    "FP": 20
+   },
+   "R8_noop_ph": {
+    "ll": 0.1758,
+    "auc": 0.925,
+    "auc_zone": 0.794,
+    "FP": 17
+   },
+   "R8_rand_noop": {
+    "ll": 0.1975,
+    "auc": 0.9,
+    "auc_zone": 0.636,
+    "FP": 19
+   },
+   "R8_rand_noop_ph": {
+    "ll": 0.1944,
+    "auc": 0.907,
+    "auc_zone": 0.66,
+    "FP": 19
+   }
+  },
+  "random removal rand%d_noop: LL min/median/max, AUC min/max": [
+   0.1865,
+   0.19505,
+   0.201,
+   0.868,
+   0.902
+  ],
+  "random removal rand%d_noop_ph: LL min/median/max, AUC min/max": [
+   0.1919,
+   0.1938,
+   0.1964,
+   0.896,
+   0.91
+  ],
+  "transfer of 'without signs' (offset 0)": {
+   "R4": {
+    "ll": 0.1986,
+    "auc": 0.838,
+    "auc_zone": 0.556,
+    "FP": 17
+   },
+   "R4_noop": {
+    "ll": 0.1977,
+    "auc": 0.882,
+    "auc_zone": 0.606,
+    "FP": 23
+   },
+   "R8": {
+    "ll": 0.1845,
+    "auc": 0.886,
+    "auc_zone": 0.632,
+    "FP": 14
+   },
+   "R8_noop": {
+    "ll": 0.1648,
+    "auc": 0.926,
+    "auc_zone": 0.853,
+    "FP": 6
+   },
+   "R16": {
+    "ll": 0.1987,
+    "auc": 0.814,
+    "auc_zone": 0.652,
+    "FP": 47
+   },
+   "R16_noop": {
+    "ll": 0.1977,
+    "auc": 0.802,
+    "auc_zone": 0.645,
+    "FP": 67
+   },
+   "R8_L27": {
+    "ll": 0.2289,
+    "auc": 0.658,
+    "auc_zone": 0.576,
+    "FP": 98
+   },
+   "R8_noop_L27": {
+    "ll": 0.2282,
+    "auc": 0.651,
+    "auc_zone": 0.569,
+    "FP": 98
+   }
+  }
+ },
+ "ours v1": {
+  "R8 by offset": [
+   {
+    "ll": 0.2001,
+    "auc": 0.862,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 13,
+    "n_neg": 178,
+    "auc_zone": 0.65
+   },
+   {
+    "ll": 0.21,
+    "auc": 0.854,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 16,
+    "n_neg": 178,
+    "auc_zone": 0.61
+   },
+   {
+    "ll": 0.215,
+    "auc": 0.826,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 28,
+    "n_neg": 178,
+    "auc_zone": 0.593
+   },
+   {
+    "ll": 0.2146,
+    "auc": 0.829,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 41,
+    "n_neg": 178,
+    "auc_zone": 0.583
+   },
+   {
+    "ll": 0.2015,
+    "auc": 0.875,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 14,
+    "n_neg": 178,
+    "auc_zone": 0.634
+   },
+   {
+    "ll": 0.195,
+    "auc": 0.889,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 11,
+    "n_neg": 178,
+    "auc_zone": 0.738
+   },
+   {
+    "ll": 0.1992,
+    "auc": 0.898,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 17,
+    "n_neg": 178,
+    "auc_zone": 0.734
+   },
+   {
+    "ll": 0.1924,
+    "auc": 0.902,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 11,
+    "n_neg": 178,
+    "auc_zone": 0.772
+   }
+  ],
+  "R8 offset ensemble": {
+   "ll": 0.2001,
+   "auc": 0.883,
+   "k": 10,
+   "n_pos": 14,
+   "caught": 10,
+   "FP": 16,
+   "n_neg": 178,
+   "auc_zone": 0.679
+  },
+  "R8 offsets 1..7: LL range, FP range, AUC range": {
+   "ll": [
+    0.1924,
+    0.215
+   ],
+   "FP": [
+    11,
+    41
+   ],
+   "auc": [
+    0.826,
+    0.902
+   ]
+  },
+  "R8 offsets 0..7: LL range, FP range": {
+   "ll": [
+    0.1924,
+    0.215
+   ],
+   "FP": [
+    11,
+    41
+   ]
+  },
+  "R8_noop by offset": [
+   {
+    "ll": 0.1847,
+    "auc": 0.89,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 13,
+    "n_neg": 178,
+    "auc_zone": 0.801
+   },
+   {
+    "ll": 0.2032,
+    "auc": 0.872,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 17,
+    "n_neg": 178,
+    "auc_zone": 0.697
+   },
+   {
+    "ll": 0.2034,
+    "auc": 0.881,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 23,
+    "n_neg": 178,
+    "auc_zone": 0.73
+   },
+   {
+    "ll": 0.1991,
+    "auc": 0.898,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 21,
+    "n_neg": 178,
+    "auc_zone": 0.74
+   },
+   {
+    "ll": 0.203,
+    "auc": 0.9,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 18,
+    "n_neg": 178,
+    "auc_zone": 0.72
+   },
+   {
+    "ll": 0.1982,
+    "auc": 0.89,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 13,
+    "n_neg": 178,
+    "auc_zone": 0.709
+   },
+   {
+    "ll": 0.1919,
+    "auc": 0.916,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 13,
+    "n_neg": 178,
+    "auc_zone": 0.744
+   },
+   {
+    "ll": 0.1883,
+    "auc": 0.902,
+    "k": 10,
+    "n_pos": 14,
+    "caught": 10,
+    "FP": 13,
+    "n_neg": 178,
+    "auc_zone": 0.805
+   }
+  ],
+  "R8_noop offset ensemble": {
+   "ll": 0.192,
+   "auc": 0.912,
+   "k": 10,
+   "n_pos": 14,
+   "caught": 10,
+   "FP": 11,
+   "n_neg": 178,
+   "auc_zone": 0.76
+  },
+  "R8_noop offsets 1..7: LL range, FP range, AUC range": {
+   "ll": [
+    0.1883,
+    0.2034
+   ],
+   "FP": [
+    13,
+    23
+   ],
+   "auc": [
+    0.872,
+    0.916
+   ]
+  },
+  "R8_noop offsets 0..7: LL range, FP range": {
+   "ll": [
+    0.1847,
+    0.2034
+   ],
+   "FP": [
+    13,
+    23
+   ]
+  },
+  "offsets where noop beats all-tokens: by LL / by AUC (of 8)": [
+   6,
+   7
+  ],
+  "token class map ([variant, moment], offset 0)": {
+   "R8_without_mathop": {
+    "ll": 0.1847,
+    "auc": 0.89,
+    "auc_zone": 0.801,
+    "FP": 13,
+    "single_auc": 0.856
+   },
+   "R8_without_word": {
+    "ll": 0.2138,
+    "auc": 0.841,
+    "auc_zone": 0.691,
+    "FP": 32,
+    "single_auc": 0.8
+   },
+   "R8_without_digit": {
+    "ll": 0.2317,
+    "auc": 0.695,
+    "auc_zone": 0.6,
+    "FP": 76,
+    "single_auc": 0.782
+   },
+   "R8_without_bracket": {
+    "ll": 0.2152,
+    "auc": 0.84,
+    "auc_zone": 0.624,
+    "FP": 26,
+    "single_auc": 0.837
+   },
+   "R8_without_latex": {
+    "ll": 0.2033,
+    "auc": 0.863,
+    "auc_zone": 0.64,
+    "FP": 14,
+    "single_auc": 0.839
+   },
+   "R8_without_mixed": {
+    "ll": 0.2211,
+    "auc": 0.783,
+    "auc_zone": 0.575,
+    "FP": 27,
+    "single_auc": 0.814
+   },
+   "R8_without_punct": {
+    "ll": 0.219,
+    "auc": 0.825,
+    "auc_zone": 0.626,
+    "FP": 19,
+    "single_auc": 0.83
+   },
+   "R8_without_space": {
+    "ll": 0.2125,
+    "auc": 0.855,
+    "auc_zone": 0.636,
+    "FP": 22,
+    "single_auc": 0.825
+   },
+   "R8_noblank_glue": {
+    "ll": 0.1937,
+    "auc": 0.882,
+    "auc_zone": 0.701,
+    "FP": 12,
+    "single_auc": 0.846
+   },
+   "R8_blank_tok": {
+    "ll": 0.2299,
+    "auc": 0.687,
+    "auc_zone": 0.654,
+    "FP": 75,
+    "single_auc": 0.705
+   },
+   "R8_only_mathop": {
+    "ll": 0.242,
+    "auc": 0.612,
+    "auc_zone": 0.64,
+    "FP": 73,
+    "single_auc": 0.539
+   },
+   "R8_only_word": {
+    "ll": 0.2282,
+    "auc": 0.65,
+    "auc_zone": 0.589,
+    "FP": 77,
+    "single_auc": 0.754
+   },
+   "R8_only_digit": {
+    "ll": 0.2369,
+    "auc": 0.708,
+    "auc_zone": 0.693,
+    "FP": 77,
+    "single_auc": 0.711
+   },
+   "R8_only_bracket": {
+    "ll": 0.2394,
+    "auc": 0.626,
+    "auc_zone": 0.644,
+    "FP": 90,
+    "single_auc": 0.545
+   },
+   "R8_only_latex": {
+    "ll": 0.2408,
+    "auc": 0.613,
+    "auc_zone": 0.634,
+    "FP": 79,
+    "single_auc": 0.3
+   },
+   "R8_only_mixed": {
+    "ll": 0.2416,
+    "auc": 0.585,
+    "auc_zone": 0.573,
+    "FP": 93,
+    "single_auc": 0.587
+   },
+   "R8_only_punct": {
+    "ll": 0.2332,
+    "auc": 0.666,
+    "auc_zone": 0.663,
+    "FP": 76,
+    "single_auc": 0.682
+   },
+   "R8_only_space": {
+    "ll": 0.2437,
+    "auc": 0.624,
+    "auc_zone": 0.659,
+    "FP": 68,
+    "single_auc": 0.66
+   },
+   "R8_all": {
+    "ll": 0.2001,
+    "auc": 0.862,
+    "auc_zone": 0.65,
+    "FP": 13,
+    "single_auc": 0.835
+   }
+  },
+  "random removal": {
+   "rand0_noop": {
+    "ll": 0.2135,
+    "auc": 0.827,
+    "auc_zone": 0.579,
+    "FP": 17
+   },
+   "rand1_noop": {
+    "ll": 0.2188,
+    "auc": 0.816,
+    "auc_zone": 0.553,
+    "FP": 39
+   },
+   "rand2_noop": {
+    "ll": 0.2116,
+    "auc": 0.826,
+    "auc_zone": 0.583,
+    "FP": 17
+   },
+   "rand3_noop": {
+    "ll": 0.2189,
+    "auc": 0.827,
+    "auc_zone": 0.589,
+    "FP": 20
+   },
+   "rand4_noop": {
+    "ll": 0.2126,
+    "auc": 0.835,
+    "auc_zone": 0.608,
+    "FP": 16
+   },
+   "rand5_noop": {
+    "ll": 0.2033,
+    "auc": 0.849,
+    "auc_zone": 0.614,
+    "FP": 15
+   },
+   "rand6_noop": {
+    "ll": 0.2187,
+    "auc": 0.804,
+    "auc_zone": 0.553,
+    "FP": 19
+   },
+   "rand7_noop": {
+    "ll": 0.2153,
+    "auc": 0.835,
+    "auc_zone": 0.652,
+    "FP": 25
+   },
+   "rand8_noop": {
+    "ll": 0.2087,
+    "auc": 0.857,
+    "auc_zone": 0.632,
+    "FP": 16
+   },
+   "rand9_noop": {
+    "ll": 0.2149,
+    "auc": 0.807,
+    "auc_zone": 0.569,
+    "FP": 16
+   },
+   "rand0_noop_ph": {
+    "ll": 0.2123,
+    "auc": 0.851,
+    "auc_zone": 0.634,
+    "FP": 17
+   },
+   "rand1_noop_ph": {
+    "ll": 0.2118,
+    "auc": 0.839,
+    "auc_zone": 0.604,
+    "FP": 19
+   },
+   "rand2_noop_ph": {
+    "ll": 0.2148,
+    "auc": 0.829,
+    "auc_zone": 0.563,
+    "FP": 26
+   },
+   "rand3_noop_ph": {
+    "ll": 0.2145,
+    "auc": 0.846,
+    "auc_zone": 0.606,
+    "FP": 19
+   },
+   "rand4_noop_ph": {
+    "ll": 0.211,
+    "auc": 0.837,
+    "auc_zone": 0.622,
+    "FP": 19
+   },
+   "rand5_noop_ph": {
+    "ll": 0.2149,
+    "auc": 0.842,
+    "auc_zone": 0.612,
+    "FP": 17
+   },
+   "rand6_noop_ph": {
+    "ll": 0.2138,
+    "auc": 0.839,
+    "auc_zone": 0.593,
+    "FP": 23
+   },
+   "rand7_noop_ph": {
+    "ll": 0.216,
+    "auc": 0.828,
+    "auc_zone": 0.598,
+    "FP": 26
+   },
+   "rand8_noop_ph": {
+    "ll": 0.2122,
+    "auc": 0.85,
+    "auc_zone": 0.63,
+    "FP": 16
+   },
+   "rand9_noop_ph": {
+    "ll": 0.211,
+    "auc": 0.842,
+    "auc_zone": 0.612,
+    "FP": 19
+   },
+   "R8_ph": {
+    "ll": 0.2079,
+    "auc": 0.849,
+    "auc_zone": 0.62,
+    "FP": 33
+   },
+   "R8_noop_ph": {
+    "ll": 0.194,
+    "auc": 0.904,
+    "auc_zone": 0.752,
+    "FP": 17
+   },
+   "R8_rand_noop": {
+    "ll": 0.2166,
+    "auc": 0.833,
+    "auc_zone": 0.579,
+    "FP": 24
+   },
+   "R8_rand_noop_ph": {
+    "ll": 0.2141,
+    "auc": 0.844,
+    "auc_zone": 0.604,
+    "FP": 24
+   }
+  },
+  "random removal rand%d_noop: LL min/median/max, AUC min/max": [
+   0.2033,
+   0.2142,
+   0.2189,
+   0.804,
+   0.857
+  ],
+  "random removal rand%d_noop_ph: LL min/median/max, AUC min/max": [
+   0.211,
+   0.21305,
+   0.216,
+   0.828,
+   0.851
+  ],
+  "transfer of 'without signs' (offset 0)": {
+   "R4": {
+    "ll": 0.2165,
+    "auc": 0.784,
+    "auc_zone": 0.571,
+    "FP": 20
+   },
+   "R4_noop": {
+    "ll": 0.2154,
+    "auc": 0.822,
+    "auc_zone": 0.618,
+    "FP": 23
+   },
+   "R8": {
+    "ll": 0.2001,
+    "auc": 0.862,
+    "auc_zone": 0.65,
+    "FP": 13
+   },
+   "R8_noop": {
+    "ll": 0.1847,
+    "auc": 0.89,
+    "auc_zone": 0.801,
+    "FP": 13
+   },
+   "R16": {
+    "ll": 0.2137,
+    "auc": 0.811,
+    "auc_zone": 0.657,
+    "FP": 52
+   },
+   "R16_noop": {
+    "ll": 0.214,
+    "auc": 0.781,
+    "auc_zone": 0.636,
+    "FP": 61
+   },
+   "R8_L27": {
+    "ll": 0.2374,
+    "auc": 0.723,
+    "auc_zone": 0.618,
+    "FP": 56
+   },
+   "R8_noop_L27": {
+    "ll": 0.2392,
+    "auc": 0.679,
+    "auc_zone": 0.557,
+    "FP": 76
+   }
+  }
+ },
+ "seconds": 170
+}

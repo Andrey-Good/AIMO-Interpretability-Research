@@ -1,0 +1,236 @@
+{
+ "signature boosting ours v2": {
+  "len+R8": {
+   "auc": 0.872,
+   "ll": 0.1881,
+   "dll": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "len+R8+signature (39)": {
+   "auc": 0.863,
+   "ll": 0.1932,
+   "dll": 0.0051,
+   "ci": [
+    -0.007,
+    0.0179
+   ]
+  },
+  "len+R8+signature over surrogate (39)": {
+   "auc": 0.88,
+   "ll": 0.1925,
+   "dll": 0.0044,
+   "ci": [
+    -0.0068,
+    0.0165
+   ]
+  }
+ },
+ "shape numbers risk-zone null ours v2": {
+  "risk_n": 53,
+  "risk_nr": 11,
+  "observed_max": 0.727,
+  "null_mean": 0.704,
+  "null_p95": 0.786,
+  "p": 0.318,
+  "n_numbers": 33
+ },
+ "signature boosting ours v1": {
+  "len+R8": {
+   "auc": 0.822,
+   "ll": 0.2087,
+   "dll": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "len+R8+signature (39)": {
+   "auc": 0.768,
+   "ll": 0.2241,
+   "dll": 0.0154,
+   "ci": [
+    0.0024,
+    0.0308
+   ]
+  },
+  "len+R8+signature over surrogate (39)": {
+   "auc": 0.809,
+   "ll": 0.2203,
+   "dll": 0.0116,
+   "ci": [
+    0.0001,
+    0.0257
+   ]
+  }
+ },
+ "shape numbers risk-zone null ours v1": {
+  "risk_n": 53,
+  "risk_nr": 12,
+  "observed_max": 0.745,
+  "null_mean": 0.698,
+  "null_p95": 0.776,
+  "p": 0.166,
+  "n_numbers": 33
+ },
+ "R by sentences / paragraphs (AUC)": {
+  "R_sent": {
+   "O_0.20 v2": 0.74,
+   "ours v2 hard": 0.705,
+   "ours v1 hard": 0.674
+  },
+  "Req_sent": {
+   "O_0.20 v2": 0.658,
+   "ours v2 hard": 0.625,
+   "ours v1 hard": 0.591
+  },
+  "Rn_sent": {
+   "O_0.20 v2": 0.864,
+   "ours v2 hard": 0.832,
+   "ours v1 hard": 0.77
+  },
+  "R_sent_rand": {
+   "O_0.20 v2": 0.733,
+   "ours v2 hard": 0.703,
+   "ours v1 hard": 0.672
+  },
+  "Rn_sent_rand": {
+   "O_0.20 v2": 0.861,
+   "ours v2 hard": 0.838,
+   "ours v1 hard": 0.778
+  },
+  "R_par": {
+   "O_0.20 v2": 0.693,
+   "ours v2 hard": 0.674,
+   "ours v1 hard": 0.634
+  },
+  "Req_par": {
+   "O_0.20 v2": 0.671,
+   "ours v2 hard": 0.653,
+   "ours v1 hard": 0.612
+  },
+  "Rn_par": {
+   "O_0.20 v2": 0.872,
+   "ours v2 hard": 0.821,
+   "ours v1 hard": 0.774
+  },
+  "R_par_rand": {
+   "O_0.20 v2": 0.696,
+   "ours v2 hard": 0.683,
+   "ours v1 hard": 0.643
+  },
+  "Rn_par_rand": {
+   "O_0.20 v2": 0.864,
+   "ours v2 hard": 0.826,
+   "ours v1 hard": 0.775
+  }
+ },
+ "GRU over logits: mean AUC of stored OOF predictions (trained on v1 soft labels, not retrained)": {
+  "B": {
+   "O_0.20 v2": 0.45,
+   "ours v2 hard": 0.436,
+   "ours v1 hard": 0.427
+  },
+  "A": {
+   "O_0.20 v2": 0.527,
+   "ours v2 hard": 0.481,
+   "ours v1 hard": 0.499
+  },
+  "D3": {
+   "O_0.20 v2": 0.455,
+   "ours v2 hard": 0.399,
+   "ours v1 hard": 0.415
+  },
+  "C": {
+   "O_0.20 v2": 0.454,
+   "ours v2 hard": 0.417,
+   "ours v1 hard": 0.421
+  }
+ },
+ "moment next to R8 (item 10) ours v2": {
+  "R8_only": {
+   "ll": 0.1979,
+   "auc": 0.858,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 32,
+   "n_neg": 181,
+   "auc_zone": 0.437
+  },
+  "R8_moment": {
+   "ll": 0.1839,
+   "auc": 0.914,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 16,
+   "n_neg": 181,
+   "auc_zone": 0.66
+  },
+  "R8_length": {
+   "ll": 0.1861,
+   "auc": 0.88,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 41,
+   "n_neg": 181,
+   "auc_zone": 0.571
+  },
+  "dll_moment_pair_vs_R8": [
+   -0.014,
+   -0.0312,
+   0.003
+  ],
+  "dll_length_pair_vs_R8": [
+   -0.0117,
+   -0.0274,
+   0.005
+  ]
+ },
+ "moment next to R8 (item 10) ours v1": {
+  "R8_only": {
+   "ll": 0.2173,
+   "auc": 0.789,
+   "k": 10,
+   "n_pos": 14,
+   "caught": 10,
+   "FP": 34,
+   "n_neg": 178,
+   "auc_zone": 0.388
+  },
+  "R8_moment": {
+   "ll": 0.2001,
+   "auc": 0.883,
+   "k": 10,
+   "n_pos": 14,
+   "caught": 10,
+   "FP": 16,
+   "n_neg": 178,
+   "auc_zone": 0.679
+  },
+  "R8_length": {
+   "ll": 0.2089,
+   "auc": 0.835,
+   "k": 10,
+   "n_pos": 14,
+   "caught": 10,
+   "FP": 39,
+   "n_neg": 178,
+   "auc_zone": 0.518
+  },
+  "dll_moment_pair_vs_R8": [
+   -0.0172,
+   -0.0356,
+   0.0004
+  ],
+  "dll_length_pair_vs_R8": [
+   -0.0084,
+   -0.0241,
+   0.0084
+  ]
+ }
+}

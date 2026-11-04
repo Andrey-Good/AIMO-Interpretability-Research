@@ -1,0 +1,350 @@
+{
+ "labels": "ours v2 soft; hard 12 nonrobust / 181 robust; false alarms at k=9 of 12 caught",
+ "models [R8 all tokens, moment]": {
+  "stumps (offset 0 only)": {
+   "ll": 0.1882,
+   "auc": 0.901,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 15,
+   "n_neg": 181,
+   "auc_zone": 0.665
+  },
+  "stumps": {
+   "ll": 0.1895,
+   "auc": 0.89,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 39,
+   "n_neg": 181,
+   "auc_zone": 0.597,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "gb2 (offset 0 only)": {
+   "ll": 0.1845,
+   "auc": 0.886,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 14,
+   "n_neg": 181,
+   "auc_zone": 0.632
+  },
+  "gb2": {
+   "ll": 0.1839,
+   "auc": 0.914,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 16,
+   "n_neg": 181,
+   "auc_zone": 0.66,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "gb3 (offset 0 only)": {
+   "ll": 0.1851,
+   "auc": 0.891,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 14,
+   "n_neg": 181,
+   "auc_zone": 0.636
+  },
+  "gb3": {
+   "ll": 0.1838,
+   "auc": 0.914,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 16,
+   "n_neg": 181,
+   "auc_zone": 0.662,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "tree2 (offset 0 only)": {
+   "ll": 0.1882,
+   "auc": 0.883,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 17,
+   "n_neg": 181,
+   "auc_zone": 0.63
+  },
+  "tree2": {
+   "ll": 0.1862,
+   "auc": 0.916,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 20,
+   "n_neg": 181,
+   "auc_zone": 0.706,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "tree3 (offset 0 only)": {
+   "ll": 0.194,
+   "auc": 0.877,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 25,
+   "n_neg": 181,
+   "auc_zone": 0.623
+  },
+  "tree3": {
+   "ll": 0.1934,
+   "auc": 0.892,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 21,
+   "n_neg": 181,
+   "auc_zone": 0.639,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "lr (offset 0 only)": {
+   "ll": 0.2004,
+   "auc": 0.886,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 33,
+   "n_neg": 181,
+   "auc_zone": 0.695
+  },
+  "lr": {
+   "ll": 0.2003,
+   "auc": 0.888,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 32,
+   "n_neg": 181,
+   "auc_zone": 0.699,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "lr_inter (offset 0 only)": {
+   "ll": 0.2058,
+   "auc": 0.887,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 38,
+   "n_neg": 181,
+   "auc_zone": 0.714
+  },
+  "lr_inter": {
+   "ll": 0.2059,
+   "auc": 0.896,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 31,
+   "n_neg": 181,
+   "auc_zone": 0.725,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "mlp": {
+   "ll": 0.1914,
+   "auc": 0.918,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 18,
+   "n_neg": 181,
+   "auc_zone": 0.736,
+   "note": "offset 0, 10 reps, numpy replica"
+  }
+ },
+ "models [R8 without signs, moment]": {
+  "stumps (offset 0 only)": {
+   "ll": 0.1744,
+   "auc": 0.913,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 9,
+   "n_neg": 181,
+   "auc_zone": 0.797
+  },
+  "stumps": {
+   "ll": 0.1822,
+   "auc": 0.924,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 22,
+   "n_neg": 181,
+   "auc_zone": 0.719,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "gb2 (offset 0 only)": {
+   "ll": 0.1648,
+   "auc": 0.926,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 6,
+   "n_neg": 181,
+   "auc_zone": 0.853
+  },
+  "gb2": {
+   "ll": 0.1729,
+   "auc": 0.95,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 12,
+   "n_neg": 181,
+   "auc_zone": 0.803,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "gb3 (offset 0 only)": {
+   "ll": 0.1653,
+   "auc": 0.935,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 7,
+   "n_neg": 181,
+   "auc_zone": 0.846
+  },
+  "gb3": {
+   "ll": 0.1737,
+   "auc": 0.946,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 12,
+   "n_neg": 181,
+   "auc_zone": 0.788,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "tree2 (offset 0 only)": {
+   "ll": 0.1732,
+   "auc": 0.936,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 9,
+   "n_neg": 181,
+   "auc_zone": 0.851
+  },
+  "tree2": {
+   "ll": 0.1809,
+   "auc": 0.933,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 14,
+   "n_neg": 181,
+   "auc_zone": 0.74,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "tree3 (offset 0 only)": {
+   "ll": 0.1725,
+   "auc": 0.943,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 9,
+   "n_neg": 181,
+   "auc_zone": 0.838
+  },
+  "tree3": {
+   "ll": 0.1812,
+   "auc": 0.933,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 15,
+   "n_neg": 181,
+   "auc_zone": 0.747,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "lr (offset 0 only)": {
+   "ll": 0.198,
+   "auc": 0.911,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 24,
+   "n_neg": 181,
+   "auc_zone": 0.745
+  },
+  "lr": {
+   "ll": 0.1985,
+   "auc": 0.905,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 28,
+   "n_neg": 181,
+   "auc_zone": 0.723,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "lr_inter (offset 0 only)": {
+   "ll": 0.2038,
+   "auc": 0.913,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 22,
+   "n_neg": 181,
+   "auc_zone": 0.76
+  },
+  "lr_inter": {
+   "ll": 0.205,
+   "auc": 0.912,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 30,
+   "n_neg": 181,
+   "auc_zone": 0.753,
+   "note": "mean of 8 offsets, 20 reps"
+  },
+  "mlp": {
+   "ll": 0.1859,
+   "auc": 0.933,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 14,
+   "n_neg": 181,
+   "auc_zone": 0.786,
+   "note": "offset 0, 10 reps, numpy replica"
+  }
+ },
+ "shuffled moment, gb2 [R8, moment] offset 0, 100 copies": {
+  "real": {
+   "auc": 0.886,
+   "k": 9,
+   "n_pos": 12,
+   "caught": 9,
+   "FP": 14,
+   "n_neg": 181,
+   "auc_zone": 0.632,
+   "ll": 0.1845
+  },
+  "shuf_FP_min_median_max": [
+   9,
+   33.0,
+   39
+  ],
+  "p_FP": 0.03,
+  "shuf_ll_median": 0.2015,
+  "p_ll": 0.01,
+  "shuf_auc_zone_median": 0.474,
+  "p_auc_zone": 0.079,
+  "shuf_FP_percentiles_5_95": [
+   18.95,
+   36.0
+  ]
+ },
+ "seconds": 202
+}

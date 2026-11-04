@@ -1,0 +1,4 @@
+[    0s] f13 39 features; reps 20 nperm 30
+[   33s] real screen done; baseline LL 0.1845
+[   61s] one permutation done
+[ 1179s] {"block": "f13", "n_features": 39, "reps": 20, "nperm": 30, "baseline_ll": 0.1845, "labels": "ours v2 soft", "best": [["R8_after_matched_minus_search", 0.0037], ["log_search", 0.0009], ["other_before", 0.0008], ["latent_nearmiss_share", 0.0002], ["log_post", -0.0002], ["decided_share_of_check", -0.0004], ["other_distinct_after", -0.0004], ["other_after", -0.0004]], "best_gain": 0.0037, "null_max_gain_median": 0.0064, "null_max_gain_p95": 0.0134, "p_best_of_N": 0.806, "n_positive_gain": 4, "seconds": 1174, "best_confirm_20reps": {"feature": "R8_after_matched_minus_search", "dll": [-0.0037, -0.0127, 0.007], "auc": 0.91, "k": 9, "n_pos": 12, "caught": 9, "FP": 18, "n_neg": 181, "auc_zone": 0.768, "ll": 0.1808, "ll_base": 0.1845}}

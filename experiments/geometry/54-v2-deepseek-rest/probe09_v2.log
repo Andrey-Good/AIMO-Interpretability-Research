@@ -1,0 +1,57 @@
+vectors 97s
+{'layer': 18, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.419, 'auc_risk_sd': 0.05, 'dll': -0.0005, 'ci': [-0.0052, 0.0035]} 100s
+{'layer': 18, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.476, 'auc_risk_sd': 0.02, 'dll': 0.0024, 'ci': [0.0003, 0.0047]} 102s
+{'layer': 18, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.51, 'auc_risk_sd': 0.025, 'dll': 0.0007, 'ci': [-0.0003, 0.0017]} 104s
+{'layer': 18, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.441, 'auc_risk_sd': 0.06, 'dll': 0.0, 'ci': [-0.0038, 0.0036]} 105s
+{'layer': 18, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.5, 'auc_risk_sd': 0.067, 'dll': 0.0009, 'ci': [-0.0, 0.0021]} 107s
+{'layer': 18, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.516, 'auc_risk_sd': 0.032, 'dll': -0.002, 'ci': [-0.0054, 0.001]} 108s
+{'layer': 18, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.587, 'auc_risk_sd': 0.028, 'dll': 0.001, 'ci': [-0.0007, 0.0031]} 110s
+{'layer': 18, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.612, 'auc_risk_sd': 0.02, 'dll': -0.0006, 'ci': [-0.0013, 0.0002]} 111s
+{'layer': 18, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.561, 'auc_risk_sd': 0.022, 'dll': 0.0021, 'ci': [0.0003, 0.0042]} 113s
+{'layer': 18, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.759, 'auc_risk_sd': 0.013, 'dll': -0.0152, 'ci': [-0.0272, -0.004]} 114s
+{'layer': 18, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.531, 'auc_risk_sd': 0.041, 'dll': -0.0002, 'ci': [-0.0028, 0.0025]} 116s
+{'layer': 18, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.753, 'auc_risk_sd': 0.01, 'dll': -0.0153, 'ci': [-0.0286, -0.0033]} 118s
+{'layer': 18, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.721, 'auc_risk_sd': 0.013, 'dll': -0.0073, 'ci': [-0.02, 0.0046]} 119s
+{'layer': 18, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.591, 'auc_risk_sd': 0.038, 'dll': -0.0011, 'ci': [-0.0047, 0.0024]} 121s
+{'layer': 18, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.612, 'auc_risk_sd': 0.013, 'dll': -0.0058, 'ci': [-0.0185, 0.0062]} 124s
+{'layer': 27, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.337, 'auc_risk_sd': 0.059, 'dll': -0.0022, 'ci': [-0.0076, 0.0027]} 126s
+{'layer': 27, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.505, 'auc_risk_sd': 0.026, 'dll': 0.0018, 'ci': [0.0004, 0.0034]} 128s
+{'layer': 27, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.477, 'auc_risk_sd': 0.042, 'dll': 0.0007, 'ci': [-0.0009, 0.0025]} 132s
+{'layer': 27, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.448, 'auc_risk_sd': 0.06, 'dll': 0.001, 'ci': [-0.0025, 0.0042]} 134s
+{'layer': 27, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.483, 'auc_risk_sd': 0.069, 'dll': 0.0005, 'ci': [-0.0007, 0.0017]} 137s
+{'layer': 27, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.503, 'auc_risk_sd': 0.038, 'dll': 0.0003, 'ci': [-0.0016, 0.0023]} 141s
+{'layer': 27, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.541, 'auc_risk_sd': 0.044, 'dll': 0.0011, 'ci': [-0.0004, 0.0026]} 142s
+{'layer': 27, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.54, 'auc_risk_sd': 0.046, 'dll': -0.0005, 'ci': [-0.0012, 0.0002]} 144s
+{'layer': 27, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.467, 'auc_risk_sd': 0.058, 'dll': 0.0029, 'ci': [0.0004, 0.0058]} 146s
+{'layer': 27, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.745, 'auc_risk_sd': 0.006, 'dll': -0.0092, 'ci': [-0.0183, -0.0001]} 148s
+{'layer': 27, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.539, 'auc_risk_sd': 0.037, 'dll': -0.0003, 'ci': [-0.0025, 0.0019]} 150s
+{'layer': 27, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.736, 'auc_risk_sd': 0.014, 'dll': -0.01, 'ci': [-0.0214, 0.0014]} 152s
+{'layer': 27, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.725, 'auc_risk_sd': 0.011, 'dll': -0.0087, 'ci': [-0.0216, 0.0033]} 156s
+{'layer': 27, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.594, 'auc_risk_sd': 0.046, 'dll': -0.0012, 'ci': [-0.0044, 0.0022]} 161s
+{'layer': 27, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.642, 'auc_risk_sd': 0.022, 'dll': -0.0073, 'ci': [-0.021, 0.0056]} 165s
+{'layer': 36, 'window': 'start256', 'dir': 'mm_zone', 'auc_risk': 0.239, 'auc_risk_sd': 0.04, 'dll': -0.0055, 'ci': [-0.0115, 0.0]} 167s
+{'layer': 36, 'window': 'start256', 'dir': 'lda_zone', 'auc_risk': 0.368, 'auc_risk_sd': 0.038, 'dll': 0.0007, 'ci': [-0.0033, 0.0044]} 169s
+{'layer': 36, 'window': 'start256', 'dir': 'mm_all', 'auc_risk': 0.404, 'auc_risk_sd': 0.047, 'dll': 0.0009, 'ci': [-0.001, 0.0029]} 170s
+{'layer': 36, 'window': 'think', 'dir': 'mm_zone', 'auc_risk': 0.395, 'auc_risk_sd': 0.056, 'dll': -0.001, 'ci': [-0.0041, 0.0019]} 171s
+{'layer': 36, 'window': 'think', 'dir': 'lda_zone', 'auc_risk': 0.534, 'auc_risk_sd': 0.047, 'dll': 0.0012, 'ci': [-0.0001, 0.0032]} 173s
+{'layer': 36, 'window': 'think', 'dir': 'mm_all', 'auc_risk': 0.494, 'auc_risk_sd': 0.042, 'dll': 0.0001, 'ci': [-0.0016, 0.0021]} 174s
+{'layer': 36, 'window': 'after', 'dir': 'mm_zone', 'auc_risk': 0.499, 'auc_risk_sd': 0.041, 'dll': 0.0015, 'ci': [0.0001, 0.0033]} 175s
+{'layer': 36, 'window': 'after', 'dir': 'lda_zone', 'auc_risk': 0.545, 'auc_risk_sd': 0.045, 'dll': -0.0004, 'ci': [-0.0013, 0.0004]} 177s
+{'layer': 36, 'window': 'after', 'dir': 'mm_all', 'auc_risk': 0.395, 'auc_risk_sd': 0.073, 'dll': -0.0012, 'ci': [-0.0059, 0.0037]} 178s
+{'layer': 36, 'window': 'boxed', 'dir': 'mm_zone', 'auc_risk': 0.736, 'auc_risk_sd': 0.008, 'dll': -0.0117, 'ci': [-0.0229, -0.0012]} 179s
+{'layer': 36, 'window': 'boxed', 'dir': 'lda_zone', 'auc_risk': 0.529, 'auc_risk_sd': 0.024, 'dll': 0.0003, 'ci': [-0.0018, 0.0026]} 181s
+{'layer': 36, 'window': 'boxed', 'dir': 'mm_all', 'auc_risk': 0.737, 'auc_risk_sd': 0.015, 'dll': -0.012, 'ci': [-0.0255, 0.001]} 182s
+{'layer': 36, 'window': 'last64', 'dir': 'mm_zone', 'auc_risk': 0.706, 'auc_risk_sd': 0.02, 'dll': -0.0035, 'ci': [-0.012, 0.0078]} 183s
+{'layer': 36, 'window': 'last64', 'dir': 'lda_zone', 'auc_risk': 0.653, 'auc_risk_sd': 0.05, 'dll': -0.0019, 'ci': [-0.0062, 0.0025]} 186s
+{'layer': 36, 'window': 'last64', 'dir': 'mm_all', 'auc_risk': 0.56, 'auc_risk_sd': 0.045, 'dll': 0.0004, 'ci': [-0.0038, 0.0056]} 188s
+null 10 474s
+null 20 802s
+null 30 996s
+null 40 1141s
+null 50 1327s
+null 60 1560s
+null 70 1773s
+null 80 1924s
+null 90 2000s
+null 100 2077s
+{'best_real': 0.759, 'p': 0.11, 'null_best_median': 0.679, 'null_best_p95': 0.81}

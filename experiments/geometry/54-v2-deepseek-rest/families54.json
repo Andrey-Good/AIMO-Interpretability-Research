@@ -1,0 +1,866 @@
+{
+ "seeds": "fam-wise permutations default_rng(1) x2000; cv folds random_state=repetition; boot_dll seed 0, 2000",
+ "familywise_p": {
+  "O_0.20 v2": {
+   "n_pos": 16,
+   "n_neg": 156,
+   "best_feature": "A36_R_w8",
+   "best_auc": 0.897,
+   "p_familywise": 0.0005,
+   "null_q95": 0.272,
+   "top5": [
+    [
+     "A36_R_w8",
+     0.897
+    ],
+    [
+     "A36_R_w16",
+     0.882
+    ],
+    [
+     "A36_R_w4",
+     0.874
+    ],
+    [
+     "A36_R_w32",
+     0.859
+    ],
+    [
+     "A36_R_w64",
+     0.83
+    ]
+   ]
+  },
+  "ours v2 hard": {
+   "n_pos": 12,
+   "n_neg": 181,
+   "best_feature": "A36_R_w8",
+   "best_auc": 0.876,
+   "p_familywise": 0.0005,
+   "null_q95": 0.303,
+   "top5": [
+    [
+     "A36_R_w8",
+     0.876
+    ],
+    [
+     "A36_R_w4",
+     0.857
+    ],
+    [
+     "A36_R_w16",
+     0.856
+    ],
+    [
+     "A36_R_w32",
+     0.831
+    ],
+    [
+     "A36_R_w64",
+     0.795
+    ]
+   ]
+  },
+  "ours v1 hard (check, 209 tasks)": {
+   "n_pos": 14,
+   "n_neg": 178,
+   "best_feature": "A36_R_w8",
+   "best_auc": 0.835,
+   "p_familywise": 0.0085,
+   "null_q95": 0.289,
+   "top5": [
+    [
+     "A36_R_w8",
+     0.835
+    ],
+    [
+     "A36_R_w4",
+     0.831
+    ],
+    [
+     "A36_R_w16",
+     0.808
+    ],
+    [
+     "A36_R_w32",
+     0.774
+    ],
+    [
+     "A27_R_w32",
+     0.756
+    ]
+   ]
+  },
+  "O_0.20 v1": {
+   "n_pos": 18,
+   "n_neg": 155,
+   "best_feature": "A36_R_w8",
+   "best_auc": 0.865,
+   "p_familywise": 0.0005,
+   "null_q95": 0.263,
+   "top5": [
+    [
+     "A36_R_w8",
+     0.865
+    ],
+    [
+     "A36_R_w4",
+     0.854
+    ],
+    [
+     "A36_R_w16",
+     0.846
+    ],
+    [
+     "A36_R_w32",
+     0.815
+    ],
+    [
+     "A36_R_w64",
+     0.79
+    ]
+   ]
+  },
+  "n_features": 550
+ },
+ "families ours v2": {
+  "A memory/spread": {
+   "n_features": 104,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.718,
+    "auc_band": 0.741,
+    "ll": 0.2198,
+    "dll": -0.0031,
+    "dll_ci": [
+     -0.0114,
+     0.005
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.82
+   },
+   "gb": {
+    "auc_hard": 0.85,
+    "auc_band": 0.78,
+    "ll": 0.2071,
+    "dll": -0.0158,
+    "dll_ci": [
+     -0.033,
+     -0.0003
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.56
+   },
+   "best1": {
+    "auc_hard": 0.796,
+    "auc_band": 0.793,
+    "ll": 0.2132,
+    "dll": -0.0097,
+    "dll_ci": [
+     -0.021,
+     -0.0006
+    ],
+    "top_choice": "len+A36_R_w32",
+    "top_share": 0.28
+   }
+  },
+  "B cloud shape": {
+   "n_features": 60,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.623,
+    "auc_band": 0.667,
+    "ll": 0.233,
+    "dll": 0.0101,
+    "dll_ci": [
+     0.0016,
+     0.02
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.72
+   },
+   "gb": {
+    "auc_hard": 0.605,
+    "auc_band": 0.651,
+    "ll": 0.2251,
+    "dll": 0.0021,
+    "dll_ci": [
+     -0.01,
+     0.0165
+    ],
+    "top_choice": "gb d=3 it=50",
+    "top_share": 0.52
+   },
+   "best1": {
+    "auc_hard": 0.618,
+    "auc_band": 0.674,
+    "ll": 0.2278,
+    "dll": 0.0049,
+    "dll_ci": [
+     0.0013,
+     0.0088
+    ],
+    "top_choice": "len+B9_pr_iqr_w1024",
+    "top_share": 0.56
+   }
+  },
+  "C RQA full": {
+   "n_features": 96,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.606,
+    "auc_band": 0.631,
+    "ll": 0.2345,
+    "dll": 0.0115,
+    "dll_ci": [
+     0.0,
+     0.0276
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.36
+   },
+   "gb": {
+    "auc_hard": 0.611,
+    "auc_band": 0.62,
+    "ll": 0.2252,
+    "dll": 0.0023,
+    "dll_ci": [
+     -0.0126,
+     0.0183
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.6
+   },
+   "best1": {
+    "auc_hard": 0.676,
+    "auc_band": 0.685,
+    "ll": 0.2234,
+    "dll": 0.0004,
+    "dll_ci": [
+     -0.0041,
+     0.0046
+    ],
+    "top_choice": "len+C36_DET_q0.05",
+    "top_share": 0.48
+   }
+  },
+  "C RQA proj": {
+   "n_features": 96,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.588,
+    "auc_band": 0.632,
+    "ll": 0.2352,
+    "dll": 0.0123,
+    "dll_ci": [
+     0.0023,
+     0.0259
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.6
+   },
+   "gb": {
+    "auc_hard": 0.578,
+    "auc_band": 0.627,
+    "ll": 0.2329,
+    "dll": 0.0099,
+    "dll_ci": [
+     -0.0028,
+     0.0255
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.72
+   },
+   "best1": {
+    "auc_hard": 0.666,
+    "auc_band": 0.7,
+    "ll": 0.2255,
+    "dll": 0.0025,
+    "dll_ci": [
+     -0.0012,
+     0.0064
+    ],
+    "top_choice": "len+Cp18_LAM_trend_q0.05",
+    "top_share": 0.32
+   }
+  },
+  "D approach full": {
+   "n_features": 32,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.648,
+    "auc_band": 0.702,
+    "ll": 0.2281,
+    "dll": 0.0051,
+    "dll_ci": [
+     -0.0071,
+     0.0204
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.52
+   },
+   "gb": {
+    "auc_hard": 0.693,
+    "auc_band": 0.72,
+    "ll": 0.2171,
+    "dll": -0.0058,
+    "dll_ci": [
+     -0.0237,
+     0.0129
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.6
+   },
+   "best1": {
+    "auc_hard": 0.695,
+    "auc_band": 0.721,
+    "ll": 0.2214,
+    "dll": -0.0015,
+    "dll_ci": [
+     -0.0055,
+     0.0022
+    ],
+    "top_choice": "len+D36_min_pos",
+    "top_share": 0.56
+   }
+  },
+  "D approach proj": {
+   "n_features": 32,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.628,
+    "auc_band": 0.692,
+    "ll": 0.23,
+    "dll": 0.0071,
+    "dll_ci": [
+     -0.0001,
+     0.0163
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.5
+   },
+   "gb": {
+    "auc_hard": 0.594,
+    "auc_band": 0.674,
+    "ll": 0.2249,
+    "dll": 0.002,
+    "dll_ci": [
+     -0.0093,
+     0.0144
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.72
+   },
+   "best1": {
+    "auc_hard": 0.66,
+    "auc_band": 0.723,
+    "ll": 0.2236,
+    "dll": 0.0007,
+    "dll_ci": [
+     -0.0027,
+     0.0039
+    ],
+    "top_choice": "len+Dp27_departures",
+    "top_share": 0.4
+   }
+  },
+  "E update size": {
+   "n_features": 24,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.613,
+    "auc_band": 0.676,
+    "ll": 0.2294,
+    "dll": 0.0065,
+    "dll_ci": [
+     -0.002,
+     0.018
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.5
+   },
+   "gb": {
+    "auc_hard": 0.491,
+    "auc_band": 0.59,
+    "ll": 0.2312,
+    "dll": 0.0083,
+    "dll_ci": [
+     -0.0038,
+     0.0223
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.72
+   },
+   "best1": {
+    "auc_hard": 0.615,
+    "auc_band": 0.687,
+    "ll": 0.227,
+    "dll": 0.0041,
+    "dll_ci": [
+     -0.001,
+     0.0107
+    ],
+    "top_choice": "len+E_relA_late_hes",
+    "top_share": 0.36
+   }
+  },
+  "E write direction": {
+   "n_features": 24,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.634,
+    "auc_band": 0.692,
+    "ll": 0.2273,
+    "dll": 0.0043,
+    "dll_ci": [
+     -0.0019,
+     0.0118
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.62
+   },
+   "gb": {
+    "auc_hard": 0.581,
+    "auc_band": 0.633,
+    "ll": 0.2237,
+    "dll": 0.0008,
+    "dll_ci": [
+     -0.0139,
+     0.0145
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.56
+   },
+   "best1": {
+    "auc_hard": 0.621,
+    "auc_band": 0.691,
+    "ll": 0.2259,
+    "dll": 0.003,
+    "dll_ci": [
+     -0.0004,
+     0.0072
+    ],
+    "top_choice": "len+E_wrA_mid_hes",
+    "top_share": 0.24
+   }
+  },
+  "E consecutive updates": {
+   "n_features": 12,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.607,
+    "auc_band": 0.666,
+    "ll": 0.2308,
+    "dll": 0.0078,
+    "dll_ci": [
+     0.0001,
+     0.0168
+    ],
+    "top_choice": "lr C=0.1",
+    "top_share": 0.44
+   },
+   "gb": {
+    "auc_hard": 0.565,
+    "auc_band": 0.646,
+    "ll": 0.2274,
+    "dll": 0.0044,
+    "dll_ci": [
+     -0.0073,
+     0.0189
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.52
+   },
+   "best1": {
+    "auc_hard": 0.629,
+    "auc_band": 0.692,
+    "ll": 0.2268,
+    "dll": 0.0038,
+    "dll_ci": [
+     -0.0001,
+     0.0084
+    ],
+    "top_choice": "len+E_cc_late_hes",
+    "top_share": 0.4
+   }
+  },
+  "E tube width/outside": {
+   "n_features": 18,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.557,
+    "auc_band": 0.644,
+    "ll": 0.232,
+    "dll": 0.0091,
+    "dll_ci": [
+     0.0033,
+     0.0156
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.34
+   },
+   "gb": {
+    "auc_hard": 0.498,
+    "auc_band": 0.606,
+    "ll": 0.2231,
+    "dll": 0.0001,
+    "dll_ci": [
+     -0.0118,
+     0.0129
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.88
+   },
+   "best1": {
+    "auc_hard": 0.612,
+    "auc_band": 0.684,
+    "ll": 0.226,
+    "dll": 0.0031,
+    "dll_ci": [
+     0.0001,
+     0.0064
+    ],
+    "top_choice": "len+E_dev_mid_hes",
+    "top_share": 0.52
+   }
+  },
+  "E common direction": {
+   "n_features": 12,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.61,
+    "auc_band": 0.659,
+    "ll": 0.2299,
+    "dll": 0.007,
+    "dll_ci": [
+     0.0009,
+     0.0139
+    ],
+    "top_choice": "lr C=0.3",
+    "top_share": 0.44
+   },
+   "gb": {
+    "auc_hard": 0.584,
+    "auc_band": 0.667,
+    "ll": 0.2204,
+    "dll": -0.0025,
+    "dll_ci": [
+     -0.015,
+     0.0116
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.64
+   },
+   "best1": {
+    "auc_hard": 0.626,
+    "auc_band": 0.685,
+    "ll": 0.2265,
+    "dll": 0.0035,
+    "dll_ci": [
+     0.0001,
+     0.0073
+    ],
+    "top_choice": "len+E_cmd_mid_digit",
+    "top_share": 0.28
+   }
+  },
+  "E straightness": {
+   "n_features": 6,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.673,
+    "auc_band": 0.668,
+    "ll": 0.2257,
+    "dll": 0.0028,
+    "dll_ci": [
+     -0.0035,
+     0.0098
+    ],
+    "top_choice": "lr C=0.3",
+    "top_share": 0.82
+   },
+   "gb": {
+    "auc_hard": 0.644,
+    "auc_band": 0.663,
+    "ll": 0.2133,
+    "dll": -0.0096,
+    "dll_ci": [
+     -0.0223,
+     0.0039
+    ],
+    "top_choice": "gb d=3 it=50",
+    "top_share": 0.48
+   },
+   "best1": {
+    "auc_hard": 0.689,
+    "auc_band": 0.691,
+    "ll": 0.222,
+    "dll": -0.001,
+    "dll_ci": [
+     -0.0058,
+     0.0039
+    ],
+    "top_choice": "len+E_straight_iqr_digit",
+    "top_share": 0.8
+   }
+  },
+  "E logit lens": {
+   "n_features": 32,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.659,
+    "auc_band": 0.674,
+    "ll": 0.2238,
+    "dll": 0.0008,
+    "dll_ci": [
+     -0.006,
+     0.0075
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.66
+   },
+   "gb": {
+    "auc_hard": 0.64,
+    "auc_band": 0.643,
+    "ll": 0.2197,
+    "dll": -0.0032,
+    "dll_ci": [
+     -0.0134,
+     0.0086
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.76
+   },
+   "best1": {
+    "auc_hard": 0.625,
+    "auc_band": 0.666,
+    "ll": 0.2265,
+    "dll": 0.0035,
+    "dll_ci": [
+     -0.0,
+     0.0075
+    ],
+    "top_choice": "len+E_llt_early_all",
+    "top_share": 0.48
+   }
+  },
+  "B layer 9": {
+   "n_features": 15,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.656,
+    "auc_band": 0.689,
+    "ll": 0.23,
+    "dll": 0.0071,
+    "dll_ci": [
+     -0.0003,
+     0.0151
+    ],
+    "top_choice": "lr C=0.1",
+    "top_share": 0.44
+   },
+   "gb": {
+    "auc_hard": 0.606,
+    "auc_band": 0.663,
+    "ll": 0.2232,
+    "dll": 0.0003,
+    "dll_ci": [
+     -0.0096,
+     0.0109
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.88
+   },
+   "best1": {
+    "auc_hard": 0.659,
+    "auc_band": 0.699,
+    "ll": 0.2249,
+    "dll": 0.0019,
+    "dll_ci": [
+     -0.0026,
+     0.0061
+    ],
+    "top_choice": "len+B9_pr_iqr_w1024",
+    "top_share": 0.72
+   }
+  },
+  "A layer 36": {
+   "n_features": 26,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.761,
+    "auc_band": 0.77,
+    "ll": 0.2147,
+    "dll": -0.0082,
+    "dll_ci": [
+     -0.0197,
+     0.0023
+    ],
+    "top_choice": "lr C=0.03",
+    "top_share": 0.7
+   },
+   "gb": {
+    "auc_hard": 0.871,
+    "auc_band": 0.79,
+    "ll": 0.1979,
+    "dll": -0.0251,
+    "dll_ci": [
+     -0.046,
+     -0.0059
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.64
+   },
+   "best1": {
+    "auc_hard": 0.777,
+    "auc_band": 0.783,
+    "ll": 0.2159,
+    "dll": -0.0071,
+    "dll_ci": [
+     -0.0173,
+     0.002
+    ],
+    "top_choice": "len+A36_R_w32",
+    "top_share": 0.28
+   }
+  },
+  "B layer 36": {
+   "n_features": 15,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.631,
+    "auc_band": 0.666,
+    "ll": 0.2309,
+    "dll": 0.008,
+    "dll_ci": [
+     0.0011,
+     0.0168
+    ],
+    "top_choice": "lr C=0.1",
+    "top_share": 0.44
+   },
+   "gb": {
+    "auc_hard": 0.616,
+    "auc_band": 0.655,
+    "ll": 0.2213,
+    "dll": -0.0016,
+    "dll_ci": [
+     -0.0145,
+     0.0128
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.84
+   },
+   "best1": {
+    "auc_hard": 0.601,
+    "auc_band": 0.671,
+    "ll": 0.2287,
+    "dll": 0.0058,
+    "dll_ci": [
+     0.0024,
+     0.0098
+    ],
+    "top_choice": "len+B36_pr_iqr_w1024",
+    "top_share": 0.16
+   }
+  },
+  "C layer 36": {
+   "n_features": 24,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.639,
+    "auc_band": 0.647,
+    "ll": 0.2382,
+    "dll": 0.0153,
+    "dll_ci": [
+     0.0047,
+     0.0303
+    ],
+    "top_choice": "lr C=0.01",
+    "top_share": 0.34
+   },
+   "gb": {
+    "auc_hard": 0.582,
+    "auc_band": 0.628,
+    "ll": 0.225,
+    "dll": 0.0021,
+    "dll_ci": [
+     -0.0086,
+     0.0145
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.6
+   },
+   "best1": {
+    "auc_hard": 0.698,
+    "auc_band": 0.716,
+    "ll": 0.223,
+    "dll": 0.0,
+    "dll_ci": [
+     -0.0065,
+     0.0084
+    ],
+    "top_choice": "len+C36_DET_q0.05",
+    "top_share": 0.84
+   }
+  },
+  "D layer 36": {
+   "n_features": 8,
+   "length_ll": 0.22294507249351597,
+   "length_auc": 0.6564456721915286,
+   "lr": {
+    "auc_hard": 0.736,
+    "auc_band": 0.751,
+    "ll": 0.2155,
+    "dll": -0.0075,
+    "dll_ci": [
+     -0.0169,
+     0.0019
+    ],
+    "top_choice": "lr C=0.3",
+    "top_share": 0.52
+   },
+   "gb": {
+    "auc_hard": 0.709,
+    "auc_band": 0.731,
+    "ll": 0.2147,
+    "dll": -0.0082,
+    "dll_ci": [
+     -0.022,
+     0.0058
+    ],
+    "top_choice": "gb d=2 it=50",
+    "top_share": 0.88
+   },
+   "best1": {
+    "auc_hard": 0.709,
+    "auc_band": 0.722,
+    "ll": 0.2201,
+    "dll": -0.0028,
+    "dll_ci": [
+     -0.0076,
+     0.0016
+    ],
+    "top_choice": "len+D36_min_pos",
+    "top_share": 0.72
+   }
+  }
+ }
+}

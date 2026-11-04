@@ -1,0 +1,65 @@
+{
+ "block": "graph",
+ "n_features": 113,
+ "reps": 3,
+ "nperm": 10,
+ "baseline_ll": 0.1842,
+ "labels": "ours v2 soft",
+ "best": [
+  [
+   "K100_revisit_share_dsur",
+   0.0118
+  ],
+  [
+   "K100_mv_new_share_dsur",
+   0.0116
+  ],
+  [
+   "K100_revisit_share",
+   0.0096
+  ],
+  [
+   "K100_mv_new_share",
+   0.0074
+  ],
+  [
+   "K200_revisit_share_dsur",
+   0.0069
+  ],
+  [
+   "K200_mv_new_share_dsur",
+   0.0066
+  ],
+  [
+   "K100_mv_old_share_dsur",
+   0.0063
+  ],
+  [
+   "K50_revisit_share_dsur",
+   0.0062
+  ]
+ ],
+ "best_gain": 0.0118,
+ "null_max_gain_median": 0.0087,
+ "null_max_gain_p95": 0.0108,
+ "p_best_of_N": 0.091,
+ "n_positive_gain": 33,
+ "seconds": 226,
+ "best_confirm_20reps": {
+  "feature": "K100_revisit_share_dsur",
+  "dll": [
+   -0.0109,
+   -0.0248,
+   0.002
+  ],
+  "auc": 0.916,
+  "k": 9,
+  "n_pos": 12,
+  "caught": 9,
+  "FP": 15,
+  "n_neg": 181,
+  "auc_zone": 0.777,
+  "ll": 0.1736,
+  "ll_base": 0.1845
+ }
+}

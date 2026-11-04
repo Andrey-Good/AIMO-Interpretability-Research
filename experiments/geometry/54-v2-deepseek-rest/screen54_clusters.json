@@ -1,0 +1,65 @@
+{
+ "block": "clusters",
+ "n_features": 1300,
+ "reps": 3,
+ "nperm": 10,
+ "baseline_ll": 0.1842,
+ "labels": "ours v2 soft",
+ "best": [
+  [
+   "sent_sp_tr_old_share_dsur",
+   0.0149
+  ],
+  [
+   "p8_hd_exit_cos",
+   0.0139
+  ],
+  [
+   "p8_hd_tr_same_share",
+   0.0133
+  ],
+  [
+   "p8_hd_visit_len",
+   0.0133
+  ],
+  [
+   "p8_hd_visit_tok",
+   0.0133
+  ],
+  [
+   "p8_hd_jitter_in_rel",
+   0.013
+  ],
+  [
+   "p8_hd_tr_turn_cos",
+   0.0125
+  ],
+  [
+   "p32_sp_ans_first_rel",
+   0.0122
+  ]
+ ],
+ "best_gain": 0.0149,
+ "null_max_gain_median": 0.016,
+ "null_max_gain_p95": 0.0245,
+ "p_best_of_N": 0.636,
+ "n_positive_gain": 366,
+ "seconds": 1693,
+ "best_confirm_20reps": {
+  "feature": "sent_sp_tr_old_share_dsur",
+  "dll": [
+   -0.0151,
+   -0.0294,
+   -0.0014
+  ],
+  "auc": 0.913,
+  "k": 9,
+  "n_pos": 12,
+  "caught": 9,
+  "FP": 14,
+  "n_neg": 181,
+  "auc_zone": 0.829,
+  "ll": 0.1694,
+  "ll_base": 0.1845
+ }
+}
