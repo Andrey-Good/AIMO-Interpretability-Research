@@ -1,0 +1,176 @@
+{
+ "singles_ci": {
+  "R8 qwen": {
+   "nr_vs_r": [
+    0.451,
+    0.0,
+    0.695
+   ],
+   "nr_band_vs_r": [
+    0.341,
+    0.187,
+    0.495
+   ]
+  },
+  "R8 think-only qwen": {
+   "nr_vs_r": [
+    0.479,
+    0.0,
+    0.718
+   ],
+   "nr_band_vs_r": [
+    0.369,
+    0.209,
+    0.531
+   ]
+  },
+  "R8 | length qwen": {
+   "nr_vs_r": [
+    0.572,
+    0.199,
+    0.833
+   ],
+   "nr_band_vs_r": [
+    0.609,
+    0.431,
+    0.77
+   ]
+  },
+  "R8 | length deepseek": {
+   "nr_vs_r": [
+    0.77,
+    0.65,
+    0.875
+   ],
+   "nr_band_vs_r": [
+    0.715,
+    0.625,
+    0.801
+   ]
+  },
+  "moment qwen": {
+   "nr_vs_r": [
+    0.714,
+    0.443,
+    1.0
+   ],
+   "nr_band_vs_r": [
+    0.871,
+    0.758,
+    0.961
+   ]
+  },
+  "length qwen": {
+   "nr_vs_r": [
+    0.743,
+    0.288,
+    0.987
+   ],
+   "nr_band_vs_r": [
+    0.875,
+    0.737,
+    0.962
+   ]
+  },
+  "R8 deepseek": {
+   "nr_vs_r": [
+    0.84,
+    0.74,
+    0.921
+   ],
+   "nr_band_vs_r": [
+    0.801,
+    0.723,
+    0.868
+   ]
+  },
+  "moment deepseek": {
+   "nr_vs_r": [
+    0.704,
+    0.582,
+    0.818
+   ],
+   "nr_band_vs_r": [
+    0.662,
+    0.546,
+    0.775
+   ]
+  }
+ },
+ "within_other": {
+  "main [R8, moment]": {
+   "ll": 0.1382,
+   "auc": 0.535,
+   "auc_nr_band": 0.744,
+   "caught_k": 3,
+   "FP_at_k": 129
+  },
+  "moment": {
+   "ll": 0.1396,
+   "auc": 0.468,
+   "auc_nr_band": 0.7,
+   "caught_k": 3,
+   "FP_at_k": 107,
+   "dll": 0.0014,
+   "ci": [
+    -0.0007,
+    0.0037
+   ]
+  },
+  "moment + length": {
+   "ll": 0.139,
+   "auc": 0.487,
+   "auc_nr_band": 0.772,
+   "caught_k": 3,
+   "FP_at_k": 161,
+   "dll": 0.0008,
+   "ci": [
+    -0.0032,
+    0.0045
+   ]
+  },
+  "R8 + length": {
+   "ll": 0.1396,
+   "auc": 0.573,
+   "auc_nr_band": 0.794,
+   "caught_k": 3,
+   "FP_at_k": 85,
+   "dll": 0.0014,
+   "ci": [
+    -0.0037,
+    0.0069
+   ]
+  }
+ },
+ "const_ll_other": 0.1392,
+ "cross": {
+  "DeepSeek R8 -> Qwen labels": [
+   0.917,
+   0.828,
+   0.982
+  ],
+  "DeepSeek moment -> Qwen labels": [
+   0.758,
+   0.384,
+   0.969
+  ],
+  "Qwen R8 -> DeepSeek labels": [
+   0.479,
+   0.311,
+   0.638
+  ],
+  "Qwen moment -> DeepSeek labels": [
+   0.743,
+   0.629,
+   0.852
+  ],
+  "DeepSeek soft label -> Qwen labels": [
+   0.974,
+   0.95,
+   0.995
+  ]
+ },
+ "rho_R8_between_models": 0.098,
+ "rho_moment_between_models": 0.667,
+ "rho_length_between_models": 0.749
+}

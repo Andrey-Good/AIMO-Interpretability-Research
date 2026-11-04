@@ -1,0 +1,63 @@
+{"n_other": 207, "other_counts": {"robust": 195, "nonrobust": 4, "band": 8}, "const_ll_other": 0.1392, "const_ll_deepseek": 0.2478, "zone_quantile": 0.699, "moment_nan_other": 4}
+single R8      deepseek {'auc': 0.835, 'auc_zone': 0.508, 'rho_len': 0.54, 'rho_R8': 1.0} | other {'auc': 0.442, 'auc_zone': None, 'rho_len': -0.39, 'rho_R8': 1.0}
+single R8n     deepseek {'auc': 0.856, 'auc_zone': 0.612, 'rho_len': 0.56, 'rho_R8': 0.99} | other {'auc': 0.399, 'auc_zone': None, 'rho_len': -0.25, 'rho_R8': 0.95}
+single R4      deepseek {'auc': 0.831, 'auc_zone': 0.478, 'rho_len': 0.43, 'rho_R8': 0.93} | other {'auc': 0.386, 'auc_zone': None, 'rho_len': -0.47, 'rho_R8': 0.94}
+single R16     deepseek {'auc': 0.808, 'auc_zone': 0.573, 'rho_len': 0.64, 'rho_R8': 0.95} | other {'auc': 0.558, 'auc_zone': None, 'rho_len': -0.09, 'rho_R8': 0.88}
+single R32     deepseek {'auc': 0.774, 'auc_zone': 0.616, 'rho_len': 0.71, 'rho_R8': 0.86} | other {'auc': 0.617, 'auc_zone': None, 'rho_len': 0.21, 'rho_R8': 0.64}
+single R64     deepseek {'auc': 0.743, 'auc_zone': 0.626, 'rho_len': 0.78, 'rho_R8': 0.77} | other {'auc': 0.647, 'auc_zone': None, 'rho_len': 0.47, 'rho_R8': 0.36}
+single moment  deepseek {'auc': 0.704, 'auc_zone': 0.788, 'rho_len': 0.26, 'rho_R8': 0.06} | other {'auc': 0.714, 'auc_zone': None, 'rho_len': 0.09, 'rho_R8': -0.17}
+single W       deepseek {'auc': 0.767, 'auc_zone': 0.685, 'rho_len': 0.35, 'rho_R8': 0.61} | other {'auc': 0.36, 'auc_zone': None, 'rho_len': -0.03, 'rho_R8': 0.3}
+single f1      deepseek {'auc': 0.636, 'auc_zone': 0.458, 'rho_len': 0.7, 'rho_R8': 0.51} | other {'auc': 0.576, 'auc_zone': None, 'rho_len': 0.31, 'rho_R8': -0.0}
+single f2      deepseek {'auc': 0.379, 'auc_zone': 0.548, 'rho_len': -0.72, 'rho_R8': -0.5} | other {'auc': 0.288, 'auc_zone': None, 'rho_len': -0.34, 'rho_R8': 0.05}
+single f3      deepseek {'auc': 0.457, 'auc_zone': 0.364, 'rho_len': -0.02, 'rho_R8': 0.04} | other {'auc': 0.545, 'auc_zone': None, 'rho_len': 0.17, 'rho_R8': -0.07}
+single length  deepseek {'auc': 0.667, 'auc_zone': 0.6, 'rho_len': 1.0, 'rho_R8': 0.54} | other {'auc': 0.743, 'auc_zone': None, 'rho_len': 1.0, 'rho_R8': -0.39}
+A R8                           {'ll': np.float64(0.1429), 'auc': 0.39, 'auc_nr_band': 0.549, 'caught_k': 3, 'FP_at_k': 145, 'auc_zone': None}
+A main [R8, moment]            {'ll': np.float64(0.1382), 'auc': 0.535, 'auc_nr_band': 0.744, 'caught_k': 3, 'FP_at_k': 129, 'auc_zone': None, 'dll': np.float64(-0.0047), 'ci': [np.float64(-0.0125), np.float64(0.003)]}
+A cand [R8n, moment]           {'ll': np.float64(0.1385), 'auc': 0.437, 'auc_nr_band': 0.701, 'caught_k': 3, 'FP_at_k': 166, 'auc_zone': None, 'dll': np.float64(0.0003), 'ci': [np.float64(-0.0019), np.float64(0.003)]}
+A cand + W                     {'ll': np.float64(0.1396), 'auc': 0.39, 'auc_nr_band': 0.675, 'caught_k': 3, 'FP_at_k': 185, 'auc_zone': None, 'dll': np.float64(0.0013), 'ci': [np.float64(-0.0009), np.float64(0.0044)]}
+A cand + f1 f2 f3              {'ll': np.float64(0.1394), 'auc': 0.391, 'auc_nr_band': 0.68, 'caught_k': 3, 'FP_at_k': 188, 'auc_zone': None, 'dll': np.float64(0.0012), 'ci': [np.float64(-0.0012), np.float64(0.0041)]}
+A length                       {'ll': np.float64(0.1378), 'auc': 0.445, 'auc_nr_band': 0.748, 'caught_k': 3, 'FP_at_k': 194, 'auc_zone': None}
+A R8 + R8n                     {'ll': np.float64(0.1454), 'auc': 0.238, 'auc_nr_band': 0.475, 'caught_k': 3, 'FP_at_k': 147, 'auc_zone': None, 'dll': np.float64(0.0025), 'ci': [np.float64(-0.0003), np.float64(0.0073)]}
+A R8 + moment + R8n            {'ll': np.float64(0.1389), 'auc': 0.442, 'auc_nr_band': 0.709, 'caught_k': 3, 'FP_at_k': 149, 'auc_zone': None, 'dll': np.float64(0.0006), 'ci': [np.float64(-0.0009), np.float64(0.0031)]}
+A R8 + Wd                      {'ll': np.float64(0.1447), 'auc': 0.256, 'auc_nr_band': 0.471, 'caught_k': 3, 'FP_at_k': 179, 'auc_zone': None, 'dll': np.float64(0.0019), 'ci': [np.float64(0.0002), np.float64(0.004)]}
+A R8 + moment + Wd             {'ll': np.float64(0.139), 'auc': 0.428, 'auc_nr_band': 0.71, 'caught_k': 3, 'FP_at_k': 166, 'auc_zone': None, 'dll': np.float64(0.0008), 'ci': [np.float64(-0.0003), np.float64(0.0025)]}
+A R8 + f1                      {'ll': np.float64(0.1435), 'auc': 0.379, 'auc_nr_band': 0.549, 'caught_k': 3, 'FP_at_k': 151, 'auc_zone': None, 'dll': np.float64(0.0007), 'ci': [np.float64(-0.0003), np.float64(0.0018)]}
+A R8 + moment + f1             {'ll': np.float64(0.1383), 'auc': 0.533, 'auc_nr_band': 0.744, 'caught_k': 3, 'FP_at_k': 130, 'auc_zone': None, 'dll': np.float64(0.0), 'ci': [np.float64(-0.0), np.float64(0.0002)]}
+A R8 + f2                      {'ll': np.float64(0.1425), 'auc': 0.523, 'auc_nr_band': 0.565, 'caught_k': 3, 'FP_at_k': 85, 'auc_zone': None, 'dll': np.float64(-0.0004), 'ci': [np.float64(-0.0039), np.float64(0.0031)]}
+A R8 + moment + f2             {'ll': np.float64(0.1388), 'auc': 0.458, 'auc_nr_band': 0.711, 'caught_k': 3, 'FP_at_k': 149, 'auc_zone': None, 'dll': np.float64(0.0006), 'ci': [np.float64(-0.0006), np.float64(0.0021)]}
+A R8 + f3                      {'ll': np.float64(0.1427), 'auc': 0.429, 'auc_nr_band': 0.648, 'caught_k': 3, 'FP_at_k': 134, 'auc_zone': None, 'dll': np.float64(-0.0002), 'ci': [np.float64(-0.0026), np.float64(0.0025)]}
+A R8 + moment + f3             {'ll': np.float64(0.1389), 'auc': 0.468, 'auc_nr_band': 0.711, 'caught_k': 3, 'FP_at_k': 149, 'auc_zone': None, 'dll': np.float64(0.0007), 'ci': [np.float64(-0.0004), np.float64(0.0021)]}
+A R8 + loglen                  {'ll': np.float64(0.1396), 'auc': 0.573, 'auc_nr_band': 0.794, 'caught_k': 3, 'FP_at_k': 85, 'auc_zone': None, 'dll': np.float64(-0.0033), 'ci': [np.float64(-0.0102), np.float64(0.0035)]}
+A R8 + moment + loglen         {'ll': np.float64(0.1396), 'auc': 0.515, 'auc_nr_band': 0.773, 'caught_k': 3, 'FP_at_k': 126, 'auc_zone': None, 'dll': np.float64(0.0014), 'ci': [np.float64(-0.0003), np.float64(0.0034)]}
+A R8 + moment + f1 f2 f3       {'ll': np.float64(0.1394), 'auc': 0.418, 'auc_nr_band': 0.692, 'caught_k': 3, 'FP_at_k': 177, 'auc_zone': None, 'dll': np.float64(0.0012), 'ci': [np.float64(-0.0005), np.float64(0.0033)]}
+B raw            R8                   {'ll': np.float64(0.2567), 'auc': 0.383, 'auc_nr_band': 0.466, 'caught_k': 3, 'FP_at_k': 192, 'auc_zone': None, 'mean_p': 0.183}
+B raw            main [R8, moment]    {'ll': np.float64(0.3135), 'auc': 0.554, 'auc_nr_band': 0.656, 'caught_k': 3, 'FP_at_k': 112, 'auc_zone': None, 'mean_p': 0.224}
+B raw            cand [R8n, moment]   {'ll': np.float64(0.3275), 'auc': 0.561, 'auc_nr_band': 0.568, 'caught_k': 3, 'FP_at_k': 111, 'auc_zone': None, 'mean_p': 0.234}
+B raw            cand + W             {'ll': np.float64(0.3981), 'auc': 0.581, 'auc_nr_band': 0.625, 'caught_k': 3, 'FP_at_k': 84, 'auc_zone': None, 'mean_p': 0.291}
+B raw            cand + f1 f2 f3      {'ll': np.float64(0.474), 'auc': 0.433, 'auc_nr_band': 0.596, 'caught_k': 3, 'FP_at_k': 111, 'auc_zone': None, 'mean_p': 0.328}
+B normal scores  R8                   {'ll': np.float64(0.1784), 'auc': 0.399, 'auc_nr_band': 0.322, 'caught_k': 3, 'FP_at_k': 138, 'auc_zone': None, 'mean_p': 0.072}
+B normal scores  main [R8, moment]    {'ll': np.float64(0.1897), 'auc': 0.583, 'auc_nr_band': 0.479, 'caught_k': 3, 'FP_at_k': 110, 'auc_zone': None, 'mean_p': 0.076}
+B normal scores  cand [R8n, moment]   {'ll': np.float64(0.1967), 'auc': 0.474, 'auc_nr_band': 0.453, 'caught_k': 3, 'FP_at_k': 114, 'auc_zone': None, 'mean_p': 0.076}
+B normal scores  cand + W             {'ll': np.float64(0.1825), 'auc': 0.616, 'auc_nr_band': 0.46, 'caught_k': 3, 'FP_at_k': 96, 'auc_zone': None, 'mean_p': 0.071}
+B normal scores  cand + f1 f2 f3      {'ll': np.float64(0.203), 'auc': 0.399, 'auc_nr_band': 0.405, 'caught_k': 3, 'FP_at_k': 153, 'auc_zone': None, 'mean_p': 0.08}
+C R8                                 deepseek {'ll': np.float64(0.2325), 'auc': 0.767, 'auc_nr_band': 0.74, 'caught_k': 10, 'FP_at_k': 41, 'auc_zone': 0.315}
+C R8                                 other    {'ll': np.float64(0.156), 'auc': 0.287, 'auc_nr_band': 0.245, 'caught_k': 3, 'FP_at_k': 164, 'auc_zone': None}
+C main [R8, moment]                  deepseek {'ll': np.float64(0.2223), 'auc': 0.787, 'auc_nr_band': 0.709, 'caught_k': 10, 'FP_at_k': 24, 'auc_zone': 0.634}
+C main [R8, moment]                  other    {'ll': np.float64(0.1463), 'auc': 0.696, 'auc_nr_band': 0.656, 'caught_k': 3, 'FP_at_k': 66, 'auc_zone': None}
+C cand [R8n, moment]                 deepseek {'ll': np.float64(0.2191), 'auc': 0.811, 'auc_nr_band': 0.717, 'caught_k': 10, 'FP_at_k': 20, 'auc_zone': 0.687}
+C cand [R8n, moment]                 other    {'ll': np.float64(0.1476), 'auc': 0.606, 'auc_nr_band': 0.632, 'caught_k': 3, 'FP_at_k': 100, 'auc_zone': None}
+C cand + W                           deepseek {'ll': np.float64(0.213), 'auc': 0.869, 'auc_nr_band': 0.763, 'caught_k': 10, 'FP_at_k': 16, 'auc_zone': 0.76}
+C cand + W                           other    {'ll': np.float64(0.1479), 'auc': 0.636, 'auc_nr_band': 0.615, 'caught_k': 3, 'FP_at_k': 69, 'auc_zone': None}
+C cand + f1 f2 f3                    deepseek {'ll': np.float64(0.2092), 'auc': 0.819, 'auc_nr_band': 0.716, 'caught_k': 10, 'FP_at_k': 25, 'auc_zone': 0.73}
+C cand + f1 f2 f3                    other    {'ll': np.float64(0.1471), 'auc': 0.597, 'auc_nr_band': 0.621, 'caught_k': 3, 'FP_at_k': 73, 'auc_zone': None}
+C R8 +flag                           deepseek {'ll': np.float64(0.2187), 'auc': 0.779, 'auc_nr_band': 0.75, 'caught_k': 10, 'FP_at_k': 35, 'auc_zone': 0.329}
+C R8 +flag                           other    {'ll': np.float64(0.1414), 'auc': 0.408, 'auc_nr_band': 0.41, 'caught_k': 3, 'FP_at_k': 126, 'auc_zone': None}
+C main [R8, moment] +flag            deepseek {'ll': np.float64(0.2132), 'auc': 0.839, 'auc_nr_band': 0.758, 'caught_k': 10, 'FP_at_k': 21, 'auc_zone': 0.663}
+C main [R8, moment] +flag            other    {'ll': np.float64(0.1402), 'auc': 0.723, 'auc_nr_band': 0.717, 'caught_k': 3, 'FP_at_k': 64, 'auc_zone': None}
+C cand [R8n, moment] +flag           deepseek {'ll': np.float64(0.2097), 'auc': 0.866, 'auc_nr_band': 0.761, 'caught_k': 10, 'FP_at_k': 20, 'auc_zone': 0.703}
+C cand [R8n, moment] +flag           other    {'ll': np.float64(0.1409), 'auc': 0.626, 'auc_nr_band': 0.681, 'caught_k': 3, 'FP_at_k': 95, 'auc_zone': None}
+C cand + W +flag                     deepseek {'ll': np.float64(0.2043), 'auc': 0.887, 'auc_nr_band': 0.781, 'caught_k': 10, 'FP_at_k': 11, 'auc_zone': 0.76}
+C cand + W +flag                     other    {'ll': np.float64(0.1411), 'auc': 0.667, 'auc_nr_band': 0.649, 'caught_k': 3, 'FP_at_k': 63, 'auc_zone': None}
+C cand + f1 f2 f3 +flag              deepseek {'ll': np.float64(0.2015), 'auc': 0.873, 'auc_nr_band': 0.749, 'caught_k': 10, 'FP_at_k': 17, 'auc_zone': 0.772}
+C cand + f1 f2 f3 +flag              other    {'ll': np.float64(0.144), 'auc': 0.533, 'auc_nr_band': 0.638, 'caught_k': 3, 'FP_at_k': 113, 'auc_zone': None}
+saved eval18_qwen_v2.json 119 s

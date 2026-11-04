@@ -1,0 +1,16 @@
+v2 fragile {'olmo': 8, 'deepseek': 16, 'qwen': 5, 'skywork': 10} G3 ['src_675f9510', 'src_b84d9dc7', 'text_a2e1c2f']
+Olmo L / final / final without L: [0.7183908  0.79022989 0.71551724] 149s
+pooled own - others: [-0.09737222658278977, -0.19170653160162104, 0.03389144950779378] no text [-0.0860636305442411, -0.21814022512125647, 0.06193947143621066] common [-0.05627254639039789, -0.1634002438286994, 0.06373783411472043]
+olmo own - others [0.03448275862068961, -0.2184267241379311, 0.33624281609195383] AUC {'own': 0.7183908045977011, 'on others (mean)': 0.6839080459770115, 'final': 0.7902298850574713, 'final without L': 0.7155172413793104}
+deepseek own - others [-0.03545586107091181, -0.19034008683068013, 0.11939218523878437] AUC {'own': 0.6649782923299565, 'on others (mean)': 0.7004341534008683}
+qwen own - others [-0.26877470355731226, -0.5514328063241107, -0.07707509881422925] AUC {'own': 0.6324110671936759, 'on others (mean)': 0.9011857707509882}
+skywork own - others [-0.11974110032362462, -0.25574433656957934, -0.008090614886731459] AUC {'own': 0.7330097087378641, 'on others (mean)': 0.8527508090614887}
+olmo T3 graded {'L own': [0.067, -0.102, 0.225], "L own | others' f": [0.014, -0.139, 0.162], 'L others': [0.145, -0.021, 0.306], "L others | others' f": [0.113, -0.049, 0.263], "others' f": [0.205, 0.033, 0.365]}
+deepseek T3 graded {'L own': [0.13, -0.05, 0.299], "L own | others' f": [0.043, -0.117, 0.204], 'L others': [0.171, -0.006, 0.335], "L others | others' f": [0.096, -0.051, 0.247], "others' f": [0.376, 0.226, 0.513]}
+qwen T3 graded {'L own': [0.02, -0.12, 0.161], "L own | others' f": [0.007, -0.133, 0.144], 'L others': [0.022, -0.147, 0.183], "L others | others' f": [-0.005, -0.164, 0.141], "others' f": [0.106, -0.055, 0.266]}
+skywork T3 graded {'L own': [-0.149, -0.283, -0.008], "L own | others' f": [-0.165, -0.297, -0.022], 'L others': [-0.057, -0.207, 0.098], "L others | others' f": [-0.072, -0.218, 0.083], "others' f": [0.081, -0.08, 0.232]}
+S1 excluded 3 pooled own - others [-0.13296673553277444, -0.26527418144603604, -0.04473656656264588] Olmo own {'own': 0.36538461538461536, 'on others (mean)': 0.7136752136752137, 'final': 0.688034188034188, 'final without L': 0.8782051282051282} n_fragile {'olmo': 6, 'deepseek': 15, 'qwen': 4, 'skywork': 9} 239s
+G3 excluded 5 pooled own - others [-0.17880589898631677, -0.3276196020941457, -0.01335112218067737] Olmo own {'own': 0.512987012987013, 'on others (mean)': 0.487012987012987, 'final': 0.9329004329004329, 'final without L': 0.8917748917748918} n_fragile {'olmo': 5, 'deepseek': 13, 'qwen': 3, 'skywork': 6} 307s
+control S1 {'tasks': ['src_3b6d6443', 'src_b84d9dc7', 'src_eab8ba70'], 'L': 0.36538461538461536, 'final': 0.688034188034188, 'n_fragile_left': 6, 'L_median_triples': 0.6687630092179602, 'L_share_triples_leq': 0.07142857142857142, 'L_ntriples': 56, 'final_median_triples': 0.7934723171565277, 'final_share_triples_leq': 0.16071428571428573, 'final_ntriples': 56}
+control G3 {'tasks': ['src_675f9510', 'src_b84d9dc7', 'text_a2e1c2f'], 'L': 0.512987012987013, 'final': 0.9329004329004329, 'n_fragile_left': 5, 'L_median_triples': 0.6687630092179602, 'L_share_triples_leq': 0.2857142857142857, 'L_ntriples': 56, 'final_median_triples': 0.7934723171565277, 'final_share_triples_leq': 0.8928571428571429, 'final_ntriples': 56}
+done 1087s

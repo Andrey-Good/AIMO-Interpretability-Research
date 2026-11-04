@@ -1,0 +1,27 @@
+v1 Olmo labelled 132 fragile 12 robust 120 {'deepseek': 18, 'qwen': 7, 'skywork': 14}
+own32 parts done 134s
+L: LOO 0.814 (p 0.0020), thirds 0.713 (p 0.0020)
+done 212s
+X50            third 0.713 (>0.5: 0.94) | LOO 0.814 LL +20.0% FA [26, 28]
+O-X50 C=0.01   third 0.611 (>0.5: 0.79) | LOO 0.570 LL +0.2% FA [70, 82]
+O-X50 C=0.1    third 0.576 (>0.5: 0.70) | LOO 0.554 LL -1.0% FA [82, 82]
+O-X50 C=1      third 0.561 (>0.5: 0.65) | LOO 0.584 LL -0.6% FA [72, 81]
+O-10 C=0.1     third 0.506 (>0.5: 0.51) | LOO 0.563 LL -2.5% FA [59, 64]
+O-20 C=0.1     third 0.509 (>0.5: 0.52) | LOO 0.516 LL -3.2% FA [69, 90]
+O-50 C=0.1     third 0.514 (>0.5: 0.53) | LOO 0.490 LL -3.3% FA [71, 71]
+O-10 C=1       third 0.507 (>0.5: 0.50) | LOO 0.578 LL -2.9% FA [48, 55]
+O-20 C=1       third 0.512 (>0.5: 0.57) | LOO 0.544 LL -1.8% FA [68, 74]
+O-50 C=1       third 0.519 (>0.5: 0.53) | LOO 0.431 LL -3.5% FA [86, 92]
+O-10 C=0.01    third 0.503 (>0.5: 0.50) | LOO 0.546 LL -2.4% FA [65, 66]
+O-20 C=0.01    third 0.502 (>0.5: 0.52) | LOO 0.525 LL -3.3% FA [65, 100]
+O-50 C=0.01    third 0.503 (>0.5: 0.50) | LOO 0.516 LL -3.2% FA [60, 76]
+POOL 1         third 0.693 (>0.5: 0.92) | LOO 0.772 LL +15.8% FA [27, 37]
+POOL 3         third 0.669 (>0.5: 0.88) | LOO 0.740 LL +11.4% FA [37, 46]
+POOL 10        third 0.646 (>0.5: 0.87) | LOO 0.721 LL +7.4% FA [41, 51]
+L DeepSeek               third 0.560 | LOO 0.571 LL -0.5%
+L Qwen                   third 0.572 | LOO 0.555 LL -0.9%
+L Skywork                third 0.538 | LOO 0.570 LL +1.9%
+L DeepSeek+Qwen          third 0.629 | LOO 0.702 LL +9.2%
+L DeepSeek+Skywork       third 0.655 | LOO 0.660 LL +8.4%
+L Qwen+Skywork           third 0.681 | LOO 0.630 LL +5.3%
+L DeepSeek+Qwen+Skywork  third 0.713 | LOO 0.814 LL +20.0%

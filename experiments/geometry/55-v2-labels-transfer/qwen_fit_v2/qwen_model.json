@@ -1,0 +1,79 @@
+{
+ "inputs": [
+  "A36_msd_lag128",
+  "af_final_first_rel",
+  "p8_st_hd_k"
+ ],
+ "n_tasks": 207,
+ "labels": {
+  "ours": {
+   "nonrobust": 4,
+   "robust": 195,
+   "left_out": 8
+  },
+  "org 0.10": {
+   "nonrobust": 15,
+   "robust": 173,
+   "left_out": 19
+  },
+  "org 0.20": {
+   "nonrobust": 5,
+   "robust": 173,
+   "left_out": 29
+  },
+  "org 0.30": {
+   "nonrobust": 3,
+   "robust": 173,
+   "left_out": 31
+  }
+ },
+ "cross": {
+  "train ours": {
+   "test ours": 0.894,
+   "test org 0.10": 0.949,
+   "test org 0.20": 0.938,
+   "test org 0.30": 0.902
+  },
+  "train org 0.10": {
+   "test ours": 0.899,
+   "test org 0.10": 0.944,
+   "test org 0.20": 0.942,
+   "test org 0.30": 0.911
+  },
+  "train org 0.20": {
+   "test ours": 0.903,
+   "test org 0.10": 0.949,
+   "test org 0.20": 0.945,
+   "test org 0.30": 0.913
+  },
+  "train org 0.30": {
+   "test ours": 0.865,
+   "test org 0.10": 0.931,
+   "test org 0.20": 0.914,
+   "test org 0.30": 0.865
+  }
+ },
+ "version_0.20": {
+  "n_train": 178,
+  "n_nonrobust": 5,
+  "threshold": 0.0281,
+  "coef": {
+   "A36_msd_lag128": -0.874,
+   "af_final_first_rel": 0.731,
+   "p8_st_hd_k": 0.831
+  },
+  "intercept": -4.87
+ },
+ "version_0.30": {
+  "n_train": 176,
+  "n_nonrobust": 3,
+  "threshold": 0.017,
+  "coef": {
+   "A36_msd_lag128": -0.733,
+   "af_final_first_rel": 0.226,
+   "p8_st_hd_k": 0.69
+  },
+  "intercept": -4.841
+ },
+ "seconds": 5
+}

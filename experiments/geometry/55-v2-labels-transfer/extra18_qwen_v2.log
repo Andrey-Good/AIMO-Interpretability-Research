@@ -1,0 +1,18 @@
+R8 qwen                nr vs r [0.451, np.float64(0.0), np.float64(0.695)] | nr+band vs r [0.341, np.float64(0.187), np.float64(0.495)]
+R8 think-only qwen     nr vs r [0.479, np.float64(0.0), np.float64(0.718)] | nr+band vs r [0.369, np.float64(0.209), np.float64(0.531)]
+R8 | length qwen       nr vs r [0.572, np.float64(0.199), np.float64(0.833)] | nr+band vs r [0.609, np.float64(0.431), np.float64(0.77)]
+R8 | length deepseek   nr vs r [0.77, np.float64(0.65), np.float64(0.875)] | nr+band vs r [0.715, np.float64(0.625), np.float64(0.801)]
+moment qwen            nr vs r [0.714, np.float64(0.443), np.float64(1.0)] | nr+band vs r [0.871, np.float64(0.758), np.float64(0.961)]
+length qwen            nr vs r [0.743, np.float64(0.288), np.float64(0.987)] | nr+band vs r [0.875, np.float64(0.737), np.float64(0.962)]
+R8 deepseek            nr vs r [0.84, np.float64(0.74), np.float64(0.921)] | nr+band vs r [0.801, np.float64(0.723), np.float64(0.868)]
+moment deepseek        nr vs r [0.704, np.float64(0.582), np.float64(0.818)] | nr+band vs r [0.662, np.float64(0.546), np.float64(0.775)]
+Q main [R8, moment]    {'ll': np.float64(0.1382), 'auc': 0.535, 'auc_nr_band': 0.744, 'caught_k': 3, 'FP_at_k': 129}
+Q moment               {'ll': np.float64(0.1396), 'auc': 0.468, 'auc_nr_band': 0.7, 'caught_k': 3, 'FP_at_k': 107, 'dll': np.float64(0.0014), 'ci': [np.float64(-0.0007), np.float64(0.0037)]}
+Q moment + length      {'ll': np.float64(0.139), 'auc': 0.487, 'auc_nr_band': 0.772, 'caught_k': 3, 'FP_at_k': 161, 'dll': np.float64(0.0008), 'ci': [np.float64(-0.0032), np.float64(0.0045)]}
+Q R8 + length          {'ll': np.float64(0.1396), 'auc': 0.573, 'auc_nr_band': 0.794, 'caught_k': 3, 'FP_at_k': 85, 'dll': np.float64(0.0014), 'ci': [np.float64(-0.0037), np.float64(0.0069)]}
+DeepSeek R8 -> Qwen labels           AUC [0.917, np.float64(0.828), np.float64(0.982)]
+DeepSeek moment -> Qwen labels       AUC [0.758, np.float64(0.384), np.float64(0.969)]
+Qwen R8 -> DeepSeek labels           AUC [0.479, np.float64(0.311), np.float64(0.638)]
+Qwen moment -> DeepSeek labels       AUC [0.743, np.float64(0.629), np.float64(0.852)]
+DeepSeek soft label -> Qwen labels   AUC [0.974, np.float64(0.95), np.float64(0.995)]
+{'rho_R8_between_models': 0.098, 'rho_moment_between_models': 0.667, 'rho_length_between_models': 0.749}

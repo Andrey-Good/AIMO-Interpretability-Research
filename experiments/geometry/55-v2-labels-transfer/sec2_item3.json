@@ -1,0 +1,120 @@
+{
+ "v1": {
+  "n_features": 2750,
+  "n_ok": 2750,
+  "n_fragile": 12,
+  "n_robust": 120,
+  "n_excluded": 77,
+  "pearson": 0.15189265529127347,
+  "spearman": 0.1584771605916362,
+  "olmo_fragile_ids": [
+   "src_3b6d6443",
+   "src_47c9f80a",
+   "src_675f9510",
+   "src_b84d9dc7",
+   "src_bf2ecfc7",
+   "src_eab8ba70",
+   "src_ed70d461",
+   "src_edffe53a",
+   "src_f869d965",
+   "src_ff9708f0",
+   "text_a2e1c2f",
+   "text_d9e9c4d"
+  ],
+  "olmo_fragile_src": {
+   "src_": 10,
+   "text_": 2
+  },
+  "olmo_fragile_with_decimal": 4,
+  "olmo_fragile_decimal_or_money": 6,
+  "robust_with_decimal": [
+   4,
+   120
+  ],
+  "decimal_tasks_not_olmo_fragile_or_copies": 7,
+  "of_them_fragile_elsewhere": 0,
+  "independent": {
+   "deepseek": {
+    "n_fragile": 11,
+    "n_robust": 152,
+    "pq_has_decimal": 0.48702983138780803,
+    "pq_n_decimal": 0.48702983138780803,
+    "pq_asks_decimal": 0.49351491569390404,
+    "fragile_with_decimal": 0
+   },
+   "qwen": {
+    "n_fragile": 3,
+    "n_robust": 167,
+    "pq_has_decimal": 0.4827586206896552,
+    "pq_n_decimal": 0.4827586206896552,
+    "pq_asks_decimal": 0.49059561128526646,
+    "fragile_with_decimal": 0
+   },
+   "skywork": {
+    "n_fragile": 6,
+    "n_robust": 146,
+    "pq_has_decimal": 0.4869281045751634,
+    "pq_n_decimal": 0.4869281045751634,
+    "pq_asks_decimal": 0.4934640522875817,
+    "fragile_with_decimal": 0
+   }
+  }
+ },
+ "v2": {
+  "n_features": 2750,
+  "n_ok": 2750,
+  "n_fragile": 8,
+  "n_robust": 120,
+  "n_excluded": 81,
+  "pearson": -0.04348579378633808,
+  "spearman": -0.03150262414997966,
+  "olmo_fragile_ids": [
+   "src_3b6d6443",
+   "src_675f9510",
+   "src_b84d9dc7",
+   "src_ed70d461",
+   "src_edffe53a",
+   "src_ff9708f0",
+   "text_a2e1c2f",
+   "text_d9e9c4d"
+  ],
+  "olmo_fragile_src": {
+   "src_": 6,
+   "text_": 2
+  },
+  "olmo_fragile_with_decimal": 4,
+  "olmo_fragile_decimal_or_money": 5,
+  "robust_with_decimal": [
+   4,
+   120
+  ],
+  "decimal_tasks_not_olmo_fragile_or_copies": 7,
+  "of_them_fragile_elsewhere": 0,
+  "independent": {
+   "deepseek": {
+    "n_fragile": 11,
+    "n_robust": 155,
+    "pq_has_decimal": 0.4872773536895674,
+    "pq_n_decimal": 0.4872773536895674,
+    "pq_asks_decimal": 0.49363867684478374,
+    "fragile_with_decimal": 0
+   },
+   "qwen": {
+    "n_fragile": 3,
+    "n_robust": 170,
+    "pq_has_decimal": 0.48307692307692307,
+    "pq_n_decimal": 0.48307692307692307,
+    "pq_asks_decimal": 0.4907692307692308,
+    "fragile_with_decimal": 0
+   },
+   "skywork": {
+    "n_fragile": 6,
+    "n_robust": 148,
+    "pq_has_decimal": 0.4870967741935484,
+    "pq_n_decimal": 0.4870967741935484,
+    "pq_asks_decimal": 0.4935483870967742,
+    "fragile_with_decimal": 0
+   }
+  }
+ }
+}

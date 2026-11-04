@@ -1,0 +1,38 @@
+qwen done: 2702 features, 4 nonrobust, 8 band  99s
+skywork done: 2639 features, 3 nonrobust, 21 band  216s
+olmo done: 2750 features, 5 nonrobust, 15 band  344s
+
+nrb: top features by Stouffer Z over ['qwen', 'skywork', 'olmo'] (p_global over 2439 features)
+  sfa_share_k1                       10 медл. оси, кандидаты, неуверенн Z -4.39 p_glob 0.025  {'qwen': 0.215, 'skywork': 0.272, 'olmo': 0.328}
+  p8_st_hd_k                         14 кучки без времени               Z +4.36 p_glob 0.025  {'qwen': 0.825, 'skywork': 0.757, 'olmo': 0.563}
+  log_search                         13 фазы вокруг ответа              Z +4.19 p_glob 0.036  {'qwen': 0.823, 'skywork': 0.691, 'olmo': 0.656}
+  sfa_share_k10                      10 медл. оси, кандидаты, неуверенн Z -4.02 p_glob 0.056  {'qwen': 0.174, 'skywork': 0.324, 'olmo': 0.35}
+  sfa_R8_k1                          10 медл. оси, кандидаты, неуверенн Z -3.94 p_glob 0.073  {'qwen': 0.235, 'skywork': 0.277, 'olmo': 0.369}
+  D36_q3                             01D приближение к ответу           Z -3.85 p_glob 0.094  {'qwen': 0.189, 'skywork': 0.318, 'olmo': 0.369}
+  C36_DET_q0.1                       01C повторяемость RQA              Z +3.82 p_glob 0.102  {'qwen': 0.714, 'skywork': 0.651, 'olmo': 0.725}
+  sfa_R8_k10                         10 медл. оси, кандидаты, неуверенн Z -3.79 p_glob 0.117  {'qwen': 0.243, 'skywork': 0.338, 'olmo': 0.317}
+  p32_hd_n_visits                    14 кучки и переходы                Z +3.78 p_glob 0.122  {'qwen': 0.803, 'skywork': 0.774, 'olmo': 0.497}
+  K100_mv_back_share                 14 граф рассуждения                Z +3.78 p_glob 0.127  {'qwen': 0.675, 'skywork': 0.725, 'olmo': 0.666}
+  K200_diameter_hop                  14 граф рассуждения                Z -3.71 p_glob 0.161  {'qwen': 0.259, 'skywork': 0.417, 'olmo': 0.228}
+  K200_mv_back_share                 14 граф рассуждения                Z +3.68 p_glob 0.174  {'qwen': 0.697, 'skywork': 0.695, 'olmo': 0.67}
+  sent_sp1_jitter_in_rel             14 кучки по предложениям           Z +3.66 p_glob 0.192  {'qwen': 0.691, 'skywork': 0.656, 'olmo': 0.728}
+  K50_diameter_hop                   14 граф рассуждения                Z -3.58 p_glob 0.244  {'qwen': 0.191, 'skywork': 0.375, 'olmo': 0.362}
+  p32_hd_n_places                    14 кучки и переходы                Z +3.54 p_glob 0.272  {'qwen': 0.865, 'skywork': 0.726, 'olmo': 0.462}
+
+nr: top features by Stouffer Z over ['qwen', 'skywork', 'olmo'] (p_global over 2439 features)
+  K200_clustering                    14 граф рассуждения                Z +3.68 p_glob 0.127  {'qwen': 0.796, 'skywork': 0.861, 'olmo': 0.934}
+  K200_avg_path                      14 граф рассуждения                Z -3.42 p_glob 0.253  {'qwen': 0.119, 'skywork': 0.196, 'olmo': 0.164}
+  p32_sp_mom_tr_new_share_dsur       14 кучки и переходы                Z -3.41 p_glob 0.264  {'qwen': 0.121, 'skywork': 0.013, 'olmo': 0.21}
+  sent_rqa10_DET                     14 кучки по предложениям           Z +3.30 p_glob 0.353  {'qwen': 0.949, 'skywork': 0.856, 'olmo': 0.689}
+  rand3_pos                          12 мусорные токены                 Z -3.19 p_glob 0.469  {'qwen': 0.347, 'skywork': 0.081, 'olmo': 0.136}
+  sent_rqa10_DET_dsur                14 кучки по предложениям           Z +3.16 p_glob 0.512  {'qwen': 0.863, 'skywork': 0.842, 'olmo': 0.746}
+  rand4_pos                          12 мусорные токены                 Z -3.12 p_glob 0.568  {'qwen': 0.343, 'skywork': 0.077, 'olmo': 0.161}
+  rand9_pos                          12 мусорные токены                 Z -3.10 p_glob 0.578  {'qwen': 0.345, 'skywork': 0.077, 'olmo': 0.162}
+  rand5_pos                          12 мусорные токены                 Z -3.10 p_glob 0.581  {'qwen': 0.341, 'skywork': 0.081, 'olmo': 0.159}
+  R8_rand_pos                        12 мусорные токены                 Z -3.09 p_glob 0.588  {'qwen': 0.345, 'skywork': 0.077, 'olmo': 0.162}
+  rand6_pos                          12 мусорные токены                 Z -3.09 p_glob 0.593  {'qwen': 0.345, 'skywork': 0.077, 'olmo': 0.162}
+  rand7_pos                          12 мусорные токены                 Z -3.06 p_glob 0.614  {'qwen': 0.345, 'skywork': 0.081, 'olmo': 0.165}
+  rand0_pos                          12 мусорные токены                 Z -3.06 p_glob 0.614  {'qwen': 0.343, 'skywork': 0.086, 'olmo': 0.164}
+  rand1_pos                          12 мусорные токены                 Z -3.06 p_glob 0.614  {'qwen': 0.341, 'skywork': 0.072, 'olmo': 0.176}
+  rand2_pos                          12 мусорные токены                 Z -3.03 p_glob 0.647  {'qwen': 0.349, 'skywork': 0.077, 'olmo': 0.174}
+saved 344s

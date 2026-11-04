@@ -1,0 +1,9 @@
+v2 DeepSeek labelled 172 fragile 16
+L                      LOO AUC 0.665
+.20                    LOO AUC 0.902
+.20 + 0.5 L            LOO AUC 0.886
+.20 + 1 L              LOO AUC 0.857
+ours v2                LOO AUC 0.928
+ours v2 + 0.5 L        LOO AUC 0.906
+ours v2 + 1 L          LOO AUC 0.876
+done 58s
