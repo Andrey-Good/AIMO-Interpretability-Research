@@ -1,0 +1,13 @@
+﻿[   2s] analysis ours v1
+[  23s] analysis ours v2
+[  44s] analysis O.20 v1
+[  64s] analysis O.20 v2
+[  85s] models ours v1
+[  94s] models ours v2
+[ 102s] models O.20 v1
+[ 109s] models O.20 v2
+[ 117s] tune delta ours v1
+[ 152s] tune delta ours v2
+[ 187s] tune delta O.20 v1
+[ 221s] tune delta O.20 v2
+[ 255s] done
