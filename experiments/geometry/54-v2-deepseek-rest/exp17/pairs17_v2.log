@@ -1,0 +1,109 @@
+labels A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\labels_v2.json: 209 tasks, nonrobust/band/robust 12/16/181, thr 0.0624; harness A:\Dev\AIMO-experiments\experiments\geometry\code\harness12.py, JOBS 5
+3641 features; groups: {'f04': 32, 'f05': 24, 'f07': 20, 'f08': 56, 'f10': 30, 'f10b': 2, 'f10c': 2, 'f12': 85, 'f12b': 63, 'f13': 42, 'f14_L36': 1037, 'f14_graph': 115, 'f14_sent': 265, 'f14_static': 144, 'f16': 197, 'f209_plus': 557, 'len-free': 970}
+screen: 3641 features x 3 reps, real pass 203s; [R8] alone {'ll': np.float64(0.1976), 'auc': 0.86, 'auc_zone': 0.474, 'TP': 11, 'FP': 36, 'FP_at_TP10': 34}
+  null 1/10  435s
+  null 2/10  673s
+  null 3/10  891s
+  null 4/10  1112s
+  null 5/10  1331s
+  null 6/10  1542s
+  null 7/10  1741s
+  null 8/10  1939s
+  null 9/10  2147s
+  null 10/10  2349s
+[R8] alone, offsets: {'ll': np.float64(0.1979), 'auc': 0.858, 'auc_zone': 0.437, 'TP': 11, 'FP': 46, 'FP_at_TP10': 36}
+[R8, moment] vs [R8], offsets: {'ll': np.float64(0.1839), 'auc': 0.914, 'auc_zone': 0.66, 'TP': 11, 'FP': 24, 'FP_at_TP10': 18, 'dll': np.float64(-0.014), 'ci': [np.float64(-0.0312), np.float64(0.003)]}
+top 40 by gain over [R8]:
+  f14_graph:K100_mv_back_share_dsur|r                          len-free  gain 0.0223 ll 0.1753 zone 0.857 FP10 21 p_all 0.55 p_group 0.27
+  f14_L36:p32_sp1_mom_tr_per1k                                 f14_L36   gain 0.0206 ll 0.1769 zone 0.652 FP10 31 p_all 0.82 p_group 0.36  (moment-like)
+  f14_L36:p8_hd_tr_same_share                                  f14_L36   gain 0.0198 ll 0.1778 zone 0.690 FP10 39 p_all 0.82 p_group 0.46
+  f14_L36:p8_sp1_tr_same_dsur|r                                len-free  gain 0.0194 ll 0.1782 zone 0.751 FP10 36 p_all 0.91 p_group 0.55
+  f14_L36:p8_hd_tr_old_share                                   f14_L36   gain 0.0191 ll 0.1785 zone 0.677 FP10 43 p_all 0.91 p_group 0.55
+  f08:acf2                                                     f08       gain 0.0183 ll 0.1793 zone 0.727 FP10 39 p_all 0.91 p_group 0.18
+  f14_L36:p32_sp1_exit_cos_dsur                                f14_L36   gain 0.0183 ll 0.1792 zone 0.706 FP10 37 p_all 0.91 p_group 0.55
+  f14_L36:p8_hd_tr_old_per1k                                   f14_L36   gain 0.0180 ll 0.1796 zone 0.701 FP10 41 p_all 0.91 p_group 0.55
+  f14_static:sent_st_gmm_radius_rel_dsur                       f14_static gain 0.0177 ll 0.1798 zone 0.762 FP10 18 p_all 0.91 p_group 0.09
+  f16:km8_dist_min_o0                                          f16       gain 0.0165 ll 0.1811 zone 0.773 FP10 24 p_all 1.00 p_group 0.36
+  f14_L36:p32_sp1_tr_old_per1k|r                               len-free  gain 0.0163 ll 0.1813 zone 0.848 FP10 16 p_all 1.00 p_group 0.73
+  f16:sent_sp1_ppp_dsur                                        f16       gain 0.0161 ll 0.1814 zone 0.766 FP10 20 p_all 1.00 p_group 0.36
+  f14_graph:K100_mv_new_share_dsur|r                           len-free  gain 0.0160 ll 0.1816 zone 0.766 FP10 33 p_all 1.00 p_group 0.73
+  f14_graph:K100_revisit_share_dsur                            f14_graph gain 0.0158 ll 0.1818 zone 0.755 FP10 19 p_all 1.00 p_group 0.09
+  f14_graph:K200_revisit_share                                 f14_graph gain 0.0158 ll 0.1818 zone 0.768 FP10 13 p_all 1.00 p_group 0.09
+  f13:log_check|r                                              len-free  gain 0.0156 ll 0.1820 zone 0.669 FP10 42 p_all 1.00 p_group 0.82
+  f13:think_tok                                                f13       gain 0.0152 ll 0.1824 zone 0.660 FP10 38 p_all 1.00 p_group 0.18
+  f14_L36:p32_sp_n_visits                                      f14_L36   gain 0.0151 ll 0.1825 zone 0.656 FP10 36 p_all 1.00 p_group 0.82
+  f14_L36:p32_sp_n_transits                                    f14_L36   gain 0.0151 ll 0.1825 zone 0.656 FP10 36 p_all 1.00 p_group 0.82
+  f14_L36:p32_sp_tr_old                                        f14_L36   gain 0.0150 ll 0.1826 zone 0.677 FP10 38 p_all 1.00 p_group 0.82
+  f04:R8_dec4|r                                                len-free  gain 0.0148 ll 0.1828 zone 0.729 FP10 35 p_all 1.00 p_group 0.82
+  f14_L36:p256_sp1_transits_per1k                              f14_L36   gain 0.0147 ll 0.1829 zone 0.677 FP10 36 p_all 1.00 p_group 0.91
+  f209_plus:A36_msd_lag128                                     f209_plus gain 0.0146 ll 0.1830 zone 0.716 FP10 32 p_all 1.00 p_group 0.73
+  f12b:R8_no_pm                                                f12b      gain 0.0145 ll 0.1831 zone 0.641 FP10 29 p_all 1.00 p_group 0.27
+  f14_L36:st_sp_tr_new_share_dsur                              f14_L36   gain 0.0145 ll 0.1831 zone 0.747 FP10 16 p_all 1.00 p_group 0.91
+  f209_plus:A36_R_w64                                          f209_plus gain 0.0144 ll 0.1832 zone 0.766 FP10 16 p_all 1.00 p_group 0.73
+  f14_L36:p32_sp_ans_others_after_dsur                         f14_L36   gain 0.0144 ll 0.1832 zone 0.591 FP10 38 p_all 1.00 p_group 0.91
+  f14_sent:sent_rqa5_rec_time_med_rel                          f14_sent  gain 0.0144 ll 0.1831 zone 0.613 FP10 35 p_all 1.00 p_group 0.64
+  f14_L36:p32_rqa5_rec_time_med_rel                            f14_L36   gain 0.0141 ll 0.1835 zone 0.632 FP10 37 p_all 1.00 p_group 0.91
+  f14_graph:K100_revisit_share_dsur|r                          len-free  gain 0.0141 ll 0.1835 zone 0.749 FP10 33 p_all 1.00 p_group 0.91
+  f05:nblocks                                                  f05       gain 0.0140 ll 0.1836 zone 0.623 FP10 39 p_all 1.00 p_group 0.09
+  f14_L36:think_tok                                            f14_L36   gain 0.0140 ll 0.1836 zone 0.628 FP10 39 p_all 1.00 p_group 0.91
+  f14_sent:think_tok                                           f14_sent  gain 0.0140 ll 0.1836 zone 0.628 FP10 39 p_all 1.00 p_group 0.73
+  f14_graph:K200_mv_new_share                                  f14_graph gain 0.0140 ll 0.1836 zone 0.764 FP10 14 p_all 1.00 p_group 0.46
+  f16:think_tok                                                f16       gain 0.0140 ll 0.1836 zone 0.628 FP10 39 p_all 1.00 p_group 0.55
+  f209_plus:loglen                                             f209_plus gain 0.0139 ll 0.1837 zone 0.621 FP10 39 p_all 1.00 p_group 0.73
+  f12:n_tok                                                    f12       gain 0.0139 ll 0.1837 zone 0.621 FP10 39 p_all 1.00 p_group 0.09
+  f12:R8_without_mathop                                        f12       gain 0.0139 ll 0.1837 zone 0.751 FP10 22 p_all 1.00 p_group 0.09
+  f12b:R8_noop                                                 f12b      gain 0.0139 ll 0.1837 zone 0.751 FP10 22 p_all 1.00 p_group 0.27
+  f12b:R8_noop_off0                                            f12b      gain 0.0139 ll 0.1837 zone 0.751 FP10 22 p_all 1.00 p_group 0.27
+confirm f14_graph:K100_mv_back_share_dsur|r (66s)
+   pair vs R8: {'ll': np.float64(0.1757), 'auc': 0.953, 'auc_zone': 0.814, 'TP': 12, 'FP': 39, 'FP_at_TP10': 10, 'dll': np.float64(-0.0221), 'ci': [np.float64(-0.0476), np.float64(0.001)], 'shuf_ll': 0.2029, 'p_ll': 0.048, 'shuf_auc_zone': 0.4305, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 38.0, 'p_FP_at_TP10': 0.048}
+   triple vs main: {'ll': np.float64(0.1656), 'auc': 0.944, 'auc_zone': 0.844, 'TP': 10, 'FP': 24, 'FP_at_TP10': 12, 'dll': np.float64(-0.0183), 'ci': [np.float64(-0.0355), np.float64(-0.002)]}
+   pair vs main: {'ll': np.float64(0.1757), 'auc': 0.953, 'auc_zone': 0.814, 'TP': 12, 'FP': 39, 'FP_at_TP10': 10, 'dll': np.float64(-0.0081), 'ci': [np.float64(-0.0331), np.float64(0.0136)]}
+confirm f14_L36:p8_hd_tr_same_share (66s)
+   pair vs R8: {'ll': np.float64(0.1786), 'auc': 0.894, 'auc_zone': 0.68, 'TP': 10, 'FP': 45, 'FP_at_TP10': 39, 'dll': np.float64(-0.0193), 'ci': [np.float64(-0.045), np.float64(0.0068)], 'shuf_ll': 0.2014, 'p_ll': 0.048, 'shuf_auc_zone': 0.498, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 38.5, 'p_FP_at_TP10': 0.714}
+   triple vs main: {'ll': np.float64(0.1712), 'auc': 0.929, 'auc_zone': 0.81, 'TP': 10, 'FP': 29, 'FP_at_TP10': 29, 'dll': np.float64(-0.0126), 'ci': [np.float64(-0.028), np.float64(0.0029)]}
+   pair vs main: {'ll': np.float64(0.1786), 'auc': 0.894, 'auc_zone': 0.68, 'TP': 10, 'FP': 45, 'FP_at_TP10': 39, 'dll': np.float64(-0.0053), 'ci': [np.float64(-0.0297), np.float64(0.0197)]}
+confirm f14_L36:p8_sp1_tr_same_dsur|r (67s)
+   pair vs R8: {'ll': np.float64(0.1781), 'auc': 0.92, 'auc_zone': 0.764, 'TP': 11, 'FP': 40, 'FP_at_TP10': 32, 'dll': np.float64(-0.0198), 'ci': [np.float64(-0.0389), np.float64(-0.0021)], 'shuf_ll': 0.2016, 'p_ll': 0.048, 'shuf_auc_zone': 0.4935, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 36.5, 'p_FP_at_TP10': 0.286}
+   triple vs main: {'ll': np.float64(0.1715), 'auc': 0.93, 'auc_zone': 0.805, 'TP': 10, 'FP': 22, 'FP_at_TP10': 15, 'dll': np.float64(-0.0124), 'ci': [np.float64(-0.0254), np.float64(0.0002)]}
+   pair vs main: {'ll': np.float64(0.1781), 'auc': 0.92, 'auc_zone': 0.764, 'TP': 11, 'FP': 40, 'FP_at_TP10': 32, 'dll': np.float64(-0.0058), 'ci': [np.float64(-0.0251), np.float64(0.0129)]}
+confirm f14_L36:p8_hd_tr_old_share (66s)
+   pair vs R8: {'ll': np.float64(0.1788), 'auc': 0.894, 'auc_zone': 0.68, 'TP': 10, 'FP': 42, 'FP_at_TP10': 34, 'dll': np.float64(-0.019), 'ci': [np.float64(-0.045), np.float64(0.007)], 'shuf_ll': 0.2024, 'p_ll': 0.048, 'shuf_auc_zone': 0.4645, 'p_auc_zone': 0.095, 'shuf_FP_at_TP10': 38.0, 'p_FP_at_TP10': 0.238}
+   triple vs main: {'ll': np.float64(0.1718), 'auc': 0.928, 'auc_zone': 0.81, 'TP': 10, 'FP': 28, 'FP_at_TP10': 28, 'dll': np.float64(-0.012), 'ci': [np.float64(-0.0271), np.float64(0.0031)]}
+   pair vs main: {'ll': np.float64(0.1788), 'auc': 0.894, 'auc_zone': 0.68, 'TP': 10, 'FP': 42, 'FP_at_TP10': 34, 'dll': np.float64(-0.005), 'ci': [np.float64(-0.0301), np.float64(0.02)]}
+confirm f08:acf2 (66s)
+   pair vs R8: {'ll': np.float64(0.1825), 'auc': 0.9, 'auc_zone': 0.69, 'TP': 11, 'FP': 46, 'FP_at_TP10': 44, 'dll': np.float64(-0.0153), 'ci': [np.float64(-0.0351), np.float64(0.003)], 'shuf_ll': 0.202, 'p_ll': 0.048, 'shuf_auc_zone': 0.474, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 36.0, 'p_FP_at_TP10': 1.0}
+   triple vs main: {'ll': np.float64(0.1705), 'auc': 0.94, 'auc_zone': 0.825, 'TP': 10, 'FP': 26, 'FP_at_TP10': 18, 'dll': np.float64(-0.0134), 'ci': [np.float64(-0.0282), np.float64(0.0006)]}
+   pair vs main: {'ll': np.float64(0.1825), 'auc': 0.9, 'auc_zone': 0.69, 'TP': 11, 'FP': 46, 'FP_at_TP10': 44, 'dll': np.float64(-0.0014), 'ci': [np.float64(-0.0248), np.float64(0.0214)]}
+confirm f14_L36:p32_sp1_exit_cos_dsur (67s)
+   pair vs R8: {'ll': np.float64(0.1847), 'auc': 0.904, 'auc_zone': 0.665, 'TP': 11, 'FP': 44, 'FP_at_TP10': 37, 'dll': np.float64(-0.0132), 'ci': [np.float64(-0.0297), np.float64(0.0023)], 'shuf_ll': 0.202, 'p_ll': 0.048, 'shuf_auc_zone': 0.4515, 'p_auc_zone': 0.095, 'shuf_FP_at_TP10': 36.0, 'p_FP_at_TP10': 0.81}
+   triple vs main: {'ll': np.float64(0.1816), 'auc': 0.924, 'auc_zone': 0.734, 'TP': 11, 'FP': 25, 'FP_at_TP10': 17, 'dll': np.float64(-0.0023), 'ci': [np.float64(-0.0092), np.float64(0.005)]}
+   pair vs main: {'ll': np.float64(0.1847), 'auc': 0.904, 'auc_zone': 0.665, 'TP': 11, 'FP': 44, 'FP_at_TP10': 37, 'dll': np.float64(0.0008), 'ci': [np.float64(-0.0198), np.float64(0.0197)]}
+confirm f14_L36:p8_hd_tr_old_per1k (67s)
+   pair vs R8: {'ll': np.float64(0.1796), 'auc': 0.894, 'auc_zone': 0.677, 'TP': 10, 'FP': 43, 'FP_at_TP10': 42, 'dll': np.float64(-0.0183), 'ci': [np.float64(-0.0453), np.float64(0.009)], 'shuf_ll': 0.2026, 'p_ll': 0.048, 'shuf_auc_zone': 0.4755, 'p_auc_zone': 0.143, 'shuf_FP_at_TP10': 38.0, 'p_FP_at_TP10': 0.905}
+   triple vs main: {'ll': np.float64(0.1728), 'auc': 0.928, 'auc_zone': 0.803, 'TP': 9, 'FP': 30, 'FP_at_TP10': 31, 'dll': np.float64(-0.0111), 'ci': [np.float64(-0.0269), np.float64(0.005)]}
+   pair vs main: {'ll': np.float64(0.1796), 'auc': 0.894, 'auc_zone': 0.677, 'TP': 10, 'FP': 43, 'FP_at_TP10': 42, 'dll': np.float64(-0.0043), 'ci': [np.float64(-0.0293), np.float64(0.0218)]}
+confirm f14_static:sent_st_gmm_radius_rel_dsur (66s)
+   pair vs R8: {'ll': np.float64(0.1851), 'auc': 0.904, 'auc_zone': 0.721, 'TP': 10, 'FP': 35, 'FP_at_TP10': 21, 'dll': np.float64(-0.0127), 'ci': [np.float64(-0.0296), np.float64(0.0044)], 'shuf_ll': 0.2023, 'p_ll': 0.048, 'shuf_auc_zone': 0.487, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 37.5, 'p_FP_at_TP10': 0.095}
+   triple vs main: {'ll': np.float64(0.1814), 'auc': 0.928, 'auc_zone': 0.751, 'TP': 10, 'FP': 28, 'FP_at_TP10': 19, 'dll': np.float64(-0.0025), 'ci': [np.float64(-0.0101), np.float64(0.0061)]}
+   pair vs main: {'ll': np.float64(0.1851), 'auc': 0.904, 'auc_zone': 0.721, 'TP': 10, 'FP': 35, 'FP_at_TP10': 21, 'dll': np.float64(0.0012), 'ci': [np.float64(-0.0186), np.float64(0.0218)]}
+confirm f16:km8_dist_min_o0 (66s)
+   pair vs R8: {'ll': np.float64(0.1944), 'auc': 0.903, 'auc_zone': 0.656, 'TP': 11, 'FP': 45, 'FP_at_TP10': 40, 'dll': np.float64(-0.0035), 'ci': [np.float64(-0.0122), np.float64(0.0052)], 'shuf_ll': 0.1987, 'p_ll': 0.095, 'shuf_auc_zone': 0.488, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 35.5, 'p_FP_at_TP10': 1.0}
+   triple vs main: {'ll': np.float64(0.1821), 'auc': 0.924, 'auc_zone': 0.725, 'TP': 11, 'FP': 29, 'FP_at_TP10': 21, 'dll': np.float64(-0.0017), 'ci': [np.float64(-0.0062), np.float64(0.0031)]}
+   pair vs main: {'ll': np.float64(0.1944), 'auc': 0.903, 'auc_zone': 0.656, 'TP': 11, 'FP': 45, 'FP_at_TP10': 40, 'dll': np.float64(0.0105), 'ci': [np.float64(-0.0064), np.float64(0.0269)]}
+confirm f14_L36:p32_sp1_tr_old_per1k|r (66s)
+   pair vs R8: {'ll': np.float64(0.1842), 'auc': 0.937, 'auc_zone': 0.825, 'TP': 11, 'FP': 45, 'FP_at_TP10': 16, 'dll': np.float64(-0.0137), 'ci': [np.float64(-0.0306), np.float64(0.0019)], 'shuf_ll': 0.2011, 'p_ll': 0.048, 'shuf_auc_zone': 0.461, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 39.0, 'p_FP_at_TP10': 0.048}
+   triple vs main: {'ll': np.float64(0.1752), 'auc': 0.938, 'auc_zone': 0.818, 'TP': 11, 'FP': 27, 'FP_at_TP10': 24, 'dll': np.float64(-0.0087), 'ci': [np.float64(-0.0182), np.float64(0.0)]}
+   pair vs main: {'ll': np.float64(0.1842), 'auc': 0.937, 'auc_zone': 0.825, 'TP': 11, 'FP': 45, 'FP_at_TP10': 16, 'dll': np.float64(0.0003), 'ci': [np.float64(-0.0163), np.float64(0.016)]}
+confirm f14_L36:p32_sp1_mom_tr_per1k (66s)
+   pair vs R8: {'ll': np.float64(0.1738), 'auc': 0.907, 'auc_zone': 0.695, 'TP': 10, 'FP': 34, 'FP_at_TP10': 32, 'dll': np.float64(-0.024), 'ci': [np.float64(-0.05), np.float64(0.0025)], 'shuf_ll': 0.2016, 'p_ll': 0.048, 'shuf_auc_zone': 0.456, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 38.5, 'p_FP_at_TP10': 0.333}
+   triple vs main: {'ll': np.float64(0.1721), 'auc': 0.915, 'auc_zone': 0.729, 'TP': 9, 'FP': 26, 'FP_at_TP10': 30, 'dll': np.float64(-0.0118), 'ci': [np.float64(-0.0282), np.float64(0.003)]}
+   pair vs main: {'ll': np.float64(0.1738), 'auc': 0.907, 'auc_zone': 0.695, 'TP': 10, 'FP': 34, 'FP_at_TP10': 32, 'dll': np.float64(-0.01), 'ci': [np.float64(-0.0331), np.float64(0.0117)]}
+confirm f10:final_first_rel (66s)
+   pair vs R8: {'ll': np.float64(0.1839), 'auc': 0.914, 'auc_zone': 0.66, 'TP': 11, 'FP': 24, 'FP_at_TP10': 18, 'dll': np.float64(-0.014), 'ci': [np.float64(-0.0312), np.float64(0.003)], 'shuf_ll': 0.2024, 'p_ll': 0.048, 'shuf_auc_zone': 0.4955, 'p_auc_zone': 0.048, 'shuf_FP_at_TP10': 37.5, 'p_FP_at_TP10': 0.048}
+   triple vs main: {'ll': np.float64(0.1839), 'auc': 0.914, 'auc_zone': 0.66, 'TP': 11, 'FP': 24, 'FP_at_TP10': 18, 'dll': np.float64(0.0), 'ci': [np.float64(0.0), np.float64(0.0)]}
+   pair vs main: {'ll': np.float64(0.1839), 'auc': 0.914, 'auc_zone': 0.66, 'TP': 11, 'FP': 24, 'FP_at_TP10': 18, 'dll': np.float64(0.0), 'ci': [np.float64(0.0), np.float64(0.0)]}
+confirm f209_plus:loglen (65s)
+   pair vs R8: {'ll': np.float64(0.1861), 'auc': 0.88, 'auc_zone': 0.571, 'TP': 11, 'FP': 43, 'FP_at_TP10': 43, 'dll': np.float64(-0.0117), 'ci': [np.float64(-0.0274), np.float64(0.005)], 'shuf_ll': 0.2009, 'p_ll': 0.048, 'shuf_auc_zone': 0.501, 'p_auc_zone': 0.238, 'shuf_FP_at_TP10': 33.5, 'p_FP_at_TP10': 0.952}
+   triple vs main: {'ll': np.float64(0.1819), 'auc': 0.919, 'auc_zone': 0.69, 'TP': 11, 'FP': 21, 'FP_at_TP10': 17, 'dll': np.float64(-0.002), 'ci': [np.float64(-0.0062), np.float64(0.0022)]}
+   pair vs main: {'ll': np.float64(0.1861), 'auc': 0.88, 'auc_zone': 0.571, 'TP': 11, 'FP': 43, 'FP_at_TP10': 43, 'dll': np.float64(0.0023), 'ci': [np.float64(-0.0172), np.float64(0.0221)]}
+saved pairs17_v2.json 3216 s

@@ -1,0 +1,38 @@
+labels A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\labels_v2.json: 209 tasks, nonrobust/band/robust 12/16/181, thr 0.0624; harness A:\Dev\AIMO-experiments\experiments\geometry\code\harness12.py, JOBS 9
+3641 features; groups: {'f04': 32, 'f05': 24, 'f07': 20, 'f08': 56, 'f10': 30, 'f10b': 2, 'f10c': 2, 'f12': 85, 'f12b': 63, 'f13': 42, 'f14_L36': 1037, 'f14_graph': 115, 'f14_sent': 265, 'f14_static': 144, 'f16': 197, 'f209_plus': 557, 'len-free': 970}
+screen: 3641 features x 3 reps, real pass 154s; [R8] alone {'ll': np.float64(0.1976), 'auc': 0.86, 'auc_zone': 0.474, 'TP': 11, 'FP': 36, 'FP_at_TP10': 34}
+  null 1/10  325s
+  null 2/10  471s
+Traceback (most recent call last):
+  File "A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\pairs17_lab.py", line 159, in <module>
+    main(*sys.argv[1:3])
+    ~~~~^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\pairs17_lab.py", line 133, in main
+    res, nulls = screen(F, grp, reps, n_perm)
+                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\pairs17_lab.py", line 79, in screen
+    G.append(run(rng.permutation(len(R8)))[1])
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Dev\AIMO-experiments\experiments\geometry\54-v2-deepseek-rest\exp17\pairs17_lab.py", line 66, in run
+    P = H.oof_many([np.c_[R8, F[k] if perm is None else F[k][perm]] for k in names], "gb", reps)
+  File "A:\Dev\AIMO-experiments\experiments\geometry\code\harness12.py", line 130, in oof_many
+    res = Parallel(n_jobs=jobs)(delayed(_one_rep)(model, Xs[k], B["soft"], B["W"], B["strat"], r, kw) for k, r in jl)
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Dev\AIMO-Interpretability-Challenge-2026\.venv\Lib\site-packages\joblib\parallel.py", line 773, in _return_or_raise
+    raise self._result
+joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
