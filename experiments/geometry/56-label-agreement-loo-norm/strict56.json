@@ -1,0 +1,46 @@
+{
+ "deepseek": {
+  "orig": 0.9283646888567294,
+  "final_only": 0.9283646888567294,
+  "strict": 0.9283646888567294,
+  "n_test": 172,
+  "nonrobust": 16,
+  "max_abs_dz": 0.13809679370647698,
+  "median_abs_dz": 0.002291920423328153,
+  "check_parts": 0.0,
+  "seconds": 65
+ },
+ "qwen": {
+  "orig": 0.9463220675944334,
+  "final_only": 0.9463220675944334,
+  "strict": 0.9463220675944334,
+  "n_test": 178,
+  "nonrobust": 5,
+  "max_abs_dz": 0.10943404862990347,
+  "median_abs_dz": 0.0017448694974263323,
+  "check_parts": 0.0,
+  "seconds": 15
+ },
+ "olmo": {
+  "orig": 0.9080459770114943,
+  "final_only": 0.9080459770114943,
+  "strict": 0.9080459770114943,
+  "n_test": 128,
+  "nonrobust": 8,
+  "max_abs_dz": 0.2327346839035127,
+  "median_abs_dz": 0.00717083581261907,
+  "check_parts": 0.0,
+  "seconds": 25
+ },
+ "skywork": {
+  "orig": 0.7944983818770227,
+  "final_only": 0.7944983818770227,
+  "strict": 0.7961165048543689,
+  "n_test": 161,
+  "nonrobust": 10,
+  "max_abs_dz": 0.26048506769529345,
+  "median_abs_dz": 0.005203571480386582,
+  "check_parts": 0.0,
+  "seconds": 45
+ }
+}

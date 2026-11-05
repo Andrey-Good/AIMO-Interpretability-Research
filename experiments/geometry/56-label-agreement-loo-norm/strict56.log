@@ -1,0 +1,4 @@
+deepseek LOO AUC: original 0.9284 | strict final z only 0.9284 | strict everywhere 0.9284  (n 172, 16 nonrobust; |dz| max 0.138, median 0.0023; parts check 0.0e+00; 65s)
+qwen     LOO AUC: original 0.9463 | strict final z only 0.9463 | strict everywhere 0.9463  (n 178, 5 nonrobust; |dz| max 0.109, median 0.0017; parts check 0.0e+00; 15s)
+olmo     LOO AUC: original 0.9080 | strict final z only 0.9080 | strict everywhere 0.9080  (n 128, 8 nonrobust; |dz| max 0.233, median 0.0072; parts check 0.0e+00; 25s)
+skywork  LOO AUC: original 0.7945 | strict final z only 0.7945 | strict everywhere 0.7961  (n 161, 10 nonrobust; |dz| max 0.260, median 0.0052; parts check 0.0e+00; 45s)

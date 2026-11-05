@@ -1,0 +1,83 @@
+{'total': 49, 'strict': 43, 'nonrobust': 12, 'grey': 6, 'by_net': {'qwen': 14, 'skywork': 15, 'olmo': 10, 'deepseek': 10}}
+
+strict43 | rows with O_0.20
+  hard O_0.10                          n 29 N  6  AUC 0.518 [0.35; 0.71]
+  hard O_0.20                          n 29 N  6  AUC 0.518 [0.35; 0.71]
+  soft 1-robust_score                  n 29 N  6  AUC 0.587 [0.29; 0.96]
+  soft p_nonrobust                     n 29 N  6  AUC 0.583 [0.30; 0.95]
+  org 1-score_0.20                     n 29 N  6  AUC 0.543 [0.28; 0.86]
+  max_drop                             n 29 N  6  AUC 0.507 [0.35; 0.70]
+  exp41 p_in_sample                    n 29 N  6  AUC 0.739 [0.59; 0.92]
+  soft 1-robust_score (pct in net)     n 29 N  6  AUC 0.565 [0.29; 0.93]
+  org 1-score_0.20 (pct in net)        n 29 N  6  AUC 0.504 [0.25; 0.82]
+  max_drop (pct in net)                n 29 N  6  AUC 0.670 [0.46; 0.91]
+  exp41 p_in_sample (pct in net)       n 29 N  6  AUC 0.844 [0.67; 0.98]
+
+strict43 | rows with O_0.10
+  hard O_0.10                          n 32 N  7  AUC 0.543 [0.35; 0.86]
+  hard O_0.20                          n 29 N  6  AUC 0.518 [0.35; 0.71]
+  soft 1-robust_score                  n 32 N  7  AUC 0.646 [0.38; 0.97]
+  soft p_nonrobust                     n 32 N  7  AUC 0.643 [0.38; 0.97]
+  org 1-score_0.20                     n 32 N  7  AUC 0.606 [0.35; 0.93]
+  max_drop                             n 32 N  7  AUC 0.537 [0.34; 0.84]
+  exp41 p_in_sample                    n 32 N  7  AUC 0.760 [0.60; 0.95]
+  soft 1-robust_score (pct in net)     n 32 N  7  AUC 0.617 [0.34; 0.95]
+  org 1-score_0.20 (pct in net)        n 32 N  7  AUC 0.551 [0.31; 0.87]
+  max_drop (pct in net)                n 32 N  7  AUC 0.660 [0.44; 0.90]
+  exp41 p_in_sample (pct in net)       n 32 N  7  AUC 0.866 [0.71; 0.99]
+
+strict43 | all rows
+  hard O_0.10                          n 32 N  7  AUC 0.543 [0.35; 0.86]
+  hard O_0.20                          n 29 N  6  AUC 0.518 [0.35; 0.71]
+  soft 1-robust_score                  n 43 N 12  AUC 0.493 [0.27; 0.79]
+  soft p_nonrobust                     n 43 N 12  AUC 0.488 [0.27; 0.78]
+  org 1-score_0.20                     n 43 N 12  AUC 0.495 [0.27; 0.79]
+  max_drop                             n 43 N 12  AUC 0.487 [0.30; 0.76]
+  exp41 p_in_sample                    n 43 N 12  AUC 0.774 [0.62; 0.92]
+  soft 1-robust_score (pct in net)     n 43 N 12  AUC 0.489 [0.27; 0.80]
+  org 1-score_0.20 (pct in net)        n 43 N 12  AUC 0.472 [0.25; 0.77]
+  max_drop (pct in net)                n 43 N 12  AUC 0.543 [0.35; 0.82]
+  exp41 p_in_sample (pct in net)       n 43 N 12  AUC 0.816 [0.65; 0.95]
+
+grey_N49 | rows with O_0.20
+  hard O_0.10                          n 31 N  8  AUC 0.560 [0.44; 0.73]
+  hard O_0.20                          n 31 N  8  AUC 0.560 [0.44; 0.73]
+  soft 1-robust_score                  n 31 N  8  AUC 0.636 [0.38; 0.92]
+  soft p_nonrobust                     n 31 N  8  AUC 0.633 [0.37; 0.92]
+  org 1-score_0.20                     n 31 N  8  AUC 0.587 [0.35; 0.85]
+  max_drop                             n 31 N  8  AUC 0.543 [0.41; 0.71]
+  exp41 p_in_sample                    n 31 N  8  AUC 0.734 [0.53; 0.94]
+  soft 1-robust_score (pct in net)     n 31 N  8  AUC 0.571 [0.33; 0.88]
+  org 1-score_0.20 (pct in net)        n 31 N  8  AUC 0.530 [0.30; 0.79]
+  max_drop (pct in net)                n 31 N  8  AUC 0.707 [0.51; 0.90]
+  exp41 p_in_sample (pct in net)       n 31 N  8  AUC 0.780 [0.47; 0.99]
+
+grey_N49 | rows with O_0.10
+  hard O_0.10                          n 36 N 11  AUC 0.627 [0.46; 0.83]
+  hard O_0.20                          n 31 N  8  AUC 0.560 [0.44; 0.73]
+  soft 1-robust_score                  n 36 N 11  AUC 0.571 [0.34; 0.84]
+  soft p_nonrobust                     n 36 N 11  AUC 0.569 [0.34; 0.84]
+  org 1-score_0.20                     n 36 N 11  AUC 0.538 [0.32; 0.78]
+  max_drop                             n 36 N 11  AUC 0.609 [0.43; 0.81]
+  exp41 p_in_sample                    n 36 N 11  AUC 0.709 [0.50; 0.92]
+  soft 1-robust_score (pct in net)     n 36 N 11  AUC 0.520 [0.30; 0.77]
+  org 1-score_0.20 (pct in net)        n 36 N 11  AUC 0.489 [0.28; 0.71]
+  max_drop (pct in net)                n 36 N 11  AUC 0.724 [0.53; 0.91]
+  exp41 p_in_sample (pct in net)       n 36 N 11  AUC 0.762 [0.49; 0.97]
+
+grey_N49 | all rows
+  hard O_0.10                          n 36 N 11  AUC 0.627 [0.46; 0.83]
+  hard O_0.20                          n 31 N  8  AUC 0.560 [0.44; 0.73]
+  soft 1-robust_score                  n 49 N 18  AUC 0.461 [0.30; 0.66]
+  soft p_nonrobust                     n 49 N 18  AUC 0.459 [0.30; 0.65]
+  org 1-score_0.20                     n 49 N 18  AUC 0.459 [0.30; 0.65]
+  max_drop                             n 49 N 18  AUC 0.532 [0.34; 0.76]
+  exp41 p_in_sample                    n 49 N 18  AUC 0.733 [0.56; 0.89]
+  soft 1-robust_score (pct in net)     n 49 N 18  AUC 0.444 [0.27; 0.65]
+  org 1-score_0.20 (pct in net)        n 49 N 18  AUC 0.436 [0.27; 0.61]
+  max_drop (pct in net)                n 49 N 18  AUC 0.589 [0.39; 0.82]
+  exp41 p_in_sample (pct in net)       n 49 N 18  AUC 0.741 [0.55; 0.91]
+
+exp 41 minus soft label (pct in net), strict 43 rows: {'diff': 0.3266129032258065, 'ci95': [-0.0001302083333333241, 0.6433734629829706]}
+cross-table hard O_0.10 {'official robust': {'n': 31, 'robust': 20, 'nonrobust': 5, 'excluded': 6}, 'official nonrobust': {'n': 12, 'robust': 5, 'nonrobust': 2, 'excluded': 5}, 'official nonrobust or grey': {'n': 18, 'robust': 6, 'nonrobust': 5, 'excluded': 7}}
+cross-table hard O_0.20 {'official robust': {'n': 31, 'robust': 20, 'nonrobust': 3, 'excluded': 8}, 'official nonrobust': {'n': 12, 'robust': 5, 'nonrobust': 1, 'excluded': 6}, 'official nonrobust or grey': {'n': 18, 'robust': 6, 'nonrobust': 2, 'excluded': 10}}
