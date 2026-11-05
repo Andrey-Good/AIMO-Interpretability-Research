@@ -1,0 +1,246 @@
+{
+ "id": "57-paper-figures",
+ "date": "2026-11-05",
+ "labels": "experiments/labels/02-regraded-20261031",
+ "label_rule": "O_0.20",
+ "code": "experiments/geometry/57-paper-figures/fig57.py",
+ "compute": "CPU, cached features, ~15 s",
+ "fig1_r8_moment": {
+  "n": 209,
+  "n_fragile": 16,
+  "n_robust": 156,
+  "n_excluded": 37,
+  "zone": {
+   "fragile": 14,
+   "excluded": 18,
+   "robust": 31
+  },
+  "outside": {
+   "fragile": 2,
+   "excluded": 19,
+   "robust": 125
+  },
+  "zone_late": {
+   "fragile": 11,
+   "excluded": 13,
+   "robust": 6
+  },
+  "zone_early": {
+   "fragile": 2,
+   "excluded": 3,
+   "robust": 25
+  },
+  "outside_with_moment": {
+   "fragile": 2,
+   "excluded": 19,
+   "robust": 122
+  },
+  "no_moment": {
+   "fragile": 1,
+   "excluded": 2,
+   "robust": 3
+  },
+  "auc_in_zone_R8": 0.6401985111662531,
+  "auc_in_zone_moment": 0.8684863523573201,
+  "median_moment_zone_false_alarms": 0.032879527356794246,
+  "median_moment_zone_fragile": 0.23290629575402635
+ },
+ "spectrum": {
+  "deepseek": {
+   "n_fragile": 16,
+   "n_robust": 156,
+   "auc_length": 0.552,
+   "w": {
+    "4": {
+     "rho_length": 0.429,
+     "auc_raw": 0.884,
+     "p_raw": 0.0002,
+     "auc_length_free": 0.872,
+     "p_length_free": 0.0002,
+     "null95_length_free": [
+      0.321,
+      0.681
+     ]
+    },
+    "8": {
+     "rho_length": 0.54,
+     "auc_raw": 0.875,
+     "p_raw": 0.0002,
+     "auc_length_free": 0.87,
+     "p_length_free": 0.0002,
+     "null95_length_free": [
+      0.321,
+      0.688
+     ]
+    },
+    "16": {
+     "rho_length": 0.636,
+     "auc_raw": 0.829,
+     "p_raw": 0.0002,
+     "auc_length_free": 0.845,
+     "p_length_free": 0.0002,
+     "null95_length_free": [
+      0.318,
+      0.685
+     ]
+    },
+    "32": {
+     "rho_length": 0.712,
+     "auc_raw": 0.786,
+     "p_raw": 0.001,
+     "auc_length_free": 0.813,
+     "p_length_free": 0.0004,
+     "null95_length_free": [
+      0.318,
+      0.684
+     ]
+    },
+    "64": {
+     "rho_length": 0.782,
+     "auc_raw": 0.737,
+     "p_raw": 0.0058,
+     "auc_length_free": 0.768,
+     "p_length_free": 0.0024,
+     "null95_length_free": [
+      0.318,
+      0.684
+     ]
+    },
+    "128": {
+     "rho_length": 0.828,
+     "auc_raw": 0.718,
+     "p_raw": 0.0108,
+     "auc_length_free": 0.749,
+     "p_length_free": 0.0042,
+     "null95_length_free": [
+      0.318,
+      0.683
+     ]
+    },
+    "256": {
+     "rho_length": 0.858,
+     "auc_raw": 0.669,
+     "p_raw": 0.0378,
+     "auc_length_free": 0.693,
+     "p_length_free": 0.0208,
+     "null95_length_free": [
+      0.317,
+      0.681
+     ]
+    },
+    "512": {
+     "rho_length": 0.892,
+     "auc_raw": 0.652,
+     "p_raw": 0.0562,
+     "auc_length_free": 0.696,
+     "p_length_free": 0.0196,
+     "null95_length_free": [
+      0.316,
+      0.685
+     ]
+    }
+   }
+  },
+  "qwen": {
+   "n_fragile": 5,
+   "n_robust": 173,
+   "auc_length": 0.745,
+   "w": {
+    "4": {
+     "rho_length": -0.472,
+     "auc_raw": 0.328,
+     "p_raw": 0.8514,
+     "auc_length_free": 0.447,
+     "p_length_free": 0.6221,
+     "null95_length_free": [
+      0.189,
+      0.809
+     ]
+    },
+    "8": {
+     "rho_length": -0.395,
+     "auc_raw": 0.372,
+     "p_raw": 0.784,
+     "auc_length_free": 0.491,
+     "p_length_free": 0.5213,
+     "null95_length_free": [
+      0.193,
+      0.805
+     ]
+    },
+    "16": {
+     "rho_length": -0.095,
+     "auc_raw": 0.509,
+     "p_raw": 0.4751,
+     "auc_length_free": 0.529,
+     "p_length_free": 0.4299,
+     "null95_length_free": [
+      0.193,
+      0.813
+     ]
+    },
+    "32": {
+     "rho_length": 0.211,
+     "auc_raw": 0.561,
+     "p_raw": 0.3573,
+     "auc_length_free": 0.549,
+     "p_length_free": 0.3813,
+     "null95_length_free": [
+      0.195,
+      0.807
+     ]
+    },
+    "64": {
+     "rho_length": 0.47,
+     "auc_raw": 0.59,
+     "p_raw": 0.2947,
+     "auc_length_free": 0.59,
+     "p_length_free": 0.2979,
+     "null95_length_free": [
+      0.195,
+      0.805
+     ]
+    },
+    "128": {
+     "rho_length": 0.643,
+     "auc_raw": 0.65,
+     "p_raw": 0.184,
+     "auc_length_free": 0.579,
+     "p_length_free": 0.3207,
+     "null95_length_free": [
+      0.193,
+      0.809
+     ]
+    },
+    "256": {
+     "rho_length": 0.787,
+     "auc_raw": 0.881,
+     "p_raw": 0.0054,
+     "auc_length_free": 0.672,
+     "p_length_free": 0.1444,
+     "null95_length_free": [
+      0.193,
+      0.807
+     ]
+    },
+    "512": {
+     "rho_length": 0.858,
+     "auc_raw": 0.828,
+     "p_raw": 0.019,
+     "auc_length_free": 0.782,
+     "p_length_free": 0.0406,
+     "null95_length_free": [
+      0.185,
+      0.812
+     ]
+    }
+   }
+  }
+ },
+ "conclusion": "DeepSeek: R_w signal is length-independent and strongest at short windows (0.87 at w=4-8, 0.69 at w=512, above the null band at all w). Qwen: the apparent opposite scale dependence is largely length (rho up to 0.86, length alone AUC 0.75); length-free AUC stays inside the 95% null band at all w (best 0.78 at w=512, one-sided p=0.04 uncorrected for 8 windows).",
+ "paper": [
+  "docs/paper/sections/04_deepseek.tex fig:r8-moment",
+  "docs/paper/sections/A4_transfer.tex fig:spectrum",
+  "docs/paper/sections/05_transfer.tex w 4-512 sentence"
+ ]
+}
