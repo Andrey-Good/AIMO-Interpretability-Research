@@ -1,0 +1,80 @@
+% !TEX program = xelatex
+% Наша часть общей статьи: русский черновик для последующего перевода.
+% Введение, постановку и заключение пишут коллеги; здесь только содержательные разделы.
+%
+% Преамбула повторяет вёрстку NeurIPS, чтобы объём в страницах был честным:
+% поле 5.5 x 9 дюймов, Times 10/11 pt, абзацы без отступа с интервалом 5.5 pt,
+% заголовки разделов 12 pt. В общей статье преамбулу заменит официальный neurips_2025.sty.
+%
+% Сборка (XeLaTeX из-за кириллицы и Times New Roman), прямо в этой папке:
+%   xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex
+% BibTeX нужен, только когда меняется список ссылок; иначе достаточно xelatex.
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,
+            headheight=12pt,headsep=25pt,footskip=30pt]{geometry}
+\usepackage[russian]{babel}
+\babelfont{rm}{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% --- вёрстка в духе NeurIPS -------------------------------------------------
+\renewcommand{\normalsize}{\fontsize{10}{11}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.5ex \@minus -0.2ex}{1.5ex \@plus 0.3ex \@minus 0.2ex}%
+  {\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus 0.5ex \@minus 0.2ex}{-1em}{\normalsize\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}  % вместо выползающих за поле строк
+\setlist{nosep,leftmargin=1.5em}
+\setlist[itemize]{topsep=2pt}
+
+% --- пометки для совместной правки -----------------------------------------
+% \gap{...}   — чего нет в экспериментах (нужен отдельный опыт или убрать тезис);
+% \verify{...} — расхождение между отчётами, сверить до сдачи;
+% \setupsec   — ссылка на постановку, которую пишут коллеги.
+\newcommand{\gap}[1]{\textcolor{red!70!black}{[ПРОБЕЛ: #1]}}
+\newcommand{\verify}[1]{\textcolor{orange!80!black}{[СВЕРИТЬ: #1]}}
+\newcommand{\setupsec}{\textcolor{gray}{[постановка]}}
+% \rng{a}{b} — числовой диапазон, который не разрывается на тире между строками.
+\newcommand{\rng}[2]{\mbox{#1--#2}}
+% \org{t} — жёсткая разметка по образцу правила организаторов на НАШИХ прогонах с порогом t.
+% Не путать с официальными метками организаторов (раздел 6).
+\newcommand{\org}[1]{\ensuremath{\mathrm{O}_{#1}}}
+
+\begin{document}
+
+\input{sections_full/01_protocol}
+\input{sections_full/02_labels}
+\input{sections_full/03_power}
+\input{sections_full/04_deepseek}
+\input{sections_full/05_transfer}
+\input{sections_full/06_official}
+\input{sections_full/07_limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% --- приложение: подробности, на которые ссылается основной текст ------------
+\clearpage
+\appendix
+\input{sections_full/A1_protocol_labels}
+\input{sections_full/A2_power}
+\input{sections_full/A3_deepseek}
+\input{sections_full/A4_transfer}
+\input{sections_full/A5_official}
+
+\end{document}
