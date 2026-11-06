@@ -67,7 +67,7 @@ def fig1(res):
     res["fig1"] = r; print("fig1", json.dumps(r, ensure_ascii=False), flush=True)
 
     f = lambda v: np.sqrt(np.clip(v, 0, 1))
-    fig, ax = plt.subplots(figsize=(5.5, 2.45)); fig.subplots_adjust(left=0.105, right=0.985, bottom=0.17, top=0.84)
+    fig, ax = plt.subplots(figsize=(5.5, 2.15)); fig.subplots_adjust(left=0.105, right=0.985, bottom=0.19, top=0.82)
     x0, x1 = np.nanmin(R8) - 0.01, np.nanmax(R8) + 0.01
     ax.axvspan(ZONE, x1 + 1, color="#f1f0ec", lw=0, zorder=0.5)
     for lab, nm, col, mk, s, zo, fc in ((0, "устойчивые", GRAY, "o", 9, 2, GRAY), (-1, "исключённые", ORANGE, "s", 11, 3, "none"),
