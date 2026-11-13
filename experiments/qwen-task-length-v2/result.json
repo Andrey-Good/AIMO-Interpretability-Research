@@ -1,0 +1,19 @@
+{
+  "experiment_id": "qwen-task-length-v2",
+  "status": "PRE_READY_NO_FITS",
+  "rows": 12,
+  "split_groups": 12,
+  "classes": {
+    "True": 8,
+    "False": 4
+  },
+  "new_learned_fits": 0,
+  "code_sha256": {
+    "research/qwen_task_length_v2__support.py": "7d83597b1b84aa397bbc4dd21ea79e757e0b452b22c7b0a140548107fcb31761",
+    "research/qwen_task_length_v2_experiment.py": "97d753e550ccebdbd017356668a222cdec0c113ac0e906e666d44b41adc82bc6",
+    "research/qwen_task_length_v2_features.py": "10fcaa14f2b74136b57e61bf1cdaac18ce432088b828662d2c581ecf4ba26d9d",
+    "research/qwen_task_length_v2_predictor.py": "9f816d0ef62e9c3d21687d6f6da01c2d56d8d89475c9dc0c09476d820179c8b0"
+  },
+  "pre_packet_sha256": "aa98620c1a714e817f01115e85b363a30dbeaac69dc42803c93e70e0340b0cd5",
+  "commit_created": false
+}

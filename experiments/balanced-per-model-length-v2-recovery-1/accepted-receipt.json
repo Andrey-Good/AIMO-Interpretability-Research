@@ -1,0 +1,91 @@
+{
+  "experiment_id": "balanced-per-model-length-v2-recovery-1",
+  "recorded_at_utc": "2026-10-06T13:52:40.708365+00:00",
+  "local_status": "ACCEPTED_WITH_LIMITS_EXPLORATORY",
+  "acceptance_authority": "root after different fresh independent POST and announced limitations",
+  "review": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\experiments\\balanced-per-model-length-v2-recovery-1\\final-independent-review.md",
+    "sha256": "735d2cceb322dcea3cfe93ca898d38c5cf5c868f06d38fa933e0d46ad82776ce",
+    "decision": "ACCEPT_WITH_LIMITS"
+  },
+  "immutable_post": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\balanced-per-model-length-v2-recovery-1\\post-packet.json",
+    "sha256": "a074bf0f59612a9376bf78ae2fb7163edfdbc057c550ca9a32bd746d3e6494f2"
+  },
+  "immutable_reviewed_result": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\experiments\\balanced-per-model-length-v2-recovery-1\\result.json",
+    "sha256": "3280ed4a773299bd854519aaa44e2d5f6efe0be35954a1b3d3bf4dca37a73c3c",
+    "status_fields_are_pre_acceptance_snapshot": true
+  },
+  "source_sha256": {
+    "research/balanced_per_model_length_v2__support.py": "7629372e24fe283df5c1a314e3436c8852b32e0e2c172af167b99309d91e31d0",
+    "research/balanced_per_model_length_v2_experiment.py": "7a4239ff3a8f36a760f2c8276e75bc9a9004c01be11d72b7df4d10dc150ff7f0",
+    "research/balanced_per_model_length_v2_features.py": "db4ea0ab7d99664a49676e2bba84325da0d3cdee8199dd62c45ab2951b1c9cd1",
+    "research/balanced_per_model_length_v2_predictor.py": "0101c44b06fda4c1ba422e3ef546be7b89fa539828ec6125ddaa741b49f028bd"
+  },
+  "approved_pre_packet_sha256": "e7f0f3c48d4629ea93a48c54e6d8c76e608826ed412f367dc5aa58ea292d53d3",
+  "main_zip": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\balanced-per-model-length-v2-recovery-1\\balanced-per-model-length-v2-recovery-1-main.zip",
+    "sha256": "c6634b7f2d978471431b0e9303cc0c2ff2be05e57fc8b4f1011b30c7eda406f4",
+    "bytes": 1115242
+  },
+  "small_zip": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\balanced-per-model-length-v2-recovery-1\\balanced-per-model-length-v2-recovery-1-small.zip",
+    "sha256": "f4785c998e80714cf266eb3a5d51b5388452712f68e481ebaae25a7896bfd9ab",
+    "bytes": 1115338
+  },
+  "findings": {
+    "no_confirmed_BA_advantage": true,
+    "qwen_row_accuracy": 0.3333333333333333,
+    "qwen_row_BA": 0.3125,
+    "olmo_OOF_all_True": true,
+    "gpt_BA_point_rise_with_ACC_drop_exploratory": true,
+    "olmo_family_class_balanced_logloss_paired_deltas_from_review": {
+      "vs_training_majority": {
+        "delta": 0.728133,
+        "conditional_95pct": [
+          0.428795,
+          1.036543
+        ]
+      },
+      "vs_historical_v1": {
+        "delta": 0.423234,
+        "conditional_95pct": [
+          0.055005,
+          0.795859
+        ]
+      },
+      "units": "family-class-balanced logloss; v2 minus comparator; conditional saved-probability paired family bootstrap, no multiplicity correction"
+    }
+  },
+  "limits": [
+    "Tiny per-model samples; previously observed outer folds reused, exploratory only.",
+    "Family clusters may share semantic sources; GPT efforts pooled with individual mixed labels.",
+    "Loss mass balanced, not realized gradient norm; BA selection may reduce ordinary accuracy; probabilities not automatically naturally calibrated.",
+    "Conditional intervals exclude initialization/tuning/source/method-selection uncertainty, no multiplicity correction.",
+    "Fixed caps do not prove plateau; final full-refit generalization unmeasured.",
+    "No new DeepSeek or Skywork quality estimate; actual remote container/backbone untested."
+  ],
+  "remote": {
+    "status": "NOT_SUBMITTED_BROWSER_UPLOAD_BLOCKED",
+    "new_zip_upload_attempts": 0,
+    "submission_id": null,
+    "submission_acceptance_verified": false,
+    "prior_browser_denial_receipt_path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\per-model-task-length-v1\\submission-receipt.json",
+    "prior_browser_denial_receipt_sha256": "82d382607759a19bfcddeed9584973a379ba9a64c4e5447eadc2053063e0043c",
+    "reason": "Prior browser file upload action denied by security policy/user permission; no retry or workaround attempted."
+  },
+  "docs_only_finalization": {
+    "new_fit_calls": 0,
+    "learned_forward_calls": 0,
+    "metric_recalculation_calls": 0,
+    "data_source_post_result_zip_unchanged": true,
+    "report_sha256": "95191729a56150cf766ae8363f31b8313162607292f7684691fe910bd5572c26",
+    "readme_sha256": "4371b7abe27ad6f5b79b8551258f2e17d42f8934e5d995b241be4766c21965d4"
+  },
+  "git": {
+    "commit_created": false,
+    "branch_created": false,
+    "reason": ".git read-only in filesystem sandbox, approval never; no commit/push/workaround."
+  }
+}

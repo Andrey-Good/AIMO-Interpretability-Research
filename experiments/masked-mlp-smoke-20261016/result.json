@@ -1,0 +1,62 @@
+{
+  "name": "masked-mlp-smoke-20261016",
+  "status": "completed",
+  "scientific_status": "technical_only_reviewed",
+  "post_review": {
+    "reviewer_model": "gpt-6-sol",
+    "fresh_independent_reviewer": true,
+    "verdict": "technical_pass",
+    "verified": ["source and artifact hashes", "family-disjoint splits", "stored metric calculations", "checkpoint", "fit time cap"],
+    "reload_scope": "Author executed exact prediction equality after reload; reviewer inspected source and saved receipt, did not rerun predictor evaluation.",
+    "scope": "Synthetic fixture and bounded real shard IO only. fit_complete describes the requested technical check, not convergence or AIMO generalization. The selected real record was locally incomplete."
+  },
+  "settings": {
+    "name": "masked-mlp-smoke-20261016",
+    "seed": 42,
+    "device": "cpu",
+    "batch_size": 16,
+    "hidden": 8,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0,
+    "max_seconds": 5.0,
+    "max_epochs": 100000,
+    "patience": 20,
+    "min_delta": 1e-05,
+    "threshold": 0.5,
+    "technical_smoke": true
+  },
+  "started_at": "2026-10-16T08:40:52.698598+00:00",
+  "code_sha": "d15556e6ff1a6087e4f0abe216ae8908c1fc0c7b",
+  "dirty": true,
+  "source_files": {
+    "masked_mlp.py": "146fff58160edf1f1fccd245b64c18ee1897eae58a73419afe3691cd242a6452",
+    "_support.py": "b97a76fa3444c05c1991cbbffc35aac2a057d81ea86ccde96ef50764485b2453"
+  },
+  "fit_complete": true,
+  "stop_reason": "time_cap",
+  "technical_smoke": true,
+  "fit_seconds": 5.001510900008725,
+  "updates": 1617,
+  "completed_epochs": 539,
+  "best_epoch": 537,
+  "reload_predictions_exact": true,
+  "train_rows": 48,
+  "validation_rows": 16,
+  "train_families": 24,
+  "validation_families": 8,
+  "metric_unit": "rows; separately mean probability per family, equal family weights",
+  "metrics": {
+    "row_logloss": 0.0007939497590996325,
+    "row_accuracy": 1.0,
+    "pooled_family_logloss": 0.0007939445786178112,
+    "pooled_family_accuracy": 1.0
+  },
+  "artifacts": {
+    "curves.json": "579e65053235d5bcd37d795033b4348a03136ef569cbea07f224cadaa7d1859c",
+    "folds.json": "00c7f62bc796ea3cc745b62a4a5fe21742602d8dc2c0c789cc01ea6a99acf2a4",
+    "head.pt": "c534cf92a77014d63bfcd0ccf18b348ad5775d62bfbd9fd64e6aa1aa73daa13a",
+    "inputs.json": "ad369d3a1831a78201ade567c179bcd3c585e1794d87696eb09dc6236f74991c",
+    "predictions.json": "d789c7edaa3a6ba990ee3eb483c4ea6fb5da0c5bafb00e386e34fe6b6bc4602f"
+  },
+  "finished_at": "2026-10-16T08:40:57.952418+00:00"
+}

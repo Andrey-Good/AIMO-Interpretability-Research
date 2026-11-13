@@ -1,0 +1,202 @@
+{
+  "experiment_id": "qwen-length-convergence-v3",
+  "status": "POST_READY_UNREVIEWED",
+  "pre_packet_sha256": "e5c3d3aca0fc5fb043a0f9671a8a64c7c241b61f42edf018a9dd74ff916ec9e0",
+  "code_sha256": {
+    "research/qwen_length_convergence_v3__support.py": "d9ee257969d2ea56cb3c7249cafea39fbb2e0a1c29cbfb7af409ab703f0b87e5",
+    "research/qwen_length_convergence_v3_experiment.py": "83e10f909073e9be102714c4b184d3872b7d59254ad0a8393eb3b6e94c6e8706",
+    "research/qwen_length_convergence_v3_features.py": "58e086458aa5cf552a6df4a6dfe11c8d0e419eb67eda63f1a7cc1f62de701ed0",
+    "research/qwen_length_convergence_v3_predictor.py": "5da9605cb2611f499f46f692a9ba6412a57e77c77398dc919bba42f1da699a45",
+    "research/balanced_per_model_length_v2_features.py": "db4ea0ab7d99664a49676e2bba84325da0d3cdee8199dd62c45ab2951b1c9cd1",
+    "research/balanced_per_model_length_v2__support.py": "7629372e24fe283df5c1a314e3436c8852b32e0e2c172af167b99309d91e31d0"
+  },
+  "results": {
+    "oof": {
+      "row_accuracy": 0.3333333333333333,
+      "family_weighted_accuracy": 0.3333333333333333,
+      "row_balanced_accuracy": 0.4375,
+      "family_weighted_balanced_accuracy": 0.4375,
+      "row_logloss": 0.7011426929691065,
+      "family_weighted_logloss": 0.7011426929691065,
+      "family_class_balanced_logloss": 0.6899812568488483,
+      "rows": 12,
+      "families": 12,
+      "class_counts": {
+        "1": 8,
+        "0": 4
+      }
+    },
+    "majority": {
+      "row_accuracy": 0.6666666666666666,
+      "family_weighted_accuracy": 0.6666666666666666,
+      "row_balanced_accuracy": 0.5,
+      "family_weighted_balanced_accuracy": 0.5,
+      "row_logloss": 0.677469429053434,
+      "family_weighted_logloss": 0.677469429053434,
+      "family_class_balanced_logloss": 0.8039925235565277,
+      "rows": 12,
+      "families": 12,
+      "class_counts": {
+        "1": 8,
+        "0": 4
+      }
+    },
+    "conditional_family_CI": {
+      "family_weighted_accuracy": {
+        "conditional_95pct": [
+          0.08333333333333333,
+          0.5854166666666554
+        ],
+        "valid_replicates": 2000
+      },
+      "family_weighted_balanced_accuracy": {
+        "conditional_95pct": [
+          0.13636363636363635,
+          0.6666666666666666
+        ],
+        "valid_replicates": 1982
+      },
+      "family_weighted_logloss": {
+        "conditional_95pct": [
+          0.6488075093047504,
+          0.7433592456610514
+        ],
+        "valid_replicates": 2000
+      },
+      "family_class_balanced_logloss": {
+        "conditional_95pct": [
+          0.6414969706722767,
+          0.7414948130501837
+        ],
+        "valid_replicates": 1982
+      }
+    },
+    "inversion_policy": "historical arithmetic only; no deployment inversion"
+  },
+  "full_choice": {
+    "mode": 1,
+    "epochs": 193,
+    "config": {
+      "length": "characters",
+      "hidden": 4,
+      "lr": 0.03,
+      "weight_decay": 0.1,
+      "members": 3,
+      "epochs": 193
+    },
+    "score": {
+      "row_accuracy": 0.5,
+      "family_weighted_accuracy": 0.5,
+      "row_balanced_accuracy": 0.375,
+      "family_weighted_balanced_accuracy": 0.375,
+      "row_logloss": 1.8061640268185062,
+      "family_weighted_logloss": 1.8061640268185057,
+      "family_class_balanced_logloss": 2.1654935008633456,
+      "rows": 12,
+      "families": 12,
+      "class_counts": {
+        "1": 8,
+        "0": 4
+      }
+    },
+    "criterion": "INNER familyweightedACC,balancedLL,parameters,earlierEpoch,modeindex"
+  },
+  "new_component_fits": 46,
+  "training_epochs": 108630,
+  "data_sha256": "faf720dd0cb626e0e15c3db72779f0f6bf2f3941f9d39395925d978fabea23bc",
+  "fold_sha256": "09fbbcd0722ca29a6ac4769c727ed1f076a77908cd4e8cb391ca715485154ad4",
+  "diagnostics_private_sha256": "03ab37534e8c650ec634dfe2bf76f64e18a9f69b0150d2d992247a13e610e651",
+  "full_head_private_sha256": "9df6a5b3ee5878f4c2a765ef5df7c8ef51ef1e38925674cd1b88f3602d473f13",
+  "frozen_full_choice_private_sha256": "b13d04e134368a2bcb5422fb5171e331c332681fe7fd450a1c78b6f003ab42b8",
+  "export_verification": {
+    "zips": {
+      "main": {
+        "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\qwen-length-convergence-v3\\qwen-length-convergence-v3-main.zip",
+        "sha256": "f57120d1be81422e95c2423ee1d6a536180ba893ade3e19be52ad2158f6200b0",
+        "bytes": 1116517
+      },
+      "small": {
+        "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\qwen-length-convergence-v3\\qwen-length-convergence-v3-small.zip",
+        "sha256": "94036521fad0f28d41f264677b368016a80ba6c491ca149fa8dc62e7b0b26f6e",
+        "bytes": 1116613
+      }
+    },
+    "all_original_v2_payload_bytes_preserved": {
+      "artifacts/full-data.npz": {
+        "export_name": "artifacts/full-data.npz",
+        "sha256": "5e98674b3851ba4d85123948ae84ba3aa8a5472f604996356d00753e131fc462"
+      },
+      "artifacts/metadata.json": {
+        "export_name": "artifacts/metadata.json",
+        "sha256": "fe77f8d320163e74f20f6470fa1836a87eaa65a6defd844e2ebf22336ccb784f"
+      },
+      "length_features.py": {
+        "export_name": "length_features.py",
+        "sha256": "db4ea0ab7d99664a49676e2bba84325da0d3cdee8199dd62c45ab2951b1c9cd1"
+      },
+      "length_heads.json": {
+        "export_name": "length_heads.json",
+        "sha256": "6b10a1e01192fe72b1dcfcb9a51095233822224d7019dd2f8f5a9c7d7e592614"
+      },
+      "length_inference.py": {
+        "export_name": "length_inference.py",
+        "sha256": "c35a827e45e103581ddd9653cb4e181c270c9412ade3e22bfa19734ba3e28761"
+      },
+      "phase_features.py": {
+        "export_name": "phase_features.py",
+        "sha256": "b503670bee8479eef1296afb3ef922d5a8e27534b89faa14cacaae316358324a"
+      },
+      "phase_predictor.py": {
+        "export_name": "phase_predictor.py",
+        "sha256": "a672f4eeeb4092dfd58532b0950f7676408621c7ccd20ea1aab3763233af3e0f"
+      },
+      "retained_deepseek_solution.py": {
+        "export_name": "retained_deepseek_solution.py",
+        "sha256": "b0d3fc4b33eeadc1bd14d659651e0496143cc4cb09d08697a67528fd116bb894"
+      },
+      "skywork_coin.py": {
+        "export_name": "skywork_coin.py",
+        "sha256": "ac90b29a3039298e27ddefb426a83510db83c0ef934a776a694f38260c02bc40"
+      },
+      "solution.py": {
+        "export_name": "retained_v2_solution.py",
+        "sha256": "434553615cdcbbd55a69e988d273e8e0ab3c0f49562ce84d9d1ea33fb1083f2f"
+      }
+    },
+    "new_Qwen_numpy_torch_maxabs": [
+      4.688695087740058e-08,
+      7.104108690203503e-08,
+      4.7190147123288284e-08
+    ],
+    "Qwen_synthetic_interfaces": true,
+    "other_model_dispatch_stub_only": true,
+    "other_model_learned_forward_calls": 0,
+    "privacy_allowlist": [
+      "artifacts/full-data.npz",
+      "artifacts/metadata.json",
+      "length_features.py",
+      "length_heads.json",
+      "length_inference.py",
+      "phase_features.py",
+      "phase_predictor.py",
+      "qwen_heads.json",
+      "retained_deepseek_solution.py",
+      "retained_v2_solution.py",
+      "skywork_coin.py",
+      "solution.py"
+    ],
+    "remote_tested": false
+  },
+  "seconds": 137.15127400000347,
+  "local_accepted": false,
+  "remote_submitted": false,
+  "commit_created": false,
+  "limits": [
+    "Exploratory reused12rowOOF; two method changes longer epochs and BA→ACC selection.",
+    "3000cap/flat curves do not prove convergence.",
+    "Conditional CI omits tuning/reuse/initialization/multiplicity.",
+    "Fresh optimization, not resumed optimizer.",
+    "Historical inversion is posthoc descriptive; other heads no new quality estimate."
+  ],
+  "post_packet_sha256": "700ca485fa31cd82eed3c0e465ec406c037323d9d9a2054749f5c2db120faded"
+}

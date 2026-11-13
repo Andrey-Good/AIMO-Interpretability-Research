@@ -1,0 +1,20 @@
+{
+  "anchor_utc": "2026-10-06T12:59:43.728235+00:00",
+  "monotonic_anchor": 97794.4607693,
+  "child_pid": 36072,
+  "executable": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.venv\\Scripts\\python.exe",
+  "pre_packet_sha256": "1a3b69c14d9089bd1faa4bb61aa545b459bb0632590a03a4d56f0049ec2cd3b8",
+  "code_sha256": {
+    "research/balanced_per_model_length_v2__support.py": "a1a62cf8ae542efa97858d284728ce53937683c404ea7eb552ffaa6357bfb6fb",
+    "research/balanced_per_model_length_v2_experiment.py": "0aa3c8d776e795650a57fd6eb300ebde8e6fafa3e1129a1d099c936796ecb894",
+    "research/balanced_per_model_length_v2_features.py": "db4ea0ab7d99664a49676e2bba84325da0d3cdee8199dd62c45ab2951b1c9cd1",
+    "research/balanced_per_model_length_v2_predictor.py": "0101c44b06fda4c1ba422e3ef546be7b89fa539828ec6125ddaa741b49f028bd"
+  },
+  "cpu_threads": 1,
+  "cuda_visible_devices": "",
+  "search_hard_seconds": 600,
+  "total_hard_seconds": 1200,
+  "status": "FAILED_PROCESS",
+  "exit_code": 1,
+  "wall_seconds": 3.019602500004112
+}

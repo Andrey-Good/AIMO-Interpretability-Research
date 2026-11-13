@@ -1,0 +1,53 @@
+{
+  "experiment_id": "qwen-length-convergence-v3",
+  "status": "ACCEPTED_EXPLORATORY_NEGATIVE_WITH_LIMITS",
+  "local_accepted": true,
+  "accepted_by": "ROOT after fresh independent POST; user findings announced before acceptance",
+  "post_packet": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\qwen-length-convergence-v3\\post-packet.json",
+    "sha256": "700ca485fa31cd82eed3c0e465ec406c037323d9d9a2054749f5c2db120faded"
+  },
+  "review": {
+    "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\experiments\\qwen-length-convergence-v3\\final-independent-review.md",
+    "sha256": "701ff9e2669d4b1425c9731498971759ada53a0de43b77327b3371931d56f530"
+  },
+  "reviewed_result_json_sha256": "8c7d57b759c41844f264bc3a12158df5f13b7b1549c75a11889ca70836c33d8d",
+  "source_sha256": {
+    "research/qwen_length_convergence_v3__support.py": "d9ee257969d2ea56cb3c7249cafea39fbb2e0a1c29cbfb7af409ab703f0b87e5",
+    "research/qwen_length_convergence_v3_experiment.py": "83e10f909073e9be102714c4b184d3872b7d59254ad0a8393eb3b6e94c6e8706",
+    "research/qwen_length_convergence_v3_features.py": "58e086458aa5cf552a6df4a6dfe11c8d0e419eb67eda63f1a7cc1f62de701ed0",
+    "research/qwen_length_convergence_v3_predictor.py": "5da9605cb2611f499f46f692a9ba6412a57e77c77398dc919bba42f1da699a45",
+    "research/balanced_per_model_length_v2_features.py": "db4ea0ab7d99664a49676e2bba84325da0d3cdee8199dd62c45ab2951b1c9cd1",
+    "research/balanced_per_model_length_v2__support.py": "7629372e24fe283df5c1a314e3436c8852b32e0e2c172af167b99309d91e31d0"
+  },
+  "zips": {
+    "main": {
+      "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\qwen-length-convergence-v3\\qwen-length-convergence-v3-main.zip",
+      "sha256": "f57120d1be81422e95c2423ee1d6a536180ba893ade3e19be52ad2158f6200b0",
+      "bytes": 1116517
+    },
+    "small": {
+      "path": "C:\\Dev\\AIMO-Interpretability-Challenge-2026\\.runtime\\qwen-length-convergence-v3\\qwen-length-convergence-v3-small.zip",
+      "sha256": "94036521fad0f28d41f264677b368016a80ba6c491ca149fa8dc62e7b0b26f6e",
+      "bytes": 1116613
+    }
+  },
+  "numerical_findings": "Qwen OOF4/12=33.33%,BA43.75%,LL.701143; accuracy unchanged vsv2, majority8/12. Train loss improves while average inner validation loss worsens with longer training. No convergence or accuracy-gain claim.36 savedfirst100parameter comparisons exact. Historical inversion remains posthoc and is not deployed.",
+  "retention": "All original acceptedv2payload bytes retained; Olmo/GPT/DeepSeek/Skywork no refit and no new learnedforward.",
+  "limits": [
+    "12groups, exploratory reusedOOF",
+    "Twochanges longer epochsearch and primary BA→ACC selection, cannot isolate epoch effect",
+    "Conditionalbootstrap omits tuning/reuse/init/multiplecomparison uncertainty",
+    "3000cap/stableaccuracy does not prove convergence; deployedrefit193epochs",
+    "Fresh long trajectories, not resumed optimizerstate",
+    "Othermodels unchanged; no newquality estimate"
+  ],
+  "remote_status": "NOT_SUBMITTED_BROWSER_PERMISSION_BLOCKED",
+  "new_upload_attempts": 0,
+  "remote_submission_id": null,
+  "commit_created": false,
+  "commit_reason": ".git is read-only; approval never; no commit/push attempt or workaround",
+  "docs_only_finalization": true,
+  "additional_fits_forward_metric_recalculation": 0,
+  "immutable_numeric_source_post_zip_unchanged": true
+}
