@@ -5,13 +5,12 @@ We z-normalize state coordinates, drop tokens with abnormally large norm (massiv
 activations)~\citep{sun2024massive}, and project randomly to 256 dimensions. Dropping such tokens is
 necessary. In DeepSeek after layer~18 the norm of such a token reaches 13\,177 against a median of
 78, and without dropping them \rng{2}{4}~tokens set the entire geometry of the cloud (participation
-ratio~6 instead of ${\approx}\,90$). A run trace includes the prompt, the reasoning and the answer.
-We checked other layers and the path of a token across layers separately.
+ratio~6 instead of ${\approx}\,90$). We checked other layers and the path of a token across layers separately.
 
 \paragraph{Protocol rules.}
 The metrics are AUC, log-loss (LL) and balanced accuracy (BA). We compute K-fold for
-$K \in \{2, 3, 5, 10\}$ and report $\Delta$LL with a confidence interval. Answer length alone gives
-AUC \rng{0.62}{0.70}, so we evaluate a feature by its gain over length. ``Normalized'' fixed-width
+$K \in \{2, 3, 5, 10\}$ and report $\Delta$LL with a confidence interval. Answer length is itself linked
+to fragility, so we evaluate a feature by its gain over length. ``Normalized'' fixed-width
 features keep length: ridge regression recovers length from them with $R^2$ \rng{0.97}{0.98}. Paths
 in the smaller source (35~problems) differ: the mean squared displacement at lag~128 separates the
 sources with AUC~0.89. The source is also linked to the labels: for Skywork, 6 of 13 problems of the
@@ -40,21 +39,19 @@ never split them and merge them into 11 blocks (23 problems).
 \subsection{Labels}\label{app:labels}
 
 \paragraph{Answer collection.}
-The original problems come from MATH, AIMO2, AIME~2025 and other sets. For the 209 original
-problems we generated, in the style of the reference set, five variants of each of five rewording
-types (5225 variants, all checked by a model judge). Answers were sampled in vLLM with $T = 1.0$,
+We generated the variants in the style of the competition's variant set. Answers were sampled in vLLM with $T = 1.0$,
 top-$p$~0.95 and top-$k$~40 with reasoning enabled. In the first step a problem received 4 answers
 on the original and 5 on each type. When the label remained uncertain we collected more answers, and
 such problems have 16 to 32 answers on the original and 10 to 30 per type. In total each model
 produced 10 to 45~thousand answers.
 
 \paragraph{Labelings.}
-The hard labeling \org{t} follows the reference rule but is built from our runs, with thresholds
-$t \in \{0.10, 0.20, 0.30\}$. The main labeling is \org{0.20}. In the soft labeling the accuracy of
+We build the hard labeling \org{t} (Section~\ref{sec:setup}) with thresholds
+$t \in \{0.10, 0.20, 0.30\}$. In the soft labeling the accuracy of
 each type is shrunk toward the accuracy of the original by a beta prior whose strength is fitted by
 marginal likelihood. From the posterior we compute the probabilities $P_{\text{rob}}$ that
-\texttt{max\_drop} is at most 0.10 and $P_{\text{frag}}$ that it is at least 0.25 (the reference
-thresholds), and the soft label equals $P_{\text{rob}} / (P_{\text{rob}} + P_{\text{frag}})$.
+\texttt{max\_drop} is at most 0.10 and $P_{\text{frag}}$ that it is at least 0.25 (thresholds taken
+from the labeling rule of the competition), and the soft label equals $P_{\text{rob}} / (P_{\text{rob}} + P_{\text{frag}})$.
 
 \paragraph{Checking answers on variants.}
 A rewording can change the correct answer, so we read the variants of the worst type for all 28

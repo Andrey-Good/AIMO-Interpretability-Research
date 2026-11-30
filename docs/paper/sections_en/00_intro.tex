@@ -10,12 +10,8 @@ is therefore whether fragility is already visible in a single run of the model o
 problem, namely in the path of its internal states during reasoning. If it is, the fragility of
 problems can be checked without expensive repeated generation of variants and answers.
 
-Related questions have been asked about answer correctness and problem difficulty. The shape of
-the uncertainty signal over a reasoning trace predicts whether the answer is
-correct~\citep{grunefeld2026tracing}, probes on hidden states verify intermediate
-answers~\citep{zhang2025reasoning}, and the geometry of the state path is linked to problem
-difficulty~\citep{masoomi2026geometric,gjolbye2026reasoning}. Fragility differs from these
-properties. A fragile problem can be easy and solved almost always, and then neither an error nor
+Related questions have been asked about answer correctness and problem difficulty
+(Section~\ref{sec:related}), but fragility differs from these properties. A fragile problem can be easy and solved almost always, and then neither an error nor
 uncertainty on the original statement reveals it.
 
 We study this question on 209 mathematical problems and four open reasoning models with 4 to 8
@@ -28,29 +24,24 @@ not differ from the same search on permuted labels.
 
 \paragraph{Contributions.}
 \begin{itemize}
-  \item On DeepSeek we extend the slow-variance feature R$_8$ proposed by
-  \citet{gordeev2026solving}. It finds fragile problems even among problems the model always
-  solves, so it measures fragility rather than difficulty. R$_8$ defines a risk zone inside which
-  a new feature, the \emph{answer moment}, separates fragile problems. The signal is conditional:
-  the moment works together with R$_8$, not on its own. Familiar candidates such as uncertainty
-  in the logits, a path heading toward the answer, its shape and clusters gave no gain beyond
-  length.
-  \item The answer moment predicts the fragility of Qwen (AUC 0.83) and Olmo (0.73) without any
-  fitting, and the DeepSeek, Qwen and Olmo models together partly predict the fragility of
-  Skywork without a single Skywork label, although this estimate is biased by selection.
-  \item We show the limits of applicability. A positive control detects features from about
-  AUC~0.85, while with 5 to 10 fragile problems the best of thousands of features do not exceed
-  the \emph{noise ceiling}, the best result of the same search on permuted labels. R$_8$ computed
-  on the states of other models does not work.
-  \item We describe how to label fragility when variants and answers are few. Automatic rewording
-  often changes the correct answer: of 97 answers that were wrong with respect to the original
-  problem, 71 were correct under another reasonable reading of the variant. The accuracy drop on
-  the worst rewording type is biased upward when answers are few. We therefore read the worst
-  variants of candidate problems, collect more answers for uncertain problems, and build Bayesian
-  soft labels. Under these, 14 of the 16 fragile DeepSeek problems remain uncertain, so the label
-  stays an estimate.
+  \item On DeepSeek, the slow-variance feature R$_8$ proposed by \citet{gordeev2026solving} finds
+  fragile problems even among problems the model always solves, so it measures fragility rather
+  than difficulty. Inside the zone of high R$_8$, a new feature, the \emph{answer moment},
+  separates fragile problems. The signal is conditional and works only together with R$_8$, while
+  familiar candidates, including uncertainty in the logits and a path heading toward the answer,
+  gave no gain (Section~\ref{sec:deepseek}).
+  \item The answer moment transfers to Qwen and Olmo without fitting, and the models of other
+  networks partly predict the fragility of Skywork without its labels, although this estimate is
+  biased by the selection of the sum's components (Section~\ref{sec:transfer}).
+  \item We show the limits of applicability. With 5 to 10 fragile problems per model, the best of
+  thousands of features do not exceed the \emph{noise ceiling}, the best result of the same search
+  on permuted labels, and R$_8$ computed on the states of other models does not work
+  (Section~\ref{sec:power}).
+  \item We describe how to label fragility when answers are few. Automatic rewording often changes
+  the correct answer, and the accuracy drop is biased upward when answers are few, so we read the
+  variants by hand, collect more answers and build Bayesian soft labels (Section~\ref{sec:labels}).
 \end{itemize}
 
 We flag in the text every threshold and model chosen on the same problems on which it is
-evaluated, and we regard their numbers as optimistic. Section~\ref{sec:related} discusses related
-work, and Section~\ref{sec:limits} lists what our data do not allow us to claim.
+evaluated, and we regard their numbers as optimistic. Section~\ref{sec:limits} lists what our data
+do not allow us to claim.

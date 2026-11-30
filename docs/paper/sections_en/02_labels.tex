@@ -1,13 +1,10 @@
 \paragraph{Fragility labels.}\label{sec:labels}
-We labeled all problems from runs of the four models (App.~\ref{app:labels}). In the hard labeling
-\org{t}, a problem is robust if the model never erred and fragile if the accuracy of the worst type
-fell by at least $t$ relative to the original; we exclude the remaining problems. A rewording can
-change the correct answer, so we read the worst variants of all 28 candidate fragile problems (the
-same audit is used by \citealp{gordeev2026solving}), and 71 of 97 ``wrong'' answers turned out to
-be correct under another reasonable reading. Moreover, the drop is a maximum over five noisy
-accuracy differences, so it is biased upward when answers are few. One problem that was fragile
-with two answers on the original became robust with twelve. We therefore collected more answers
-for uncertain problems and build soft labels alongside the hard ones (App.~\ref{app:labels}).
-In the main labeling \org{0.20}, DeepSeek has 16 fragile problems, Skywork 10, Olmo 8 and Qwen 5.
-We train DeepSeek models on soft labels, which give the probability of robustness. Under them,
-14 of the 16 fragile DeepSeek problems remain uncertain, so the label stays an estimate.
+A rewording can change the correct answer, so we read the worst variants of all 28 candidate fragile
+problems by hand (the same audit is used by \citealp{gordeev2026solving}), and 71 of 97 ``wrong''
+answers turned out to be correct under another reasonable reading. Moreover, the drop is a maximum
+over five noisy accuracy differences, so it is biased upward when answers are few. We therefore
+collected more answers for uncertain problems and build, alongside the hard labels, soft labels
+that give the probability of robustness (App.~\ref{app:labels}). We train DeepSeek models on them,
+and under them 14 of the 16 fragile DeepSeek problems remain uncertain, so the label stays an
+estimate. In the main labeling \org{0.20}, DeepSeek has 16 fragile problems, Skywork 10, Olmo 8 and
+Qwen 5.

@@ -1,9 +1,7 @@
 \section{DeepSeek}\label{app:deepseek}
 
 \paragraph{The object is not random.}
-We expected the state path of a correct solution to head toward the answer. Instead, the
-displacement of block means plateaus by \rng{500}{1000} tokens, and the path resembles bounded
-diffusion. The slow-variance ratio $R_w$ equals 1 on shuffled token order, while on several check
+The slow-variance ratio $R_w$ equals 1 on shuffled token order, while on several check
 traces it is \rng{1.6}{1.9} at $w = 4$ and \rng{10}{16} at $w = 256$. Token order therefore matters.
 Distant parts of the reasoning differ as much as two random blocks of the same answer, so the path is
 better described as bounded diffusion with a memory of hundreds to thousands of tokens. Projected
@@ -13,14 +11,12 @@ ${\approx}\,6/\pi^2 \approx 0.61$ of the variance~\citep{antognini2018pca}.
 \paragraph{What did not work.}
 Five feature families fixed in advance (about 550 numbers per problem) are the memory and range of
 the walk, the shape of the cloud, recurrence (RQA), approach to the answer state, and the path of a
-token across layers. Only the walk-memory family gave a significant gain over length ($\Delta$LL
-$-0.016$ [$-0.033$;~$-0.0003$]), and it rests on the single feature R$_8$. RQA and approach to the
-answer worked on shuffled paths as well as on real ones. A neural network on the set of states
-(DeepSets) learned an injected signal but on real labels was worse than length alone. The remaining
-hypothesis classes are listed in Table~\ref{tab:ds-neg}, and none gave a significant gain beyond
-length and R$_8$. The structure these features capture is often real. The path returns to previously
-visited clusters 4 times more often than a walk with the same rhythm, and the shape of the real path
-differs from the surrogate. But it is the same for fragile and robust problems.
+token across layers. The gain of the walk-memory family over length was $\Delta$LL $-0.016$
+[$-0.033$;~$-0.0003$]. RQA, like approach to the answer, worked on shuffled paths as well as on real
+ones. A neural network on the set of states (DeepSets) learned an injected signal but on real labels
+was worse than length alone. The remaining hypothesis classes are listed in Table~\ref{tab:ds-neg}.
+An example of real structure that is the same for fragile and robust problems: the path returns to
+previously visited clusters 4 times more often than a walk with the same rhythm.
 
 \begin{table}[h]
   \centering
@@ -94,8 +90,7 @@ robust problems.
 
 \paragraph{Risk zone and answer moment.}
 We rounded the 2.19 threshold from the boundaries set by simple models on R$_8$ (2.155 to 2.21).
-Besides 14 fragile and 31 robust problems, the risk zone contains 18 excluded ones. The threshold and
-these counts were obtained on all problems. The final answer is taken from the last
+The threshold and the counts of problems in the risk zone were obtained on all problems. The final answer is taken from the last
 \texttt{\textbackslash boxed\{\}}, and the moment is counted in characters. The moment is nearly
 unrelated to R$_8$ ($\rho = 0.06$). In false alarms an early answer is followed by a long
 verification. The moment's AUC of 0.87 in the risk zone was obtained on 45 problems with a hard
@@ -109,11 +104,9 @@ answer candidates and of answer changes gives \rng{0.49}{0.56}, and the best of 
 part after the moment is no better than null ($p = 0.81$).
 
 Under \org{0.20} an early answer removes 25 of the 31 false alarms of the risk zone and 2 of the 13
-fragile problems (one fragile problem has no moment). Depth-2 boosting learns the rule
-``R$_8 > 2.19$ and moment above 0.09'', and at 9 of 12 fragile problems caught it gives 16 false
-alarms (LL 0.184); a single depth-2 tree and an MLP give 20 and 18, and logistic regression and
-boosting on stumps 32 and 39. The moment threshold was also chosen on all problems, so the rule
-illustrates the relation rather than estimating it. The log-loss contribution of the moment next to
+fragile problems (one fragile problem has no moment). The depth-2 boosting of
+Section~\ref{sec:deepseek} (16 false alarms) has LL 0.184, and a single depth-2 tree and an MLP give
+20 and 18 false alarms at the same 9 of 12 fragile problems caught. The log-loss contribution of the moment next to
 R$_8$ ($-0.014$ [$-0.031$;~$+0.003$]) is at the edge of significance, although the moment halves the
 number of false alarms (Table~\ref{tab:ds-model}). If the moment is shuffled, depth-2 boosting gives
 33 false alarms instead of 14 ($p = 0.03$), and LL grows from 0.185 to 0.202 ($p = 0.01$; a single
@@ -149,8 +142,7 @@ over splits), so the same model gives 0.931 there at $K = 5$. Under our protocol
 labels gives 0.955 under \org{0.20}, and the model trained on \org{0.20} itself 0.928. However, under
 \org{0.30} the model trained on \org{0.30} is better (0.995 versus 0.988), and under \org{0.10} the
 model trained on \org{0.20} (0.862 versus 0.847). In the common pool of 6587 features R$_8$ ranks
-\rng{16}{39}th, while the answer moment alone ranks only 1088th, so the moment works only paired
-with R$_8$.
+\rng{16}{39}th.
 
 \begin{table}[h]
   \centering

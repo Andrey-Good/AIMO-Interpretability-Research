@@ -14,7 +14,8 @@ example, length together with the frequency of the word ``wrong'' gives 0.649 ve
 length alone. Path shape, clusters and transitions between them, the reasoning graph and a
 contrastive direction in state space also gave no significant gain beyond length and R$_8$
 (App.~\ref{app:deepseek}, Table~\ref{tab:ds-neg}). The structure these features capture is often
-real and distinguishes the path from its surrogate, but it is the same for fragile and robust
+real and distinguishes the path from its surrogate, in which the token order or the phases of the
+coordinates are shuffled (App.~\ref{app:protocol}), but it is the same for fragile and robust
 problems. Of five feature families fixed in advance, only the walk-memory family gave a gain over
 length. No gain here means that there is no effect of the strength of about AUC~0.85 that our
 positive control detects. With 16 fragile problems we would miss weaker effects.
@@ -28,7 +29,8 @@ The gain of the memory family rests on a single feature, the slow-variance ratio
 where $x_t$ is the state of token $t$ in the last layer (36), $m_b$ is the mean of $w$ consecutive
 tokens, and R$_8$ is the value at $w = 8$. As in \citet{gordeev2026solving}, R$_8$ gives AUC 0.897
 versus 0.708 for length ($p = 0.0005$). It coincides with the variance ratio of Lo and
-MacKinlay~\citep{lo1988stock} and does not change under the phase surrogate, so it measures the
+MacKinlay~\citep{lo1988stock} and does not change under the phase surrogate~\citep{theiler1992surrogate}, which shuffles the phases
+of every coordinate while keeping the power spectrum, so it measures the
 share of low-frequency power. What follows goes beyond that work. Among problems the model always
 solves, R$_8$ also finds the fragile ones (AUC 0.92 versus 0.62 for length), so it measures
 fragility rather than difficulty (App.~\ref{app:deepseek}).
