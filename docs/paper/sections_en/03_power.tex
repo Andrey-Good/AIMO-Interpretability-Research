@@ -1,0 +1,44 @@
+\section{Limits of applicability}\label{sec:power}
+
+\paragraph{Number of fragile problems.}
+A positive control showed that with about ten fragile problems our pipeline detects features from
+roughly AUC~0.85 (App.~\ref{app:power}), so a negative result means that no effect of that size is
+present. The best of thousands of features looks good on random labels too, so we compare the search
+with the \emph{noise ceiling}, the best result of the same search on labels permuted within a source
+(Fig.~\ref{fig:power}). For Qwen, Olmo and Skywork the best features do not exceed the ceiling, and
+nested LOO gives \rng{0.21}{0.57}. Values below 0.5 come from the small number of fragile problems,
+not from a reversed signal~\citep{parker2007stratification}. Only DeepSeek (16 fragile) and Skywork
+under \org{0.10} (27) end up above the ceiling, but Olmo under \org{0.10} has 43 fragile problems
+and no signal. With 5 to 10 fragile problems per model, features selected from the data therefore
+cannot be told apart from overfitting. The issue is not only the number of fragile problems but
+also label quality: for Olmo under \org{0.10}, most of the added fragile problems have a drop of
+exactly 0.10 (App.~\ref{app:power}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/en/figA_noise_ceiling_en.pdf}
+  \caption{Own search against the noise ceiling under \org{0.20}. Left: AUC of the best single
+  feature on the held-out third; we choose the sign of a feature on 2/3 of the problems and
+  average AUC over 200 splits. Right: how many of the 30 features best on 2/3 keep AUC of at least
+  0.60 on the third. Noise is the result of the same search on labels permuted within a source.
+  The tick marks its median, and the gray band on the left runs from the median to the 95th
+  percentile. Blue points lie above the 95th percentile of noise (left) or have $p \le 0.05$
+  (right). The numbers and nested LOO are given in Table~\ref{tab:power}.}
+  \label{fig:power}
+\end{figure}
+
+\paragraph{Transfer of R$_8$.}
+R$_8$ in its present form is tied to the states of DeepSeek. On the states of other models it does
+not work (AUC \rng{0.36}{0.58} for Qwen, 0.40 for Skywork), and for Qwen neither the other
+computation variants we tried nor windows $w$ from 4 to 512 fix this (App.~\ref{app:transfer},
+Fig.~\ref{fig:spectrum}). At the same time, DeepSeek's own R$_8$ does predict the fragility of
+other models (Section~\ref{sec:transfer}), so the property of the problem shows up differently in
+the states of other models. We have not found out why.
+
+\paragraph{Models chosen on the same problems.}
+A logistic regression on path features trained on the labels of the three other models is not
+confirmed on thirds for Olmo and sees only the part of its fragility shared with the other models
+(App.~\ref{app:transfer}). We report the models for Qwen, Olmo and Skywork assembled from features
+and from models of other networks in App.~\ref{app:transfer} (Table~\ref{tab:final}). Their inputs
+were chosen on the same problems, and the Qwen model, with 0.942 on thirds, also reaches up to 0.94
+on permuted labels, so we do not count them as confirmed results.

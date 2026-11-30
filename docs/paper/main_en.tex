@@ -1,0 +1,97 @@
+% !TEX program = xelatex
+% English version of main.tex. Same numbers, same structure; the sections live in sections_en/,
+% and the figures with English labels in figures/en/ (labels laid over the original figures).
+%
+% Build (XeLaTeX for Times New Roman), in this folder:
+%   xelatex main_en.tex; bibtex main_en; xelatex main_en.tex; xelatex main_en.tex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,
+            headheight=12pt,headsep=25pt,footskip=30pt]{geometry}
+\usepackage[english]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% --- NeurIPS-like layout -----------------------------------------------------
+\renewcommand{\normalsize}{\fontsize{10}{11}\selectfont}
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.5ex \@minus -0.2ex}{1.5ex \@plus 0.3ex \@minus 0.2ex}%
+  {\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus 0.5ex \@minus 0.2ex}{-1em}{\normalsize\bfseries}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=1.5em}
+\setlist[itemize]{topsep=2pt}
+
+% \rng{a}{b}: a numeric range that does not break at the dash.
+\newcommand{\rng}[2]{\mbox{#1--#2}}
+% \org{t}: hard labeling following the competition rule on our runs, with threshold t.
+\newcommand{\org}[1]{\ensuremath{\mathrm{O}_{#1}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Fragility to Rewording from a Single Run:\\[2pt]
+  What the State Path of a Reasoning Model Shows}\\[10pt]
+  % Authors and order as in gordeev2026solving.
+  {\large Max Gordeev, Alexander Chesnokov, Andrey Urakov, Ivan Lyaptsev, Sergei Levashov}
+\end{center}
+
+\begin{abstract}
+\noindent
+Reasoning models often solve a problem as stated but fail on equivalent rewordings. We ask whether
+such fragility of a problem can be predicted from a single run of the model on the original
+problem, from the path of its last-layer states, so that fragility can be checked without
+expensive repeated generation of variants. On 209 mathematical problems and four open models with
+4 to 8 billion parameters, we find signal on DeepSeek. The slow variance of the path R$_8$ gives
+AUC 0.90 versus 0.71 for length and 0.92 among problems the model always solves, so it measures
+fragility rather than difficulty. Inside the zone of high R$_8$, fragile problems are separated by
+the moment of the first appearance of the answer in the reasoning (AUC 0.87). The answer moment
+transfers to Qwen (0.83) and Olmo (0.73) without fitting, whereas R$_8$ computed on the states of
+other models does not work. We also show the limits of such an analysis. With 5 to 10 fragile
+problems per model, the best of thousands of features for three models do not exceed the noise
+ceiling, the best result of the same search on permuted labels. The fragility label itself is
+noisy: automatic rewording often changes the correct answer (of 97 answers judged wrong, 71 are
+correct under another reasonable reading of the variant), and the accuracy drop is biased upward
+when answers are few, so we label fragility with a variant audit and soft labels.
+\end{abstract}
+
+\input{sections_en/00_intro}
+\input{sections_en/00_setup}
+\input{sections_en/01_protocol}
+\input{sections_en/02_labels}
+\input{sections_en/04_deepseek}
+\input{sections_en/05_transfer}
+\input{sections_en/03_power}
+\input{sections_en/00_related}
+\input{sections_en/07_limitations}
+\input{sections_en/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% --- appendix ------------------------------------------------------------------
+\clearpage
+\appendix
+\input{sections_en/A1_protocol_labels}
+\input{sections_en/A3_deepseek}
+\input{sections_en/A4_transfer}
+\input{sections_en/A2_power}
+
+\end{document}

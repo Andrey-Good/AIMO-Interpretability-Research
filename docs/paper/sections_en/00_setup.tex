@@ -1,0 +1,30 @@
+\section{Setup}\label{sec:setup}
+
+\paragraph{Problems and rewordings.}
+We take 209 original problems from MATH, AIMO2, AIME~2025 and other sets, collected in two sources
+(174 and 35 problems). The problems and the labeling rule follow the AIMO interpretability
+competition~\citep{aimointerp2026}. For each problem we generated five variants of each of five
+rewording types: typos, paraphrasing, distracting details with numbers, renaming of people and
+variables, and a change of subject domain. This gives 5225 variants, each checked by a model judge.
+We also read the worst variants of candidate fragile problems ourselves
+(Section~\ref{sec:labels}).
+
+\paragraph{Models.}
+We study four open reasoning models: DeepSeek-R1-0528-Qwen3-8B (DeepSeek below), Qwen3.5-4B (Qwen),
+Skywork-OR1-Math-7B (Skywork) and Olmo-3-7B-Think (Olmo). We sample answers with reasoning enabled
+on the original problem and on all variants (App.~\ref{app:labels}), which gives 10 to 45 thousand
+answers per model.
+
+\paragraph{Fragility.}
+Let $a_0$ be the accuracy of a model on the original problem and $a_k$ its accuracy on the variants
+of type $k$. The drop $\Delta = \max_k (a_0 - a_k)$ shows how much the model loses on the worst
+rewording type. The reference rule of the competition calls a problem robust when
+$\Delta \le 0.10$ and fragile when $\Delta \ge 0.25$. Following this rule, we build our own labels
+from our own runs (Section~\ref{sec:labels}).
+
+\paragraph{Prediction task.}
+From a single run of a model on the original problem, we predict whether the problem is fragile
+for that model. Variants and answers to them are unavailable at prediction time. We use the trace
+of last-layer states, that is, the path $x_1,\dots,x_T$ over all tokens of the prompt, the reasoning
+and the answer, together with the logits and the reasoning text. We measure quality by AUC and,
+where calibration matters, by log-loss.

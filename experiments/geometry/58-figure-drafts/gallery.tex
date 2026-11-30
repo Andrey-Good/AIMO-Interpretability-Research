@@ -1,0 +1,23 @@
+% !TEX program = xelatex
+% Draft figures (exp 58) on one page set, for deciding which go into the paper. Build: xelatex gallery.tex
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage[russian]{babel}
+\usepackage{graphicx}
+\setlength{\parindent}{0pt}
+\newcommand{\fig}[3]{{\small #2}\par\smallskip\includegraphics[width=#3\textwidth]{#1}\par\bigskip}
+\pagestyle{empty}
+\begin{document}
+{\large\bfseries Черновики рисунков}\quad{\small Все числа взяты из уже готовых результатов в репозитории, ничего не пересчитано на активациях.}
+\bigskip
+
+\fig{figA_noise_ceiling}{Шумовой потолок вместо табл.~1 (разд.~4). Те же числа, что в таблице.}{0.9}
+\fig{figB_false_fragile}{Сколько задач \emph{без} хрупкости получают метку «хрупкая» (разд.~3 или прил.~A). Точный расчёт при одной и той же точности на оригинале и вариантах, без добора.}{0.62}
+\fig{figC_overlap_matrix}{Все 24 задачи, хрупкие хотя бы у одной сети (разд.~6 или прил.~A). Видно, что 5 хрупких Qwen входят в хрупкие DeepSeek.}{0.9}
+
+\newpage
+\fig{fig1_r8_moment_v2}{Рис.~1, перерисован. Устойчивые стали заметнее исключённых, счёт по углам зоны вынесен справа. Точки те же.}{0.9}
+\fig{figC_rw_spectrum_v2}{Рис.~C, перерисован. Справа отмечен AUC самой длины, в легенде сказано, что полоса относится к сплошной линии.}{0.66}
+\fig{figD_kfold_curves}{Кривые K-fold для Olmo (прил.~B). Серая: без сигнала AUC падает с ростом обучения. Оранжевая: тоже растёт, хотя на третях шум.}{0.62}
+\end{document}

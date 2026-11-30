@@ -1,0 +1,65 @@
+\section{DeepSeek: a spectral feature and the answer moment}\label{sec:deepseek}
+
+We run our own feature search only on DeepSeek: for the other models it does not differ from the
+same search on permuted labels (Section~\ref{sec:power}). We evaluate DeepSeek features under
+\org{0.20} (16 fragile) and train models on soft labels (12 fragile).
+
+\paragraph{What did not work, contrary to expectations.}
+We expected the state path of a correct solution to head toward the answer. Instead, the
+displacement of block means plateaus by \rng{500}{1000} tokens, and the path resembles bounded
+diffusion. Features of approach to the answer state worked on shuffled paths as well as on real
+ones. The model's uncertainty about the next token, which predicts answer
+correctness~\citep{grunefeld2026tracing}, added nothing to the prediction of fragility: for
+example, length together with the frequency of the word ``wrong'' gives 0.649 versus 0.654 for
+length alone. Path shape, clusters and transitions between them, the reasoning graph and a
+contrastive direction in state space also gave no significant gain beyond length and R$_8$
+(App.~\ref{app:deepseek}, Table~\ref{tab:ds-neg}). The structure these features capture is often
+real and distinguishes the path from its surrogate, but it is the same for fragile and robust
+problems. Of five feature families fixed in advance, only the walk-memory family gave a gain over
+length. No gain here means that there is no effect of the strength of about AUC~0.85 that our
+positive control detects. With 16 fragile problems we would miss weaker effects.
+
+\paragraph{The R$_8$ feature.}
+The gain of the memory family rests on a single feature, the slow-variance ratio proposed by
+\citet{gordeev2026solving},
+\[
+  R_w = \frac{w \sum_d \operatorname{Var}_b(m_{b,d})}{\sum_d \operatorname{Var}_t(x_{t,d})},
+\]
+where $x_t$ is the state of token $t$ in the last layer (36), $m_b$ is the mean of $w$ consecutive
+tokens, and R$_8$ is the value at $w = 8$. As in \citet{gordeev2026solving}, R$_8$ gives AUC 0.897
+versus 0.708 for length ($p = 0.0005$). It coincides with the variance ratio of Lo and
+MacKinlay~\citep{lo1988stock} and does not change under the phase surrogate, so it measures the
+share of low-frequency power. What follows goes beyond that work. Among problems the model always
+solves, R$_8$ also finds the fragile ones (AUC 0.92 versus 0.62 for length), so it measures
+fragility rather than difficulty (App.~\ref{app:deepseek}).
+
+\paragraph{Risk zone and answer moment.}
+With R$_8 > 2.19$ (the \emph{risk zone}, Fig.~\ref{fig:r8-moment}) we find 14 of the 16 fragile
+problems and 31 robust ones, while outside the zone only 2 of 146 are fragile. Inside the zone,
+fragile problems are separated not by R$_8$ (AUC 0.61) but by the \emph{answer moment}, the
+position of the first occurrence of the final answer in the reasoning divided by its length
+(AUC 0.87). In false alarms the answer appears at a median of 3\% of the reasoning, in fragile
+problems at 23\%. The signal is therefore conditional: the answer moment matters only together
+with R$_8$, and on its own it ranks only 1088th among all 6587 features. The rule
+``R$_8 > 2.19$ and moment above 0.09'' is learned by depth-2 boosting, which can combine features
+(16 false alarms at 9 of 12 fragile problems caught). Models that add up the contributions of
+features, logistic regression and boosting on stumps, learn it poorly (32 and 39). We chose both
+thresholds on all problems, so the rule illustrates the relation rather than estimating it.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/en/fig1_r8_moment_en.pdf}
+  \caption{DeepSeek: R$_8$ and the answer moment under \org{0.20}; the moment axis is stretched
+  near zero. In the risk zone, 11 fragile and 6 robust problems lie above the 9\% threshold and
+  2 fragile and 25 robust below it. Six problems without an answer moment (one of them fragile)
+  are not shown.}
+  \label{fig:r8-moment}
+\end{figure}
+
+\paragraph{The final model} is depth-2 boosting on R$_8$ without math symbols and on the answer
+moment, trained on soft labels and averaged over 8 shifts of the block boundaries. Under
+\org{0.20} it gives 0.928 in LOO, \rng{0.915}{0.931} in K-fold and a balanced accuracy (BA) of 0.85
+(App.~\ref{app:transfer}, Table~\ref{tab:final}). We chose its inputs on the same 209 problems, so
+these numbers are optimistic. On prefixes of the first $K$ tokens, under a protocol recorded in
+advance, AUC grows from 0.79 at $K = 2048$ to 0.90 at $K = 12288$, but the held-out part contains
+only 4 fragile problems out of 43.

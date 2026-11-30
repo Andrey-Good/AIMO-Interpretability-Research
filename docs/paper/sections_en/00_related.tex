@@ -1,0 +1,42 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Robustness to rewording.}
+The accuracy of language models on mathematical problems drops when the numbers in a statement are
+changed or an irrelevant sentence is added~\citep{mirzadeh2024gsm}, and under other perturbations
+of GSM8K problems~\citep{li2024gsmplus}. On logic puzzles, models fine-tuned to nearly perfect
+accuracy transfer poorly to small changes of the statement, which the authors attribute to
+memorization~\citep{xie2024memorization}. Even meaning-preserving prompt formatting shifts accuracy
+by tens of points~\citep{sclar2024quantifying}. These works measure robustness from answers on many
+variants. We ask whether it can be predicted for a single problem from one run without variants.
+\citet{gordeev2026solving} studied, on the same problems, how reasoning depends on the statement
+through interventions on hidden states and introduced the R$_8$ feature. We examined R$_8$ further:
+on problems the model always solves, on other models, and together with the answer moment
+(Sections~\ref{sec:deepseek} and~\ref{sec:transfer}).
+
+\paragraph{Prediction from internal signals.}
+\citet{grunefeld2026tracing} describe each reasoning trace by an uncertainty profile, a few features
+of the shape of the uncertainty signal such as its slope and linearity, and use it to predict
+answer correctness on GSM8K and ProntoQA. The baseline of the competition from which our problems
+come builds on this idea~\citep{aimointerp2026}. \citet{zhang2025reasoning} train probes on hidden
+states that verify intermediate answers and allow reasoning to stop earlier. In our data, logit
+features, entropy included, added nothing to the prediction of fragility beyond length and R$_8$
+(Section~\ref{sec:deepseek}). Correctness and fragility are different properties, and this result
+does not contradict those works.
+
+\paragraph{Geometry of the state path.}
+\citet{sarfati2024lines} describe the path of a token across layers as drift with noise governed by
+a few parameters. We look at the path across tokens in the last layer. \citet{masoomi2026geometric}
+relate the effective dimension of such a path to problem difficulty, and \citet{pham2026mind}
+apply recurrence quantification analysis to it and find repetition and stalling that response
+length does not reveal. \citet{gjolbye2026reasoning} show that many path statistics depend
+mechanically on generation length and mislead without a correction for it. We likewise evaluate
+every feature by its gain over length. We compare the bounded-diffusion path with a random
+walk~\citep{antognini2018pca}, and the slow variance with the variance ratio of
+\citet{lo1988stock} known from econometrics.
+
+\paragraph{Small samples.}
+When features are selected on the same data on which the model is evaluated, the estimate is biased
+upward, and selection must be repeated inside every validation
+step~\citep{ambroise2002selection,cawley2010overfitting}. With weak signal and few positive
+examples, LOO gives values below 0.5 even without a reversed
+relation~\citep{parker2007stratification}. Both effects shape our protocol.

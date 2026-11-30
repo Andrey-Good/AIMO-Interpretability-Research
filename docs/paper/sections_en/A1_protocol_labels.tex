@@ -1,0 +1,116 @@
+\section{Protocol and labels}\label{app:protocol}
+
+\paragraph{State preparation.}
+We z-normalize state coordinates, drop tokens with abnormally large norm (massive
+activations)~\citep{sun2024massive}, and project randomly to 256 dimensions. Dropping such tokens is
+necessary. In DeepSeek after layer~18 the norm of such a token reaches 13\,177 against a median of
+78, and without dropping them \rng{2}{4}~tokens set the entire geometry of the cloud (participation
+ratio~6 instead of ${\approx}\,90$). A run trace includes the prompt, the reasoning and the answer.
+We checked other layers and the path of a token across layers separately.
+
+\paragraph{Protocol rules.}
+The metrics are AUC, log-loss (LL) and balanced accuracy (BA). We compute K-fold for
+$K \in \{2, 3, 5, 10\}$ and report $\Delta$LL with a confidence interval. Answer length alone gives
+AUC \rng{0.62}{0.70}, so we evaluate a feature by its gain over length. ``Normalized'' fixed-width
+features keep length: ridge regression recovers length from them with $R^2$ \rng{0.97}{0.98}. Paths
+in the smaller source (35~problems) differ: the mean squared displacement at lag~128 separates the
+sources with AUC~0.89. The source is also linked to the labels: for Skywork, 6 of 13 problems of the
+smaller source are fragile versus 4 of 148. We therefore build nulls by permuting labels within a
+source. We measure the contribution of a feature by log-loss, because on a shuffled control the AUC
+of boosting with any third feature reaches~0.88. Trace surrogates keep the point cloud of a trace
+but shuffle the token order or, for the phase surrogate~\citep{theiler1992surrogate}, the phases of
+every coordinate while keeping its power spectrum. A feature that does not change under the phase
+surrogate is determined by the spectrum.
+
+\paragraph{LOO correction.}
+In LOO each fragile problem is predicted by a model trained on one fragile problem fewer, so its
+logit is systematically lowered, and the AUC of our models ``as is'' is lower by \rng{0.01}{0.05}.
+To remove this shift, after training in each step we center the logits and divide them by their
+standard deviation. We compute the mean and deviation from the model scores on all labeled problems,
+the held-out one included, but without their labels. The Olmo and Skywork models bring their terms
+to a common scale in the same way. We recomputed LOO with these statistics taken only from the
+training problems of the step, both overall and within terms. The AUC of the final DeepSeek, Qwen
+and Olmo models did not change up to the fourth digit (0.928, 0.946, 0.908), and for Skywork it rose
+from 0.7945 to 0.7961.
+
+\paragraph{Duplicate problems.}
+The 209 problems include 4 duplicates across sources and 7 groups of duplicates within a source. We
+never split them and merge them into 11 blocks (23 problems).
+
+\subsection{Labels}\label{app:labels}
+
+\paragraph{Answer collection.}
+The original problems come from MATH, AIMO2, AIME~2025 and other sets. For the 209 original
+problems we generated, in the style of the reference set, five variants of each of five rewording
+types (5225 variants, all checked by a model judge). Answers were sampled in vLLM with $T = 1.0$,
+top-$p$~0.95 and top-$k$~40 with reasoning enabled. In the first step a problem received 4 answers
+on the original and 5 on each type. When the label remained uncertain we collected more answers, and
+such problems have 16 to 32 answers on the original and 10 to 30 per type. In total each model
+produced 10 to 45~thousand answers.
+
+\paragraph{Labelings.}
+The hard labeling \org{t} follows the reference rule but is built from our runs, with thresholds
+$t \in \{0.10, 0.20, 0.30\}$. The main labeling is \org{0.20}. In the soft labeling the accuracy of
+each type is shrunk toward the accuracy of the original by a beta prior whose strength is fitted by
+marginal likelihood. From the posterior we compute the probabilities $P_{\text{rob}}$ that
+\texttt{max\_drop} is at most 0.10 and $P_{\text{frag}}$ that it is at least 0.25 (the reference
+thresholds), and the soft label equals $P_{\text{rob}} / (P_{\text{rob}} + P_{\text{frag}})$.
+
+\paragraph{Checking answers on variants.}
+A rewording can change the correct answer, so we read the variants of the worst type for all 28
+candidate fragile problems, and an independent critic checked the verdicts. An answer counts if it
+is correct under any reasonable reading of the variant. Of 97 answers wrong with respect to the
+original problem, 71 turned out to be correct under another reading, and we excluded 10 variants.
+Two problems are fragile for no model: their domain-change variants admit two answers.
+
+\begin{table}[h]
+  \centering
+  \caption{Number of problems in the labelings (out of 209). In \org{t} robust problems do not
+  depend on the threshold: they are problems without a single error.}
+  \label{tab:labels}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{fragile in \org{t}} & soft labeling \\
+    \cmidrule(lr){3-5}
+    model & robust in \org{t} & $t = 0.10$ & $t = 0.20$ & $t = 0.30$
+         & rob.\,/\,frag.\,/\,borderline \\
+    \midrule
+    DeepSeek & 156 & 30 & 16 & 8 & 181\,/\,12\,/\,16 \\
+    Qwen     & 174 & 16 & \phantom{0}5 & 3 & 197\,/\,\phantom{0}4\,/\,\phantom{0}8 \\
+    Skywork  & 151 & 27 & 10 & 2 & 185\,/\,\phantom{0}3\,/\,21 \\
+    Olmo     & 120 & 43 & \phantom{0}8 & 3 & 189\,/\,\phantom{0}5\,/\,15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The label as a measurement.}
+Under the soft model, for problems labeled fragile the posterior probability that the true drop is
+below the threshold averages \rng{0.25}{0.59} at $t = 0.10$ and \rng{0.49}{0.63} at $t = 0.30$,
+whereas for robust problems it is \rng{0.88}{0.89} and \rng{0.99}{1.00}. Moreover,
+\texttt{max\_drop} is a maximum over five noisy accuracy differences, so with few answers it is
+biased upward. This matters most for the original: a problem fragile with two answers on the
+original became robust with twelve.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/en/figB_overlap_matrix_en.pdf}
+  \caption{\org{0.20} labels of the four models on the 24 problems fragile for at least one
+  model. Problems are ordered by the number of models for which they are fragile.}
+  \label{fig:overlap}
+\end{figure}
+
+\paragraph{Overlap and answer format.}
+The fragile problems of different models overlap strongly (odds ratios for pairs of models
+\rng{66}{303}), and transfer in Section~\ref{sec:transfer} relies on this. But of 209 problems only
+24 are fragile for at least one model, 9 for two or more, and only 2 for all four (Fig.~\ref{fig:overlap}), so pooling the
+models adds almost no positive examples. All five fragile Qwen problems are also fragile for
+DeepSeek. For Olmo the AUC profiles over 2750 features for the comparisons ``excluded versus robust''
+and ``fragile versus robust'' do not correlate ($r = -0.04$). Excluded problems with a small drop
+resemble hard problems rather than ``half-fragile'' ones, so they must not be added to the fragile
+class. For a new problem the overlap does not yet give a predictor, because the outcomes of other
+models on it are unknown. Fragile problems are often not hard: 6 of the 8 fragile Olmo problems come
+from MATH, and five of the eight concern decimals or money. However, the hypothesis that answer
+format is the cause was not confirmed. The other seven problems with decimal numbers are not fragile
+for any other model, and decimal-number features give AUC 0.49 on the fragile problems of the other
+models.

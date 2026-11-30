@@ -1,0 +1,24 @@
+\section{Transfer to other models}\label{sec:transfer}
+
+For Qwen, Olmo and Skywork our own feature search does not differ from the same search on permuted
+labels (Section~\ref{sec:power}). But the fragile problems of different models overlap strongly
+(odds ratio \rng{66}{303}), so for these models we build models from a few features named in
+advance and from the models of other networks (App.~\ref{app:transfer}).
+
+\paragraph{What transfers without fitting.}
+DeepSeek's own R$_8$ predicts the fragility of other models (Qwen 0.92, Olmo 0.74, Skywork 0.80),
+so it reflects a property of the problem. But R$_8$ computed on the states of these models does
+not work (Section~\ref{sec:power}). The answer moment transfers better. The labels of other models
+played no part in finding it, and without fitting it gives 0.83 for Qwen ($p = 0.018$) and 0.73 for
+Olmo ($p = 0.029$), and a non-significant 0.68 for Skywork ($p = 0.10$).
+
+\paragraph{Models of other networks.}
+The fragility of Skywork is partly predicted by the models of other networks. The sum of the
+$z$-scores of the DeepSeek, Qwen and Olmo models, applied to Skywork states and using no Skywork
+labels, gives LOO 0.79 under \org{0.20} and 0.83 under \org{0.10}, and \rng{0.78}{0.79} in K-fold
+under \org{0.20}. Under \org{0.10} it beats a logistic regression on path features trained on the
+labels of the three other models by 0.118 (90\% interval [$+0.021$;~$+0.216$]) and in all 20 K-fold
+splits. On problems fragile only for Skywork, the Olmo part gives 0.82 under \org{0.10}, so the
+effect is not limited to problems fragile for all models. However, we chose the composition of the
+sum earlier on all problems, and the 10 best models of other networks chosen inside each validation
+step give only \rng{0.44}{0.76} (App.~\ref{app:transfer}).

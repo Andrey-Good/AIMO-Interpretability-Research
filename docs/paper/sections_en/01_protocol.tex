@@ -1,0 +1,15 @@
+\section{Protocol and labels}\label{sec:protocol}
+
+\paragraph{Protocol.}
+We predict fragility from the last-layer residual stream, viewed as a path over tokens
+$x_1,\dots,x_T$ (Section~\ref{sec:setup}). We z-normalize the coordinates, drop tokens with
+abnormally large norm~\citep{sun2024massive}, and project randomly to 256 dimensions
+(App.~\ref{app:protocol}). With \rng{5}{16} fragile problems per model, noise is easily mistaken
+for signal. We therefore measure the gain over answer length, build nulls by permuting labels
+within a source, choose everything, feature selection included, inside the training part, and
+compare against a null of the whole pipeline~\citep{ambroise2002selection,cawley2010overfitting}.
+We evaluate models with LOO, with K-fold ($K$ from 2 to 10), and on 200 splits into two thirds for
+training and one third for testing (\emph{thirds}), and we measure the contribution of a feature by
+the decrease in log-loss ($\Delta$LL). Trace surrogates keep the point cloud of a trace but shuffle
+the token order or, for the phase surrogate~\citep{theiler1992surrogate}, the phases of every
+coordinate while keeping its power spectrum.

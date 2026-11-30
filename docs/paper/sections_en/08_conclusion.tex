@@ -1,0 +1,19 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We tested whether the fragility of a mathematical problem to rewording is visible in a single run of
+a reasoning model. On DeepSeek there is signal, and it is carried by the dynamics of the state
+path. The slow variance R$_8$ separates fragile problems even among those the model always solves,
+and inside the zone of high R$_8$ the fragile problems differ in that the final answer appears later
+in the reasoning. The features work as a pair, while familiar candidates such as uncertainty in the
+logits and a path heading toward the answer added nothing. The answer moment transfers to Qwen and
+Olmo without fitting, whereas R$_8$ computed on the states of other models does not work.
+
+This analysis has limits. With 5 to 10 fragile problems per model, a search over thousands of
+state-path features does not differ, for three of the four models, from the same search on
+permuted labels, and the fragility labels themselves turned out to be a noisy measurement. We
+therefore recommend judging such work by the noise ceiling and a positive control rather than by
+the best feature found.
+
+Checking the fragility of problems without repeated generation of variants requires data with
+more fragile examples and labels with smaller error. Understanding whether fragility is causally
+linked to an early answer requires interventions in the model's states.

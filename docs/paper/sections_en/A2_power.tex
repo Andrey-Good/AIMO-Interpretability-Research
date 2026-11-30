@@ -1,0 +1,77 @@
+\section{Power}\label{app:power}
+
+\paragraph{Positive control.}
+To learn how strong a feature our pipeline can find, we added to the DeepSeek features an artificial
+feature (label plus noise) together with 19 noise columns and ran the same selection with evaluation
+inside folds. The control was run early in the work, on the first 197 problems (13 fragile for
+DeepSeek) and with an early pipeline; we did not repeat it for later search pipelines. The pipeline
+did not find a feature of strength AUC~0.70: the model with it gave 0.60, and log-loss even grew
+($\Delta$LL $+0.014$). A feature of strength 0.87 was found (AUC 0.78, $\Delta$LL $-0.022$
+[$-0.043$;~$-0.003$]), and a feature of strength 1.00 gave 0.98.
+
+\paragraph{Noise ceiling.}
+Of the 30 features best on 2/3 of the problems, as many hold on the held-out third as on noise
+(Fig.~\ref{fig:power} and Table~\ref{tab:power}). We computed nested LOO in that table for three selection pipelines, each on
+the labels of its own model. The smallest possible $p$ there is 0.05 with 20 permutations and 0.01
+with 100.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Numbers for Fig.~\ref{fig:power}. Own search against the noise ceiling under \org{0.20}.
+  We choose the sign of a single feature on 2/3 of the problems, compute AUC on the remaining third
+  and average over 200 splits. Noise is the median of the best result under label permutations
+  within a source. ``Of top 30'' is how many of the 30 features best on 2/3 keep AUC of at least
+  0.60 on the third.}
+  \label{tab:power}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{best single feature} & of top 30 \\
+    \cmidrule(lr){3-4}
+    model (fragile) & nested LOO & data & noise & data\,/\,noise ($p$) \\
+    \midrule
+    Qwen (5)                  & \rng{0.21}{0.24} & 0.957 & 0.951 & 11.1\,/\,11.9 (0.57) \\
+    Olmo (8)                  & \rng{0.36}{0.50} & 0.892 & 0.886 & 10.1\,/\,\phantom{0}9.6 (0.48) \\
+    Skywork (10)              & \rng{0.40}{0.57} & 0.930 & 0.917 & 15.1\,/\,11.1 (0.06) \\
+    DeepSeek (16)             & \rng{0.72}{0.81} & 0.917 & 0.818 & 20.6\,/\,\phantom{0}7.6 (0.05) \\
+    Skywork, \org{0.10} (27)  & ---              & 0.851 & 0.763 & 21.4\,/\,\phantom{0}6.6 (0.01) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The same holds for whole models: the best of 42 search pipelines on permuted labels gives
+a median LOO of \rng{0.75}{0.81}. Nested LOO of the same three pipelines gives \rng{0.72}{0.81} for
+DeepSeek. Nested LOO values below 0.5 for other models do not mean a reversed signal. With few
+fragile problems, the held-out problem shifts the mean of its class in the training part noticeably,
+and a model without signal tends to assign it to the other class~\citep{parker2007stratification}.
+
+\paragraph{Threshold on the number of fragile problems.}
+Signal above the ceiling appeared only for DeepSeek with 16 fragile problems and for Skywork under
+\org{0.10} with 27. But \org{0.10} also marks weaker fragility, and Olmo has 43 fragile problems under
+\org{0.10} and no signal, so we cannot state the threshold more precisely. For models other than
+DeepSeek we transfer models or build them from a few features named in advance. For DeepSeek,
+257 features give a gain of at least 30~points of AUC over 0.5 on the third versus 2.5 on noise, and
+the best single feature (0.917) is clearly above the ceiling (0.818). For Skywork, features selected
+on 2/3 of the problems with a gain of 20 to 30~points keep 13 to 17~points on the held-out third
+under \org{0.10}, and $-0.8$ to $+0.7$~points under \org{0.20}. Olmo has 43 fragile problems under
+\org{0.10}, but 23 of the 35 added problems have a drop of exactly 0.10 (for example, 27 correct
+answers of 30 with an error-free original), and pipelines trained on these labels give
+\rng{0.45}{0.55} on thirds of the main labeling.
+
+\paragraph{Evaluation traps.}
+With few fragile problems, several familiar estimates mislead. If feature selection is stable, LOO
+hardly differs from the estimate on training data. With selection under \org{0.10} for Olmo, the same
+triple of features was chosen in 122 of 128 LOO steps, and LOO 0.806 is close to the AUC on all
+problems (0.820). On thirds the same procedure gives 0.546 and is indistinguishable from noise
+($p = 0.075$). We therefore check every LOO result on thirds and in K-fold. The shape of the K-fold
+curve is informative too. If the weights of the same triple are fitted under \org{0.20}, AUC falls as
+the training part grows: at $K = 2, 3, 5, 10$ it is 0.552, 0.459, 0.364 and 0.280, and 0.323 in LOO.
+This is the bias of a model without signal described above. The transfer model L for Olmo
+(App.~\ref{app:transfer}) shows the opposite curve: AUC rises from 0.678 to 0.807. But a rising
+curve does not prove a signal: if the weights of the same triple are fitted
+under \org{0.10}, AUC rises too, from 0.487 at $K = 2$ to 0.664 at $K = 10$, although on thirds this
+procedure is indistinguishable from noise. Finally,
+a large search also hides real effects. When we tested 3641 features paired with DeepSeek's main
+feature R$_8$ (Section~\ref{sec:deepseek}), the best permuted feature improved log-loss by a median of
+0.0225 and our best one by 0.0223, so no feature beat noise. The answer moment, later confirmed on
+Olmo and Qwen, received $p = 1.0$ in that search.

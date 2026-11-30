@@ -1,0 +1,165 @@
+\section{Transfer}\label{app:transfer}
+
+\paragraph{What transfers and what does not.}
+The AUC of a single feature in Section~\ref{sec:transfer} and here is computed over pairs of problems
+from the same source, and $p$ by permuting labels within a source. For Qwen, R$_8$ is not significant
+without symbols, in full dimension, or on the reasoning alone. Its dependence on scale looks reversed
+(Fig.~\ref{fig:spectrum}): as $w$ grows from 4 to 64, the AUC for Qwen rises from 0.33 to 0.59, while
+for DeepSeek, under the same measure, it falls from 0.88 to 0.74. But the Qwen picture is largely
+created by reasoning length. As the window grows, $R_w$ follows length more and more (for Qwen
+$\rho = 0.79$ at $w = 256$, where AUC is 0.88), and length itself predicts Qwen's fragility (AUC
+0.75). Without the contribution of length, Qwen's AUC stays inside the noise band at all windows from
+4 to 512 (0.45 to 0.78). For DeepSeek it is above noise at all windows and strongest at short ones
+(0.87 at $w = 4$ and 8, 0.69 at $w = 512$).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/en/figC_rw_spectrum_en.pdf}
+  \caption{AUC of $R_w$ under \org{0.20} over pairs of problems from the same source as a function
+  of the window $w$; R$_8$ corresponds to $w = 8$. Solid lines show AUC without the contribution of
+  length (the rank of $R_w$ minus its linear relation to the rank of length), dashed lines show AUC as
+  is. The ``chance level'' band contains 95\% of the AUC values of the solid line under 5000 random
+  label permutations within a source. The Qwen band is wider because Qwen has 5 fragile problems.
+  For comparison, the AUC of reasoning length alone as a feature is given above the plot.}
+  \label{fig:spectrum}
+\end{figure}
+
+For Skywork R$_8$ does not work, although its path is organized as in DeepSeek. Since DeepSeek's own
+R$_8$ predicts the fragility of other models, it reflects a property of the problem, but in other
+models this property shows up in the states differently. Even the relation of R$_8$ to length
+changes sign: $\rho = +0.54$ for DeepSeek and $-0.39$ for Qwen. Behavioral features transfer better
+than spectral ones. The correlation of a problem's value across models is 0.10 for R$_8$, 0.67 for
+the answer moment, and 0.75 for length. The longest repetition (RQA) gives 0.80 for Qwen and 0.25 for
+Skywork. Logit entropy is lower for fragile Qwen problems (0.29) and higher, though not
+significantly, for fragile Olmo problems (0.65). In a pooled analysis of Qwen, Skywork and Olmo on
+soft labels (fragile and borderline versus robust), two features survived correction for the search
+over 2439 features, both with $p = 0.025$: the number of clusters and the share of the first slow
+axis, which is smaller for fragile problems. If only fragile problems are compared with robust ones,
+a different feature comes first and none survives the correction, so this result too is unstable.
+
+\paragraph{Qwen.}
+Two families survive correction for the search over 2702 features, both with $p = 0.031$. The first
+is path memory, the mean squared displacement at lags \rng{128}{2048}; the second is the number of
+new places the path visits, minus the surrogate. The smaller the path memory and the fewer new
+places the path visits, the more fragile the problem. With so few fragile problems, trees lose to
+logistic regression. In cross-validation the answer moment alone gives 0.71, and inside boosting
+0.47. The logistic regression weights ($-0.87$, $+0.73$ and $+0.83$ for displacement, moment and
+number of clusters) were fitted under \org{0.20}. Trained on half of the problems, the model gives
+0.90 on the other half under soft labels, 0.95 under \org{0.10} and 0.94 under \org{0.20}, so the
+training labels hardly affect the ranking. A repeated full search does worse: 0.80 in LOO and 0.73
+on thirds, and the best pipeline of the grid is below its null ($p = 0.62$).
+
+\paragraph{Olmo: features.}
+Feature P (new places) counts how many distinct places the path visits, minus the surrogate, and the
+fewer places, the more fragile the problem. Feature C (turn coherence) measures how consistently the
+path turns in one direction, and F (distant repetitions) counts returns to almost the same state
+after many sentences, minus the surrogate. Rebuilding the model from scratch (about 6700 features,
+nested selection, a null of the whole pipeline, and a replacement rule recorded before computing)
+found no better model.
+
+\paragraph{Olmo: whose labels to train L on.}
+A logistic regression L on 50 path features, trained on the labels of DeepSeek, Qwen and Skywork,
+gives LOO 0.72 on Olmo ($p = 0.032$) but only 0.63 on thirds ($p = 0.07$).
+The features of L are places and clusters at 8, 32 and 256 tokens, repetitions over sentences, and
+path memory. In the final model L is trained on \org{0.10} of the three other models. Selecting
+features by Olmo's own labels is useless: 10, 20 or 50 features selected by them give noise level
+(Table~\ref{tab:olmo-dose}). For the weights the conclusion is ambiguous. Adding Olmo rows with weight
+1 or 3 to the three models raises LOO from 0.72 to 0.76 and AUC on thirds from 0.63 to 0.73. Weights
+fitted on Olmo alone on the same 50 features give \rng{0.71}{0.72} on thirds but only
+\rng{0.62}{0.64} in LOO. Fewer than three other models give a weaker L: pairs no higher than 0.58,
+a single model no higher than 0.57. With 8 fragile problems, differences of this size rest on one or
+two problems, so we cannot choose between weights from other models and weights from Olmo.
+
+\begin{table}[h]
+  \centering
+  \caption{Olmo: whose labels to train the features and weights of the logistic regression L on.
+  Evaluation on 128 Olmo problems (8 fragile).}
+  \label{tab:olmo-dose}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    features and weights trained on & LOO & thirds \\
+    \midrule
+    DeepSeek, Qwen and Skywork, no Olmo labels (L) & 0.72 & 0.63 \\
+    three models plus Olmo rows with weight 1\,/\,3\,/\,10 & 0.76\,/\,0.76\,/\,0.73 & 0.73\,/\,0.73\,/\,0.72 \\
+    same 50 features, weights from Olmo only & \rng{0.62}{0.64} & \rng{0.71}{0.72} \\
+    10, 20 or 50 features selected by Olmo & \rng{0.32}{0.60} & \rng{0.50}{0.60} \\
+    a pair of other models & \rng{0.49}{0.58} & \rng{0.52}{0.60} \\
+    a single other model & \rng{0.46}{0.57} & \rng{0.49}{0.52} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Olmo: a property of the problem or of the model.}
+L reads the labels of each model from other models' states no worse than from its own. The
+difference ``own minus other'' averaged over the four models is $-0.10$ [$-0.19$;~$+0.03$], and
+without the three fragile Olmo problems that are fragile for at least two other models it is $-0.18$
+[$-0.33$;~$-0.01$]. The partial correlation of L with Olmo's fragility given the fragility of the
+other models is 0.01 [$-0.14$;~$+0.16$], so we could not show that L sees a property of the problem
+rather than of the model. DeepSeek behaves differently. L from the three other models gives 0.67 in
+LOO for it, and adding L to the DeepSeek model hurts more the larger its weight: at weights 0,
+$\tfrac12$ and 1, LOO is 0.928, 0.906 and 0.876. DeepSeek has twice as many fragile problems of its
+own as Olmo, which is probably why other models' labels do not help it.
+
+\paragraph{Olmo: sensitivity.}
+Without the three fragile Olmo problems that are fragile for at least two other models, L drops to
+0.51. This is below the median over 56 random triples of fragile problems (0.67) but not exceptional:
+29\% of triples give less, and the spread over triples is 0.25 to 0.85. Without the same three
+problems the final model gives 0.93, but its parts P, C and F were selected on the same problems, so
+this is not an independent check.
+
+\paragraph{Skywork.}
+Skywork's own features turned out to be noise or overfitting (Section~\ref{sec:power}), so its model
+is assembled from other models. S$_3$ sums the $z$-scores of three other models applied to Skywork
+features and gives LOO 0.794 under \org{0.20} and 0.834 under \org{0.10}. The DeepSeek model in S$_3$
+is built on symbol-free R$_8$ and the moment. Separately, the Olmo part gives LOO 0.762 under
+\org{0.20} and 0.750 under \org{0.10}, the Qwen model 0.642 and 0.714, and the DeepSeek model 0.422
+and 0.573. The DeepSeek model is weak alone but adds 0.05 and 0.09 to the Olmo part. On problems
+fragile only for Skywork, the Olmo part gives 0.82 under \org{0.10} (under \org{0.20} there are two
+such problems), so the effect is not limited to shared problems. Fitted weights are worse than equal
+ones. A stack on the outputs of other models is worse than S$_3$ in \rng{17}{19} of 20 splits, a
+single regression on all 15 inputs loses \rng{0.06}{0.12}, and S$_3$ beats the 10 best other-model
+models selected inside the step in all 56 splits. The model L for Skywork is built on 50 features with
+weights from \org{0.20} of the three other models. Under \org{0.10} S$_3$ beats it in LOO by 0.118
+[$+0.021$;~$+0.216$] (90\% interval) and in all 20 K-fold splits. Under \org{0.20} the difference is
+not established: $+0.078$ [$-0.028$;~$+0.181$], and in K-fold S$_3$ is better in only 12 and 8 of
+20 splits.
+
+\paragraph{Decision threshold.}
+The rule ``probability above the share of fragile problems in training'' is better than flagging a
+fixed share of problems (BA \rng{0.68}{0.80}) or taking the threshold best on training problems
+(0.78). We computed BA in K-fold at $K = 2, 3, 5$. With a different share of fragile problems in the
+test set, the threshold must be recomputed.
+
+\paragraph{Assembled models.}
+For Qwen, Olmo and Skywork we assembled models from the features of Section~\ref{sec:transfer} and
+from models of other networks (Table~\ref{tab:final}). We chose their inputs and weights on the same
+209 problems, so these are the best models available to us, not independently confirmed results.
+The Qwen model (5 fragile) gives 0.942 on thirds, but the same model gives up to 0.94 on noise. The
+Olmo model (8 fragile) adds, with unfitted weights, L and three path features of Olmo itself: new
+places P, turn coherence C and distant repetitions F. The Skywork model (10 fragile) S$_3$ sums the
+$z$-scores of the DeepSeek and Qwen models and of the Olmo part $P + \tfrac12 C + \tfrac12 F$, and the
+Skywork labels set only the decision threshold. Part of the strength of S$_3$ came from an earlier
+selection of components on all problems, and the 10 best other-model models selected inside the step
+give only \rng{0.44}{0.76}. A model answers ``fragile'' when the calibrated probability exceeds the
+share of fragile problems in training (BA values are given in Table~\ref{tab:final}).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Assembled models under \org{0.20}. LOO on normalized logits (App.~\ref{app:protocol}),
+  K-fold by duplicate blocks with AUC over pairs of problems from the same source inside the test
+  part, averaged over splits ($K = 2, 3, 5$ for Skywork). BA for Skywork was computed on training
+  problems and is optimistic.}
+  \label{tab:final}
+  \small
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    model & inputs & LOO & K-fold, $K = 2$--$10$ & BA \\
+    \midrule
+    DeepSeek & boosting on [R$_8$ without symbols, moment] & 0.928 & \rng{0.915}{0.931} & 0.85 \\
+    Qwen     & logistic regression [memory, moment, clusters] & 0.946 & \rng{0.928}{0.949} & 0.83 \\
+    Olmo     & $z(P) + \tfrac12 z(C) + \tfrac12 z(F) + z(L)$ & 0.908 & \rng{0.863}{0.903} & 0.83 \\
+    Skywork  & S$_3$, no Skywork labels & 0.794 & \rng{0.784}{0.792} & 0.76 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

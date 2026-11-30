@@ -1,0 +1,184 @@
+\section{DeepSeek}\label{app:deepseek}
+
+\paragraph{The object is not random.}
+We expected the state path of a correct solution to head toward the answer. Instead, the
+displacement of block means plateaus by \rng{500}{1000} tokens, and the path resembles bounded
+diffusion. The slow-variance ratio $R_w$ equals 1 on shuffled token order, while on several check
+traces it is \rng{1.6}{1.9} at $w = 4$ and \rng{10}{16} at $w = 256$. Token order therefore matters.
+Distant parts of the reasoning differ as much as two random blocks of the same answer, so the path is
+better described as bounded diffusion with a memory of hundreds to thousands of tokens. Projected
+onto its principal axes, a random walk looks like a smooth arc, and the first component carries
+${\approx}\,6/\pi^2 \approx 0.61$ of the variance~\citep{antognini2018pca}.
+
+\paragraph{What did not work.}
+Five feature families fixed in advance (about 550 numbers per problem) are the memory and range of
+the walk, the shape of the cloud, recurrence (RQA), approach to the answer state, and the path of a
+token across layers. Only the walk-memory family gave a significant gain over length ($\Delta$LL
+$-0.016$ [$-0.033$;~$-0.0003$]), and it rests on the single feature R$_8$. RQA and approach to the
+answer worked on shuffled paths as well as on real ones. A neural network on the set of states
+(DeepSets) learned an injected signal but on real labels was worse than length alone. The remaining
+hypothesis classes are listed in Table~\ref{tab:ds-neg}, and none gave a significant gain beyond
+length and R$_8$. The structure these features capture is often real. The path returns to previously
+visited clusters 4 times more often than a walk with the same rhythm, and the shape of the real path
+differs from the surrogate. But it is the same for fragile and robust problems.
+
+\begin{table}[h]
+  \centering
+  \caption{Hypothesis classes that gave no significant gain beyond length and R$_8$ on DeepSeek.
+  $\Delta$LL is the change in log-loss when the feature is added; negative means improvement.}
+  \label{tab:ds-neg}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+    \toprule
+    hypothesis class & what we tested & result \\
+    \midrule
+    Next-token uncertainty
+      & entropy and leader margin on answer digits, hesitation words, forks, GRU on top-20 logits
+      & length and frequency of ``wrong'' together: 0.649 versus 0.654 for length alone, $\Delta$LL
+        $+0.001$ [$-0.005$;~$+0.008$]; GRU \rng{0.45}{0.53} \\
+    Path shape
+      & straightness, dimension, turns, path signature, averaging over sentences
+      & path signature: $\Delta$LL $+0.005$ [$-0.007$;~$+0.018$]; R over sentences and paragraphs up
+        to 0.87, but random boundaries of the same sizes give as much (0.86) \\
+    Clusters and transitions
+      & dwell points, HDBSCAN, Gaussian mixtures, transitions between clusters, reasoning graph
+      & 1300 cluster and transition features at null level, $p = 0.64$; the graph (113 features)
+        beats all 10 permutations ($p = 0.09$), but $\Delta$LL $-0.011$ [$-0.025$;~$+0.002$] \\
+    One direction in the full space
+      & contrastive direction ``fragile versus false alarms'', layers 18, 27, 36
+      & \rng{0.24}{0.61}; on the final \texttt{\textbackslash boxed} \rng{0.74}{0.76}, $p = 0.11$
+        after correction for 45 variants \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{R$_8$: where the signal lives.}
+If the states of neighboring tokens are independent, $R_w \approx 1$. We obtained $p = 0.0005$ for
+R$_8$ by permuting labels within quintiles of length and source, and it survives correction for the
+search over five families. Within the two sources R$_8$ gives 0.87 and 0.97. The signal does not
+reduce to obvious mediators: after regressing out length, entropy, the share of digits and hesitation
+words, 0.854 remains. A model on length and R$_8$ (boosting on stumps) on soft labels improves
+log-loss over length alone: $\Delta$LL $-0.035$ [$-0.060$;~$-0.014$]. On the reasoning alone up to
+\texttt{</think>}, R$_8$ gives 0.898. The signal belongs to the last layer: on layers 27, 18 and 9
+AUC is 0.71, 0.71 and 0.55. It accumulates over the whole trace. Inside windows of 256 tokens the
+signal is weak (median over windows 0.62), the first and last 2048 tokens give 0.76 and 0.77, and
+the whole answer gives 0.90.
+
+\paragraph{Spectrum.}
+The Lo--MacKinlay variance ratio is \mbox{$R_w \approx 1 + 2\sum_{k<w}(1 - k/w)\,\rho(k)$}, where
+$\rho(k)$ is the autocorrelation at lag~$k$. R$_8$ correlates with this ratio at 0.997 and does not
+change under the phase surrogate of a check trace (2.162 and 2.161), so it measures the share of
+low-frequency power. Fragility is visible in the autocorrelation at all lags from 1 to 64 (AUC
+\rng{0.77}{0.87}), most strongly at lags 2, 3 and 8 ($\rho(2)$ 0.87, $\rho(3)$ 0.85, $\rho(8)$ 0.87).
+We interpret this as the state of fragile problems persisting more strongly over a few tokens, but we
+did not test this separately. The AUC of $R_w$ peaks at $w = 12$ (0.90) and falls to 0.83 as $w$
+grows to 64, while the correlation with length grows from 0.43 at $w = 4$ to 0.78 at $w = 64$, so at
+large scales $R_w$ carries more and more length. The slowest axes of the layer carry no signal. Along
+the slowest axis, which separates reasoning words from formulas, R$_8$ gives 0.46, and without the
+10 slowest axes 0.88. Nor does R$_8$ reduce to the alternation of token types. Token type explains
+about 7\% of the variation of states, after subtracting type means R$_8$ gives 0.86, and R$_8$ of the
+type sequence itself gives 0.70.
+
+\paragraph{Fragility, not difficulty.}
+R$_8$ predicts an error in the run itself worse than length (0.72 versus 0.80), and difficulty, that
+is, base accuracy below 1, also worse (0.82 versus 0.92). R$_8$ predicts fragility under \org{0.20}
+better than length (0.90 versus 0.71), including among problems answered correctly in this run (0.90
+versus 0.69). Among the 178 problems the model always solves, R$_8$ separates the 5 problems whose
+worst-type accuracy is below 0.75 with AUC 0.92 versus 0.62 for length. After removing base accuracy
+and length, R$_8$ keeps AUC 0.77, while the correctness of a single run does not predict fragility at
+all (0.52). False alarms are not explained by difficulty or label noise either. Among the 39 false
+alarms of the model on length and R$_8$, only 2 are problems the model never solves. If we drop
+problems with increasingly uncertain labels, 12, 4, 3 and 2 fragile problems remain, and 39, 35, 33
+and 30 false alarms. Almost all fragile problems are uncertain, while false alarms are confidently
+robust problems.
+
+\paragraph{Risk zone and answer moment.}
+We rounded the 2.19 threshold from the boundaries set by simple models on R$_8$ (2.155 to 2.21).
+Besides 14 fragile and 31 robust problems, the risk zone contains 18 excluded ones. The threshold and
+these counts were obtained on all problems. The final answer is taken from the last
+\texttt{\textbackslash boxed\{\}}, and the moment is counted in characters. The moment is nearly
+unrelated to R$_8$ ($\rho = 0.06$). In false alarms an early answer is followed by a long
+verification. The moment's AUC of 0.87 in the risk zone was obtained on 45 problems with a hard
+label, and on soft labels the moment gives 0.78 there. The median moment of excluded problems is
+45\%. The effect is not explained by the number of answer digits. Permuting within groups with the
+same number of answer digits gives $p = 0.017$ over all problems and $p = 0.0002$ in the risk zone.
+Any occurrence counts, including one in a restatement of the problem, so we separately checked the 32
+problems whose answer already appears in the statement. None of them is fragile, and without them the
+effect remains (0.82 in the risk zone, $p = 0.005$). Only the first moment matters. The number of
+answer candidates and of answer changes gives \rng{0.49}{0.56}, and the best of 39 features of the
+part after the moment is no better than null ($p = 0.81$).
+
+Under \org{0.20} an early answer removes 25 of the 31 false alarms of the risk zone and 2 of the 13
+fragile problems (one fragile problem has no moment). Depth-2 boosting learns the rule
+``R$_8 > 2.19$ and moment above 0.09'', and at 9 of 12 fragile problems caught it gives 16 false
+alarms (LL 0.184); a single depth-2 tree and an MLP give 20 and 18, and logistic regression and
+boosting on stumps 32 and 39. The moment threshold was also chosen on all problems, so the rule
+illustrates the relation rather than estimating it. The log-loss contribution of the moment next to
+R$_8$ ($-0.014$ [$-0.031$;~$+0.003$]) is at the edge of significance, although the moment halves the
+number of false alarms (Table~\ref{tab:ds-model}). If the moment is shuffled, depth-2 boosting gives
+33 false alarms instead of 14 ($p = 0.03$), and LL grows from 0.185 to 0.202 ($p = 0.01$; a single
+model without averaging over shifts).
+
+\paragraph{Measurement stability.}
+R$_8$ of a single trace is a measurement with error: $\pm 0.067$ for answers shorter than 4~thousand
+tokens, $\pm 0.025$ for answers of 4 to 12~thousand and $\pm 0.015$ for longer ones. This is of the
+same order as the spread of risk-zone boundaries across models. Tree models are therefore sensitive
+to details. Shifting the boundaries of the 8-token blocks by \rng{1}{7} tokens changes R$_8$ by only
+${\sim}0.3\%$, yet the log-loss of a single model then varies from 0.178 to 0.198, and the number of
+false alarms from 12 to 21. To remove this granularity, the final model averages 8 models, one per
+shift. For the same reason we treat log-loss differences below ${\sim}0.01$ between similar variants
+as noise.
+
+\paragraph{Token choice.}
+If R$_8$ is computed without math symbols (\texttt{+ - * / = \textasciicircum{} \_ < >}), the model
+on R$_8$ and the moment with a single shift gives LL 0.165 versus 0.185 and AUC 0.93 versus 0.89,
+whereas without digits AUC falls to 0.74. Dropping the same number of random tokens does not help in
+this way (LL from 0.187 to 0.201). After averaging over shifts the symbol-free version also ranks
+better (AUC 0.950 versus 0.914), but its log-loss gain ($-0.011$ [$-0.023$;~$0.000$]) is at the edge
+of significance. The effect does not carry over to $w = 4$ and 16 or to layer~27. On hard labels the
+gain grows with the threshold. $\Delta$LL under \org{0.10}, \org{0.20} and \org{0.30} is $-0.010$
+[$-0.025$;~$+0.007$], $-0.026$ [$-0.050$;~$-0.004$] and $-0.028$ [$-0.056$;~$-0.004$], so the gain is
+significant at the two higher thresholds. Under \org{0.10} the main version ranks better (0.841
+versus 0.829).
+
+\paragraph{Soft versus hard labels.}
+Here we evaluate models in 5-fold with 20 repeats: predictions are averaged over repeats, and AUC is
+computed over all problems at once. K-fold in Table~\ref{tab:final} is organized differently (splits
+by duplicate blocks, AUC over pairs of problems from the same source inside the test part, averaged
+over splits), so the same model gives 0.931 there at $K = 5$. Under our protocol, the model on soft
+labels gives 0.955 under \org{0.20}, and the model trained on \org{0.20} itself 0.928. However, under
+\org{0.30} the model trained on \org{0.30} is better (0.995 versus 0.988), and under \org{0.10} the
+model trained on \org{0.20} (0.862 versus 0.847). In the common pool of 6587 features R$_8$ ranks
+\rng{16}{39}th, while the answer moment alone ranks only 1088th, so the moment works only paired
+with R$_8$.
+
+\begin{table}[h]
+  \centering
+  \caption{DeepSeek models on soft labels (12 fragile), 5-fold, 20 repeats. All models are depth-2
+  boosting averaged over 8 block shifts. False alarms are counted at the threshold that catches 9 of
+  12 fragile problems. Boosting does not learn length alone with 12 fragile problems (AUC 0.52), so
+  it has no row.}
+  \label{tab:ds-model}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    model & LL & AUC & AUC in risk zone & false alarms \\
+    \midrule
+    R$_8$ without symbols and moment & 0.173 & 0.95 & 0.80 & 12 \\
+    R$_8$ on all tokens and moment   & 0.184 & 0.91 & 0.66 & 16 \\
+    R$_8$ without symbols only       & 0.190 & 0.91 & 0.65 & 25 \\
+    R$_8$ only                       & 0.198 & 0.86 & 0.44 & 32 \\
+    constant                         & 0.233 & 0.50 & ---  & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Start of the reasoning.}
+Features were built from the prompt and the first $K$ generated tokens. Problems are split into
+training, validation, test and held-out parts; the held-out part is evaluated once, and features are
+selected under \org{0.10}. We recorded this protocol before computing. In the held-out part under
+\org{0.20} there are 4 fragile problems of 43, and the AUC of DeepSeek at
+$K = 2048, 4096, 8192, 12288$ is 0.79, 0.85, 0.89 and 0.90. The model rests on symbol-free R$_8$
+computed on the prefix, so the information accumulates over the reasoning, as on the full trace.
+Under \org{0.10} (7 fragile of 46) the held-out part gives \rng{0.71}{0.76}, and the test part
+\rng{0.59}{0.65}.
