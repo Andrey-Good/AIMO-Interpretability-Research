@@ -1,125 +1,143 @@
-# AIMO: три файла для исследования
+**English** | [Русский](README.ru.md)
 
-**Меняй научный замысел, а не обвязку.** Здесь предсказывается устойчивость пары
-«LLM + задача», а не математический ответ. Старые baseline в `solutions/` сохранены.
+# AIMO Interpretability Research
 
-Codabench вызывает `are_robust(model_id, reasoning_effort, problems)`. В competition
-`model_id` — точный HF ID: `Qwen/Qwen3.5-4B`,
-`Skywork/Skywork-OR1-Math-7B`, `allenai/Olmo-3-7B-Think`,
-`deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` или `openai/gpt-oss-120b`.
-Не заменяй один ID артефактом или checkpoint другой модели. Старый двухаргументный
-entry point поддерживает ingestion для уже собранных решений; новый экспорт использует
-аргумент `reasoning_effort`.
+Empirical study and competition workspace for predicting **instance-level robustness (fragility)** of reasoning LLMs under mathematical problem paraphrases — using internal activation-trajectory geometry rather than solving the problem itself.
 
-## Что читать
+Developed for the **AIMO Interpretability Challenge** (`are_robust(model_id, reasoning_effort, problems)` Codabench interface) across four reasoning models:
 
-[features.py](research/features.py) — текст → токены → запуск LLM → последний
-немаскированный токен выбранных слоёв. Получается `[B,K,D]`: B задач, K слоёв,
-D координат состояния. Это состояния **промпта**, генерации ответа в этом шаблоне нет.
+- `deepseek-ai/DeepSeek-R1-0528-Qwen3-8B`
+- `Qwen/Qwen3.5-4B`
+- `allenai/Olmo-3-7B-Think`
+- `Skywork/Skywork-OR1-Math-7B`
 
-[predictor.py](research/predictor.py) — архитектура головы и её применение.
-По умолчанию `[B,K,D] → [B,K*D] → Linear(...,1)`. `--width 128` добавляет скрытый слой
-из 128 нейронов и ReLU. Sigmoid превращает выход в модельную оценку вероятности,
-но не гарантирует её калибровку. `--threshold` задаёт границу True/False.
+> **Note on research logs:** Detailed per-experiment notebooks, statistical tables, and decision logs inside `experiments/` and `docs/` are preserved in their original Russian research format. This README summarizes the problem formulation, headline findings, negative controls, and reproduction workflow in English.
 
-[experiment.py](research/experiment.py) — весь опыт сверху вниз: получить признаки,
-по **train** вычислить центр/масштаб, обучить голову с BCE, проверить на validation,
-сравнить с постоянным прогнозом. В нём видны loss, optimizer и оценка; LLM не дообучается.
+---
 
-Это три небольших файла. `_support.py` загружает/сохраняет, кеширует и обрабатывает команды;
-читать его для выбора признаков/архитектуры не требуется. Шаблон промпта, маски, слои,
-обрезание и нормировка остаются явно заданными параметрами, не «скрытой рутиной».
+## Problem Formulation
 
-## Запуск
+Given a reasoning LLM and a mathematical problem, the task is to predict whether the model's final answer is **robust** or **fragile** when the problem statement undergoes meaning-preserving paraphrases and perturbations (without running the paraphrases at test time).
 
-Нужны окружение проекта (`uv sync`), разрешённые локальные данные и уже закешированный
-checkpoint. Программа ничего сама не скачивает и не вызывает платные API.
-Сначала можно проверить всё без модели: `python -m unittest discover -s research/tests -v`.
+- **Dataset scale:** 209 source math problems (derived from public `aimo-interp/*` challenge datasets) with multi-paraphrase robustness labelings across models, plus raw token-level residual activations (`x7k` corpus) and manually audited regraded labels (`experiments/labels/02-regraded-20261031/`).
+- **Evaluation discipline:** Problem families are strictly grouped across folds (zero paraphrase leakage). All feature searches are evaluated against **response-length baselines**, **nested cross-validation**, and **permutation / phase-randomized surrogate nulls**.
 
-Источник — JSON-массив, JSONL или Parquet. Минимальная строка, **иллюстрация схемы**:
+---
 
-```json
-{"id":"q17-v2","family_id":"q17","problem":"текст условия","is_robust":true,"model_id":"deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}
+## Key Empirical Findings
+
+![Main DeepSeek fragility predictor decision boundary](experiments/main_model_map.png)
+
+*Decision surface for the DeepSeek-R1-0528-Qwen3-8B fragility model (left: depth-2 gradient boosting; right: logistic regression). Fragile problems cluster in the high-drift ($R_8 > 2.19$) and late-answer-emergence (moment $> 0.09$) region, whereas robust problems inside the drift zone typically surface their final answer early.*
+
+### 1. DeepSeek-R1-0528-Qwen3-8B (`experiments/geometry/main-model/`)
+- **Features:**
+  - **$R_8$ (operator-filtered block-variance ratio):** $R_8 = 8 \sum \operatorname{Var}(m_b) / \sum \operatorname{Var}(x_t)$, where $x_t$ is the layer-36 residual state at token $t$ (excluding math operator tokens `+ - * / = ^ _ < > | ~`) and $m_b$ is the mean of consecutive 8-token blocks. Measures slow drift of the reasoning trajectory relative to token-level jitter.
+  - **Answer-emergence moment:** relative position in the reasoning trace where the model first writes its final answer (`t_first / trace_len`). Uncorrelated with $R_8$; achieves AUC **0.79** inside the high-$R_8$ risk zone.
+- **Model:** Depth-2 gradient boosting averaged across all 8 block-phase shifts (mitigating ±0.01 log-loss variance from block boundary alignment).
+- **Out-of-fold results (5-fold CV × 20 repeats, 209 problems):**
+  - **Log-Loss:** **0.192** (constant baseline: `0.248`; response-length baseline: `0.240`; $R_8$ alone: `0.217`)
+  - **ROC-AUC:** **0.91** overall (**0.76** inside the $R_8 > 2.19$ risk zone; 11 false alarms at 10/14 fragile problems caught)
+  - **Regraded v2 labels (Exp 35):** holds at **0.902–0.935 AUC** without retraining feature selection.
+
+### 2. Cross-Model Transfer: Qwen3.5-4B, Olmo-3-7B-Think & Skywork-OR1-Math-7B
+- **$R_8$ does not generalize across architectures:** On `Qwen3.5-4B` (AUC `0.46`) and `Skywork-OR1-Math-7B`, $R_8$ collapses to chance even though Skywork's trajectory structure resembles DeepSeek's — establishing $R_8$ as model-specific rather than universal.
+- **Answer-emergence moment transfers across models:** Replicates on Qwen (AUC `0.79`) and generalizes across organizer label thresholds.
+- **Qwen3.5-4B (`experiments/geometry/qwen-model/`):** Logistic regression over `[path memory (MSD128), answer-emergence moment, state-space cluster count]` achieves **0.88 / 0.95 / 0.92 test AUC** across internal / organizer-0.10 / organizer-0.20 labelings (LOO `0.946` on regraded v2 labels), consistently beating tree models on low-fragility counts.
+- **State-space cluster count (pre-registered replication):** Discovered jointly on Qwen + Skywork, pre-registered, and replicated on `Olmo-3-7B-Think` (AUC `0.63`, $p = 0.028$; ranked #1 of 2,440 features across the 3-model summary, $p = 0.010$).
+- **Olmo-3-7B-Think (`experiments/geometry/olmo-model/`):** Additive normalized ensemble reaches LOO AUC `0.886` (`0.790` after manual regrading of broken paraphrase variants in Exp 35).
+
+### 3. Label Audit & Negative Controls (What Did *Not* Hold Up)
+A central outcome of this study is documenting what fails under rigorous controls:
+- **Length is a severe confounder:** Response/prompt length alone reaches AUC `0.64–0.68`, and Ridge regression recovers length from "normalized" geometric summaries with $R^2 \approx 0.97$. Every white-box feature must beat matched length controls.
+- **Overfitting trap on small-$N$ feature sweeps:** Across ~1,600 path-shape, cluster-transition, return-rate, and reasoning-topology graph descriptors, apparent gains (up to AUC `0.98` in unnested selection) were matched by identical selection pipelines run on permuted labels (`0.94`).
+- **Top-20 logits & lexical hesitation cues (`experiments/logits/`):** Hesitation tokens (`Wait`, `But`, `Therefore`), digit-fork entropy, and top-20 logit GRUs collapse to response length or chance under nested CV.
+- **Paraphrase-label noise audit (Exps 34–35):** Manual verification of 178 paraphrase variants across 28 fragile problems revealed broken variants that altered the mathematical answer; regrading reduced fragile counts across all four models and exposed single-task leverage in cross-network ensembles.
+
+Full experiment index and logs: [experiments/00-ГЛАВНОЕ.md](experiments/00-ГЛАВНОЕ.md), [experiments/INDEX.md](experiments/INDEX.md), and [docs/ANDREY_RESEARCH_REVIEW_2026-10-22_RU.md](docs/ANDREY_RESEARCH_REVIEW_2026-10-22_RU.md).
+
+---
+
+## Repository Structure
+
+```text
+.
+├── research/               # Minimal 3-file probe & submission framework (features, predictor, experiment)
+│   ├── features.py         # Tokenization -> LLM forward pass -> selected-layer hidden states [B, K, D]
+│   ├── predictor.py        # Probe head architectures and thresholding
+│   ├── experiment.py       # End-to-end prepare / run / export CLI with train-only scaling & caching
+│   └── tests/              # Offline unit tests (no LLM download required)
+├── experiments/            # Full empirical study: geometry, logits, labels, eos72-views, final models
+│   ├── 00-ГЛАВНОЕ.md       # One-page research summary (RU)
+│   ├── INDEX.md            # Chronological index of all experiment branches (RU)
+│   ├── geometry/           # Activation-path geometry study (Exps 00–40) + trained model artifacts
+│   ├── labels/             # Multi-model robustness labels & manually regraded v2 labels
+│   ├── logits/             # Top-20 logit & hesitation-token experiments
+│   └── eos72-views-qonly/  # Early Q-only and strided token-view experiments
+├── data/                   # Source problem & paraphrase metadata (public aimo-interp/* exports)
+├── docs/                   # Milestone research review and x7k activation corpus documentation
+├── solutions/              # Competition baseline solutions (always-true, trained-probe, uncertainty)
+├── components/             # Competition ingestion & scoring harness
+├── scripts/                # Local evaluation, data utilities, and x7k activation reader
+├── Dockerfile.competition  # Pinned Codabench evaluation environment
+└── pyproject.toml          # Exact runtime dependencies managed with uv
 ```
 
-`family_id` общий для всех вариантов одной исходной задачи. Поддерживаются также
-исходные поля `original_problem`, `model_is_robust`, `dataset_id` + `problem_id`.
-Нельзя назначать каждой переформулировке новую семью. Для другой LLM подготовь отдельное исследование.
+---
 
-Подготовить групповое разбиение локального источника (директория выхода должна быть новой):
+## Quick Start & Reproducibility
+
+### 1. Environment Setup
+
+Dependencies are pinned to match `Dockerfile.competition` and managed with [`uv`](https://github.com/astral-sh/uv):
 
 ```bash
-uv run python -m research.experiment prepare --source data/source.jsonl --out data/study --model deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+uv sync
 ```
 
-Либо передай свои проверенные train/validation-файлы. `prepare` не определяет смысл
-семейств за тебя и не создаёт независимый финальный тест. Validation — для разработки;
-после перебора методов нужен отдельно отложенный набор, который не использовался в поиске.
-
-Пример маленького запуска; размер/слои/устройство и бюджет выбираются по доступному оборудованию:
+Verify the core probe pipeline offline (no model weights or network calls required):
 
 ```bash
-uv run python -m research.experiment run --name depth-001 --train data/study/train.jsonl --validation data/study/validation.jsonl --model deepseek-ai/DeepSeek-R1-0528-Qwen3-8B --layers 16 --device cuda --dtype bfloat16 --max-seconds 600
+uv run python -m unittest discover -s research/tests -v
 ```
 
-С другой головой: новая `--name`, например `depth-002`, и `--width 128`. Совпадающие
-признаки читаются из кеша без повторной загрузки весов LLM; tokenizer/config проверяются.
-Для настоящего большого прогона сначала измерь расход на малом наборе. По умолчанию
-устройство CPU; перенос на GPU явный. Индексы слоёв проверяются по фактической модели.
+### 2. Running the Minimal Probe Pipeline (`research/`)
 
-## Где результат
-
-`experiments/<name>/result.json` — параметры, версия кода, хеши входов, метрики и статус.
-`accuracy` считает строки; `family_accuracy` даёт каждой исходной задаче равный вес.
-Нормировка и baseline используют только train. Статус completed не означает научное подтверждение.
-Неудачи тоже сохраняются. Важную гипотезу/решение можно дописать в короткий `notes.md` рядом;
-папки второй памяти и обязательных планов нет. Просмотри журнал перед публичным коммитом.
-
-`.runtime/` — локальные признаки, голова, прогнозы и снимок исходников; **не в Git**.
-Новый запуск не перезаписывает старый. Dirty-код разрешён для разведки: он явно помечен,
-его точный снимок сохранён; для подтверждения используй закоммиченную версию.
-Лимит времени проверяется между батчами/эпохами, не прерывает зависший вызов CUDA.
-Для жёсткого ограничения агент должен использовать таймаут процесса в своей среде.
-
-Собрать код и обученную голову именно данного запуска:
+Prepare a family-grouped train/validation split from a local JSON/JSONL/Parquet dataset (requiring `id`, `family_id`, `problem`, `is_robust`, `model_id`):
 
 ```bash
-uv run python -m research.experiment export --name depth-001 --output dist/solution-depth-001.zip
+uv run python -m research.experiment prepare \
+  --source data/source.jsonl \
+  --out data/study \
+  --model deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
 ```
 
-В ZIP есть `solution.py` с `are_robust`, пакет `research` и `head.pt`; нет данных,
-памяти, навыков и кеша. Применение использует те же признаки/нормировку/голову.
-Модель, tokenizer и версии библиотек сверяются с обучением: чужие состояния не принимаются
-молча. Для Codabench обучай в совместимом закреплённом окружении и проверь ZIP в контейнере.
-Локальный путь checkpoint не переносится на сервер автоматически; там нужен доступный HF ID.
+Run a probe experiment (uses a locally cached Hugging Face checkpoint; never downloads weights or calls paid APIs implicitly):
 
-## Работа через агента
+```bash
+uv run python -m research.experiment run \
+  --name depth-001 \
+  --train data/study/train.jsonl \
+  --validation data/study/validation.jsonl \
+  --model deepseek-ai/DeepSeek-R1-0528-Qwen3-8B \
+  --layers 16 \
+  --device cuda \
+  --dtype bfloat16 \
+  --max-seconds 600
+```
 
-Ты общаешься с **Astra medium**. Она сама отвечает, для серьёзного планирования зовёт
-`researcher` — Astra high; для кода/опыта `worker` — Terra medium; для узкого поиска
-`explorer` — Luna low. Это роли в [.codex/agents](.codex/agents), не обязательная цепочка.
-Можно прерывать, возвращаться к вопросу и менять направление. Дополнительный независимый
-критик нужен по риску, а не после каждой строки. Максимум два помощника одновременно.
+Export a self-contained Codabench submission ZIP (`solution.py` exposing `are_robust(model_id, reasoning_effort, problems)`, `research/`, and `head.pt`):
 
-[AGENTS.md](AGENTS.md) содержит только постоянные правила. Пять навыков:
-[исследование](.agents/skills/aimo-research/SKILL.md),
-[реализация](.agents/skills/aimo-implement/SKILL.md),
-[эксперимент](.agents/skills/aimo-experiment/SKILL.md),
-[проверка](.agents/skills/aimo-review/SKILL.md),
-[литература](.agents/skills/aimo-literature/SKILL.md).
-Это адаптации Superpowers и K-Dense, не полная установка их процессов:
-[источники, лицензии и изменения](.agents/skills/SOURCES.md).
-Открой доверенный проект в актуальном Codex, проверь `/model`, `/skills` и роли;
-файлы не отменяют ограничения аккаунта или явные настройки сессии.
+```bash
+uv run python -m research.experiment export \
+  --name depth-001 \
+  --output dist/solution-depth-001.zip
+```
 
-## Границы проверки и прежний starter-kit
+For scripts inside `experiments/geometry/code/` and `experiments/logits/code/` that read a local Hugging Face tokenizer snapshot or raw `x7k` shards, set `AIMO_TOK_JSON` and `AIMO_RAW_ROOT` environment variables as needed.
 
-2026-09-07: новый путь проверен на CPU с явно тестовой LLM, включая обучение, кеш,
-ошибки и применение экспортированного ZIP в отдельной папке. Реальные HF checkpoint/GPU,
-маршрутизация подагентов в Codex и приём отправки Codabench здесь не проверялись.
-Это исполняемый шаблон, не полученный результат на AIMO и не гарантия конкурсной совместимости.
+---
 
-Исходные `components/`, `scripts/`, `solutions/`, `tests/`, `pyproject.toml`, `uv.lock`
-и Dockerfile сохранены. Старые несовпадения importer/ingestion и часть старых тестов
-не исправлялись; новый prepare/run/export не использует этот несовместимый путь.
-Удалённые большие руководства остаются в [истории до упрощения](https://github.com/Andrey-Good/AIMO-Interpretability-Challenge-2026/tree/503a60f2f904841f23ff2a7364cd626e15ff3d24).
+## Publication
+
+A paper summarizing these findings is in preparation; a link will be added here upon publication.
