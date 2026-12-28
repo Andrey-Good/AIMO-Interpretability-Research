@@ -1,16 +1,17 @@
 **English** | [Русский](README.ru.md)
 
-# Fragility to Rewording from a Single Run
+# Hidden Fragility of Reasoning Language Models under Rewording
 
-Code, labels and result tables for the paper **"Fragility to Rewording from a Single Run: What the State Path of a
-Reasoning Model Shows"** (M. Gordeev, A. Chesnokov, A. Urakov, I. Lyaptsev, S. Levashov), written for the
-[AIMO Interpretability Challenge](https://github.com/aimo-interp/getting-started).
+Code, labels and result tables for the paper **"Hidden Fragility of Reasoning Language Models under Rewording:
+Detection via State Trajectories"** (A. Urakov, M. Gordeev, A. Chesnokov, I. Lyaptsev, S. Levashov, E. Nesmiianova),
+written for the [AIMO Interpretability Challenge](https://github.com/aimo-interp/getting-started).
 
 A reasoning model may solve a math problem as stated and fail on an equivalent rewording. We call such a problem
 *fragile* and ask whether fragility is visible in one run of the model on the original problem. We test this on 209
 problems and four open models: DeepSeek-R1-0528-Qwen3-8B, Qwen3.5-4B, Skywork-OR1-Math-7B and Olmo-3-7B-Think.
 
-The paper is in [`docs/paper`](docs/paper): `main_en.tex` (English) and `main.tex` (Russian).
+The paper is in Russian, with an English abstract at the end: [PDF](docs/paper/main-ru.pdf),
+[LaTeX source](docs/paper/main-ru.tex). It builds with `pdflatex`.
 
 ## Main results
 
@@ -36,7 +37,7 @@ pip install numpy
 python reproduce.py
 ```
 
-The script compares 41 numbers with the paper. It recomputes most of them from the per-problem tables in this
+The script compares 37 numbers with the paper. It recomputes most of them from the per-problem tables in this
 repository, and marks as `stored` those it only reads from the saved result of a longer run.
 
 ## Where each result comes from
@@ -46,18 +47,18 @@ Folders are in [`experiments/geometry`](experiments/geometry) unless stated othe
 
 | Paper | Experiments |
 |---|---|
-| Section 2, App. A: labels and variant audit | [`experiments/labels`](experiments/labels), `34`, `35`, `55` |
-| App. A: rewording instructions, sampling settings, seeds | [`perturbation_rules_v3.md`](experiments/labels/perturbation_rules_v3.md), [`build.py`](experiments/labels/01-multi-model-20261028/code/build.py) |
-| Section 3, App. B: five feature families, R₈ | `01`, `03`, `53`, `54` |
-| Section 3, App. B: risk zone and answer moment | `10`, `11`, `13`, `53`, `57` |
-| Section 3, App. B: what did not work | [`experiments/logits`](experiments/logits), `05`, `07`, `08`, `09`, `14`, `17`, `54` |
-| App. B: token choice, model types, block shifts | `12`, `15`, `16`, `54` |
-| App. B: prediction from the first K tokens | `46` |
-| Section 4, App. C: other models | `19`–`23`, `26`–`28`, `30`–`34`, `42`–`45`, `55` |
-| Section 5, App. D: noise ceiling and nested search | `37`–`40`, `42` |
-| Table 5: final models | `41`, `56`, [`solutions/geometry-final`](solutions/geometry-final) |
-| Figures 1 and 4 | `57` |
-| Figures 2 and 3 | `58` |
+| Section 2.1: rewording instructions, sampling settings, seeds | [`perturbation_rules_v3.md`](experiments/labels/perturbation_rules_v3.md), [`build.py`](experiments/labels/01-multi-model-20261028/code/build.py) |
+| Section 2.2, Table 2: labels and variant audit | [`experiments/labels`](experiments/labels), `34`, `35`, `55` |
+| Section 4, Table 3: noise threshold | `37`–`40`, `42` |
+| Section 5.1: five feature families, R₈ | `01`, `03`, `53`, `54` |
+| Section 5.2: risk zone and answer moment | `10`, `11`, `13`, `53`, `57` |
+| Section 5.3, Table 4: DeepSeek classifier, token choice, block shifts, nested selection | `12`, `15`, `16`, `40`, `54` |
+| Section 5.3: prediction from the first K tokens | `46` |
+| Section 5.4, Table 5: what did not work | [`experiments/logits`](experiments/logits), `05`, `07`, `08`, `09`, `14`, `17`, `54` |
+| Sections 6.1–6.3: other models | `19`–`23`, `26`–`28`, `30`–`34`, `42`–`45`, `55` |
+| Table 6: final models | `41`, `56`, [`solutions/geometry-final`](solutions/geometry-final) |
+| Figures 1 and 2 | `58` |
+| Figures 3 and 4 | `57` |
 
 ## Run the full pipeline
 
@@ -81,7 +82,7 @@ repository.
 
 - **The texts of the 5225 rewordings and the raw answers to them.** The labels computed from them are in
   `experiments/labels`. The rewordings were checked by Claude Opus 5.5 as a judge.
-- **The full feature tables and activations.** The noise ceiling (Fig. 2) and the permutation
+- **The full feature tables and activations.** The noise threshold (Fig. 2) and the permutation
   tests therefore cannot be rerun from this repository alone; their saved results are included.
 - **Experiments and logs outside the paper.** They remain in the tag
   [`full-research-archive`](https://github.com/Andrey-Good/AIMO-Interpretability-Research/tree/full-research-archive).

@@ -1,8 +1,0 @@
-\paragraph{Evaluation protocol.}\label{sec:protocol}
-With \rng{5}{16} fragile problems per model, noise is easily mistaken for signal. We therefore
-measure the gain over answer length and build nulls by permuting labels within a source. We choose
-everything, feature selection included, inside the training part (exceptions, where an input or a
-threshold was chosen on all problems, are flagged in the text) and compare against a null of the
-whole pipeline~\citep{ambroise2002selection,cawley2010overfitting}. We evaluate models with LOO,
-with K-fold ($K$ from 2 to 10), and on 200 splits into two thirds for training and one third for
-testing (\emph{thirds}). Details of the protocol are given in App.~\ref{app:protocol}.

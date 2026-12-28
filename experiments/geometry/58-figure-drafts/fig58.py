@@ -2,7 +2,7 @@
 
 Sources (all already in the repo):
   A  noise ceiling   : best single feature vs best on permuted labels, and "of 30 best" (exp 37, 39, 40, 42 reports;
-                       the same numbers as Table 1 of the paper)
+                       the same numbers as Table 3 of the paper)
   B  label noise     : exact binomial probability that a task with NO fragility (same accuracy p on the original and on
                        all 5 types) gets the hard label O_0.20, for fixed budgets n0/nk (no adaptive top-up)
   C  overlap matrix  : O_0.20 labels of the 4 models on the 24 tasks fragile for at least one model (org-style CSVs)

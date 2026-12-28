@@ -239,8 +239,8 @@
  },
  "conclusion": "DeepSeek: R_w signal is length-independent and strongest at short windows (0.87 at w=4-8, 0.69 at w=512, above the null band at all w). Qwen: the apparent opposite scale dependence is largely length (rho up to 0.86, length alone AUC 0.75); length-free AUC stays inside the 95% null band at all w (best 0.78 at w=512, one-sided p=0.04 uncorrected for 8 windows).",
  "paper": [
-  "docs/paper/sections/04_deepseek.tex fig:r8-moment",
-  "docs/paper/sections/A4_transfer.tex fig:spectrum",
-  "docs/paper/sections/05_transfer.tex w 4-512 sentence"
+  "docs/paper/main-ru.tex fig:r8-moment",
+  "docs/paper/main-ru.tex fig:spectrum",
+  "docs/paper/main-ru.tex w 4-512 sentence"
  ]
 }

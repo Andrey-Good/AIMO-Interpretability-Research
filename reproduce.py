@@ -49,7 +49,7 @@ org = {n: rows(LAB / f"org-style/org-{n}.csv") for n in NETS}
 frag = {n: {t for t, r in org[n].items() if r["org_hard_0.20"] == "nonrobust"} for n in NETS}
 robust = {n: {t for t, r in org[n].items() if r["org_hard_0.20"] == "robust"} for n in NETS}
 
-print("Labels (Section 2, Table 1, Fig. 3)")
+print("Labels (Section 2.2, Table 2, Fig. 1)")
 for n, counts in zip(NETS, ((30, 16, 8), (16, 5, 3), (27, 10, 2), (43, 8, 3))):
     for t, c in zip(("0.10", "0.20", "0.30"), counts):
         check(f"{n}: fragile problems, threshold {t}", sum(r[f"org_hard_{t}"] == "nonrobust" for r in org[n].values()), c, 0)
@@ -59,14 +59,13 @@ for k, c in ((1, 24), (2, 9), (4, 2)):
 for n, c in (("qwen", 5), ("olmo", 5), ("skywork", 5)):
     check(f"fragile for {n} and for DeepSeek", len(frag[n] & frag["deepseek"]), c, 0)
 
-print("\nDeepSeek: R8 and the answer moment (Section 3, App. B)")
+print("\nDeepSeek: R8 and the answer moment (Sections 5.1-5.3)")
 feats = rows(GEO / "54-v2-deepseek-rest/feats54.csv")
 main = rows(GEO / "main-model/main_predictions.csv")
 r8 = {t: num(r["R_w8"]) for t, r in feats.items()}
 moment = {t: num(r["moment"]) for t, r in main.items()}
 F, R = frag["deepseek"], robust["deepseek"]
-for w, a in ((8, 0.897), (12, 0.90), (64, 0.83)):
-    check(f"AUC of R_{w}", auc([num(feats[t][f"R_w{w}"]) for t in F], [num(feats[t][f"R_w{w}"]) for t in R]), a, 3 if w == 8 else 2)
+check("AUC of R_8", auc([r8[t] for t in F], [r8[t] for t in R]), 0.897, 3)
 ours = rows(LAB / "ours/labels-deepseek.csv")
 worst = {t: min(num(r[k]) for k in r if k.startswith("acc_")) for t, r in ours.items()}
 solved = [t for t in ours if num(ours[t]["base_acc"]) == 1]
@@ -78,15 +77,13 @@ check("risk zone: robust", len(zr), 31, 0)
 mf, mr = [moment[t] for t in zf if np.isfinite(moment[t])], [moment[t] for t in zr if np.isfinite(moment[t])]
 check("risk zone: fragile with a defined answer moment", len(mf), 13, 0)
 check("AUC of the answer moment in the zone (44 problems)", auc(mf, mr), 0.87, 2)
-check("  missing problem ranked worst", auc(mf + [-1], mr), 0.81, 2)
-check("  missing problem ranked best", auc(mf + [2], mr), 0.88, 2)
 check("AUC of R_8 in the zone (45 problems)", auc([r8[t] for t in zf], [r8[t] for t in zr]), 0.61, 2)
 fam = load(GEO / "54-v2-deepseek-rest/families54.json")["familywise_p"]
 check("p of R_8 corrected for the search over 550 features", fam["O_0.20 v2"]["p_familywise"], 0.0005, 4, "stored")
 nest = load(GEO / "40-deepseek-combos/report_deepseek.json")["models"]["chosen in the fold"]
 check("LOO AUC with selection repeated in every step", nest["auc"], 0.842, 3, "stored")
 
-print("\nAnswer moment on other models (Section 4, App. C)")
+print("\nAnswer moment on other models (Section 6.1)")
 qw = rows(GEO / "55-v2-labels-transfer/qwen_fit_v2/qwen_predictions.csv")
 m = {t: num(r["af_final_first_rel"]) for t, r in qw.items()}
 src = {t: t.split("_")[0] for t in m}
@@ -114,7 +111,7 @@ for i, (n, paper) in enumerate((("qwen", 0.055), ("olmo", 0.058), ("skywork", 0.
     prev = max(prev, (3 - i) * p[n]["p_high"])
     check(f"{n}: Holm-corrected p (from the stored p)", prev, paper, 3 if n != "skywork" else 2)
 
-print("\nFinal models, LOO AUC (Table 5)")
+print("\nFinal models, LOO AUC (Table 6)")
 final = load(GEO / "41-final-models/final41.json")
 for n, key, paper in (("deepseek", "DeepSeek ours v2", 0.928), ("qwen", "Qwen .20", 0.946), ("olmo", "fix + L.10", 0.908)):
     hit = [k for k in final[n]["LOO"] if k == key]

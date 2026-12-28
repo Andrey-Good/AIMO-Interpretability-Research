@@ -3,6 +3,7 @@ build/
 *.aux
 *.bbl
 *.blg
+*.brf
 *.log
 *.out
 *.toc
@@ -13,3 +14,5 @@ build/
 main.pdf
 main_full.pdf
 main_en.pdf
+
+# main-ru.pdf хранится в репозитории
