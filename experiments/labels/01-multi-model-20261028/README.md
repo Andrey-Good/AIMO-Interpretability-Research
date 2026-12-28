@@ -34,7 +34,7 @@
 версии на nonrobust заметно расходятся — это ожидаемо, а не ошибка.
 
 ## Как получено
-- Ответы: vLLM 0.31, протоколы `protocol-<model>.json` (T=1.0, top_p 0.95, top_k 40, thinking on, max_model_len 65536).
+- Ответы: vLLM 0.31, протоколы `protocol-<model>.json` (T=1.0, top_p 0.95, top_k 40, thinking on; лимиты длины — в `code/build.py`).
 - Проходы: 1 — 5 ответов на базу и на каждый тип; 2–4 — добор только для задач с zone_confidence < 0.8 (до 30 на тип).
 - Ответов всего: qwen 10 314, skywork 12 921, olmo 15 212. κ (Beta-shrinkage) выбран по маргинальному правдоподобию (olmo κ=10, deepseek κ=5; остальные — в labels-<model>.json).
 - Наша разметка не менялась (labels.py); org-style добавлена отдельно скриптом export_org.py.

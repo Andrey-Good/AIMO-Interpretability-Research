@@ -1,3 +1,5 @@
+**English** | [Русский](README.ru.md)
+
 # Fragility to Rewording from a Single Run
 
 Code, labels and result tables for the paper **"Fragility to Rewording from a Single Run: What the State Path of a
@@ -45,6 +47,7 @@ Folders are in [`experiments/geometry`](experiments/geometry) unless stated othe
 | Paper | Experiments |
 |---|---|
 | Section 2, App. A: labels and variant audit | [`experiments/labels`](experiments/labels), `34`, `35`, `55` |
+| App. A: rewording instructions, sampling settings, seeds | [`perturbation_rules_v3.md`](experiments/labels/perturbation_rules_v3.md), [`build.py`](experiments/labels/01-multi-model-20261028/code/build.py) |
 | Section 3, App. B: five feature families, R₈ | `01`, `03`, `53`, `54` |
 | Section 3, App. B: risk zone and answer moment | `10`, `11`, `13`, `53`, `57` |
 | Section 3, App. B: what did not work | [`experiments/logits`](experiments/logits), `05`, `07`, `08`, `09`, `14`, `17`, `54` |
@@ -53,9 +56,8 @@ Folders are in [`experiments/geometry`](experiments/geometry) unless stated othe
 | Section 4, App. C: other models | `19`–`23`, `26`–`28`, `30`–`34`, `42`–`45`, `55` |
 | Section 5, App. D: noise ceiling and nested search | `37`–`40`, `42` |
 | Table 5: final models | `41`, `56`, [`solutions/geometry-final`](solutions/geometry-final) |
-| Figures 1 and 4 | `57`; Figures 2 and 3: `58` |
-
-Not used in the paper but kept: `48` and `56` compare our labels with the official labels of the competition.
+| Figures 1 and 4 | `57` |
+| Figures 2 and 3 | `58` |
 
 ## Run the full pipeline
 
@@ -66,9 +68,7 @@ export AIMO_DATA=/path/to/data
 
 Scripts look for activations and feature tables under `AIMO_DATA` (default `./aimo-data`). The main steps are:
 
-1. **Activations.** Those of DeepSeek on all 209 problems are public on Kaggle (30 parts, 2.33 TB). The format is
-   described in [`docs/X7K_ACTIVATIONS_RU.md`](docs/X7K_ACTIVATIONS_RU.md) (in Russian), the reader is
-   [`scripts/x7k.py`](scripts/x7k.py). For the other models, `code/lastlayer/extract_last.py` extracts the last layer.
+1. **Activations.** `code/lastlayer/extract_last.py` runs a model over saved answers and stores its last-layer states.
 2. **Projection.** `code/make_kernel.py` (DeepSeek) or `code/lastlayer/project_last.py` normalizes the states, drops
    outlier tokens and projects them to 256 dimensions.
 3. **Features.** `code/lastlayer/run_wave1.sh` builds all feature tables.
@@ -79,9 +79,9 @@ repository.
 
 ## What is not here
 
-- **The 5225 rewordings** behind the labels, the raw answers to them, the prompts that generated them, the name of the
-  judge model and the generation seeds. The labels computed from them are in `experiments/labels`.
-- **The full feature tables and activations of Qwen, Skywork and Olmo.** The noise ceiling (Fig. 2) and the permutation
+- **The texts of the 5225 rewordings and the raw answers to them.** The labels computed from them are in
+  `experiments/labels`. The rewordings were checked by Claude Opus 5.5 as a judge.
+- **The full feature tables and activations.** The noise ceiling (Fig. 2) and the permutation
   tests therefore cannot be rerun from this repository alone; their saved results are included.
 - **Experiments and logs outside the paper.** They remain in the tag
   [`full-research-archive`](https://github.com/Andrey-Good/AIMO-Interpretability-Research/tree/full-research-archive).

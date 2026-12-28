@@ -5,5 +5,9 @@
 | Папка | Что | Итог |
 |---|---|---|
 | [01-multi-model-20261028/](01-multi-model-20261028/README.md) | Qwen3.5-4B, Skywork-OR1-Math-7B, Olmo-3-7B-Think размечены тем же способом, что DeepSeek (4 адаптивных прохода, Molab ×6 GPU, 26–28.10); плюс метки по правилу организаторов на порогах 0.10/0.20/0.30, жёсткие и вероятностные | Финал: qwen 196/6/7, skywork 183/3/23, olmo 185/7/17 (robust/nonrobust/band); org-style: robust 120–174, nonrobust на 0.30 всего 2–9 задач |
+| [02-regraded-20261031/](02-regraded-20261031/README.md) | Метки после ручной проверки вариантов; на них посчитана статья | см. README папки |
 
-Код и сырые ответы: `$AIMO_DATA/runtime/multi-labels-20261026/` (labels.py, auto.py, export_org.py, grades-*.json).
+- [01-multi-model-20261028/code/](01-multi-model-20261028/code/README.md): код генерации ответов и разметки, протоколы и seed.
+- [perturbation_rules_v3.md](perturbation_rules_v3.md): инструкция, по которой языковая модель писала переформулировки.
+
+Сырые ответы, их оценки и тексты вариантов в репозиторий не входят.

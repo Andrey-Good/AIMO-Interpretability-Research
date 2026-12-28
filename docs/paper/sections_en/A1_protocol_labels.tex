@@ -62,9 +62,9 @@ never split them and merge them into 11 blocks (23 problems).
 
 \paragraph{Answer collection.}
 We generated the variants in the style of the competition's variant set. Answers were sampled in vLLM with $T = 1.0$,
-top-$p$~0.95 and top-$k$~40 with reasoning enabled (for Qwen, Skywork and Olmo, vLLM version 0.31
-and at most 65\,536 tokens per request including the answer). In the first step a problem received 4
-answers
+top-$p$~0.95 and top-$k$~40 with reasoning enabled (vLLM version 0.31, at
+most 100\,000 new tokens per answer, and for Olmo at most 65\,536 tokens including the prompt). Every
+answer had its own seed. In the first step a problem received 4 answers
 on the original and 5 on each type. When the label remained uncertain we collected more answers, and
 such problems have 16 to 32 answers on the original and 10 to 30 per type. In total each model
 produced 10 to 45~thousand answers.
