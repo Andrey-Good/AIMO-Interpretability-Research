@@ -6,7 +6,7 @@ from scipy.stats import spearmanr
 
 HL = tuple(int(x) for x in os.environ.get("AIMO_LAYERS", "9,18,27,36").split(","))   # other models: last layer only, as 36
 T6 = np.load(os.environ.get("AIMO_T6", r"A:\Datasets\AIMO\x7k-logits-top20\types6.npy"))
-TOK_JSON = os.environ.get("AIMO_TOK_JSON") or r"C:\Users\urako\.cache\huggingface\hub\models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B\snapshots\6e8885a6ff5c1dc5201574c8fd700323f23c25fa\tokenizer.json"
+TOK_JSON = os.environ.get("AIMO_TOK_JSON") or os.path.expanduser("~/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B/snapshots/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/tokenizer.json")
 _v = json.load(open(TOK_JSON, encoding="utf-8"))["model"]["vocab"]
 WAIT = {i for s, i in _v.items() if s.strip("Ġ") in ("Wait", "wait", "Hmm", "But", "Alternatively")}
 

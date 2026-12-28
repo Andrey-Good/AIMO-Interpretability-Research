@@ -4,8 +4,9 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-root = r"A:\Datasets\AIMO\deepseek-normal-tokenizer-62-20261016\accepted\deepseek-normal-tokenizer-20261015-v1-w0"
-tok = json.load(open(r"C:\Users\urako\.cache\huggingface\hub\models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B\snapshots\6e8885a6ff5c1dc5201574c8fd700323f23c25fa\tokenizer.json", encoding="utf-8"))
+root = os.environ.get("AIMO_RAW_ROOT", r"A:\Datasets\AIMO\deepseek-normal-tokenizer-62-20261016\accepted\deepseek-normal-tokenizer-20261015-v1-w0")
+tok_path = os.environ.get("AIMO_TOK_JSON") or os.path.expanduser("~/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B/snapshots/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/tokenizer.json")
+tok = json.load(open(tok_path, encoding="utf-8"))
 inv = {v: k for k, v in tok["model"]["vocab"].items()}
 for a in tok.get("added_tokens", []):
     inv[a["id"]] = a["content"]

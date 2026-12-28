@@ -4,7 +4,7 @@ import numpy as np
 from tokenizers import Tokenizer
 
 import os
-TOK = os.environ.get('AIMO_TOK_JSON') or r'C:/Users/urako/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B/snapshots/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/tokenizer.json'
+TOK = os.environ.get('AIMO_TOK_JSON') or os.path.expanduser('~/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B/snapshots/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/tokenizer.json')
 NAMES6 = ['digit', 'letter', 'space', 'punct', 'latex', 'other']
 TO3 = np.array([0, 1, 1, 2, 2, 2])
 
