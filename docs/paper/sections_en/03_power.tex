@@ -12,7 +12,11 @@ under \org{0.10} (27) end up above the ceiling, but Olmo under \org{0.10} has 43
 and no signal. With 5 to 10 fragile problems per model, features selected from the data therefore
 cannot be told apart from overfitting. The issue is not only the number of fragile problems but
 also label quality: for Olmo under \org{0.10}, most of the added fragile problems have a drop of
-exactly 0.10 (App.~\ref{app:power}).
+exactly 0.10 (App.~\ref{app:power}). The comparison with the noise ceiling is itself coarse for
+DeepSeek: it rests on 20 permutations, with which $p$ cannot be below $1/21 \approx 0.048$, and we
+treat it as descriptive. The conclusion about R$_8$ does not depend on it: for the five families
+fixed in advance, the correction for the search uses 2000 permutations (Section~\ref{sec:deepseek}),
+and the rest of the feature search is exploratory.
 
 \begin{figure}[!htb]
   \centering

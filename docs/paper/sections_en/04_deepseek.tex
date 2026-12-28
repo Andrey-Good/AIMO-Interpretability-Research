@@ -27,8 +27,13 @@ The gain of the memory family rests on a single feature, the slow-variance ratio
   R_w = \frac{w \sum_d \operatorname{Var}_b(m_{b,d})}{\sum_d \operatorname{Var}_t(x_{t,d})},
 \]
 where $x_t$ is the state of token $t$ in the last layer (36), $m_b$ is the mean of $w$ consecutive
-tokens, and R$_8$ is the value at $w = 8$. As in \citet{gordeev2026solving}, R$_8$ gives AUC 0.897
-versus 0.708 for length ($p = 0.0005$). It coincides with the variance ratio of Lo and
+tokens, and R$_8$ is the value at $w = 8$ (App.~\ref{app:protocol} gives the variance divisors, the
+treatment of an incomplete last block and the upper bound of $R_w$). As in
+\citet{gordeev2026solving}, R$_8$ gives AUC 0.897
+versus 0.708 for length ($p = 0.0005$). Correcting for the search over all 550 features of the five
+families, and thus for the choice of layer (9, 18, 27 or 36) and window (4 to 512 tokens), gives the
+same $p = 0.0005$, the smallest possible with 2000 permutations. R$_8$ coincides with the variance
+ratio of Lo and
 MacKinlay~\citep{lo1988stock} and does not change under the phase surrogate~\citep{theiler1992surrogate}, which shuffles the phases
 of every coordinate while keeping the power spectrum, so it measures the
 share of low-frequency power. What follows goes beyond that work. Among problems the model always
@@ -39,8 +44,9 @@ fragility rather than difficulty (App.~\ref{app:deepseek}).
 With R$_8 > 2.19$ (the \emph{risk zone}, Fig.~\ref{fig:r8-moment}) we find 14 of the 16 fragile
 problems and 31 robust ones, while outside the zone only 2 of 146 are fragile. Inside the zone,
 fragile problems are separated not by R$_8$ (AUC 0.61) but by the \emph{answer moment}, the
-position of the first occurrence of the final answer in the reasoning divided by its length
-(AUC 0.87). In false alarms the answer appears at a median of 3\% of the reasoning, in fragile
+position of the first occurrence of the final answer in the reasoning divided by its length (AUC
+0.87 on the 44 problems where it is defined). In false alarms the answer appears at a median of 3\%
+of the reasoning, in fragile
 problems at 23\%. The signal is therefore conditional: the answer moment matters only together
 with R$_8$, and on its own it ranks only 1088th among all 6587 features. The rule
 ``R$_8 > 2.19$ and moment above 0.09'' is learned by depth-2 boosting, which can combine features
@@ -62,6 +68,9 @@ thresholds on all problems, so the rule illustrates the relation rather than est
 moment, trained on soft labels and averaged over 8 shifts of the block boundaries. Under
 \org{0.20} it gives 0.928 in LOO, \rng{0.915}{0.931} in K-fold and a balanced accuracy (BA) of 0.85
 (App.~\ref{app:transfer}, Table~\ref{tab:final}). We chose its inputs on the same 209 problems, so
-these numbers are optimistic. On prefixes of the first $K$ tokens, under a protocol recorded in
+these numbers are optimistic. If features are reselected and the search pipeline itself is chosen
+anew in every LOO step, AUC is 0.842 [0.753;~0.923]. This estimate is more honest but still not
+fully independent, because we assembled the common pool of 6587 features while working with the same
+problems. On prefixes of the first $K$ tokens, under a protocol recorded in
 advance, AUC grows from 0.79 at $K = 2048$ to 0.90 at $K = 12288$, but the held-out part contains
 only 4 fragile problems out of 43.

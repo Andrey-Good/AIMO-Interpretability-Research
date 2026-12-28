@@ -12,8 +12,8 @@ did not find a feature of strength AUC~0.70: the model with it gave 0.60, and lo
 \paragraph{Noise ceiling.}
 Of the 30 features best on 2/3 of the problems, as many hold on the held-out third as on noise
 (Fig.~\ref{fig:power} and Table~\ref{tab:power}). We computed nested LOO in that table for three selection pipelines, each on
-the labels of its own model. The smallest possible $p$ there is 0.05 with 20 permutations and 0.01
-with 100.
+the labels of its own model. The smallest possible $p$ there is $1/21 \approx 0.048$ with 20
+permutations (Qwen, Olmo and DeepSeek) and $1/101 \approx 0.01$ with 100 (both Skywork rows).
 
 \begin{table}[!htb]
   \centering
@@ -73,5 +73,5 @@ under \org{0.10}, AUC rises too, from 0.487 at $K = 2$ to 0.664 at $K = 10$, alt
 procedure is indistinguishable from noise. Finally,
 a large search also hides real effects. When we tested 3641 features paired with DeepSeek's main
 feature R$_8$ (Section~\ref{sec:deepseek}), the best permuted feature improved log-loss by a median of
-0.0225 and our best one by 0.0223, so no feature beat noise. The answer moment, later confirmed on
-Olmo and Qwen, received $p = 1.0$ in that search.
+0.0225 and our best one by 0.0223, so no feature beat noise. The answer moment, which gave AUC 0.73
+on Olmo and 0.83 on Qwen (Section~\ref{sec:transfer}), received $p = 1.0$ in that search.

@@ -51,7 +51,9 @@ previously visited clusters 4 times more often than a walk with the same rhythm.
 \paragraph{R$_8$: where the signal lives.}
 If the states of neighboring tokens are independent, $R_w \approx 1$. We obtained $p = 0.0005$ for
 R$_8$ by permuting labels within quintiles of length and source, and it survives correction for the
-search over five families. Within the two sources R$_8$ gives 0.87 and 0.97. The signal does not
+search over five families: taking the largest deviation of AUC from 0.5 over all 550 features in
+each of 2000 label permutations across all labeled problems again gives $p = 0.0005$. Within the two
+sources R$_8$ gives 0.87 and 0.97. The signal does not
 reduce to obvious mediators: after regressing out length, entropy, the share of digits and hesitation
 words, 0.854 remains. A model on length and R$_8$ (boosting on stumps) on soft labels improves
 log-loss over length alone: $\Delta$LL $-0.035$ [$-0.060$;~$-0.014$]. On the reasoning alone up to
@@ -93,8 +95,13 @@ We rounded the 2.19 threshold from the boundaries set by simple models on R$_8$ 
 The threshold and the counts of problems in the risk zone were obtained on all problems. The final answer is taken from the last
 \texttt{\textbackslash boxed\{\}}, and the moment is counted in characters. The moment is nearly
 unrelated to R$_8$ ($\rho = 0.06$). In false alarms an early answer is followed by a long
-verification. The moment's AUC of 0.87 in the risk zone was obtained on 45 problems with a hard
-label, and on soft labels the moment gives 0.78 there. The median moment of excluded problems is
+verification. Under \org{0.20} the risk zone contains 45 labeled problems, but one fragile problem
+has no answer moment. The moment's AUC of 0.87 in the risk zone was therefore obtained on 44
+problems (13 fragile and 31 robust). Placing the missing problem at the worst or the best rank gives
+0.81 or 0.88. R$_8$ itself gives 0.61 in the zone on all 45 problems and 0.64 on the same 44. On
+soft labels the moment gives 0.78 there (10 fragile and 40 robust problems with a defined moment).
+Boosting in Table~\ref{tab:ds-model} handles missing values itself, so its AUC in the risk zone
+covers all 53 problems. The median moment of excluded problems is
 45\%. The effect is not explained by the number of answer digits. Permuting within groups with the
 same number of answer digits gives $p = 0.017$ over all problems and $p = 0.0002$ in the risk zone.
 Any occurrence counts, including one in a restatement of the problem, so we separately checked the 32

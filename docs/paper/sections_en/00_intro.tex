@@ -30,7 +30,9 @@ not differ from the same search on permuted labels.
   separates fragile problems. The signal is conditional and works only together with R$_8$, while
   familiar candidates, including uncertainty in the logits and a path heading toward the answer,
   gave no gain (Section~\ref{sec:deepseek}).
-  \item The answer moment transfers to Qwen and Olmo without fitting, and the models of other
+  \item We test what carries over to other models. There too the answer tends to appear later on
+    fragile problems, but such problems are too few to consider the transfer established. The models
+    of other
   networks partly predict the fragility of Skywork without its labels, although this estimate is
   biased by the selection of the sum's components (Section~\ref{sec:transfer}).
   \item We show the limits of applicability. With 5 to 10 fragile problems per model, the best of

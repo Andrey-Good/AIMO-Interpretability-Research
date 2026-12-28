@@ -62,8 +62,9 @@ expensive repeated generation of variants. On 209 mathematical problems and four
 4 to 8 billion parameters, we find signal on DeepSeek. The slow variance of the path R$_8$ gives
 AUC 0.90 versus 0.71 for length and 0.92 among problems the model always solves, so it measures
 fragility rather than difficulty. Inside the zone of high R$_8$, fragile problems are separated by
-the moment of the first appearance of the answer in the reasoning (AUC 0.87). The answer moment
-transfers to Qwen (0.83) and Olmo (0.73) without fitting, whereas R$_8$ computed on the states of
+the moment of the first appearance of the answer in the reasoning (AUC 0.87). In the three other
+models the answer also tends to appear later on fragile problems, but such problems are too few for
+a firm conclusion, and R$_8$ computed on the states of
 other models does not work. We also show the limits of such an analysis. With 5 to 10 fragile
 problems per model, the best of thousands of features for three models do not exceed the noise
 ceiling, the best result of the same search on permuted labels. The fragility label itself is

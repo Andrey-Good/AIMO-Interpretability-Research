@@ -5,8 +5,9 @@ a reasoning model. On DeepSeek there is signal, and it is carried by the dynamic
 path. The slow variance R$_8$ separates fragile problems even among those the model always solves,
 and inside the zone of high R$_8$ the fragile problems differ in that the final answer appears later
 in the reasoning. The features work as a pair, while familiar candidates such as uncertainty in the
-logits and a path heading toward the answer added nothing. The answer moment transfers to Qwen and
-Olmo without fitting, whereas R$_8$ computed on the states of other models does not work.
+logits and a path heading toward the answer added nothing. Without fitting, the answer moment shows
+an effect of the same direction on Qwen and Olmo, but it is not statistically confirmed after
+correction for the number of tests, and R$_8$ computed on the states of other models does not work.
 
 This analysis has limits. With 5 to 10 fragile problems per model, a search over thousands of
 state-path features does not differ, for three of the four models, from the same search on

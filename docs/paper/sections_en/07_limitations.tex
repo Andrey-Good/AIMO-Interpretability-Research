@@ -14,9 +14,14 @@ model and checked by a model judge, and some of them may change the meaning of t
 \paragraph{Selection on the same problems.}
 We chose the thresholds of the risk zone and of the answer moment, as well as the inputs of the
 final DeepSeek model, on the same 209 problems on which we evaluate them. These numbers illustrate
-the relation rather than estimating performance on new problems. The transfer of the answer moment
-to other models does not depend on this selection, because the labels of other models played no
-part in it, but the feature itself was found on DeepSeek.
+the relation rather than estimating performance on new problems. Nested selection
+(Section~\ref{sec:deepseek}) removes the bias from choosing among existing features, but not the
+bias from having chosen the feature pool, the preprocessing and DeepSeek as the main object of
+analysis while already working with these problems. Removing it requires testing a fully fixed
+algorithm on new problems, which we have not done. The test of the answer moment on other models
+does not depend on the choice of thresholds, because the labels of other models played no part in
+finding the feature, but it uses the same problems with overlapping sets of fragile ones and is not
+significant after correction for the number of tests.
 
 \paragraph{Narrow scope.}
 All 209 problems come from two sources, and the source is linked to the labels, so we build nulls

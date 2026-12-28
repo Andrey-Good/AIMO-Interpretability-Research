@@ -2,7 +2,8 @@
 
 \paragraph{What transfers and what does not.}
 The AUC of a single feature in Section~\ref{sec:transfer} and here is computed over pairs of problems
-from the same source, and $p$ by permuting labels within a source. For Qwen, R$_8$ is not significant
+from the same source, and $p$ by permuting labels within a source (5000 permutations for the answer
+moment). For Qwen, R$_8$ is not significant
 without symbols, in full dimension, or on the reasoning alone. Its dependence on scale looks reversed
 (Fig.~\ref{fig:spectrum}): as $w$ grows from 4 to 64, the AUC for Qwen rises from 0.33 to 0.59, while
 for DeepSeek, under the same measure, it falls from 0.88 to 0.74. But the Qwen picture is largely

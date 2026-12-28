@@ -6,6 +6,28 @@ activations)~\citep{sun2024massive}, and project randomly to 256 dimensions. Dro
 necessary. In DeepSeek after layer~18 the norm of such a token reaches 13\,177 against a median of
 78, and without dropping them \rng{2}{4}~tokens set the entire geometry of the cloud (participation
 ratio~6 instead of ${\approx}\,90$). We checked other layers and the path of a token across layers separately.
+A token is dropped if the norm of its raw state exceeds 10 times the median norm over the generated
+tokens of the same answer. The mean and standard deviation of each coordinate were computed once,
+over generated tokens without the dropped ones and without using labels: on 25 problems for DeepSeek
+and on all processed problems for the other models. The projection matrix is the same for all
+problems of a model; its entries are drawn independently from $\mathcal{N}(0, 1/256)$ (PyTorch
+generator, seed 12345).
+
+\paragraph{Computing $R_w$.}
+We compute $R_w$ (Section~\ref{sec:deepseek}) over the $N$ generated tokens that remain after
+dropping. They are split into $B = \lfloor N/w \rfloor$ full blocks. An incomplete last block does
+not enter the numerator, but its tokens count in the denominator. Both variances are biased, that
+is, the sums of squared deviations are divided by $B$ and by $N$. Let $\bar m$ be the mean over
+blocks and $\bar x$ the mean over all $N$ tokens. The between-block sum of squares does not exceed
+the total one:
+\[
+  w \sum_{b=1}^{B} \lVert m_b - \bar m \rVert^2 \;\le\; \sum_{t=1}^{Bw} \lVert x_t - \bar m \rVert^2
+  \;\le\; \sum_{t=1}^{Bw} \lVert x_t - \bar x \rVert^2 \;\le\; \sum_{t=1}^{N} \lVert x_t - \bar x
+  \rVert^2,
+\]
+hence $0 \le R_w \le N/B$. This bound equals $w$ when $N$ is divisible by $w$ and is slightly larger
+otherwise (by less than 3\% for R$_8$ on our answers). With unbiased variances, that is, divisors
+$B-1$ and $N-1$, the bound would be $(N-1)/(B-1)$, which exceeds $w$.
 
 \paragraph{Protocol rules.}
 The metrics are AUC, log-loss (LL) and balanced accuracy (BA). We compute K-fold for
@@ -40,7 +62,9 @@ never split them and merge them into 11 blocks (23 problems).
 
 \paragraph{Answer collection.}
 We generated the variants in the style of the competition's variant set. Answers were sampled in vLLM with $T = 1.0$,
-top-$p$~0.95 and top-$k$~40 with reasoning enabled. In the first step a problem received 4 answers
+top-$p$~0.95 and top-$k$~40 with reasoning enabled (for Qwen, Skywork and Olmo, vLLM version 0.31
+and at most 65\,536 tokens per request including the answer). In the first step a problem received 4
+answers
 on the original and 5 on each type. When the label remained uncertain we collected more answers, and
 such problems have 16 to 32 answers on the original and 10 to 30 per type. In total each model
 produced 10 to 45~thousand answers.
@@ -49,7 +73,8 @@ produced 10 to 45~thousand answers.
 We build the hard labeling \org{t} (Section~\ref{sec:setup}) with thresholds
 $t \in \{0.10, 0.20, 0.30\}$. In the soft labeling the accuracy of
 each type is shrunk toward the accuracy of the original by a beta prior whose strength is fitted by
-marginal likelihood. From the posterior we compute the probabilities $P_{\text{rob}}$ that
+marginal likelihood (5 for DeepSeek and Qwen, 10 for Skywork and Olmo). From the posterior we
+compute the probabilities $P_{\text{rob}}$ that
 \texttt{max\_drop} is at most 0.10 and $P_{\text{frag}}$ that it is at least 0.25 (thresholds taken
 from the labeling rule of the competition), and the soft label equals $P_{\text{rob}} / (P_{\text{rob}} + P_{\text{frag}})$.
 
