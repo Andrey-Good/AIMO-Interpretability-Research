@@ -297,7 +297,7 @@ def _task(gpath, mom, layer, n_sur, reps=REPS):
 
 def main(gdir, f13, out_csv, layer="36", n_sur="2", limit=None, reps=",".join(REPS)):
     layer, n_sur = int(layer), int(n_sur); t0 = time.time(); reps = tuple(reps.split(",")); limit = None if limit in (None, "0") else limit
-    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json"))))}
     F13 = {r["task_id"]: r for r in csv.DictReader(open(f13, encoding="utf-8"))}
     def mom_of(i):
         r = F13.get(idx[i], {})

@@ -76,7 +76,7 @@ if __name__ == "__main__":
     L = {r["task_id"]: r for r in json.load(open(E.LAB, encoding="utf-8"))["rows"]}
     ids, names, X = E.load(sys.argv[2], L); hard, soft, W, _ = E.targets(ids, L)
     strat = np.where(hard == -1, 2, hard); LN = X[:, names.index("loglen")]; R8 = X[:, names.index("A36_R_w8")]; zone = R8 > 2.19
-    idx = {r["task_id"]: r["i"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+    idx = {r["task_id"]: r["i"] for r in json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json")))}
     t0 = time.time()
     from multiprocessing import Pool
     with Pool(8) as pool:

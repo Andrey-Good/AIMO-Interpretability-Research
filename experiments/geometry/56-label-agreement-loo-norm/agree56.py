@@ -1,7 +1,7 @@
 """Exp 56a (Andrey 05.11): why do our hard labels not predict the official train-main-v2 labels (AUC ~0.52) while the final
 models trained on our labels do (~0.82)? Check: our CONTINUOUS label scores (soft label, org-style score, max_drop) against the
 official labels, on the same rows as the hard labels and on all rows.
-Rows: A:/Datasets/AIMO/official-labels/train_main_v2_mapped.csv (ids and labels only), the four Small networks, task among our 209
+Rows: $AIMO_DATA/official-labels/train_main_v2_mapped.csv (ids and labels only), the four Small networks, task among our 209
 tasks of that network. Coding as exp 49: strict = is_robust "False" -> 1 (nonrobust), "True" -> 0, grey (empty) dropped;
 sensitivity grey -> nonrobust (49 rows).
 Our labels: experiments/labels/02-regraded-20261031 (current version): ours/labels-<net>.csv (soft: 1 - robust_score, p_nonrobust),
@@ -16,7 +16,7 @@ from scipy.stats import rankdata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-TM = r"A:\Datasets\AIMO\official-labels\train_main_v2_mapped.csv"
+TM = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "official-labels", "train_main_v2_mapped.csv")
 LAB = os.path.join(ROOT, "experiments", "labels", "02-regraded-20261031")
 FP = os.path.join(ROOT, "experiments", "geometry", "final-models", "final_predictions.csv")
 NETS = ("qwen", "skywork", "olmo", "deepseek")

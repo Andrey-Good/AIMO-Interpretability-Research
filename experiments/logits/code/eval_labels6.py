@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score
 
-LAB = sys.argv[1] if len(sys.argv) > 1 else r'C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels6_pass1.json'
+LAB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels6_pass1.json")
 L = {r['task_id']: r for r in json.load(open(LAB, encoding='utf-8'))['rows']}
 rows = [r for r in csv.DictReader(open('features_all.csv', encoding='utf-8')) if r['task_id'] in L]
 names = [k for k in rows[0] if k not in ('task_id', 'official')]

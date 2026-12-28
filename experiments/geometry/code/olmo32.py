@@ -34,9 +34,9 @@ from joblib import Parallel, delayed
 from sklearn.linear_model import LogisticRegression
 
 warnings.filterwarnings("ignore")
-TAB = r"A:\Datasets\AIMO\lastlayer\olmo-tab"
-ORG = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028\org-style\org-olmo.csv"
-TEXTS = r"A:\Datasets\AIMO\lastlayer\texts.json"
+TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "olmo-tab")
+ORG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028", "org-style", "org-olmo.csv")
+TEXTS = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "texts.json")
 OTHERS = ("deepseek", "qwen", "skywork")
 MIN_FIN, RHO_GROUP, DUP_J = 0.5, 0.8, 0.7
 H_FRAC, N_INNER = 1 / 3, 5

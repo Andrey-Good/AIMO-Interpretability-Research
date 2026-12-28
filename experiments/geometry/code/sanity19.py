@@ -11,7 +11,7 @@ import csv, glob, json, os, sys
 import numpy as np
 from scipy.stats import spearmanr
 
-DS_TAB = r"A:\Datasets\AIMO\x7k-geom-tab"
+DS_TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab")
 
 
 def table(path):

@@ -68,8 +68,8 @@ if __name__ == "__main__":
                                   "(R8_o0..7 of f16) x 20 reps (random_state 0..19), mean over offsets; bootstrap CI default_rng(0) "
                                   "2000 x 209; 20 shuffled copies default_rng(1)",
                           code="pairs17_lab.py; harness12.py, eval16.py, eval_geom.py from experiments/geometry/code unchanged; "
-                               "features A:/Datasets/AIMO/x7k-geom-tab (f16.csv etc., cached 26-28.10)",
-                          python="C:/Dev/AIMO-Interpretability-Challenge-2026/.venv (sklearn 1.8.0, numpy 2.5.1), JOBS 9")}
+                               'features $AIMO_DATA/x7k-geom-tab (f16.csv etc., cached 26-28.10)',
+                          python='python (sklearn 1.8.0, numpy 2.5.1), JOBS 9')}
     order = {}
     for k in D:
         R[k], order[k] = brief(D[k])

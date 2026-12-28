@@ -1,6 +1,6 @@
 """Exp 41, submission check on CPU / the local GPU: the server feature pipeline (solutions/geometry-final/featpipe.py) on the saved traces
 of training tasks gives the values of the training tables, and the final models give the same answers.
-Olmo / Skywork / Qwen: traces from the saved last-layer states (A:/Datasets/AIMO/lastlayer/<net>/<task>.npz: bf16 bits, token ids,
+Olmo / Skywork / Qwen: traces from the saved last-layer states ($AIMO_DATA/lastlayer/<net>/<task>.npz: bf16 bits, token ids,
 origin), the generated text decoded as the server does it, logits from the saved final norm and head (logits_last.py convention);
 every needed raw column of the main model is compared with the table; the files get the training numbers (same surrogate seeds) or
 other numbers (seeds as on the server).
@@ -11,7 +11,7 @@ usage: verify41.py <net> [n_tasks] [seeds: train|server] [model=<pkl>] [device=c
 import os, sys, json, glob, time, shutil, pickle, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-SOL = os.path.join(ROOT, "solutions", "geometry-final"); B = r"A:\Datasets\AIMO\lastlayer"
+SOL = os.path.join(ROOT, "solutions", "geometry-final"); B = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer")
 sys.path.insert(0, SOL); sys.path.insert(0, HERE)
 import corpus41 as C
 
@@ -44,7 +44,7 @@ def logits_fn_of(net, device="cuda"):
 def table_values(net, ids, cols):
     import screen19 as S19, loo32 as L
     tid, _, _, data = S19.load_tables(os.path.join(B, net + "-tab")); pos = {t: i for i, t in enumerate(tid)}
-    keys, Tm = L.text_rows(r"A:\Dev\AIMO-experiments\experiments\geometry\32-olmo-holdout", tid, net)
+    keys, Tm = L.text_rows(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "32-olmo-holdout"), tid, net)
     out = {}
     for c in cols:
         v = Tm[keys.index(c[3:])] if c.startswith("T: ") else data[c]
@@ -98,12 +98,12 @@ def main(net, n=6, seeds="train", model=None, device="cuda"):
 
 
 def deepseek(n, fm, tok, lab):
-    sys.path.insert(0, HERE); os.environ["AIMO_TOK_JSON"] = tok; os.environ["AIMO_T6"] = r"A:\Datasets\AIMO\x7k-logits-top20\types6.npy"
+    sys.path.insert(0, HERE); os.environ["AIMO_TOK_JSON"] = tok; os.environ["AIMO_T6"] = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20", "types6.npy")
     import main_model as MM, final41 as F
     w = F.world("deepseek"); ids = list(w["c"]["ids"]); X8 = w["X8"]
-    idx = json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json")); same_t = 0; d = []
+    idx = json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json"))); same_t = 0; d = []
     for r in idx[:n * 5:5]:
-        g = os.path.join(r"A:\Datasets\AIMO\x7k-geom", "g%03d.npz" % r["i"]); t = np.load(os.path.join(r"A:\Datasets\AIMO\x7k-logits-top20", "t%03d.npz" % r["i"]), allow_pickle=True)
+        g = os.path.join(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom"), "g%03d.npz" % r["i"]); t = np.load(os.path.join(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20"), "t%03d.npz" % r["i"]), allow_pickle=True)
         meta = json.loads(str(t["meta"])); gen = t["token_roles"] == 1; text = decode("deepseek", tok, t["input_ids"][gen], meta)
         same_t += text == meta["generated_text"]
         x = MM.inputs(g, meta["generated_text"]); ref = X8[ids.index(r["task_id"])]

@@ -1,6 +1,6 @@
 # 55. Числа статьи (разделы «Метки хрупкости» и «Перенос на другие сети») на текущих метках v2
 
-Только CPU, кэшированные таблицы признаков (`A:/Datasets/AIMO/lastlayer/*-tab`, `x7k-geom-tab`), активации не пересобирались, тексты задач не печатались и не записывались (в файлах только ID и числа). Не закоммичено. Старые числа взяты из `docs/paper/sections/02_labels.tex`, `05_transfer.tex` и отчётов 18–34.
+Только CPU, кэшированные таблицы признаков (`$AIMO_DATA/lastlayer/*-tab`, `x7k-geom-tab`), активации не пересобирались, тексты задач не печатались и не записывались (в файлах только ID и числа). Не закоммичено. Старые числа взяты из `docs/paper/sections/02_labels.tex`, `05_transfer.tex` и отчётов 18–34.
 
 **Метки.** v2 = `experiments/labels/02-regraded-20261031/` (O_0.10/0.20/0.30 и `ours` для четырёх сетей); v1 = `01-multi-model-20261028/`. Хрупких при O_0.20 (v1 → v2): DeepSeek 18 → 16, Qwen 7 → 5, Skywork 14 → 10, Olmo 12 → 8; `ours` (хрупких/пограничных): DeepSeek 14/17 → 12/16, Qwen 6/7 → 4/8, Skywork 3/23 → 3/21, Olmo 7/17 → 5/15.
 
@@ -110,4 +110,4 @@ AUC источник-контролируемый (по парам задач о
 ## Сиды и воспроизведение
 Сиды: `Screen` seed 0 (5000 перестановок, пункты 4–5; 2000 в `screen19`), `meta21` 100 + k, 1000 перестановок; `tree28b` rng 28; `qwen_model` StratifiedKFold random_state = номер повтора (20); `own32.make_splits` 3201, перестановки меток 32000 + k; bootstrap `shared34`: блоки rng 35, страты rng 33; контрольные тройки — полный перебор.
 Файлы: `sec2_55.py`, `sec3_55.py` (раздел 2), `sec5_items45.py`, `sec5_ds_own_55.py`, `sec5_item6_qwen.py` (пункты 4–6; `meta21.py`, `screen19.py`, `extra18.py` из `code/`), `item7_tab_55.py`, `item7_shared_55.py`, `item7_ds_55.py` (пункт 7), `compile55.py` → `result.json`. Метки Qwen в формате эксп. 23: `labels-org-v1|v2/`. Логи: `*.log`.
-Запуск: `C:/Dev/AIMO-Interpretability-Challenge-2026/.venv/Scripts/python.exe` (sklearn 1.8.0), 5–8 процессов; самый тяжёлый пункт — `item7_shared_55.py` (18 мин при загруженной машине).
+Запуск: `python` (sklearn 1.8.0), 5–8 процессов; самый тяжёлый пункт — `item7_shared_55.py` (18 мин при загруженной машине).

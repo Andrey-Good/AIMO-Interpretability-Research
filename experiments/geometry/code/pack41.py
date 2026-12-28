@@ -24,7 +24,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FM = os.path.join(ROOT, "experiments", "geometry", "final-models"); SOL = os.path.join(ROOT, "solutions", "geometry-final")
 ZIP = os.path.join(ROOT, "dist", "geometry-final.zip")
-TEXTS = r"A:\Datasets\AIMO\lastlayer\texts.json"
+TEXTS = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "texts.json")
 NETS = ("deepseek", "qwen", "olmo", "skywork")
 FEATCODE = ["build_table.py", "new_feats04.py", "shape05.py", "text_units07.py", "feats08.py", "feats10.py", "junk12.py", "mathop12.py",
             "answer13.py", "clusters14.py", "static14.py", "graph14.py", "split16.py", "noopwidth16.py", "features.py", "text32.py",
@@ -37,7 +37,7 @@ FILES = (["solution.py", "aimo_final.py", "server_features.py", "featpipe.py", "
          + ["featcode/" + os.path.basename(f) for f in FEATCODE] + ["corpus/%s/%s" % (t, f) for t in NETS for f in CORPUS[t]])
 
 
-PERT = r"A:\Datasets\AIMO\lastlayer\%s-pert\pert47.csv"
+PERT = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "%s-pert", "pert47.csv")
 
 
 def pert_tm2048(t, k=2048):
@@ -73,7 +73,7 @@ def zip_of(skywork=None, scale=None, v=None):          # scale "t2048": v9, the 
                                                                    "" if v is None else "-v" + v))
 
 
-VENDOR = r"A:\Datasets\AIMO\vendor\site"        # fla-core 0.6.0 + einops 0.8.2 wheels unpacked (MIT; Qwen3.5's Triton kernels)
+VENDOR = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "vendor", "site")        # fla-core 0.6.0 + einops 0.8.2 wheels unpacked (MIT; Qwen3.5's Triton kernels)
 
 
 def extra_files():

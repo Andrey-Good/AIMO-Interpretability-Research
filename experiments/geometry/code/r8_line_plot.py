@@ -1,3 +1,4 @@
+import os
 import csv, json, numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -47,7 +48,7 @@ from matplotlib.lines import Line2D
 h = [Line2D([], [], marker='X', color='k', ls='', ms=9, label='пропуск (неустойчивая, модель сказала «устойчивая»)'),
      Line2D([], [], marker='o', mfc='none', mec='k', ls='', ms=8, label='ложная тревога (устойчивая, модель сказала «неустойчивая»)')]
 axs[0].legend(handles=h, loc='upper left', fontsize=9, frameon=False, bbox_to_anchor=(0, 1.42), ncol=2)
-fig.savefig(r'C:\Dev\AIMO-experiments\experiments\geometry\03-r8-anatomy\r8_number_line.png', dpi=140, bbox_inches='tight')
+fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "03-r8-anatomy", "r8_number_line.png"), dpi=140, bbox_inches='tight')
 print('ok')
 # distance bands table
 edges = [-1, -0.10, -0.05, -0.02, 0, 0.02, 0.05, 0.10, 1]

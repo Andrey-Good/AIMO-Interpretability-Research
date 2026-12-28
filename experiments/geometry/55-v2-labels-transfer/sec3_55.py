@@ -6,7 +6,7 @@ from scipy.stats import rankdata, spearmanr, pearsonr
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "code"))
 import screen30 as S30, olmo31 as O31, olmo32 as P
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-TAB = r"A:\Datasets\AIMO\lastlayer\olmo-tab"
+TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "olmo-tab")
 LAB = {"v1": os.path.join(REPO, "experiments", "labels", "01-multi-model-20261028", "org-style"),
        "v2": os.path.join(REPO, "experiments", "labels", "02-regraded-20261031", "org-style")}
 TXT = os.path.join(REPO, "experiments", "geometry", "32-olmo-holdout", "text32_olmo.csv")

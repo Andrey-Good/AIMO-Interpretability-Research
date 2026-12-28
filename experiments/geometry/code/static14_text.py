@@ -10,7 +10,7 @@ from static14 import pca
 from sklearn.mixture import GaussianMixture
 
 kinds, _ = vocab_kinds(); FORM = np.isin(kinds, [KINDS.index(k) for k in ("digit", "mathop", "bracket", "latex", "mixed")])
-files = sorted(glob.glob(r"A:\Datasets\AIMO\x7k-geom\g*.npz")); rng = np.random.default_rng(0)
+files = sorted(glob.glob(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom", "g*.npz"))); rng = np.random.default_rng(0)
 
 
 def eta2(lab, x):

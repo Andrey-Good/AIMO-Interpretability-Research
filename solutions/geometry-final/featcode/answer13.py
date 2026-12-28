@@ -149,7 +149,7 @@ def main(gdir, tdir, out_csv):
     files = sorted(glob.glob(os.path.join(gdir, "g*.npz")))
     jobs = [(f, os.path.join(tdir, "t" + os.path.basename(f)[1:])) for f in files]
     rows = Parallel(n_jobs=int(os.environ.get("JOBS", "8")))(delayed(task)(g, t) for g, t in jobs)
-    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json"))))}
     keys = []
     for r in rows:
         keys += [k for k in r if k not in keys]

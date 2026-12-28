@@ -13,7 +13,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score
 
-LAB = os.environ.get("LABELS", r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json")
+LAB = os.environ.get("LABELS", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels_final.json"))
 
 
 def load(path, labels):

@@ -13,7 +13,7 @@ import os, sys, json, glob, shutil, csv, subprocess
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-B = r"A:\Datasets\AIMO\lastlayer"
+B = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer")
 HUB = os.path.expanduser(r"~\.cache\huggingface\hub")
 MID = {"olmo": "allenai/Olmo-3-7B-Think", "skywork": "Skywork/Skywork-OR1-Math-7B", "qwen": "Qwen/Qwen3.5-4B",
        "deepseek": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"}
@@ -78,9 +78,9 @@ def columns(net):
 def main(net, out_root=os.path.join(ROOT, "solutions", "geometry-final", "corpus")):
     out = os.path.join(out_root, net); os.makedirs(out, exist_ok=True)
     if net == "deepseek":
-        a = np.load(r"A:\Datasets\AIMO\x7k-geom-aux\aux.npz")
+        a = np.load(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-aux", "aux.npz"))
         np.savez(os.path.join(out, "stats.npz"), mu=a["mu_ref"].astype(np.float32), sd=a["sd_ref"].astype(np.float32))
-        shutil.copy(r"A:\Datasets\AIMO\x7k-logits-top20\types6.npy", os.path.join(out, "types6.npy"))
+        shutil.copy(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20", "types6.npy"), os.path.join(out, "types6.npy"))
         print("deepseek aux, types6"); return
     a = np.load(os.path.join(B, net + "-proj", "aux.npz")); np.savez(os.path.join(out, "stats.npz"), mu=a["mu"], sd=a["sd"])
     shutil.copy(os.path.join(B, net + "-types6.npy"), os.path.join(out, "types6.npy"))

@@ -21,7 +21,7 @@ import csv, json, pickle, sys, time, warnings, numpy as np
 from scipy.stats import norm
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-EXP32 = r"A:\Dev\AIMO-experiments\experiments\geometry\32-olmo-holdout"          # text32_<model>.csv of exp 32
+EXP32 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "32-olmo-holdout")          # text32_<model>.csv of exp 32
 FIXED = (("P", "p32_sp1_n_places_dsur"), ("coh", "coherence_ex"), ("far", "sent_rqa5_far_share_dsur"))
 WEIGHT = {"T": 1.0, "P": 1.0, "L": 1.0, "coh": 0.5, "far": 0.5}
 VERSIONS = {"L": ("T", "P", "L", "coh", "far"), "noL": ("T", "P", "coh", "far")}

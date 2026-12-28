@@ -2,7 +2,7 @@
 import glob, json, os
 import numpy as np
 
-DATA = os.environ.get('X7K_LOGITS', r'A:/Datasets/AIMO/x7k-logits-top20')  # tNNN.npz from extract.py + types6.npy
+DATA = os.environ.get('X7K_LOGITS', os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20"))  # tNNN.npz from extract.py + types6.npy
 T6 = np.load(os.path.join(DATA, 'types6.npy'))
 TO3 = np.array([0, 1, 1, 2, 2, 2])
 FORK_P = 0.05

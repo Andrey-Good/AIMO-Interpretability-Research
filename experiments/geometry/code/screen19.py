@@ -24,9 +24,9 @@ import csv, glob, json, re, sys, time
 import numpy as np
 from scipy.stats import rankdata
 
-DS_TAB = r"A:\Datasets\AIMO\x7k-geom-tab"
-DS_LAB = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028\ours\labels-deepseek.csv"
-DS_ORG = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028\org-style\org-deepseek.csv"
+DS_TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab")
+DS_LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028", "ours", "labels-deepseek.csv")
+DS_ORG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028", "org-style", "org-deepseek.csv")
 FILES = {"f209_real": None, "f04": "04 части R8, кластеры медл. пути", "f05": "05 форма медленного пути", "f07": "07 предложения/абзацы",
          "f08": "08 лексика, скачки, черновик, начало", "f10": "10 медл. оси, кандидаты, неуверенность", "f12": "12 мусорные токены",
          "f12b": "12б без знаков", "f13": "13 фазы вокруг ответа", "f14_L36": "14 кучки и переходы", "f14_sent": "14 кучки по предложениям",

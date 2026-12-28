@@ -15,6 +15,6 @@ R["item6"] = {"half_v1": J("item6_half_v1.json"), "half_v2": J("item6_half_v2.js
 # ---- item 7
 R["item7"] = {"tab_v1": J("item7_tab_v1.json"), "tab_v2": J("item7_tab_v2.json"), "shared_v1": J("item7_shared_v1.json"), "shared_v2": J("item7_shared_v2.json"),
               "deepseek_v1": J("item7_ds_v1.json"), "deepseek_v2": J("item7_ds_v2.json")}
-R["meta"] = {"labels_v1": "experiments/labels/01-multi-model-20261028", "labels_v2": "experiments/labels/02-regraded-20261031", "python": "C:/Dev/AIMO-Interpretability-Challenge-2026/.venv (sklearn 1.8.0, numpy 2.5.1)"}
+R["meta"] = {"labels_v1": "experiments/labels/01-multi-model-20261028", "labels_v2": "experiments/labels/02-regraded-20261031", "python": 'python (sklearn 1.8.0, numpy 2.5.1)'}
 json.dump(R, open(os.path.join(H, "result.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=float)
 print("result.json written", os.path.getsize(os.path.join(H, "result.json")), "bytes")

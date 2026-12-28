@@ -25,7 +25,7 @@ LAB = os.path.join(REPO, "experiments", "labels", "02-regraded-20261031", "org-s
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
 ZONE, MOM, NPERM = 2.19, 0.09, 5000
 WS = [4, 8, 16, 32, 64, 128, 256, 512]
-TAB = {"deepseek": r"A:\Datasets\AIMO\x7k-geom-tab", "qwen": r"A:\Datasets\AIMO\lastlayer\qwen-tab"}
+TAB = {"deepseek": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab"), "qwen": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "qwen-tab")}
 
 plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 9, "axes.linewidth": 0.6,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 3, "ytick.major.size": 3,

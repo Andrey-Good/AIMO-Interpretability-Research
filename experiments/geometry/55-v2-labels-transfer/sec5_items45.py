@@ -8,8 +8,8 @@ import screen19 as S19
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 VER = sys.argv[1]
 LAB = os.path.join(REPO, "experiments", "labels", {"v1": "01-multi-model-20261028", "v2": "02-regraded-20261031"}[VER])
-T = r"A:\Datasets\AIMO\lastlayer"
-TAB = {"qwen": T + r"\qwen-tab", "skywork": T + r"\skywork-tab", "olmo": T + r"\olmo-tab", "deepseek": r"A:\Datasets\AIMO\x7k-geom-tab"}
+T = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer")
+TAB = {"qwen": os.path.join(T, "qwen-tab"), "skywork": os.path.join(T, "skywork-tab"), "olmo": os.path.join(T, "olmo-tab"), "deepseek": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab")}
 FEAT = {"R8": "A36_R_w8", "R8 no signs": "R8_noop_ph", "R8 think": "R8_think", "R8 full dim": "R8_full", "R8 raw": "R8_raw", "R8 w4": "A36_R_w4", "R8 w16": "A36_R_w16",
         "R8 w32": "A36_R_w32", "R8 w64": "A36_R_w64", "moment": "af_final_first_rel", "RQA longest": "st4096_rqa5_Lmax_rel", "RQA longest (st)": "st_rqa5_Lmax_rel",
         "entropy p90": "ent_p90", "entropy mean": "ent_mean", "clusters (p8_st_hd_k)": "p8_st_hd_k", "length": "loglen"}

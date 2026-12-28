@@ -176,4 +176,4 @@
   - по каждому признаку AUC с учётом источника, без длины, p, p по перебору, q, тест на малом обучении — для 0.10 и 0.20;
   - для сравнения AUC на наших метках Olmo, DeepSeek, Qwen и Skywork.
 - `screen30.json`, `pipe30.json`, `road30_0.10.json`, `road30_0.20.json`, `named30.json`, логи `*.log`.
-- Метки организаторов Olmo в формате загрузчика: `A:\Datasets\AIMO\lastlayer\labels-org\labels-olmo-org{0.10,0.20}.csv`, сделаны из `labels/01-multi-model-20261028/org-style/org-olmo.csv`.
+- Метки организаторов Olmo в формате загрузчика: `$AIMO_DATA/lastlayer/labels-org/labels-olmo-org{0.10,0.20}.csv`, сделаны из `labels/01-multi-model-20261028/org-style/org-olmo.csv`.

@@ -20,9 +20,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from feats10 import boxed_all, final_of, norm
 
-TEXTS = r"A:\Datasets\AIMO\lastlayer\texts.json"
-LOGITS = {"olmo": r"A:\Datasets\AIMO\lastlayer\olmo-logits", "qwen": r"A:\Datasets\AIMO\lastlayer\qwen-logits",
-          "skywork": r"A:\Datasets\AIMO\lastlayer\skywork-logits", "deepseek": r"A:\Datasets\AIMO\x7k-logits-top20"}
+TEXTS = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "texts.json")
+LOGITS = {"olmo": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "olmo-logits"), "qwen": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "qwen-logits"),
+          "skywork": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "skywork-logits"), "deepseek": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20")}
 DEC = re.compile(r"(?<![\d.])\d+\.\d+(?![\d.])")
 MONEY = re.compile(r"\b(dollars?|cents?|lire|liras?|euros?|pounds sterling|yen|price|prices|cost|costs|pay|paid|money|bank|"
                    r"budget|wage|salary|profit|discount|tax)\b|\\?\$\s?\d", re.I)

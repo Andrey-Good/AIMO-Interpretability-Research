@@ -1,3 +1,4 @@
+import os
 import csv, json, glob, numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 T = list(csv.DictReader(open('anatomy/per_task.csv', encoding='utf-8')))
@@ -9,7 +10,7 @@ def R(P, w=8):
     if B < 2: return np.nan
     M = P[:B*w].reshape(B, w, -1).mean(1); return w * M.var(0).sum() / P.var(0).sum()
 half = {}
-for p in sorted(glob.glob(r'A:\Datasets\AIMO\x7k-geom\g*.npz')):
+for p in sorted(glob.glob(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom", "g*.npz"))):
     z = np.load(p); tid = json.loads(str(z['meta']))['task_id']
     P = z['proj36'].astype(np.float32)[z['keep36']]
     ch = [P[s:s+512] for s in range(0, len(P), 512)]

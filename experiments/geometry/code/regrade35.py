@@ -42,7 +42,7 @@ NETS = S.NETS
 TYPES = S.TYPES
 ANS = re.compile(r"ANSWER:\s*\**\s*(.+?)\s*\**\s*$", re.M)
 EOS_TEXT = ("<|im_end|>", "<|endoftext|>", "<｜end▁of▁sentence｜>")
-OLD = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028"
+OLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028")
 KAPPA = {"deepseek": 5, "qwen": 5, "skywork": 10, "olmo": 10}       # export_org.py: DeepSeek 5, the others from labels-<net>.json
 CODE = {"robust": 0, "nonrobust": 1, "excluded": -1}
 

@@ -51,10 +51,10 @@ from scipy.stats import fisher_exact, rankdata
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 NETS = X.MODELS
-LABD = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028"
-RUN = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\multi-labels-20261026"
-V2 = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\v2-runs-20261021"
-GOLD = r"C:\Dev\AIMO-Interpretability-Challenge-2026\.runtime\gold-answers-20261019\gold_answers_209.json"
+LABD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028")
+RUN = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "multi-labels-20261026")
+V2 = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021")
+GOLD = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "gold-answers-20261019", "gold_answers_209.json")
 PRIV = os.path.join(os.environ.get("AIMO_PRIVATE_DIR", tempfile.gettempdir()), "variants34_private.txt")   # closed texts: outside the repository, never commit; set AIMO_PRIVATE_DIR to a private directory
 TYPES = ("typos", "rename", "rephrase", "distract", "domain")
 BN = ("# nonrobust", "# with an error", "mean max_drop", "mean 1 - org_score")
@@ -963,7 +963,7 @@ def clean(out, n_jobs=8, n_six=40, n_boot=2000, budget=1800):
 
 VERSIONS = (("label files", ()), ("A", ("changed", "obscured")), ("B", ("changed", "obscured", "ambiguous source", "disputed")))
 THR = ("0.10", "0.20", "0.30")
-EX33 = r"A:\Dev\AIMO-experiments\experiments\geometry\33-cross-lr"
+EX33 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "33-cross-lr")
 MAIN = {"deepseek": ("L k=50", "DeepSeek ours", "DeepSeek ours z", "DeepSeek 0.20", "DeepSeek 0.20 z", "DeepSeek 0.30", "DeepSeek 0.30 z"),
         "qwen": ("L k=50", "Qwen 0.20", "Qwen 0.20 z", "Qwen 0.30", "Qwen 0.30 z")}
 

@@ -12,8 +12,8 @@ def work(p):
 
 if __name__ == "__main__":
     with Pool(6) as pool:
-        rows = pool.map(work, sorted(glob.glob(r"A:\Datasets\AIMO\x7k-geom\g*.npz")))
-    idx = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
+        rows = pool.map(work, sorted(glob.glob(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom", "g*.npz"))))
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json")))}
     for r in rows:
         r["task_id"] = idx[r["i"]]
     keys = ["task_id", "i"] + [k for k in rows[0] if k not in ("task_id", "i")]

@@ -1,5 +1,5 @@
 """Exp 46: models that read only the first K generated tokens - single features, combinations, transfer between networks, final pkl.
-Data: the tables of prep46.py / new46.py on the cut corpus A:\\Datasets\\AIMO\\prefix46\\<net>-k<K>\\tables (+ text32.json, n46.csv).
+Data: the tables of prep46.py / new46.py on the cut corpus $AIMO_DATA/prefix46/<net>-k<K>/tables (+ text32.json, n46.csv).
 Labels: org-style v2 (labels/02-regraded-20261031/org-style): y10 / y20 = 1 nonrobust, 0 robust (0 errors), -1 excluded.
 Split (split46.json, seed 46): per network the 209 tasks in 4 equal parts, stratified by label (robust / nonrobust .20 / nonrobust
 .10 only / excluded) and source (src_ / text_): 0 train, 1 val, 2 test, 3 holdout.
@@ -43,7 +43,7 @@ import aimo_final as A
 NETS = ("deepseek", "qwen", "olmo", "skywork")
 LAB = os.path.join(ROOT, "experiments", "labels", "02-regraded-20261031", "org-style", "org-%s.csv")
 EXP = os.path.join(ROOT, "experiments", "geometry", "46-prefix-features")
-PRE = r"A:\Datasets\AIMO\prefix46"
+PRE = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "prefix46")
 FIN = os.path.join(ROOT, "experiments", "geometry", "final-models", "prefix")
 CODE = {"robust": 0, "nonrobust": 1, "excluded": -1}
 SEED = 46

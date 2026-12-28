@@ -24,7 +24,7 @@ warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import select46 as S
 A = S.A
-OFF = r"A:\Datasets\AIMO\official-labels\official_mapped.csv"
+OFF = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "official-labels", "official_mapped.csv")
 EXP = os.path.join(S.ROOT, "experiments", "geometry", "48-official-labels")
 FIN = os.path.join(S.ROOT, "experiments", "geometry", "final-models", "prefix-official")
 SEED = 48

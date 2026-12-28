@@ -10,7 +10,7 @@ import qwen_model as QM
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 VER = sys.argv[1]
 LAB = os.path.join(REPO, "experiments", "labels", {"v1": "01-multi-model-20261028", "v2": "02-regraded-20261031"}[VER])
-TAB = r"A:\Datasets\AIMO\lastlayer\qwen-tab"; OURS = os.path.join(LAB, "ours", "labels-qwen.csv")
+TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "qwen-tab"); OURS = os.path.join(LAB, "ours", "labels-qwen.csv")
 OD = os.path.join(HERE, "labels-org-%s" % VER); os.makedirs(OD, exist_ok=True)
 org = list(csv.DictReader(open(os.path.join(LAB, "org-style", "org-qwen.csv"), encoding="utf-8")))
 for t in ("0.10", "0.20", "0.30"):

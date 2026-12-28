@@ -3,19 +3,20 @@ each next to its surrogate (same spectrum and linear correlations, clusters dest
 tokens of the <think> part, layer 36; drawn in the first 3 of the task's 20 principal directions (clusters are found in
 all 20).
 usage: plot14.py <out.png> <scale p256|p32> <i> [<i> ...]"""
+import os
 import csv, json, sys, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import clusters14 as C
 
 COL = {"same": "#2a78d6", "new": "#1baf7a", "old": "#eb6834"}
 NAME = {"same": "обратно в ту же кучку", "new": "в новую кучку", "old": "в старую кучку"}
-LAB = {r["task_id"]: r["hard_label"] for r in json.load(open(r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json", encoding="utf-8"))["rows"]}
-IDX = {r["i"]: r["task_id"] for r in json.load(open(r"A:\Datasets\AIMO\x7k-meta\index.json"))}
-PRED = {r["task_id"]: r for r in csv.DictReader(open(r"C:\Dev\AIMO-experiments\experiments\geometry\main-model\main_predictions.csv", encoding="utf-8"))}
+LAB = {r["task_id"]: r["hard_label"] for r in json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels_final.json"), encoding="utf-8"))["rows"]}
+IDX = {r["i"]: r["task_id"] for r in json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json")))}
+PRED = {r["task_id"]: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "main-model", "main_predictions.csv"), encoding="utf-8"))}
 
 
 def path_of(i, sur, rep):
-    z = np.load(r"A:\Datasets\AIMO\x7k-geom\g%03d.npz" % i); te = int(z["think_end_pos"]); keep = z["keep36"]
+    z = np.load(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom", "g%03d.npz") % i); te = int(z["think_end_pos"]); keep = z["keep36"]
     te = te if te >= 0 else len(keep)
     pos = np.where(keep[:te])[0]; P = z["proj36"][:te].astype(np.float64)[pos]
     if sur:

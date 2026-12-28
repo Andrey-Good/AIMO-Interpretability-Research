@@ -42,8 +42,8 @@ from sklearn.linear_model import LogisticRegression
 
 warnings.filterwarnings("ignore")
 NETS = X.MODELS
-LAB2 = r"A:\Dev\AIMO-experiments\experiments\labels\02-regraded-20261031"
-J35 = r"A:\Dev\AIMO-experiments\experiments\geometry\35-regraded-labels\regrade35.json"
+LAB2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "02-regraded-20261031")
+J35 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "35-regraded-labels", "regrade35.json")
 CODE = {"robust": 0, "nonrobust": 1, "excluded": -1}
 THR = ("0.10", "0.20", "0.30")
 KPOOL, KIN, R_IN = 60, 100, 16

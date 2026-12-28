@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-root = r"A:\Datasets\AIMO\deepseek-normal-tokenizer-62-20261016\accepted\deepseek-normal-tokenizer-20261015-v1-w0"
+root = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "deepseek-normal-tokenizer-62-20261016", "accepted", "deepseek-normal-tokenizer-20261015-v1-w0")
 rec_name = sys.argv[1] if len(sys.argv) > 1 else "deepseek-normal-tokenizer-20261015-v1-w0-15-record.json"
 rec = json.load(open(os.path.join(root, rec_name), encoding="utf-8"))
 L, KEEP = 36, (0, 9, 18, 27, 36)

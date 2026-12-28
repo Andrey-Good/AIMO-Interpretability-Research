@@ -1,3 +1,4 @@
+import os
 import json, textwrap
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -32,5 +33,5 @@ txt = ("AUC 0.5 — угадывание, 1.0 — идеальное разде�
        "Одинаковые модели и код, меняются только метки.")
 fig.text(0.03, 0.40, "\n".join(textwrap.wrap(txt, 155)), fontsize=10, va="top")
 fig.suptitle("Одни и те же модели на наших метках и на метках организаторов", fontsize=14, weight="bold", y=0.98)
-plt.savefig(r"C:\Dev\AIMO-experiments\experiments\geometry\01-families\labels_ours_vs_org.png", dpi=150, bbox_inches="tight")
+plt.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "experiments", "geometry", "01-families", "labels_ours_vs_org.png"), dpi=150, bbox_inches="tight")
 print("saved")

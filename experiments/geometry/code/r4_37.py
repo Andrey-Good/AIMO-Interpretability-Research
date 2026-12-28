@@ -1,7 +1,7 @@
 """Exp 37 addendum: the ridge R4 10 (the pipeline the other three networks choose for Olmo) on the 200 thirds next to the current model,
 and its null (20 permutations, the whole leave-one-out).  usage: r4_37.py   (from code/; the search37 caches of 37-olmo-rebuild and r4/)"""
 import sys, os, glob, pickle, numpy as np
-sys.path.insert(0, r"A:\Dev\AIMO-experiments\experiments\geometry\code")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "code"))
 import search37 as Q, own32 as O, loo32 as L
 w = Q.world("olmo"); y = w["yt"]["0.20"]; src = w["c"]["src"]; sp = Q.splits_of(w, 200)
 d1 = Q.cdir("../37-olmo-rebuild/r4", w, "thirds_2"); d0 = Q.cdir("../37-olmo-rebuild", w, "thirds_68")

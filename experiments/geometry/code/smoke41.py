@@ -37,13 +37,13 @@ def fake_model(net, model_id):
 
 def saved(net, k=2):
     """two saved traces: (problem, prompt ids, generated ids incl. EOS)"""
-    T = json.load(open(r"A:\Datasets\AIMO\lastlayer\texts.json", encoding="utf-8")); out = []
+    T = json.load(open(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "texts.json"), encoding="utf-8")); out = []
     if net == "deepseek":
-        for f in sorted(glob.glob(r"A:\Datasets\AIMO\x7k-logits-top20\t*.npz"))[3:3 + k]:
+        for f in sorted(glob.glob(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20", "t*.npz")))[3:3 + k]:
             t = np.load(f, allow_pickle=True); m = json.loads(str(t["meta"])); r = t["token_roles"]
             out.append((m["original_text"], t["input_ids"][r == 0].tolist(), t["input_ids"][r == 1].tolist()))
         return out
-    for f in sorted(glob.glob(os.path.join(r"A:\Datasets\AIMO\lastlayer", net, "*.npz")))[3:3 + k]:
+    for f in sorted(glob.glob(os.path.join(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer"), net, "*.npz")))[3:3 + k]:
         z = np.load(f); o = z["origin"]
         out.append((T[os.path.basename(f)[:-4]], z["token_ids"][o == 0].tolist(), z["token_ids"][o == 1].tolist()))
     return out

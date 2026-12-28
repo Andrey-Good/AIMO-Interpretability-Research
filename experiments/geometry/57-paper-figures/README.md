@@ -2,7 +2,7 @@
 
 Два рисунка для `docs/paper` на метках `experiments/labels/02-regraded-20261031`, правило O_0.20. CPU, только кэш признаков, ~15 с.
 Код: `fig57.py` (числа → `fig57.json`, `fig57.log`; рисунки → `fig1_r8_moment.*`, `figC_rw_spectrum.*`, PDF скопированы в `docs/paper/figures/`).
-Python: `C:/Dev/AIMO-Interpretability-Challenge-2026/.venv`; `harness12.base()` и `screen19` без изменений.
+Python: `python`; `harness12.base()` и `screen19` без изменений.
 
 ## Рис. 1 (раздел 4): R₈ и момент ответа, DeepSeek, 209 задач
 

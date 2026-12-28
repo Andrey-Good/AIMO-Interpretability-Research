@@ -10,8 +10,8 @@ sys.path.insert(0, __file__.rsplit("\\", 1)[0] if "\\" in __file__ else ".")
 from eval_geom import cv_eval, fit_lr, boot_dll
 from features import tok_class
 
-LAB = os.environ.get("LABELS", r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json")
-LOGIT = r"C:/Dev/AIMO-experiments/experiments/logits/code/features_all.csv"
+LAB = os.environ.get("LABELS", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels_final.json"))
+LOGIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "logits", "code", "features_all.csv")
 
 
 def R(P, w):

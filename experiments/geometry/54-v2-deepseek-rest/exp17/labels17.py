@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 SRC = {1: os.path.join(REPO, "experiments", "labels", "01-multi-model-20261028", "ours", "labels-deepseek.csv"),
        2: os.path.join(REPO, "experiments", "labels", "02-regraded-20261031", "ours", "labels-deepseek.csv")}
-OLD = r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"
+OLD = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels_final.json")
 KEYS = ("robust_score", "p_band", "p_nonrobust", "max_drop")
 
 

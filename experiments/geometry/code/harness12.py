@@ -17,9 +17,9 @@ from sklearn.metrics import roc_auc_score
 from scipy.stats import spearmanr, rankdata
 from joblib import Parallel, delayed
 
-TAB = r"A:\Datasets\AIMO\x7k-geom-tab"
-GEOM = r"A:\Datasets\AIMO\x7k-geom"
-LOGITS = r"A:\Datasets\AIMO\x7k-logits-top20"
+TAB = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab")
+GEOM = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom")
+LOGITS = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20")
 PARAMS = dict(max_depth=2, max_iter=80, learning_rate=0.05, min_samples_leaf=20, l2_regularization=1.0, random_state=0)
 ZONE = 2.19
 JOBS = int(os.environ.get("JOBS", "11"))
@@ -36,7 +36,7 @@ def base():
     hard, soft, W, _ = E.targets(ids, L)
     F = {r["task_id"]: r for r in csv.DictReader(open(os.path.join(TAB, "f10.csv"), encoding="utf-8"))}
     mo = np.array([float(F[t]["final_first_rel"]) if F[t]["final_first_rel"] not in ("", "nan") else np.nan for t in ids])
-    idx = {r["task_id"]: r["i"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
+    idx = {r["task_id"]: r["i"] for r in json.load(open(os.environ.get("AIMO_INDEX", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json"))))}
     B = dict(ids=ids, i=np.array([idx[t] for t in ids]), hard=hard, soft=soft, W=W, strat=np.where(hard == -1, 2, hard),
              R8=X0[:, names.index("A36_R_w8")], moment=mo, loglen=X0[:, names.index("loglen")],
              thr=float(np.average(soft, weights=W)))

@@ -1,5 +1,5 @@
 """Exp 53: recount the key numbers of the R8 discovery and of the answer moment (DeepSeek, 209 tasks) on the re-graded labels v2.
-CPU only, no activations rebuilt: everything is read from the feature caches (A:/Datasets/AIMO/x7k-geom-tab/*.csv); only the
+CPU only, no activations rebuilt: everything is read from the feature caches ($AIMO_DATA/x7k-geom-tab/*.csv); only the
 token classes (digit share, hesitation words) are counted again from the ids/roles arrays of the g*.npz files, as confirm_r8.py did.
 
 Label sets (all with the same 209 tasks, same features):

@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from safetensors import safe_open
 
-ROOT = os.environ.get("AIMO_RAW_ROOT", r"A:\Datasets\AIMO\deepseek-normal-tokenizer-62-20261016\accepted")
+ROOT = os.environ.get("AIMO_RAW_ROOT", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "deepseek-normal-tokenizer-62-20261016", "accepted"))
 TOK = os.environ.get("AIMO_TOK_JSON") or os.path.expanduser("~/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-R1-0528-Qwen3-8B/snapshots/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/tokenizer.json")
 OUT = sys.argv[1]
 dev = "cuda"

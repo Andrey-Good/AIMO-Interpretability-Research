@@ -1,7 +1,7 @@
 """Exp 46: the training corpus cut to the first K generated tokens, in the layout the server pipeline (solutions/geometry-final/
 featpipe.py) builds for a new trace, then every feature table of that pipeline on the cut corpus, with the corpus references
 (stats, calib, slow axes, k-means centres) fitted on the cut corpus itself.
-Cut: prompt + first K generated tokens (shorter traces whole). Per network and K -> A:\\Datasets\\AIMO\\prefix46\\<net>-k<K>\\
+Cut: prompt + first K generated tokens (shorter traces whole). Per network and K -> $AIMO_DATA/prefix46/<net>-k<K>/
   states/ proj/ logits/ geom/ tables/ corpus/{stats.npz, calib.json, axes.npz, km.npz, types6.npy}
 Olmo / Qwen / Skywork: from the saved last-layer states (lastlayer/<net>/), the full-vocabulary logit files sliced (logits of token t
 depend only on its state), proj with the cut-corpus mean / sd, geom by featcode/to_geom.one on the CPU.
@@ -20,8 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 FEAT = os.path.join(ROOT, "solutions", "geometry-final", "featcode")
 sys.path.insert(0, HERE)
 import corpus41 as C41
-B = r"A:\Datasets\AIMO\lastlayer"; OUT = r"A:\Datasets\AIMO\prefix46"
-DS_G = r"A:\Datasets\AIMO\x7k-geom"; DS_T = r"A:\Datasets\AIMO\x7k-logits-top20"; DS_IDX = r"A:\Datasets\AIMO\x7k-meta\index.json"
+B = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer"); OUT = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "prefix46")
+DS_G = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom"); DS_T = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20"); DS_IDX = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json")
 
 
 def b2f(b):
@@ -151,7 +151,7 @@ def tables(net, R, jobs, log):
     sys.path.insert(0, os.path.join(ROOT, "solutions", "geometry-final")); import featpipe as FP
     Cd = os.path.join(R, "corpus"); os.makedirs(Cd, exist_ok=True)
     tj = C41.tok_json(net)
-    t6 = os.path.join(r"A:\Datasets\AIMO\x7k-logits-top20", "types6.npy") if net == "deepseek" else os.path.join(B, net + "-types6.npy")
+    t6 = os.path.join(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-logits-top20"), "types6.npy") if net == "deepseek" else os.path.join(B, net + "-types6.npy")
     shutil.copy(t6, os.path.join(Cd, "types6.npy"))
     env = dict(os.environ, AIMO_INDEX=os.path.join(R, "geom", "index.json"), AIMO_TOK_JSON=tj, AIMO_LAYERS="36", JOBS=str(jobs),
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONIOENCODING="utf-8", AIMO_T6=t6,
@@ -208,7 +208,7 @@ def main(net, Ks, workers=4):
                 np.savez(os.path.join(Rs[K], "corpus", "stats.npz"), mu=mu.astype(np.float32), sd=sd.astype(np.float32))
             log("stats %s" % todo)
     else:
-        a = np.load(r"A:\Datasets\AIMO\x7k-geom-aux\aux.npz")
+        a = np.load(os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-aux", "aux.npz"))
         for R in Rs.values():
             np.savez(os.path.join(R, "corpus", "stats.npz"), mu=a["mu_ref"].astype(np.float32), sd=a["sd_ref"].astype(np.float32))
     for K in Ks:

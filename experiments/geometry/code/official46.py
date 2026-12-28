@@ -1,4 +1,4 @@
-"""Exp 46, side question: the organizers' official labels on our tasks (A:\\Datasets\\AIMO\\official-labels\\official_mapped.csv).
+"""Exp 46, side question: the organizers' official labels on our tasks ($AIMO_DATA/official-labels/official_mapped.csv).
 source = agg: network qwen3-8b:low (not one of ours), task-level; nonrobust = not model_is_robust; a task listed twice with the same
 label keeps it, with different labels it is excluded. (source = val: 8 tasks, other networks - only counted, not used.)
 For each of our four networks, with its FULL (uncut) feature tables:
@@ -15,9 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import select46 as S
 import screen19 as S19
 
-OFF = r"A:\Datasets\AIMO\official-labels\official_mapped.csv"
-TAB = {"deepseek": r"A:\Datasets\AIMO\x7k-geom-tab", "qwen": r"A:\Datasets\AIMO\lastlayer\qwen-tab", "olmo": r"A:\Datasets\AIMO\lastlayer\olmo-tab",
-       "skywork": r"A:\Datasets\AIMO\lastlayer\skywork-tab"}
+OFF = os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "official-labels", "official_mapped.csv")
+TAB = {"deepseek": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab"), "qwen": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "qwen-tab"), "olmo": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "olmo-tab"),
+       "skywork": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "skywork-tab")}
 MAIN = {"deepseek": "DeepSeek ours v2", "qwen": "Qwen .20", "olmo": "fix + L.10", "skywork": "L3 .20"}
 
 

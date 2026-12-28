@@ -58,8 +58,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 
 warnings.filterwarnings("ignore")
-LAB = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028\org-style"
-OTHER = {"deepseek": r"A:\Datasets\AIMO\x7k-geom-tab", "qwen": r"A:\Datasets\AIMO\lastlayer\qwen-tab", "skywork": r"A:\Datasets\AIMO\lastlayer\skywork-tab"}
+LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028", "org-style")
+OTHER = {"deepseek": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-geom-tab"), "qwen": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "qwen-tab"), "skywork": os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "lastlayer", "skywork-tab")}
 H_REP, K_NULL, N_PC, RHO_GROUP = 100, 200, 30, 0.8
 H_LL, K_LL = 50, 50
 PASS, CONF = 0.55, 0.60

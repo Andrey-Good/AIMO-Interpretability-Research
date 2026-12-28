@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 OUT = sys.argv[1]; ALL = len(sys.argv) > 2
 NAMES = ['top20_token_ids', 'top20_logits', 'input_ids', 'token_roles']
 DT = {'BF16': '<u2', 'I64': '<i8', 'F32': '<f4'}
-p = json.load(open(r'G:/My Drive/x7k/plan.json'))
+p = json.load(open('x7k-plan.json'))
 loc = lambda s: s.replace('/content/drive/.shortcut-targets-by-id', 'G:/.shortcut-targets-by-id')
 
 def read_shard(path):

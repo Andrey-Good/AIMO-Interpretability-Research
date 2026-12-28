@@ -10,7 +10,7 @@ from sklearn.metrics import roc_auc_score
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eval_geom as E
 
-LOGIT = r"C:/Dev/AIMO-experiments/experiments/logits/code/features_all.csv"
+LOGIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "logits", "code", "features_all.csv")
 
 
 def soft_lr_raw(X, y, w, C=1.0):

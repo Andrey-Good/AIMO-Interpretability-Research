@@ -46,9 +46,9 @@ from sklearn.cross_decomposition import PLSRegression
 
 warnings.filterwarnings("ignore")
 MODELS = ("olmo", "deepseek", "qwen", "skywork")
-ORG = r"A:\Dev\AIMO-experiments\experiments\labels\01-multi-model-20261028\org-style"
-QTAB = r"A:\Dev\AIMO-experiments\experiments\geometry\qwen-model\qwen_predictions.csv"
-OUT32 = r"A:\Dev\AIMO-experiments\experiments\geometry\32-olmo-holdout"
+ORG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "labels", "01-multi-model-20261028", "org-style")
+QTAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "qwen-model", "qwen_predictions.csv")
+OUT32 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "experiments", "geometry", "32-olmo-holdout")
 KS = (10, 20, 30, 40, 50, 100)
 L1_NZ = (10, 20, 30, 40)
 L1_PATH = np.logspace(-3, 0.5, 15)

@@ -113,7 +113,7 @@ def main(gdir, f13, out_csv, modes_json):
         print("k-means K=%d inertia %.0f  %.0fs" % (K, km.inertia_, time.time() - t0), flush=True)
     if os.environ.get("AIMO_SAVE_KM"):
         np.savez(os.environ["AIMO_SAVE_KM"], **{"K%d" % K: cents[K] for K in KS})
-    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", r"A:\Datasets\AIMO\x7k-meta\index.json")))}
+    idx = {r["i"]: r["task_id"] for r in json.load(open(os.environ.get("AIMO_INDEX", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "x7k-meta", "index.json"))))}
     F13 = {r["task_id"]: r for r in csv.DictReader(open(f13, encoding="utf-8"))}
     rows = []; rng = np.random.default_rng(0)
     for t, (i, d) in enumerate(zip(ii, data)):

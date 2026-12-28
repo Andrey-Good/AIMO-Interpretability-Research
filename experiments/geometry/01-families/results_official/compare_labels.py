@@ -1,5 +1,6 @@
+import os
 import sys, json, re, numpy as np
-sys.path.insert(0, r'C:/Dev/AIMO-experiments/experiments/geometry/code')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "experiments", "geometry", "code"))
 import eval_geom as E
 models = [("Длина ответа (логрегрессия)", "lr", r"^loglen$"),
           ("Гладкость R_w8, слой 36 (логрегрессия)", "lr1", r"^A36_R_w8$"),
@@ -8,7 +9,7 @@ models = [("Длина ответа (логрегрессия)", "lr", r"^loglen
           ("Семейство D, слой 36 (логрегрессия)", "lr", r"^(loglen|D36_.*)$"),
           ("Путь по слоям E, логит-линза (бустинг)", "gb", r"^(loglen|E_(llm|llt|declayer)_.*)$")]
 out = {}
-for tag, lab in (("ours", r"C:/Dev/AIMO-Interpretability-Challenge-2026/.runtime/v2-runs-20261021/labels_final.json"), ("org", "labels_official.json")):
+for tag, lab in (("ours", os.path.join(os.environ.get("AIMO_DATA", "aimo-data"), "runtime", "v2-runs-20261021", "labels_final.json")), ("org", "labels_official.json")):
     labels = {r["task_id"]: r for r in json.load(open(lab, encoding="utf-8"))["rows"]}
     ids, names, X = E.load("f197_real.csv", labels); hard, soft, W, drop = E.targets(ids, labels)
     strat = np.where(hard == -1, 2, hard)
