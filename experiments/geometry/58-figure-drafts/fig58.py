@@ -111,7 +111,7 @@ def figA():
         a2.plot([r[6]], [y], marker="|", color=GRAY, ms=9, mew=1.2, zorder=3)
         a2.plot([r[6], r[5]], [y, y], color=LGRAY, lw=0.8, zorder=2)
         a2.plot([r[5]], [y], marker="o", ms=5.5, color=BLUE if r[7] <= 0.05 else INK2, mec="white", mew=0.5, zorder=4)
-        a2.text(26, y, "p = %.2f" % r[7], fontsize=7.5, color=INK2, va="center", ha="left", clip_on=False)
+        a2.text(26, y, ("p = %.3f" if 0.045 <= r[7] < 0.05 else "p = %.2f") % r[7], fontsize=7.5, color=INK2, va="center", ha="left", clip_on=False)
     a1.axvline(0.5, color=INK2, lw=0.6, ls=(0, (3, 2)), zorder=1)
     a1.set_xlim(0.47, 1.0); a1.set_xticks([0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
     a1.set_yticks(ys); a1.set_yticklabels(["%s (%d)" % (r[0], r[1]) for r in rows], fontsize=8)

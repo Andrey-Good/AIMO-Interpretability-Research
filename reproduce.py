@@ -78,8 +78,10 @@ mf, mr = [moment[t] for t in zf if np.isfinite(moment[t])], [moment[t] for t in 
 check("risk zone: fragile with a defined answer moment", len(mf), 13, 0)
 check("AUC of the answer moment in the zone (44 problems)", auc(mf, mr), 0.87, 2)
 check("AUC of R_8 in the zone (45 problems)", auc([r8[t] for t in zf], [r8[t] for t in zr]), 0.61, 2)
-fam = load(GEO / "54-v2-deepseek-rest/families54.json")["familywise_p"]
-check("p of R_8 corrected for the search over 550 features", fam["O_0.20 v2"]["p_familywise"], 0.0005, 4, "stored")
+perm = load(GEO / "54-v2-deepseek-rest/perm550.json")
+check("p of R_8 corrected for the search over 550 features", perm["familywise"]["p"], 0.0007, 4, "stored")
+check("noise threshold on the 550 features: p of the best feature", perm["thirds"]["best_p"], 0.003, 3, "stored")
+check("  p of the number of stable features out of 30", perm["thirds"]["top30_p"], 0.10, 2, "stored")
 nest = load(GEO / "40-deepseek-combos/report_deepseek.json")["models"]["chosen in the fold"]
 check("LOO AUC with selection repeated in every step", nest["auc"], 0.842, 3, "stored")
 

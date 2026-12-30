@@ -1,0 +1,36 @@
+{
+ "table": "f209_plus.csv",
+ "labels": "O_0.20 v2",
+ "n_pos": 16,
+ "n_neg": 156,
+ "n_features": 550,
+ "n_copy_blocks": 11,
+ "tasks_in_copy_blocks": 23,
+ "feature_groups": 163,
+ "permutation": "inside the source",
+ "familywise": {
+  "best_feature": "A36_R_w8",
+  "best_auc": 0.897,
+  "null_med": 0.758,
+  "null_95": 0.824,
+  "p": 0.00074,
+  "n_perm": 50000,
+  "exceed": 36,
+  "seed": 1
+ },
+ "thirds": {
+  "best_feature": "A36_R_w4",
+  "best": 0.883,
+  "best_null_med": 0.759,
+  "best_null_95": 0.831,
+  "best_null_max": 0.895,
+  "best_p": 0.003,
+  "top30": 13.4,
+  "top30_null_med": 7.89,
+  "top30_null_95": 15.237,
+  "top30_p": 0.10445,
+  "n_perm": 2000,
+  "n_split": 200,
+  "seeds": "splits 3201, permutations 910000 + k"
+ }
+}

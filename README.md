@@ -16,7 +16,7 @@ The paper is in Russian, with an English abstract at the end: [PDF](docs/paper/m
 ## Main results
 
 - **DeepSeek has a signal.** The slow-variance ratio R₈ of the last-layer state path gives AUC 0.897, against 0.708
-  for answer length (p = 0.0005 after correction for the search over 550 features).
+  for answer length (p = 0.0007 after correction for the search over 550 features).
 - **The answer moment separates fragile problems among those with high R₈** (AUC 0.87 on 44 problems). It is the
   relative position at which the final answer first appears in the reasoning.
 - **The final DeepSeek model** reaches leave-one-out AUC 0.928, but its inputs were chosen on the same problems.
@@ -37,7 +37,7 @@ pip install numpy
 python reproduce.py
 ```
 
-The script compares 37 numbers with the paper. It recomputes most of them from the per-problem tables in this
+The script compares 39 numbers with the paper. It recomputes most of them from the per-problem tables in this
 repository, and marks as `stored` those it only reads from the saved result of a longer run.
 
 ## Where each result comes from

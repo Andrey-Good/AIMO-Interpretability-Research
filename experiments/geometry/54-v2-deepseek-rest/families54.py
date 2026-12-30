@@ -3,6 +3,7 @@
 cv_eval with inner selection (lr: C grid; gb: depth 2/3 x 50/150 trees; best1: length + best single feature of the family), reps 10
 (gb and best1: 5), folds random_state = repetition, boot_dll seed 0 (2000). Features: f209_real.csv, 550 columns.
 (b) uses ours-v2 soft labels (as the models of exp 53); (a) uses O_0.20 hard, ours-v2 hard and (check) ours-v1 hard.
+NB: (a) permutes the labels over ALL labelled tasks. The paper uses the version with permutations inside the source: perm550.py.
 usage: families54.py out.json [n_jobs]"""
 import re, sys, json, warnings
 from common54 import *
